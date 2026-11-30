@@ -23,12 +23,30 @@ export const describe = (name: string, { kind, to, rule }: ColorAlias) => {
 export const commentText = (name: string, alias: ColorAlias) =>
   `/* ${MARK} ${describe(name, alias).replace(/\*\//g, '* /')} */ `;
 
-/* Already marked by an earlier run: a color-roles comment right before `at`. */
-export const markedBefore = (text: string, at: number) => {
+/* The color-roles comment right before `at`: where it opens, and its text. */
+const markBefore = (text: string, at: number) => {
   const before = text.slice(0, at).trimEnd();
-  if (!before.endsWith('*/')) return false;
+  if (!before.endsWith('*/')) return null;
   const open = before.lastIndexOf('/*');
-  return open !== -1 && before.slice(open).includes(MARK);
+  if (open === -1 || !before.slice(open).includes(MARK)) return null;
+  return { start: open, text: before.slice(open) };
+};
+
+/* Already marked by an earlier run: a color-roles comment right before `at`. */
+export const markedBefore = (text: string, at: number) =>
+  markBefore(text, at) !== null;
+
+/*
+  A comment an earlier run left for `name` at `at`, when this run replaces
+  the name: the range to delete, from the comment up to `at`. A run with a
+  newer manifest can resolve a name an older one only marked, and the stale
+  comment would otherwise stay in the leftovers report.
+*/
+export const staleMark = (text: string, at: number, name: string) => {
+  const mark = markBefore(text, at);
+  return mark?.text.includes(`'${name}'`)
+    ? { start: mark.start, end: at }
+    : null;
 };
 
 /*
