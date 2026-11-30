@@ -94,6 +94,13 @@ export default defineConfig({
         baseUrl:
           'https://github.com/Codecademy/skillsoft-gamut/edit/main/packages/gamut-docs/',
       },
+      // OPEN QUESTION (resolve before the site is published): gamut-theme.css
+      // loads the Skillsoft Text, Skillsoft Sans, Roboto and Roboto Mono web
+      // fonts from https://www.codecademy.com/gamut/, the same files
+      // gamut-styles serves to consumers. Confirm the font license allows
+      // these to be served from a public docs site. If it doesn't, remove the
+      // @font-face block and the --sl-font variables in gamut-theme.css to
+      // fall back to Starlight's font stack.
       customCss: [
         '@skillsoft/gamut-styles/tokens.css',
         './src/styles/gamut-theme.css',
