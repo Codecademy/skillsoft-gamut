@@ -33,11 +33,16 @@ export default defineConfig({
       exclude: [
         ...configDefaults.coverage.exclude!,
         '**/dist/**',
+        '**/*.stories.tsx',
+        // The storybook project's root is `packages`, so its setup file resolves under it.
+        '**/script/vitest/**',
         'packages/gamut-icons/src/icons/**',
         'packages/gamut-patterns/src/patterns/**',
       ],
       // Match Jest: only report files the tests load.
       all: false,
+      // Codecov waits for both test jobs to upload, so report even when tests fail.
+      reportOnFailure: true,
     },
     reporters: process.env.CI ? ['default', 'junit'] : ['default'],
     outputFile: { junit: join(outputDirectory, 'junit.xml') },
