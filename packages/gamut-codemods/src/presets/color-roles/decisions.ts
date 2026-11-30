@@ -4,8 +4,11 @@
   doesn't make live here.
 
   The codemod replaces a palette name only when it knows what the color is
-  for (a background, a text color, or a border, from the prop it sits in). A
-  theme lookup or a CSS variable doesn't say, so those stay warnings.
+  for: a background, a text color, or a border. A prop says so by its name.
+  A theme lookup or a CSS variable says so by the CSS property or style key
+  it is the value of (`background-color: ${theme.colors['navy-100']}`,
+  `{ color: 'var(--color-red)' }`). When nothing says, or the color sits
+  inside a function like a gradient or `rgba()`, it stays a warning.
 
   - red: an error. A fill is the error tint (the Alert's surface); text and
     borders take the error ink, which is how design's map pairs feedback-error.
@@ -24,17 +27,37 @@
 
 export type UseKind = 'fill' | 'text' | 'border';
 
+/* Props, style keys and CSS properties, in camel or kebab case. */
 const PROP_KINDS: [RegExp, UseKind][] = [
-  [/^(bg|background|backgroundColor)$/, 'fill'],
+  [/^(bg|background|background-?color)$/i, 'fill'],
   [/^(color|textColor)$/, 'text'],
-  [/^border(Color)?/, 'border'],
+  [/^border(?!.*(radius|width|style|collapse|spacing|image))/i, 'border'],
 ];
 
-/* What a palette site is used as, from the `where` the visitor records. */
+/*
+  What a palette site is used as, from the `where` the visitor records: the
+  name in backticks at its end (`the \`bg\` prop`, `a theme.colors lookup
+  for \`background-color\``).
+*/
 export const kindOfUse = (where: string): UseKind | null => {
-  const match = /^the `([^`]+)` (?:prop|value)$/.exec(where);
+  const match = /`([^`]+)`(?: (?:prop|value))?$/.exec(where);
   if (!match) return null;
   return PROP_KINDS.find(([re]) => re.test(match[1]))?.[1] ?? null;
+};
+
+/*
+  The CSS property a value is being written for, when `text` ends partway
+  into that value: `border: 1px solid ` gives `border`. A value that has
+  opened a function (`linear-gradient(`, `rgba(`) gives nothing, since the
+  color is then one stop of something else. An open `var(` is allowed, so
+  `color: var(` gives `color`.
+*/
+export const cssPropertyBefore = (text: string): string | undefined => {
+  const match = /(?<![\w$@-])([A-Za-z][\w-]*)\s*:([^;{}:]*)$/.exec(text);
+  if (!match) return undefined;
+  const value = match[2].replace(/var\(\s*$/, '');
+  if (/[()]/.test(value)) return undefined;
+  return match[1].toLowerCase();
 };
 
 const ERROR: Record<UseKind, string> = {
@@ -170,6 +193,17 @@ export const paletteDefault = (name: string, where: string): string | null => {
       return null;
   }
 };
+
+/*
+  Design's rule for a palette name that has no default, when there is one.
+  A dark navy fill is a dark area, not a surface: no surface is dark on a
+  light page, so the area becomes dark mode and takes that mode's page
+  surface. The translucent mid steps (400 to 600) have no rule yet.
+*/
+export const paletteAdvice = (name: string, where: string): string | null =>
+  kindOfUse(where) === 'fill' && /^navy(-(700|800))?$/.test(name)
+    ? 'A dark navy fill is a dark area: make it dark mode with `<ColorMode mode="dark" bg="surface-default">`, say why in a comment, and remove this fill.'
+    : null;
 
 /* Every role a default can name. manifest.test.ts checks these exist. */
 export const DEFAULT_ROLES = [

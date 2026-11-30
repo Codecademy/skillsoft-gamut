@@ -1,5 +1,8 @@
 import type { Edit, SpliceMigration } from '../../lib/types';
-import { paletteDefault } from '../../presets/color-roles/decisions';
+import {
+  cssPropertyBefore,
+  paletteDefault,
+} from '../../presets/color-roles/decisions';
 import type { ColorRolesManifest } from '../../presets/color-roles/manifest';
 import { isAutomatic } from '../../presets/color-roles/manifest';
 import {
@@ -19,7 +22,10 @@ import {
   - a color prop in JSX (`bg="background-primary"`) or in a style object
     (`css`, `variant`, `states`, plain objects), including the branches of a
     ternary or `&&`, and responsive objects and arrays;
-  - `theme.colors.text` / `theme.colors['text-disabled']`;
+  - `theme.colors.text` / `theme.colors['text-disabled']`, also through
+    `props.theme`, `useTheme()`, a variable holding `theme.colors`, or
+    `colors` destructured from the theme (`({ theme: { colors } }) =>`);
+  - keys destructured from `theme.colors` (`const { text } = theme.colors`);
   - `themed('colors.primary')`;
   - `var(--color-text)` inside a string or template literal, which becomes
     `var(--color-text-default)` (stylesheets are the
@@ -29,9 +35,12 @@ import {
   Rename and merge rows are applied. Split, retire and pending rows need a
   person: the name stays (so it still fails the type check) and a
   `/* color-roles: … *\/` comment with design's rule goes in front of it.
-  Old palette names (navy, hyper-500) and names built at runtime
-  (`${variant}-hover`) only warn. Anything outside those positions, like a
-  name in a const that's passed to `bg` later, isn't seen.
+  Old palette names (navy, hyper-500) take a default from decisions.ts when
+  their use is known: the prop, or for a lookup or CSS variable the CSS
+  property or style key it is the value of. Otherwise they get a comment
+  like the manual rows. Names built at runtime (`${variant}-hover`) only
+  warn. Anything outside those positions, like a name in a const that's
+  passed to `bg` later, isn't seen.
 */
 
 /*
@@ -72,16 +81,90 @@ const keyName = (prop: Node): string | undefined => {
   return undefined;
 };
 
-/* `theme.colors` or `<anything>.theme.colors`. */
-const isThemeColors = (n: Node | null | undefined) =>
+const isMember = (n: Node | null | undefined): n is Node =>
   !!n &&
-  (n.type === 'MemberExpression' || n.type === 'OptionalMemberExpression') &&
+  (n.type === 'MemberExpression' || n.type === 'OptionalMemberExpression');
+
+/* `theme`, `<anything>.theme`, or `useTheme()`. */
+const isTheme = (n: Node | null | undefined) =>
+  !!n &&
+  ((n.type === 'Identifier' && n.name === 'theme') ||
+    (isMember(n) && !n.computed && n.property?.name === 'theme') ||
+    ((n.type === 'CallExpression' || n.type === 'OptionalCallExpression') &&
+      n.callee?.type === 'Identifier' &&
+      n.callee.name === 'useTheme'));
+
+/* `<a theme>.colors`. */
+const isThemeColors = (n: Node | null | undefined) =>
+  isMember(n) &&
   !n.computed &&
   n.property?.name === 'colors' &&
-  ((n.object?.type === 'Identifier' && n.object.name === 'theme') ||
-    (n.object?.type?.endsWith('MemberExpression') &&
-      !n.object.computed &&
-      n.object.property?.name === 'theme'));
+  isTheme(n.object);
+
+/* Path-like: the jscodeshift NodePath fields used here. */
+interface Path {
+  node: unknown;
+  parent?: Path | null;
+  scope?: { lookup(name: string): unknown } | null;
+}
+
+/*
+  The prop, style key or CSS property a color expression is the value of:
+  `bg={…}`, `{ backgroundColor: … }`, or `background-color: ${…}` in a
+  template. It passes through arrow bodies, ternary branches, `&&` / `||`
+  and type casts; anything else (a call like `rgba(…)`, a nested template)
+  means the use isn't known.
+*/
+const propertyOf = (path: Path): string | undefined => {
+  let child = path.node;
+  let { parent } = path;
+  while (parent) {
+    const n = parent.node as Node;
+    switch (n.type) {
+      case 'ConditionalExpression':
+        if (child === n.test) return undefined;
+        break;
+      case 'ArrowFunctionExpression':
+        if (child !== n.body) return undefined;
+        break;
+      case 'LogicalExpression':
+      case 'ParenthesizedExpression':
+      case 'TSAsExpression':
+      case 'TSSatisfiesExpression':
+      case 'TSNonNullExpression':
+        break;
+      case 'TemplateLiteral': {
+        const i = n.expressions.indexOf(child);
+        if (i === -1) return undefined;
+        return cssPropertyBefore(
+          n.quasis
+            .slice(0, i + 1)
+            .map((q: Node) => q.value.raw)
+            .join('0')
+        );
+      }
+      case 'ObjectProperty':
+      case 'Property':
+        return child === n.value ? keyName(n) : undefined;
+      case 'JSXExpressionContainer': {
+        const attr = parent.parent?.node as Node | undefined;
+        return attr?.type === 'JSXAttribute' &&
+          attr.name?.type === 'JSXIdentifier'
+          ? attr.name.name
+          : undefined;
+      }
+      default:
+        return undefined;
+    }
+    child = n;
+    ({ parent } = parent);
+  }
+  return undefined;
+};
+
+/* "a theme.colors lookup for `color`", or without the tail when unknown. */
+const usedFor = (what: string, property: string | undefined) =>
+  property ? `${what} for \`${property}\`` : what;
 
 export const colorRoles: SpliceMigration<ColorRolesManifest> = {
   name: 'color-roles',
@@ -211,6 +294,92 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
       }
     };
 
+    /*
+      Names bound to the theme's colors, with the scope each is declared in,
+      so `colors.navy` counts only where `colors` is that binding (and not,
+      say, an imported `colors`). `const c = theme.colors`, `const { colors }
+      = theme`, `({ theme: { colors } }) =>`. Patterns that pull color keys
+      out of `theme.colors` are kept to visit as color names.
+    */
+    const colorsBindings = new Map<string, Set<unknown>>();
+    const colorPatterns: Node[] = [];
+    const bind = (path: Path, name: string) => {
+      const scope = path.scope?.lookup(name);
+      if (!scope) return;
+      const scopes = colorsBindings.get(name) ?? new Set();
+      scopes.add(scope);
+      colorsBindings.set(name, scopes);
+    };
+    /* `pattern` destructures a theme: find its `colors`. */
+    const fromTheme = (path: Path, pattern: Node) => {
+      for (const prop of pattern.properties ?? []) {
+        if (prop.type !== 'ObjectProperty' && prop.type !== 'Property')
+          continue;
+        if (keyName(prop) !== 'colors') continue;
+        const value =
+          prop.value?.type === 'AssignmentPattern'
+            ? prop.value.left
+            : prop.value;
+        if (value?.type === 'Identifier') bind(path, value.name);
+        else if (value?.type === 'ObjectPattern') colorPatterns.push(value);
+      }
+    };
+    root.find(j.VariableDeclarator).forEach((p) => {
+      const { id, init } = p.node as unknown as Node;
+      if (id.type === 'Identifier' && isThemeColors(init)) bind(p, id.name);
+      else if (id.type === 'ObjectPattern') {
+        if (isTheme(init)) fromTheme(p, id);
+        else if (isThemeColors(init)) colorPatterns.push(id);
+      }
+    });
+    root.find(j.ObjectPattern).forEach((p) => {
+      for (const prop of (p.node as unknown as Node).properties ?? []) {
+        if (
+          (prop.type === 'ObjectProperty' || prop.type === 'Property') &&
+          keyName(prop) === 'theme' &&
+          prop.value?.type === 'ObjectPattern'
+        ) {
+          fromTheme(p, prop.value);
+        }
+      }
+    });
+
+    /* `theme.colors`, or a name bound to it in this scope. */
+    const isColors = (n: Node | null | undefined, at: Path) =>
+      isThemeColors(n) ||
+      (n?.type === 'Identifier' &&
+        !!colorsBindings.get(n.name)?.has(at.scope?.lookup(n.name)));
+
+    /*
+      `const { text, navy: n } = theme.colors`: each key is a color name.
+      A rename rewrites the key and keeps the local name.
+    */
+    for (const pattern of colorPatterns) {
+      for (const prop of pattern.properties ?? []) {
+        if (prop.type !== 'ObjectProperty' && prop.type !== 'Property')
+          continue;
+        const name = keyName(prop);
+        if (!name) continue;
+        visit(
+          prop,
+          name,
+          (role) =>
+            prop.shorthand
+              ? {
+                  start: prop.start,
+                  end: prop.end,
+                  text: `'${role}': ${source.slice(
+                    prop.value.start,
+                    prop.value.end
+                  )}`,
+                }
+              : { start: prop.key.start, end: prop.key.end, text: `'${role}'` },
+          prop.start,
+          'a key destructured from theme.colors'
+        );
+      }
+    }
+
     root.find(j.JSXAttribute).forEach((p) => {
       const attr = p.node as unknown as Node;
       if (attr.name?.type !== 'JSXIdentifier' || !props.has(attr.name.name)) {
@@ -238,11 +407,7 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
         return;
       }
 
-      if (
-        (node.type === 'MemberExpression' ||
-          node.type === 'OptionalMemberExpression') &&
-        isThemeColors(node.object)
-      ) {
+      if (isMember(node) && isColors(node.object, p)) {
         const { property } = node;
         const name = node.computed
           ? isString(property)
@@ -267,7 +432,7 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
                   }['${role}']`,
                 },
           node.start,
-          'a theme.colors lookup'
+          usedFor('a theme.colors lookup', propertyOf(p))
         );
         return;
       }
@@ -290,7 +455,7 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
             text: `colors.${role}`,
           }),
           node.start,
-          "a themed('colors.…') lookup"
+          usedFor("a themed('colors.…') lookup", propertyOf(p))
         );
       }
     });
@@ -308,12 +473,27 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
       if (!mentionsOldVar(raw)) return;
       for (const hit of findOldVars(raw, manifest)) {
         const at = node.start + hit.at;
-        if (hit.role) {
+        /*
+          The property is in the literal (`color: var(--color-red)`), or the
+          literal is only the `var(` and its key says (`{ color: 'var(…)' }`).
+        */
+        const where = usedFor(
+          'a CSS variable',
+          hit.palette
+            ? /^\s*var\(\s*$/.test(raw.slice(1, hit.at))
+              ? propertyOf(p)
+              : cssPropertyBefore(raw.slice(0, hit.at))
+            : undefined
+        );
+        const role =
+          hit.role ?? (hit.palette ? paletteDefault(hit.name, where) : null);
+        if (role) {
           edits.push({
             start: at,
             end: at + `--color-${hit.name}`.length,
-            text: `--color-${hit.role}`,
+            text: `--color-${role}`,
           });
+          if (!hit.role) note('color-roles:palette-default');
         } else if (hit.alias) {
           if (!marked(node.start) && !seen.has(node.start)) {
             seen.add(node.start);
@@ -332,10 +512,10 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
             edits.push({
               start: node.start,
               end: node.start,
-              text: paletteComment(hit.name, 'a CSS variable'),
+              text: paletteComment(hit.name, where),
             });
           }
-          warn(node, paletteMessage(cssName, 'a CSS variable'));
+          warn(node, paletteMessage(cssName, where));
           note('color-roles:palette');
         }
       }
