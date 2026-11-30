@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
+import { MediaPlayerInstance } from '@vidstack/react';
 import { expect, fn, waitFor } from 'storybook/test';
 
 import { Video } from '.';
@@ -24,6 +25,8 @@ yarn add @vidstack/react@~1.12.12 react-player@^3.4.0
 
 export default meta;
 type Story = StoryObj<typeof Video>;
+
+MediaPlayerInstance.props.logLevel = 'silent';
 
 const mp4Url =
   'https://static-assets.codecademy.com/skillshorts/introduction-to-quantum-computing/01-Introduction-to-Quantum-Computing.mp4';
