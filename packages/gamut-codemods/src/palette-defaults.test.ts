@@ -65,6 +65,9 @@ describe('palette defaults', () => {
     expect(cssPropertyBefore('$accent: ')).toBeUndefined();
     expect(cssPropertyBefore('1px solid ')).toBeUndefined();
     expect(cssPropertyBefore('.panel { ')).toBeUndefined();
+    expect(
+      cssPropertyBefore("color: /* color-roles: 'navy' (see: map) */ var(")
+    ).toBe('color');
   });
 
   it('map hyper, the old primary, to action-primary', () => {

@@ -12,6 +12,7 @@ import {
   mentionsOldVar,
   paletteComment,
   paletteMessage,
+  staleMark,
 } from '../color-roles/cssVars';
 
 /*
@@ -45,8 +46,15 @@ export const colorRolesStylesheets: FileMigration<ColorRolesManifest> = {
     let out = '';
     let last = 0;
     for (const hit of hits) {
+      const from = last;
       out += source.slice(last, hit.at);
       last = hit.at;
+      /* In front of the `var(` the variable sits in, if there is one. */
+      const varAt = source.lastIndexOf('var(', hit.at);
+      const at =
+        varAt !== -1 && source.slice(varAt + 4, hit.at).trim() === ''
+          ? varAt
+          : hit.at;
       const property = hit.palette
         ? cssPropertyBefore(source.slice(0, hit.at))
         : undefined;
@@ -56,16 +64,17 @@ export const colorRolesStylesheets: FileMigration<ColorRolesManifest> = {
       const role =
         hit.role ?? (hit.palette ? paletteDefault(hit.name, where) : null);
       if (role) {
+        /* An earlier run's comment for this name goes with it. */
+        const stale = staleMark(source, at, hit.name);
+        if (stale && stale.start >= from) {
+          out =
+            out.slice(0, out.length - (hit.at - stale.start)) +
+            source.slice(stale.end, hit.at);
+        }
         out += `--color-${role}`;
         last = hit.at + `--color-${hit.name}`.length;
         if (!hit.role) note('color-roles:palette-default');
       } else if (hit.alias || hit.palette) {
-        /* In front of the `var(` the variable sits in, if there is one. */
-        const varAt = source.lastIndexOf('var(', hit.at);
-        const at =
-          varAt !== -1 && source.slice(varAt + 4, hit.at).trim() === ''
-            ? varAt
-            : hit.at;
         const cssName = `--color-${hit.name}`;
         const comment = hit.alias
           ? commentText(hit.name, hit.alias)
