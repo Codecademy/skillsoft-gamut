@@ -1,4 +1,8 @@
 import type { FileMigration } from '../../lib/types';
+import {
+  cssPropertyBefore,
+  paletteDefault,
+} from '../../presets/color-roles/decisions';
 import type { ColorRolesManifest } from '../../presets/color-roles/manifest';
 import {
   commentText,
@@ -19,7 +23,10 @@ import {
   - Splits, retirements and pending names stay, with a
     `/* color-roles: … *\/` comment carrying design's rule in front of them.
     The preset's leftovers report lists every one by file and line.
-  - Old palette colors (`--color-navy-800`) only warn.
+  - Old palette colors (`--color-navy-800`) take a default from
+    decisions.ts when the property they're the value of says what they're
+    for (`color`, `background`, `border-color`). Otherwise they're marked
+    like the splits.
 
   Indented-syntax .sass isn't rewritten: its comment rules differ, so a
   comment mid-value could break the file.
@@ -40,9 +47,18 @@ export const colorRolesStylesheets: FileMigration<ColorRolesManifest> = {
     for (const hit of hits) {
       out += source.slice(last, hit.at);
       last = hit.at;
-      if (hit.role) {
-        out += `--color-${hit.role}`;
+      const property = hit.palette
+        ? cssPropertyBefore(source.slice(0, hit.at))
+        : undefined;
+      const where = property
+        ? `a CSS variable for \`${property}\``
+        : 'a CSS variable';
+      const role =
+        hit.role ?? (hit.palette ? paletteDefault(hit.name, where) : null);
+      if (role) {
+        out += `--color-${role}`;
         last = hit.at + `--color-${hit.name}`.length;
+        if (!hit.role) note('color-roles:palette-default');
       } else if (hit.alias || hit.palette) {
         /* In front of the `var(` the variable sits in, if there is one. */
         const varAt = source.lastIndexOf('var(', hit.at);
@@ -53,7 +69,7 @@ export const colorRolesStylesheets: FileMigration<ColorRolesManifest> = {
         const cssName = `--color-${hit.name}`;
         const comment = hit.alias
           ? commentText(hit.name, hit.alias)
-          : paletteComment(hit.name, 'a CSS variable');
+          : paletteComment(hit.name, where);
         if (!markedBefore(source, at)) {
           out =
             out.slice(0, out.length - (hit.at - at)) +
@@ -64,7 +80,7 @@ export const colorRolesStylesheets: FileMigration<ColorRolesManifest> = {
           warn(describe(hit.name, hit.alias));
           note('color-roles:manual');
         } else {
-          warn(paletteMessage(cssName, 'a CSS variable'));
+          warn(paletteMessage(cssName, where));
           note('color-roles:palette');
         }
       }
