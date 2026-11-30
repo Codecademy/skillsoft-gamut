@@ -31,10 +31,13 @@
     },
     "test": {
       "executor": "nx:run-commands",
-      "dependsOn": ["build", "^build"],
+      "dependsOn": [
+        "^build",
+        { "projects": ["gamut-icons", "gamut-patterns"], "target": "build" }
+      ],
       "outputs": ["{workspaceRoot}/coverage/vitest/gamut-patterns"],
       "options": {
-        "command": "vitest run --project=jsdom --project=node packages/gamut-patterns/"
+        "command": "vitest run packages/gamut-patterns/"
       }
     },
     "clean": {
