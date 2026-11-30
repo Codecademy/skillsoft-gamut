@@ -14,6 +14,7 @@ import {
   mentionsOldVar,
   paletteComment,
   paletteMessage,
+  staleMark,
 } from './cssVars';
 
 /*
@@ -179,6 +180,15 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
 
     const marked = (at: number) => markedBefore(source, at);
 
+    /* Drop an earlier run's comment for `name` at `at`, once. */
+    const unmarked = new Set<number>();
+    const unmark = (at: number, name: string) => {
+      const stale = staleMark(source, at, name);
+      if (!stale || unmarked.has(stale.start)) return;
+      unmarked.add(stale.start);
+      edits.push({ ...stale, text: '' });
+    };
+
     const mark = (at: number, name: string) => {
       const alias = manifest.aliases[name];
       if (!marked(at)) {
@@ -208,6 +218,7 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
       if (alias) {
         if (isAutomatic(alias)) {
           edits.push(replace(alias.to[0]));
+          unmark(markAt, name);
         } else {
           mark(markAt, name);
           warn(node, describe(name, alias));
@@ -217,6 +228,7 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
         const role = paletteDefault(name, where);
         if (role) {
           edits.push(replace(role));
+          unmark(markAt, name);
           note('color-roles:palette-default');
           return;
         }
@@ -471,6 +483,9 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
       if (!literal) return;
       const raw = source.slice(node.start, node.end);
       if (!mentionsOldVar(raw)) return;
+      /* Names this literal still needs a person for, and names it replaced. */
+      let open = false;
+      const replaced: string[] = [];
       for (const hit of findOldVars(raw, manifest)) {
         const at = node.start + hit.at;
         /*
@@ -493,8 +508,12 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
             end: at + `--color-${hit.name}`.length,
             text: `--color-${role}`,
           });
+          replaced.push(hit.name);
           if (!hit.role) note('color-roles:palette-default');
-        } else if (hit.alias) {
+          continue;
+        }
+        open = true;
+        if (hit.alias) {
           if (!marked(node.start) && !seen.has(node.start)) {
             seen.add(node.start);
             edits.push({
@@ -519,6 +538,8 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
           note('color-roles:palette');
         }
       }
+      /* The comment sits in front of the literal, so it goes only when nothing in it is left. */
+      if (!open) replaced.forEach((name) => unmark(node.start, name));
     });
 
     /* Card's variant, when Card comes from gamut. */

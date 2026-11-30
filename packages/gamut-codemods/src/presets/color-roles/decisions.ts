@@ -50,10 +50,13 @@ export const kindOfUse = (where: string): UseKind | null => {
   into that value: `border: 1px solid ` gives `border`. A value that has
   opened a function (`linear-gradient(`, `rgba(`) gives nothing, since the
   color is then one stop of something else. An open `var(` is allowed, so
-  `color: var(` gives `color`.
+  `color: var(` gives `color`. Comments are skipped, so one an earlier run
+  left in the value (`color: /* color-roles: … *\/ var(`) doesn't count.
 */
 export const cssPropertyBefore = (text: string): string | undefined => {
-  const match = /(?<![\w$@-])([A-Za-z][\w-]*)\s*:([^;{}:]*)$/.exec(text);
+  const match = /(?<![\w$@-])([A-Za-z][\w-]*)\s*:([^;{}:]*)$/.exec(
+    text.replace(/\/\*[\s\S]*?\*\//g, '')
+  );
   if (!match) return undefined;
   const value = match[2].replace(/var\(\s*$/, '');
   if (/[()]/.test(value)) return undefined;
