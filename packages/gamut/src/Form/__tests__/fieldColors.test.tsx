@@ -54,6 +54,37 @@ describe('field colors', () => {
     );
   });
 
+  it.each([
+    ['Input', <Input disabled htmlFor="g" key="g" name="g" />, 'input'],
+    [
+      'TextArea',
+      <TextArea disabled htmlFor="h" key="h" name="h" />,
+      'textarea',
+    ],
+    [
+      'Select',
+      <Select disabled htmlFor="i" key="i" name="i" options={['x']} />,
+      'select',
+    ],
+  ])(
+    'drops a disabled %s to surface-sunken with an action-disabled outline and value',
+    (_, ui, tag) => {
+      const el = renderIn(ui).querySelector(tag)!;
+      const disabled = { target: /:disabled$/ };
+      expect(el).toHaveStyleRule(
+        'background-color',
+        role('surface-sunken'),
+        disabled
+      );
+      expect(el).toHaveStyleRule(
+        'border-color',
+        role('action-disabled'),
+        disabled
+      );
+      expect(el).toHaveStyleRule('color', role('action-disabled'), disabled);
+    }
+  );
+
   it('fills an unchecked checkbox with surface-raised', () => {
     const container = renderIn(
       <Checkbox htmlFor="f" label="Agree" name="f" onChange={() => {}} />

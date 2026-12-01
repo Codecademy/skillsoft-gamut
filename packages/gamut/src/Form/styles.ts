@@ -55,16 +55,20 @@ export const formFieldBaseDisabledStyles = {
 } as const;
 
 /*
- * Inside a disabled field the value is `text-subtle`, the one place it stays,
- * and the outline is `border-default`.
+ * A disabled field drops to `surface-sunken` and draws its outline, value and
+ * chevron in `action-disabled`, the same color as its label. It has no
+ * disabled fill, so nothing in it is a knockout.
  */
 export const formFieldDisabledStyles = {
   ...formFieldBaseDisabledStyles,
-  color: 'text-subtle',
-  borderColor: 'border-default',
-  bg: 'action-disabled',
+  borderColor: 'action-disabled',
+  bg: 'surface-sunken',
+  /*
+   * A selector nested this deep skips the theme scale, so hover names the
+   * color directly: `currentColor` is the `action-disabled` ink above.
+   */
   [InputSelectors.HOVER]: {
-    borderColor: 'border-default',
+    borderColor: 'currentColor',
   },
 } as const;
 
