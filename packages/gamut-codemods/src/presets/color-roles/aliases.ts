@@ -25,7 +25,7 @@ export const aliases: Record<string, ColorAlias> = {
   'text-disabled': {
     kind: 'split',
     to: ['action-disabled', 'surface-raised', 'text-subtle'],
-    rule: 'A disabled label or icon drawn straight on a surface (text button, link, menu item, form label) is `action-disabled`, the same color as a disabled fill. On a disabled fill the label is a knockout: it takes the surface the control sits on, usually `surface-raised`. The value inside a disabled input is the one place `text-subtle` stays. The proposal describes `action-disabled` as a fill only; its use as the disabled ink is an addition for the proposal’s next revision.',
+    rule: 'A disabled label or icon drawn straight on a surface (text button, link, menu item, form label) is `action-disabled`, the same color as a disabled fill. On a disabled fill the label is a knockout: it takes the surface the control sits on, usually `surface-raised`. The value inside a disabled input is `action-disabled` too, since a disabled field no longer carries a disabled fill for it to sit on. The proposal describes `action-disabled` as a fill only; its use as the disabled ink is an addition for the proposal’s next revision.',
   },
   'feedback-error': {
     kind: 'rename',
@@ -163,9 +163,9 @@ export const aliases: Record<string, ColorAlias> = {
     rule: 'A divider or card hairline is `border-subtle`. Where it marks an active field or a selected row, it is `border-strong`. Gamut’s own two usages, the FeatureShimmer edge and the List scroll shadow, are both `border-subtle`. Core resolves it to a light navy and Percipio to a dark one, so check each app usage for which it meant.',
   },
   'border-disabled': {
-    kind: 'merge',
-    to: ['border-default'],
-    rule: 'A disabled control is marked by its `action-disabled` fill. Its outline stays `border-default`.',
+    kind: 'split',
+    to: ['border-default', 'action-disabled'],
+    rule: 'A disabled control with an `action-disabled` fill (button, tag) keeps its outline at `border-default`. A disabled field has no such fill, so its outline is `action-disabled`, the same color as its label and value.',
   },
 };
 
