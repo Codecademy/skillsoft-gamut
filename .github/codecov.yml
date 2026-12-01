@@ -2,7 +2,7 @@ codecov:
   require_ci_to_pass: false
   # One upload per test shard in quality.yml; wait for all of them.
   notify:
-    after_n_builds: 3
+    after_n_builds: 2
 
 # use flags to differentiate coverage for:
 # - each package in the monorepo
@@ -49,4 +49,4 @@ coverage:
 comment:
   # only comment if there are changes in coverage (positive or negative)
   require_changes: true
-  after_n_builds: 3
+  after_n_builds: 2
