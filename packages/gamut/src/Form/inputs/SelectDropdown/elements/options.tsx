@@ -13,18 +13,14 @@ import { selectedIconSize } from './constants';
 const { SingleValue } = SelectDropdownElements;
 
 /*
- * A disabled option is `action-disabled`. The value inside a disabled
- * control is the one place `text-subtle` stays, like a disabled field.
+ * A disabled option is `action-disabled`, and so is the value inside a
+ * disabled control, like a disabled field.
  */
 const OptionWrapper: React.FC<
-  Pick<ExtendedOption, 'disabled'> & {
-    inField?: boolean;
-  } & React.PropsWithChildren
-> = ({ children, disabled, inField }) => {
+  Pick<ExtendedOption, 'disabled'> & React.PropsWithChildren
+> = ({ children, disabled }) => {
   const textColor = disabled
-    ? inField
-      ? 'text-subtle'
-      : 'action-disabled' // pending design decision: action-disabled as disabled text
+    ? 'action-disabled' // pending design decision: action-disabled as disabled text
     : 'inherit';
 
   return (
@@ -92,7 +88,7 @@ export const AbbreviatedSingleValue = (
 
   return (
     <SingleValue {...props}>
-      <OptionWrapper disabled={isDisabled} inField>
+      <OptionWrapper disabled={isDisabled}>
         <IconOptionLabel icon={icon} label={displayText} size={size} />
       </OptionWrapper>
     </SingleValue>

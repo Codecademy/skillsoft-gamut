@@ -11,8 +11,10 @@ const { DropdownIndicator } = SelectDropdownElements;
  */
 export const DropdownButton = (props: SizedIndicatorProps) => {
   const { size } = props.selectProps;
-  /* The field's chevron is `text-subtle`, disabled or not. */
-  const color = 'text-subtle';
+  /* The field's chevron is `text-default`, and `action-disabled` when disabled. */
+  const color = props.isDisabled
+    ? 'action-disabled' // pending design decision: action-disabled as disabled text
+    : 'text-default';
   const iconSize = size ?? 'medium';
   const { ...iconProps } = indicatorIcons[`${iconSize}Chevron`];
   const { icon: IndicatorIcon } = iconProps;
