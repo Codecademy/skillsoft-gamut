@@ -4,6 +4,8 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { expect, fn, screen, waitFor } from 'storybook/test';
 import type { TypeWithDeepControls } from 'storybook-addon-deep-controls';
 
+import { tipPropsArgTypes } from '~storybook/argTypes';
+
 import { FlexBox } from '../Box';
 import { IconButton } from './IconButton';
 
@@ -38,14 +40,7 @@ const meta: TypeWithDeepControls<Meta<typeof IconButton>> = {
         disable: true,
       },
     },
-    'tipProps.placement': {
-      control: 'radio',
-      options: ['floating', 'inline'],
-    },
-    'tipProps.alignment': {
-      control: 'radio',
-      options: ['top-center', 'bottom-center', 'left-center', 'right-center'],
-    },
+    ...tipPropsArgTypes,
   },
 };
 
