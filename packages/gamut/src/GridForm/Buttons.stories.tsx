@@ -1,6 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { useRef } from 'react';
 import { expect, fn, waitFor } from 'storybook/test';
+import type { TypeWithDeepControls } from 'storybook-addon-deep-controls';
+
+import { buttonArgTypes, gridFormArgTypes } from '~storybook/argTypes';
 
 import { StrokeButton } from '../Button';
 import { GridForm } from '.';
@@ -8,10 +11,21 @@ import { GridForm } from '.';
 const onSubmit = fn();
 const onCancel = fn();
 
-const meta: Meta<typeof GridForm> = {
+const meta: TypeWithDeepControls<Meta<typeof GridForm>> = {
   title: 'Inputs & forms/GridForm/Buttons',
   component: GridForm,
-  parameters: { docs: { propsTable: false } },
+  parameters: {
+    docs: { propsTable: false },
+    deepControls: { enabled: true },
+  },
+  argTypes: {
+    ...gridFormArgTypes,
+    ...buttonArgTypes({
+      prop: 'cancel',
+      name: 'cancel button',
+      disabled: true,
+    }),
+  },
   args: {
     onSubmit,
     fields: [

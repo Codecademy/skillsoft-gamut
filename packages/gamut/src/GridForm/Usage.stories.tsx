@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { expect, fn, waitFor } from 'storybook/test';
 import type { TypeWithDeepControls } from 'storybook-addon-deep-controls';
 
-import { buttonArgTypes } from '~storybook/argTypes';
+import { buttonArgTypes, gridFormArgTypes } from '~storybook/argTypes';
 
 import { GridForm } from '.';
 
@@ -166,41 +166,7 @@ const meta: TypeWithDeepControls<Meta<typeof GridForm>> = {
     resetOnSubmit: true,
   },
   argTypes: {
-    validation: { control: 'radio' },
-    'submit.type': {
-      control: 'radio',
-      options: ['fill', 'cta'],
-      table: {
-        defaultValue: { summary: 'fill' },
-        type: { summary: 'fill | cta' },
-      },
-      description: 'The type of the submit button.',
-    },
-    'submit.position': {
-      control: 'radio',
-      options: ['left', 'center', 'right', 'stretch'],
-      table: {
-        defaultValue: { summary: 'left' },
-        type: { summary: 'left | center | right | stretch' },
-      },
-      description: 'The position of the submit button.',
-    },
-    'submit.size': {
-      control: {
-        type: 'number',
-        min: 1,
-        max: 12,
-        step: 1,
-      },
-      description: 'The column size of the submit button.',
-    },
-    'submit.contents': {
-      control: 'text',
-      table: {
-        type: { summary: 'string' },
-      },
-      description: 'The text of the submit button.',
-    },
+    ...gridFormArgTypes,
     ...buttonArgTypes({
       prop: 'cancel',
       name: 'cancel button',
