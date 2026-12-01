@@ -1,32 +1,32 @@
-const tipAlignmentOptions = [
-  'top-center',
-  'bottom-center',
-  'left-center',
-  'right-center',
-] as const;
+import { tipCenterAlignmentOptions } from './tipOptions';
+
+type CloseButtonPropKey =
+  | 'hidden'
+  | 'ref'
+  | 'tip'
+  | 'tipAlignment'
+  | 'disabled';
 
 export const closeButtonPropsArgTypes = ({
   defaultTipText,
   defaultTipAlignment,
+  omit = [],
 }: {
   defaultTipText: string;
-  defaultTipAlignment: (typeof tipAlignmentOptions)[number];
-}) =>
-  ({
-    closeButtonProps: {
-      table: {
-        disable: true, // Disable the closeButtonProps property from the storybook table in favor of the nested args
-      },
-    },
+  defaultTipAlignment: (typeof tipCenterAlignmentOptions)[number];
+  omit?: CloseButtonPropKey[];
+}) => {
+  const argTypes = {
     'closeButtonProps.hidden': {
       control: 'boolean',
       table: {
         type: { summary: 'boolean' },
       },
       description:
-        'Whether to hide the default close button and pass your own through children to close the modal',
+        'Whether to hide the default close button and pass your own through children to close the overlay',
     },
     'closeButtonProps.ref': {
+      control: false,
       table: {
         type: { summary: 'React.Ref<HTMLButtonElement>' },
       },
@@ -43,11 +43,11 @@ export const closeButtonPropsArgTypes = ({
     },
     'closeButtonProps.tipAlignment': {
       control: 'radio',
-      options: tipAlignmentOptions,
+      options: tipCenterAlignmentOptions,
       description: 'The alignment of the tooltip',
       table: {
         type: {
-          summary: tipAlignmentOptions.join(' | '),
+          summary: tipCenterAlignmentOptions.join(' | '),
         },
         defaultValue: { summary: defaultTipAlignment },
       },
@@ -59,4 +59,18 @@ export const closeButtonPropsArgTypes = ({
       },
       description: 'Whether to disable the default close button',
     },
-  } as const);
+  } as const;
+
+  return {
+    closeButtonProps: {
+      table: {
+        disable: true, // Disable the closeButtonProps property from the storybook table in favor of the nested args
+      },
+    },
+    ...Object.fromEntries(
+      Object.entries(argTypes).filter(
+        ([key]) => !omit.some((prop) => key === `closeButtonProps.${prop}`)
+      )
+    ),
+  };
+};

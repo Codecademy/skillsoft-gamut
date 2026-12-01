@@ -19,12 +19,8 @@ const meta: TypeWithDeepControls<Meta<typeof Alert>> = {
     ...closeButtonPropsArgTypes({
       defaultTipText: 'Close alert',
       defaultTipAlignment: 'bottom-center',
+      omit: ['hidden'],
     }),
-    'closeButtonProps.hidden': {
-      table: {
-        disable: true,
-      },
-    },
     type: { control: 'select' },
     placement: { control: 'radio' },
   },
