@@ -4,7 +4,7 @@ import { useRef, useState } from 'react';
 import { expect, fn, screen } from 'storybook/test';
 import type { TypeWithDeepControls } from 'storybook-addon-deep-controls';
 
-import { closeButtonPropsArgTypes } from '~storybook/argTypes';
+import { buttonArgTypes, closeButtonPropsArgTypes } from '~storybook/argTypes';
 
 import { Box, FlexBox } from '../Box';
 import { FillButton, StrokeButton } from '../Button';
@@ -36,6 +36,8 @@ const meta: TypeWithDeepControls<Meta<typeof Dialog>> = {
       defaultTipText: 'Close dialog',
       defaultTipAlignment: 'top-center',
     }),
+    ...buttonArgTypes({ prop: 'confirmCta', name: 'confirm button' }),
+    ...buttonArgTypes({ prop: 'cancelCta', name: 'cancel button' }),
     variant: { control: 'radio' },
   },
   render: function DialogWithTrigger(args) {

@@ -2,6 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { expect, fn, waitFor } from 'storybook/test';
 import type { TypeWithDeepControls } from 'storybook-addon-deep-controls';
 
+import { buttonArgTypes } from '~storybook/argTypes';
+
 import { GridForm } from '.';
 
 const onSubmit = fn();
@@ -199,29 +201,11 @@ const meta: TypeWithDeepControls<Meta<typeof GridForm>> = {
       },
       description: 'The text of the submit button.',
     },
-    cancel: {
-      table: {
-        disable: true,
-      },
-    },
-    'cancel.children': {
-      control: 'text',
-      table: {
-        type: { summary: 'string' },
-      },
-      description: 'The text of the cancel button.',
-    },
-    'cancel.onClick': {
-      table: {
-        type: { summary: 'function' },
-      },
-    },
-    'cancel.href': {
-      control: 'text',
-      table: {
-        type: { summary: 'string' },
-      },
-    },
+    ...buttonArgTypes({
+      prop: 'cancel',
+      name: 'cancel button',
+      disabled: true,
+    }),
   },
 };
 
