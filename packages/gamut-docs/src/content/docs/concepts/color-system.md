@@ -168,10 +168,11 @@ The `Background` component decides its content mode at build time. For each of t
 | ------------------------------------------- | ------------------------------------------------ |
 | The page, a nav or a header                 | `surface-default`                                |
 | A card, popover, menu, modal panel or field | `surface-raised`                                 |
-| An inset well or code block                 | `surface-sunken`                                 |
+| An inset well, code block or disabled field | `surface-sunken`                                 |
 | Body text and headings                      | `text-default`                                   |
 | Descriptions, metadata and helper text      | `text-subtle`                                    |
 | Anything clickable                          | `action-*`                                       |
+| A disabled label, value or field outline    | `action-disabled`                                |
 | Hover and press on something with no fill   | `state-hover`, `state-pressed`, `state-selected` |
 | A border that carries meaning, like a field | `border-default`                                 |
 | A divider, or the edge of a floating panel  | `border-subtle`                                  |
