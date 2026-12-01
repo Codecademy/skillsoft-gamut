@@ -139,7 +139,7 @@ export const TOKEN_MAP: TokenMapping[] = [
     legacy: 'text-disabled',
     kind: 'split',
     to: ['action-disabled', 'surface-raised', 'text-subtle'],
-    rule: 'A disabled label or icon drawn straight on a surface (text button, link, menu item, form label) is `action-disabled`, the same color as a disabled fill. On a disabled fill the label is a knockout: it takes the surface the control sits on, usually `surface-raised`. The value inside a disabled input is the one place `text-subtle` stays. The proposal describes `action-disabled` as a fill only; its use as the disabled ink is an addition for the proposal’s next revision.',
+    rule: 'A disabled label or icon drawn straight on a surface (text button, link, menu item, form label) is `action-disabled`, the same color as a disabled fill. On a disabled fill the label is a knockout: it takes the surface the control sits on, usually `surface-raised`. The value inside a disabled input is `action-disabled` too, since a disabled field no longer carries a disabled fill for it to sit on. The proposal describes `action-disabled` as a fill only; its use as the disabled ink is an addition for the proposal’s next revision.',
   },
 
   // -------------------------------------------------------------- feedback
@@ -315,9 +315,9 @@ export const TOKEN_MAP: TokenMapping[] = [
   },
   {
     legacy: 'border-disabled',
-    kind: 'merge',
-    to: ['border-default'],
-    rule: 'A disabled control is marked by its `action-disabled` fill. Its outline stays `border-default`.',
+    kind: 'split',
+    to: ['border-default', 'action-disabled'],
+    rule: 'A disabled control with an `action-disabled` fill (button, tag) keeps its outline at `border-default`. A disabled field has no such fill, so its outline is `action-disabled`, the same color as its label and value.',
   },
 ];
 
@@ -855,16 +855,17 @@ export const COMPONENTS: ComponentMapping[] = [
     id: 'field',
     name: 'Input / TextArea / Select',
     summary:
-      'Fields are `surface-raised` with a `border-default` outline. Hover darkens the 1px outline to `border-strong`; focus is a 2px `action-primary` outline, so blue only ever means focus. Error is a 2px `text-error` outline.',
+      'Fields are `surface-raised` with a `border-default` outline. Hover darkens the 1px outline to `border-strong`; focus is a 2px `action-primary` outline, so blue only ever means focus. Error is a 2px `text-error` outline. Disabled drops to `surface-sunken` and draws its outline, label and value in `action-disabled`.',
     variants: [
       {
         name: 'Rest',
         slots: [
           s('Fill', 'fill', 'background', 'surface-raised'),
+          s('Label', 'text', 'text', 'text-default'),
           s('Value', 'text', 'text', 'text-default'),
           s('Placeholder', 'text', 'browser default', 'text-subtle'),
           s('Border', 'border', 'border-primary', 'border-default'),
-          s('Chevron', 'icon', 'text', 'text-subtle'),
+          s('Chevron', 'icon', 'text', 'text-default'),
         ],
       },
       {
@@ -899,14 +900,16 @@ export const COMPONENTS: ComponentMapping[] = [
       {
         name: 'Disabled',
         slots: [
-          s('Fill', 'fill', 'background-disabled', 'action-disabled'),
-          s('Value', 'text', 'text-disabled', 'text-subtle'),
+          s('Fill', 'fill', 'background-disabled', 'surface-sunken'),
+          s('Label', 'text', 'text-disabled', 'action-disabled'),
+          s('Value', 'text', 'text-disabled', 'action-disabled'),
           s(
             'Border',
             'border',
             'currentColor (text-disabled)',
-            'border-default'
+            'action-disabled'
           ),
+          s('Chevron', 'icon', 'text-disabled', 'action-disabled'),
         ],
       },
     ],
