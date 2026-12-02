@@ -1,9 +1,10 @@
 import { matchers } from '@emotion/jest';
 import { GamutProvider, skillsoftTheme } from '@skillsoft/gamut-styles';
-import { render } from '@testing-library/react';
+import { getByText, render } from '@testing-library/react';
 import type * as React from 'react';
 import { describe, expect, it } from 'vitest';
 
+import { DatePicker, DatePickerInput } from '../../DatePicker';
 import { FormGroupDescription } from '../elements/FormGroupDescription';
 import { Checkbox } from '../inputs/Checkbox';
 import { Input } from '../inputs/Input';
@@ -97,5 +98,30 @@ describe('field colors', () => {
     const el = renderIn(<FormGroupDescription>Help</FormGroupDescription>)
       .firstElementChild!;
     expect(el).toHaveStyleRule('color', role('text-subtle'));
+  });
+
+  it('draws a disabled DatePicker field in action-disabled', () => {
+    const container = renderIn(
+      <DatePicker
+        mode="single"
+        selectedDate={new Date(2026, 11, 1)}
+        onSelected={() => {}}
+      >
+        <DatePickerInput disabled label="Date" />
+      </DatePicker>
+    );
+    const disabled = { target: /\[aria-disabled='true'\]$/ };
+    expect(container.querySelector('[role=spinbutton]')).toHaveStyleRule(
+      'color',
+      role('action-disabled'),
+      disabled
+    );
+    expect(getByText(container, 'Date')).toHaveStyleRule(
+      'color',
+      role('action-disabled')
+    );
+    expect(
+      container.querySelector('button[aria-label="Open calendar"], button')
+    ).toBeDisabled();
   });
 });
