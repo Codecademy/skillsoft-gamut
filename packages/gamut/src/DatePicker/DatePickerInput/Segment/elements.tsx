@@ -31,7 +31,14 @@ export const Segment = styled.span<SegmentStyleProps>(
       outline: 'none',
     },
   }),
-  segmentStyles
+  segmentStyles,
+  /* A disabled field's value is `action-disabled`, filled or empty. */
+  css({
+    "&[aria-disabled='true']": {
+      color: 'action-disabled', // pending design decision: action-disabled as disabled text
+      cursor: 'not-allowed',
+    },
+  })
 );
 
 export const SegmentLiteral = styled.span(
@@ -39,5 +46,8 @@ export const SegmentLiteral = styled.span(
     color: 'text-subtle',
     userSelect: 'none',
     px: 4,
+    "[aria-disabled='true'] &": {
+      color: 'action-disabled', // pending design decision: action-disabled as disabled text
+    },
   })
 );

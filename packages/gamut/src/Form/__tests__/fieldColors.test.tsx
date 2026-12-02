@@ -1,9 +1,10 @@
 import { matchers } from '@emotion/jest';
 import { GamutProvider, skillsoftTheme } from '@skillsoft/gamut-styles';
-import { render } from '@testing-library/react';
+import { getByText, render } from '@testing-library/react';
 import type * as React from 'react';
 import { describe, expect, it } from 'vitest';
 
+import { DatePicker, DatePickerInput } from '../../DatePicker';
 import { FormGroupDescription } from '../elements/FormGroupDescription';
 import { Checkbox } from '../inputs/Checkbox';
 import { Input } from '../inputs/Input';
@@ -54,6 +55,37 @@ describe('field colors', () => {
     );
   });
 
+  it.each([
+    ['Input', <Input disabled htmlFor="g" key="g" name="g" />, 'input'],
+    [
+      'TextArea',
+      <TextArea disabled htmlFor="h" key="h" name="h" />,
+      'textarea',
+    ],
+    [
+      'Select',
+      <Select disabled htmlFor="i" key="i" name="i" options={['x']} />,
+      'select',
+    ],
+  ])(
+    'drops a disabled %s to surface-sunken with an action-disabled outline and value',
+    (_, ui, tag) => {
+      const el = renderIn(ui).querySelector(tag)!;
+      const disabled = { target: /:disabled$/ };
+      expect(el).toHaveStyleRule(
+        'background-color',
+        role('surface-sunken'),
+        disabled
+      );
+      expect(el).toHaveStyleRule(
+        'border-color',
+        role('action-disabled'),
+        disabled
+      );
+      expect(el).toHaveStyleRule('color', role('action-disabled'), disabled);
+    }
+  );
+
   it('fills an unchecked checkbox with surface-raised', () => {
     const container = renderIn(
       <Checkbox htmlFor="f" label="Agree" name="f" onChange={() => {}} />
@@ -66,5 +98,30 @@ describe('field colors', () => {
     const el = renderIn(<FormGroupDescription>Help</FormGroupDescription>)
       .firstElementChild!;
     expect(el).toHaveStyleRule('color', role('text-subtle'));
+  });
+
+  it('draws a disabled DatePicker field in action-disabled', () => {
+    const container = renderIn(
+      <DatePicker
+        mode="single"
+        selectedDate={new Date(2026, 11, 1)}
+        onSelected={() => {}}
+      >
+        <DatePickerInput disabled label="Date" />
+      </DatePicker>
+    );
+    const disabled = { target: /\[aria-disabled='true'\]$/ };
+    expect(container.querySelector('[role=spinbutton]')).toHaveStyleRule(
+      'color',
+      role('action-disabled'),
+      disabled
+    );
+    expect(getByText(container, 'Date')).toHaveStyleRule(
+      'color',
+      role('action-disabled')
+    );
+    expect(
+      container.querySelector('button[aria-label="Open calendar"], button')
+    ).toBeDisabled();
   });
 });
