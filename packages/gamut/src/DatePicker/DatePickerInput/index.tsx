@@ -340,6 +340,7 @@ export const DatePickerInput = forwardRef<HTMLDivElement, DatePickerInputProps>(
 
     return (
       <FormGroup
+        disabled={disabled}
         id={inputId}
         isSoloField
         label={label ?? defaultLabel}
@@ -407,6 +408,7 @@ export const DatePickerInput = forwardRef<HTMLDivElement, DatePickerInputProps>(
             value={hiddenValue}
           />
           <IconButton
+            disabled={disabled}
             icon={MiniCalendarIcon}
             mx={4}
             ref={buttonRef}
