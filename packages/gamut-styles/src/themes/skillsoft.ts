@@ -86,6 +86,10 @@ export const skillsoftTheme = {
   tokensCss,
   _variables: {
     ...built._variables,
+    mode: pickBy(
+      built._variables.mode,
+      (_, key) => !key.startsWith('--color-')
+    ),
     root: pickBy(
       built._variables.root,
       (_, key) => !key.startsWith('--color-')
