@@ -111,6 +111,11 @@ export const createBrandTheme = (
     tokensCss,
     _variables: {
       ...built._variables,
+      /* The light-mode aliases on these would override a dark root's roles. */
+      mode: pickBy(
+        built._variables.mode,
+        (_, key) => !key.startsWith('--color-')
+      ),
       root: pickBy(
         built._variables.root,
         (_, key) => !key.startsWith('--color-')
