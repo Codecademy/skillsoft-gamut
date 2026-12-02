@@ -51,7 +51,9 @@
     "build:tokens": "jiti scripts/build-tokens.ts",
     "validate:tokens": "jiti scripts/validate-tokens.ts"
   },
-  "sideEffects": false,
+  "sideEffects": [
+    "**/*.css"
+  ],
   "types": "dist/index.d.ts",
   "devDependencies": {
     "@skillsoft/gamut-brand": "workspace:*",
