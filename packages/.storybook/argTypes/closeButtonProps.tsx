@@ -1,22 +1,18 @@
 import { tipCenterAlignmentOptions } from './tipOptions';
 
-type CloseButtonPropKey =
-  | 'hidden'
-  | 'ref'
-  | 'tip'
-  | 'tipAlignment'
-  | 'disabled';
-
 export const closeButtonPropsArgTypes = ({
   defaultTipText,
   defaultTipAlignment,
-  omit = [],
 }: {
   defaultTipText: string;
   defaultTipAlignment: (typeof tipCenterAlignmentOptions)[number];
-  omit?: CloseButtonPropKey[];
-}) => {
-  const argTypes = {
+}) =>
+  ({
+    closeButtonProps: {
+      table: {
+        disable: true, // Disable the closeButtonProps property from the storybook table in favor of the nested args
+      },
+    },
     'closeButtonProps.hidden': {
       control: 'boolean',
       table: {
@@ -59,18 +55,4 @@ export const closeButtonPropsArgTypes = ({
       },
       description: 'Whether to disable the default close button',
     },
-  } as const;
-
-  return {
-    closeButtonProps: {
-      table: {
-        disable: true, // Disable the closeButtonProps property from the storybook table in favor of the nested args
-      },
-    },
-    ...Object.fromEntries(
-      Object.entries(argTypes).filter(
-        ([key]) => !omit.some((prop) => key === `closeButtonProps.${prop}`)
-      )
-    ),
-  };
-};
+  } as const);
