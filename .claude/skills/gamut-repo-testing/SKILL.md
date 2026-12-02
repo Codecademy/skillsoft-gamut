@@ -71,6 +71,13 @@ view.getByRole('button', { name: 'Save' });
 expect(view.queryByRole('dialog')).toBeNull();
 ```
 
+### Warnings in test output
+
+Treat every React, Framer Motion, or Storybook warning a run prints as a bug, and find its source before fixing it:
+
+- **The story or test is the source** (a missing handler, duplicate data, a bad arg): fix the story or test.
+- **The component is the source** (the story is a valid use of the component and still warns): fix the component. Keep the story as written, since it shows how consumers use the component. Reshaping it until the warning stops hides a bug they will hit. For example, a `TableHeader` passed as a `List` child stays a child even while it warns about `<thead>` inside `<tbody>`.
+
 ---
 
 ## Story `play` functions
@@ -168,7 +175,9 @@ Imports, then `meta`, `export default meta`, and `type Story`, then helpers (pla
 ### Args and render
 
 - Write a `render` as an inline named function (`render: function DialogWithTrigger(args) {...}`) so "Show code" shows real usage and hooks lint passes.
-- Pass JSX children through a story-level `render`, not `args.children`. JSX in args throws "cycle in arg" with deep controls.
+- Keep raw styled components (`Box`, `FlexBox`, `GridBox`, anything made with `styled()`) out of args, including inside nested `children` and arrays like `views`. Their `__emotion_real` property points back to the component, so control inference logs "We've detected a cycle in arg". Wrap the markup in a small component in the stories file and pass `<Wrapper />`, or pass the JSX from a story-level `render`. Strings, intrinsic elements, and plain function components are fine in args.
+- A story that sets `checked` or `value` also sets `onChange: fn()`, or React warns about a controlled input with no handler.
+- Give each field, column, or item in story data its own `name` or `key`. A copied entry that keeps its name produces a duplicate-key warning.
 - Add an `argTypes` entry only when inference can't do the job (a `mapping` select, a disabled control, a custom description). When you add one, set `table.type.summary` to the valid values and `table.defaultValue.summary` to the component's default, not the story's. Take `options` from a runtime export when the component has one, otherwise from a plain `as const` array in the story.
 
 ---
@@ -200,6 +209,21 @@ describe('Dialog', () => {
     expect(containerFocusRef.current).toBe(view.getByRole('dialog'));
   });
 });
+```
+
+When a test triggers a `console.warn` or `console.error` that the component is designed to emit, spy on it, silence it, assert the exact call, and restore it. Spy only on output the component means to produce. A React warning is a bug (see [Warnings in test output](#warnings-in-test-output)):
+
+```tsx
+const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+const error = new Error('Font loading failed');
+mockGetFonts.mockImplementation(() => {
+  throw error;
+});
+
+renderView();
+
+expect(warn).toHaveBeenCalledWith('Font loading failed:', error);
+warn.mockRestore();
 ```
 
 ---
