@@ -6,7 +6,7 @@ import {
   platformPalette,
   adminTheme,
   lxStudioTheme,
-  CoreTheme,
+  SkillsoftTheme as CoreTheme,
   platformTheme,
   originalCodecademyTheme,
   ColorMode,
