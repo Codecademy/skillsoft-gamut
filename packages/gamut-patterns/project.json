@@ -31,10 +31,6 @@
     },
     "test": {
       "executor": "nx:run-commands",
-      "dependsOn": [
-        "^build",
-        { "projects": ["gamut-icons", "gamut-patterns"], "target": "build" }
-      ],
       "outputs": ["{workspaceRoot}/coverage/vitest/gamut-patterns"],
       "options": {
         "command": "vitest run packages/gamut-patterns/"
