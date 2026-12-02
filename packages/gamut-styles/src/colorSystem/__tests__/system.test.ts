@@ -1,4 +1,6 @@
 import { readFileSync } from 'node:fs';
+import { mkdtemp, readdir, readFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
@@ -6,12 +8,25 @@ import { describe, expect, it } from 'vitest';
 import { tokensCss } from '../../tokens/generated/tokensCss';
 import { originalCodecademyBrand } from '../brands/originalCodecademy';
 import { skillsoftBrand } from '../brands/skillsoft';
+import { buildTokens } from '../build';
 import { toTsModule } from '../emit';
 import { validateMigration } from '../migration';
 import { createColorSystem } from '../system';
 import { validate } from '../validate';
 
 /* The full report, including the tokens.css round-trip, is `yarn validate:tokens`. */
+/* Every file under `dir`, as sorted paths relative to it. */
+const listFiles = async (dir: string, prefix = ''): Promise<string[]> => {
+  const files: string[] = [];
+  for (const entry of await readdir(join(dir, prefix), {
+    withFileTypes: true,
+  })) {
+    const rel = join(prefix, entry.name);
+    files.push(...(entry.isDirectory() ? await listFiles(dir, rel) : [rel]));
+  }
+  return files.sort();
+};
+
 describe('color system', () => {
   const system = createColorSystem(skillsoftBrand);
 
@@ -37,6 +52,24 @@ describe('color system', () => {
       'utf8'
     );
     expect(tokensCss).toBe(css);
+  });
+
+  /* Regenerates everything and compares, so a generator change without a rebuild fails here. */
+  it('checked-in generated files match the generator — run `yarn build:tokens`', async () => {
+    const generated = join(__dirname, '../../tokens/generated');
+    const dir = await mkdtemp(join(tmpdir(), 'gamut-tokens-'));
+    try {
+      await buildTokens(dir);
+      const fresh = await listFiles(dir);
+      expect(await listFiles(generated)).toEqual(fresh);
+      for (const file of fresh) {
+        expect(await readFile(join(generated, file), 'utf8'), file).toBe(
+          await readFile(join(dir, file), 'utf8')
+        );
+      }
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
   });
 
   it('derives a tier 1 brand from one hue', () => {

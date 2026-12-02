@@ -52,7 +52,9 @@
     "dump:sandbox": "jiti scripts/dump-sandbox.ts",
     "validate:tokens": "jiti scripts/validate-tokens.ts"
   },
-  "sideEffects": false,
+  "sideEffects": [
+    "**/*.css"
+  ],
   "types": "dist/index.d.ts",
   "devDependencies": {
     "@types/culori": "^4",
