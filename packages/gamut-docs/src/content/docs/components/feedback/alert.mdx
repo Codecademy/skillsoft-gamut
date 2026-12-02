@@ -41,13 +41,17 @@ When a floating alert's text would overflow, Alert truncates it to one line and 
 
 Pass `onClose` to render a dismiss button and react to it. `Alert` doesn't track its own visibility — unmount it yourself once the user dismisses it:
 
-<StoryEmbed id="feedback-alert--dismissible" height="10rem" />
+<StoryEmbed story="Alert.stories.tsx" name="Dismissible" height="10rem" />
 
 ### Customizing the close button
 
 The close button's tooltip text, tooltip alignment, disabled state, and ref are configured through `closeButtonProps` rather than as top-level props, since they only apply when `onClose` is set:
 
-<StoryEmbed id="feedback-alert--close-button-customization" height="10rem" />
+<StoryEmbed
+  story="Alert.stories.tsx"
+  name="CloseButtonCustomization"
+  height="10rem"
+/>
 
 ### Adding a call to action
 
@@ -70,23 +74,23 @@ The close button's tooltip text, tooltip alignment, disabled state, and ref are 
 
 #### General
 
-<StoryEmbed id="feedback-alert--general" height="5rem" />
+<StoryEmbed story="Alert.stories.tsx" name="General" height="5rem" />
 
 #### Success
 
-<StoryEmbed id="feedback-alert--success" height="5rem" />
+<StoryEmbed story="Alert.stories.tsx" name="Success" height="5rem" />
 
 #### Feature
 
-<StoryEmbed id="feedback-alert--feature" height="5rem" />
+<StoryEmbed story="Alert.stories.tsx" name="Feature" height="5rem" />
 
 #### Notice
 
-<StoryEmbed id="feedback-alert--notice" height="5rem" />
+<StoryEmbed story="Alert.stories.tsx" name="Notice" height="5rem" />
 
 #### Error
 
-<StoryEmbed id="feedback-alert--error" height="5rem" />
+<StoryEmbed story="Alert.stories.tsx" name="Error" height="5rem" />
 
 ### Placement
 
@@ -94,30 +98,30 @@ The close button's tooltip text, tooltip alignment, disabled state, and ref are 
 
 #### General, inline
 
-<StoryEmbed id="feedback-alert--general-inline" height="4rem" />
+<StoryEmbed story="Alert.stories.tsx" name="GeneralInline" height="4rem" />
 
 #### Subtle, inline
 
-<StoryEmbed id="feedback-alert--subtle-inline" height="4rem" />
+<StoryEmbed story="Alert.stories.tsx" name="SubtleInline" height="4rem" />
 
 #### Success, inline
 
-<StoryEmbed id="feedback-alert--success-inline" height="4rem" />
+<StoryEmbed story="Alert.stories.tsx" name="SuccessInline" height="4rem" />
 
 #### Feature, inline
 
-<StoryEmbed id="feedback-alert--feature-inline" height="4rem" />
+<StoryEmbed story="Alert.stories.tsx" name="FeatureInline" height="4rem" />
 
 #### Notice, inline
 
-<StoryEmbed id="feedback-alert--notice-inline" height="4rem" />
+<StoryEmbed story="Alert.stories.tsx" name="NoticeInline" height="4rem" />
 
 #### Error, inline
 
-<StoryEmbed id="feedback-alert--error-inline" height="4rem" />
+<StoryEmbed story="Alert.stories.tsx" name="ErrorInline" height="4rem" />
 
 ### Small width
 
 Below 480px wide, the CTA button stacks below the text automatically:
 
-<StoryEmbed id="feedback-alert--small-width" height="10rem" />
+<StoryEmbed story="Alert.stories.tsx" name="SmallWidth" height="10rem" />

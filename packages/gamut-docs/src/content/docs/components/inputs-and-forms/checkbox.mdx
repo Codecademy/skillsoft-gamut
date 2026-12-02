@@ -31,12 +31,13 @@ Drive `checked` from your own state and update it in `onChange`.
 
 #### Custom checkbox
 
-<StoryEmbed id="inputs-forms-checkbox--custom-checkbox" height="6rem" />
+<StoryEmbed story="Checkbox.stories.tsx" name="CustomCheckbox" height="6rem" />
 
 #### Controlled checkbox
 
 <StoryEmbed
-  id="atoms-forminputs-checkbox--controlled-checkbox"
+  story="Checkbox.stories.tsx"
+  name="ControlledCheckbox"
   height="12rem"
 />
 
@@ -44,14 +45,19 @@ Drive `checked` from your own state and update it in `onChange`.
 
 Compute the parent's `checked`/`indeterminate` from its children's state — `checked` when all children are checked, `indeterminate` when some are, neither when none are:
 
-<StoryEmbed id="inputs-forms-checkbox--nested-checkboxes" height="14rem" />
+<StoryEmbed
+  story="Checkbox.stories.tsx"
+  name="NestedCheckboxes"
+  height="14rem"
+/>
 
 ### Labels as ReactNodes
 
 A `ReactNode` label (for example, one containing a link) needs `aria-label`, and — if the link itself needs to be independently reachable by screen readers — `dontAriaHideLabel`, since the visible label text is `aria-hidden` by default:
 
 <StoryEmbed
-  id="atoms-forminputs-checkbox--labels-as-react-nodes"
+  story="Checkbox.stories.tsx"
+  name="LabelsAsReactNodes"
   height="10rem"
 />
 
@@ -59,13 +65,13 @@ A `ReactNode` label (for example, one containing a link) needs `aria-label`, and
 
 Pass `infotip` to render an `InfoTip` next to the label — it's auto-labeled by the checkbox's own label unless you override with `ariaLabel`/`ariaLabelledby`:
 
-<StoryEmbed id="inputs-forms-checkbox--info-tip" height="6rem" />
+<StoryEmbed story="Checkbox.stories.tsx" name="InfoTip" height="6rem" />
 
 ### Wrapping a multiline label
 
 A long label wraps onto additional lines rather than truncating or overflowing its container:
 
-<StoryEmbed id="inputs-forms-checkbox--multiline" height="8rem" />
+<StoryEmbed story="Checkbox.stories.tsx" name="Multiline" height="8rem" />
 
 ## Prop Reference
 
@@ -73,24 +79,25 @@ A long label wraps onto additional lines rather than truncating or overflowing i
 
 #### Unchecked
 
-<StoryEmbed id="inputs-forms-checkbox--unchecked" height="4rem" />
+<StoryEmbed story="Checkbox.stories.tsx" name="Unchecked" height="4rem" />
 
 #### Checked
 
-<StoryEmbed id="inputs-forms-checkbox--checked" height="4rem" />
+<StoryEmbed story="Checkbox.stories.tsx" name="Checked" height="4rem" />
 
 #### Indeterminate
 
-<StoryEmbed id="inputs-forms-checkbox--indeterminate" height="4rem" />
+<StoryEmbed story="Checkbox.stories.tsx" name="Indeterminate" height="4rem" />
 
 #### Disabled
 
-<StoryEmbed id="inputs-forms-checkbox--disabled" height="4rem" />
+<StoryEmbed story="Checkbox.stories.tsx" name="Disabled" height="4rem" />
 
 #### Checked and disabled
 
 <StoryEmbed
-  id="atoms-forminputs-checkbox--checked-and-disabled"
+  story="Checkbox.stories.tsx"
+  name="CheckedAndDisabled"
   height="4rem"
 />
 

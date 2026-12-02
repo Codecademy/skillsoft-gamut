@@ -35,13 +35,13 @@ Use `Coachmark` to guide a user toward a specific piece of UI — introducing a 
 
 `Coachmark` is fully controlled through `shouldShow` — flip it to `true` to show the popover, then back to `false` from inside the content returned by `renderPopover`:
 
-<StoryEmbed id="feedback-coachmark--default" height="14rem" />
+<StoryEmbed story="Coachmark.stories.tsx" name="Default" height="14rem" />
 
 ### Delaying appearance
 
 Pass `delay` (in ms) to wait before the popover appears once `shouldShow` becomes `true`:
 
-<StoryEmbed id="feedback-coachmark--delay" height="14rem" />
+<StoryEmbed story="Coachmark.stories.tsx" name="Delay" height="14rem" />
 
 ## Prop Reference
 
@@ -49,4 +49,4 @@ Pass `delay` (in ms) to wait before the popover appears once `shouldShow` become
 
 `popoverProps` configures the popover's `beak`, `outline`, `pattern`, and `position` (`'above' | 'below'`) — passed straight through to the underlying `Popover`, minus its `center` position option:
 
-<StoryEmbed id="feedback-coachmark--customized" height="16rem" />
+<StoryEmbed story="Coachmark.stories.tsx" name="Customized" height="16rem" />

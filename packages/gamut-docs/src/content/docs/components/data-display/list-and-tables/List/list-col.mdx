@@ -28,17 +28,15 @@ Use `ListCol` for each cell within a [ListRow](/components/data-display/list-and
 
 `size` accepts `content` (default, sized to its own contents) or a fixed token: `sm`, `md`, `lg`, `xl`:
 
-<StoryEmbed
-  id="organisms-lists-tables-list-listcol--column-sizing"
-  height="16rem"
-/>
+<StoryEmbed story="ListCol.stories.tsx" name="ColumnSizing" height="16rem" />
 
 ### Filling remaining space
 
 Pass `fill` on one or more columns in a row to have them grow and consume whatever width the fixed-size columns don't use:
 
 <StoryEmbed
-  id="organisms-lists-tables-list-listcol--filling-empty-space"
+  story="ListCol.stories.tsx"
+  name="FillingEmptySpace"
   height="8rem"
 />
 
@@ -46,17 +44,15 @@ Pass `fill` on one or more columns in a row to have them grow and consume whatev
 
 Pass `justify="right"`. Avoid mixing left- and right-justified columns within the same list — it makes scanning harder:
 
-<StoryEmbed
-  id="organisms-lists-tables-list-listcol--justification"
-  height="8rem"
-/>
+<StoryEmbed story="ListCol.stories.tsx" name="Justification" height="8rem" />
 
 ### Pinning a column while scrolling
 
 When the parent `List` has `scrollable`, its `type="header"` column stays pinned to the edge while the rest of the row scrolls horizontally:
 
 <StoryEmbed
-  id="organisms-lists-tables-list-listcol--horizontal-scrolling"
+  story="ListCol.stories.tsx"
+  name="HorizontalScrolling"
   height="20rem"
 />
 
@@ -65,7 +61,8 @@ When the parent `List` has `scrollable`, its `type="header"` column stays pinned
 Place `columnHeader` `ListCol`s directly inside `TableHeader`, and pair them with `type="header"`/plain body cells in each `ListRow` below:
 
 <StoryEmbed
-  id="organisms-lists-tables-list-listcol--header-column-cells"
+  story="ListCol.stories.tsx"
+  name="HeaderColumnCells"
   height="16rem"
 />
 
@@ -76,20 +73,15 @@ Place `columnHeader` `ListCol`s directly inside `TableHeader`, and pair them wit
 Responsive stacking reorders cells by role — header, content, and control — shown here as a labeled diagram:
 
 <StoryEmbed
-  id="organisms-lists-tables-list-listcol--responsive-anatomy"
+  story="ListCol.stories.tsx"
+  name="ResponsiveAnatomy"
   height="12rem"
 />
 
 Below `rowBreakpoint`, columns stack according to that same role, shown here combined with `List as="ol"`:
 
-<StoryEmbed
-  id="organisms-lists-tables-list-listcol--responsive"
-  height="12rem"
-/>
+<StoryEmbed story="ListCol.stories.tsx" name="Responsive" height="12rem" />
 
 ### Playground
 
-<StoryEmbed
-  id="organisms-lists-tables-list-listcol--playground"
-  height="16rem"
-/>
+<StoryEmbed story="ListCol.stories.tsx" name="Playground" height="16rem" />

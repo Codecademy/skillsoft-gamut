@@ -38,31 +38,31 @@ For link-based navigation, swap `TabList`/`Tab` for a **TabNav** (a `<nav>` wrap
 
 Pass `selectedKey` and `onSelectionChange` to drive the active tab from your own state — the newly selected tab's `id` is passed to the callback:
 
-<StoryEmbed id="navigation-tabs--controlled" height="14rem" />
+<StoryEmbed story="Tabs.stories.tsx" name="Controlled" height="14rem" />
 
 ### Adding a status badge to a tab
 
 Compose a `Badge` into a `Tab`'s children to flag new or updated content:
 
-<StoryEmbed id="navigation-tabs--with-badge" height="8rem" />
+<StoryEmbed story="Tabs.stories.tsx" name="WithBadge" height="8rem" />
 
 ### Tab-styled link navigation
 
 Swap `TabList`/`Tab` for `TabNav`/`TabNavLink` when tabs should navigate to a new URL instead of switching in-page content. Give `TabNav` its own `aria-label` to distinguish it from other navigation on the page:
 
-<StoryEmbed id="navigation-tabs--tabs-nav" height="8rem" />
+<StoryEmbed story="Tabs.stories.tsx" name="TabsNav" height="8rem" />
 
 ### Tabs with interactive content
 
 When a `TabPanel` contains interactive content, like a button or a link, tabbing into the panel focuses that content directly instead of the whole panel:
 
-<StoryEmbed id="navigation-tabs--interactive-content" height="12rem" />
+<StoryEmbed story="Tabs.stories.tsx" name="InteractiveContent" height="12rem" />
 
 ### Keeping inactive panels mounted
 
 Pass `shouldForceMount` to a `TabPanel` to keep it in the DOM, still visually hidden, while inactive — useful for preserving a panel's internal state across tab switches:
 
-<StoryEmbed id="navigation-tabs--force-mount" height="12rem" />
+<StoryEmbed story="Tabs.stories.tsx" name="ForceMount" height="12rem" />
 
 ## Prop Reference
 
@@ -70,14 +70,14 @@ Pass `shouldForceMount` to a `TabPanel` to keep it in the DOM, still visually hi
 
 #### Standard
 
-<StoryEmbed id="navigation-tabs--default" height="8rem" />
+<StoryEmbed story="Tabs.stories.tsx" name="Default" height="8rem" />
 
 #### Block
 
-<StoryEmbed id="navigation-tabs--block-variant" height="8rem" />
+<StoryEmbed story="Tabs.stories.tsx" name="BlockVariant" height="8rem" />
 
 ### Disabled
 
 Disable an individual tab with `isDisabled` on the `Tab`, or disable several at once with `disabledKeys` on `Tabs`:
 
-<StoryEmbed id="navigation-tabs--disabled" height="8rem" />
+<StoryEmbed story="Tabs.stories.tsx" name="Disabled" height="8rem" />

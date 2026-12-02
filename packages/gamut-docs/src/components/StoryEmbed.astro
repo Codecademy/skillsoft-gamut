@@ -1,4 +1,6 @@
 ---
+import { resolveStoryId } from '~/lib/storyIndex';
+
 /**
  * A component page's Reference section (per
  * docs/adr/0001-documentation-site-information-architecture.md §3) embeds
@@ -18,12 +20,21 @@
  * the built Storybook there too), so a same-origin relative path is enough.
  */
 interface Props {
-  /** Storybook story id, e.g. "atoms-buttons-fillbutton--default" */
-  id: string;
+  /**
+   * Path suffix of the story's file, e.g. "Button/CTAButton.stories.tsx".
+   * Add parent directories if the file name alone is ambiguous.
+   */
+  story: string;
+  /** Story export name, e.g. "Default" */
+  name: string;
   height?: string;
 }
 
-const { id, height = '10rem' } = Astro.props;
+const { story, name, height = '10rem' } = Astro.props;
+
+// The id is resolved from the Storybook index (by file + export name) so it
+// can't drift from the stories' titles.
+const id = await resolveStoryId(story, name);
 
 // Port must match the `dev` target's `port` option in
 // packages/.storybook/project.json.

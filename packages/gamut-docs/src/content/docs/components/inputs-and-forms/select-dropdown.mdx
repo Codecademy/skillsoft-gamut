@@ -27,14 +27,16 @@ Use `SelectDropdown` when a design calls for a styled dropdown menu, searchable 
 #### Default
 
 <StoryEmbed
-  id="atoms-forminputs-selectdropdown--form-group-select-dropdown"
+  story="SelectDropdown.stories.tsx"
+  name="FormGroupSelectDropdown"
   height="10rem"
 />
 
 #### Error
 
 <StoryEmbed
-  id="atoms-forminputs-selectdropdown--form-group-error"
+  story="SelectDropdown.stories.tsx"
+  name="FormGroupError"
   height="12rem"
 />
 
@@ -50,14 +52,16 @@ Set `multiple` to let users pick more than one option — selected values render
 #### Uncontrolled
 
 <StoryEmbed
-  id="atoms-forminputs-selectdropdown--multiple-select"
+  story="SelectDropdown.stories.tsx"
+  name="MultipleSelect"
   height="10rem"
 />
 
 #### Controlled
 
 <StoryEmbed
-  id="atoms-forminputs-selectdropdown--multiple-select-controlled"
+  story="SelectDropdown.stories.tsx"
+  name="MultipleSelectControlled"
   height="10rem"
 />
 
@@ -67,19 +71,25 @@ Set `isCreatable` to show an **Add "value"** row when the input doesn't match an
 
 #### Single-select
 
-<StoryEmbed id="inputs-forms-selectdropdown--creatable" height="10rem" />
+<StoryEmbed
+  story="SelectDropdown.stories.tsx"
+  name="Creatable"
+  height="10rem"
+/>
 
 #### Multi-select, uncontrolled
 
 <StoryEmbed
-  id="atoms-forminputs-selectdropdown--creatable-multi-uncontrolled"
+  story="SelectDropdown.stories.tsx"
+  name="CreatableMultiUncontrolled"
   height="10rem"
 />
 
 #### Multi-select, controlled
 
 <StoryEmbed
-  id="atoms-forminputs-selectdropdown--creatable-multi"
+  story="SelectDropdown.stories.tsx"
+  name="CreatableMulti"
   height="10rem"
 />
 
@@ -88,7 +98,8 @@ Set `isCreatable` to show an **Add "value"** row when the input doesn't match an
 Use `isValidNewOption` to control when the "Add" row appears (minimum length, pattern matching, dedup, a cap on item count) and `validationMessage` to replace the in-menu "No options" text with validation-specific copy:
 
 <StoryEmbed
-  id="atoms-forminputs-selectdropdown--creatable-with-validation"
+  story="SelectDropdown.stories.tsx"
+  name="CreatableWithValidation"
   height="12rem"
 />
 
@@ -97,7 +108,8 @@ Use `isValidNewOption` to control when the "Add" row appears (minimum length, pa
 Pass `inputProps.hidden` to render a native `<input type="hidden">` with the selected value(s), so the field participates in a plain HTML form submission:
 
 <StoryEmbed
-  id="atoms-forminputs-selectdropdown--custom-input-props"
+  story="SelectDropdown.stories.tsx"
+  name="CustomInputProps"
   height="10rem"
 />
 
@@ -109,20 +121,29 @@ Pass `inputProps.hidden` to render a native `<input type="hidden">` with the sel
 
 #### Icon
 
-<StoryEmbed id="inputs-forms-selectdropdown--icons" height="10rem" />
+<StoryEmbed story="SelectDropdown.stories.tsx" name="Icons" height="10rem" />
 
 #### Subtitle
 
-<StoryEmbed id="inputs-forms-selectdropdown--subtitles" height="10rem" />
+<StoryEmbed
+  story="SelectDropdown.stories.tsx"
+  name="Subtitles"
+  height="10rem"
+/>
 
 #### Right label
 
-<StoryEmbed id="inputs-forms-selectdropdown--right-labels" height="10rem" />
+<StoryEmbed
+  story="SelectDropdown.stories.tsx"
+  name="RightLabels"
+  height="10rem"
+/>
 
 #### Abbreviation
 
 <StoryEmbed
-  id="atoms-forminputs-selectdropdown--abbreviated-input"
+  story="SelectDropdown.stories.tsx"
+  name="AbbreviatedInput"
   height="10rem"
 />
 
@@ -131,7 +152,8 @@ Pass `inputProps.hidden` to render a native `<input type="hidden">` with the sel
 Set `disabled` on an individual option to keep it visible but unselectable:
 
 <StoryEmbed
-  id="atoms-forminputs-selectdropdown--disabled-options"
+  story="SelectDropdown.stories.tsx"
+  name="DisabledOptions"
   height="10rem"
 />
 
@@ -140,13 +162,18 @@ Set `disabled` on an individual option to keep it visible but unselectable:
 #### Dividers
 
 <StoryEmbed
-  id="atoms-forminputs-selectdropdown--group-dividers"
+  story="SelectDropdown.stories.tsx"
+  name="GroupDividers"
   height="10rem"
 />
 
 #### Labels
 
-<StoryEmbed id="inputs-forms-selectdropdown--group-labels" height="10rem" />
+<StoryEmbed
+  story="SelectDropdown.stories.tsx"
+  name="GroupLabels"
+  height="10rem"
+/>
 
 ### Layout & positioning
 
@@ -155,14 +182,16 @@ Set `disabled` on an individual option to keep it visible but unselectable:
 #### Independent widths
 
 <StoryEmbed
-  id="atoms-forminputs-selectdropdown--independent-widths"
+  story="SelectDropdown.stories.tsx"
+  name="IndependentWidths"
   height="10rem"
 />
 
 #### Menu alignment
 
 <StoryEmbed
-  id="atoms-forminputs-selectdropdown--menu-alignment-right"
+  story="SelectDropdown.stories.tsx"
+  name="MenuAlignmentRight"
   height="10rem"
 />
 
@@ -171,7 +200,8 @@ Set `disabled` on an individual option to keep it visible but unselectable:
 `shownOptionsLimit` controls how many options are visible before the menu scrolls — the default and maximum is `6`:
 
 <StoryEmbed
-  id="atoms-forminputs-selectdropdown--shown-options-three"
+  story="SelectDropdown.stories.tsx"
+  name="ShownOptionsThree"
   height="14rem"
 />
 
@@ -180,7 +210,8 @@ Set `disabled` on an individual option to keep it visible but unselectable:
 `zIndex` (default `auto`) raises the dropdown above other positioned elements, like a sticky table header:
 
 <StoryEmbed
-  id="atoms-forminputs-selectdropdown--z-index-on-menu"
+  story="SelectDropdown.stories.tsx"
+  name="zIndexOnMenu"
   height="14rem"
 />
 
@@ -188,22 +219,30 @@ Set `disabled` on an individual option to keep it visible but unselectable:
 
 #### Base
 
-<StoryEmbed id="inputs-forms-selectdropdown--base" height="8rem" />
+<StoryEmbed story="SelectDropdown.stories.tsx" name="Base" height="8rem" />
 
 #### Small
 
-<StoryEmbed id="inputs-forms-selectdropdown--small" height="8rem" />
+<StoryEmbed story="SelectDropdown.stories.tsx" name="Small" height="8rem" />
 
 ### State
 
 #### Searchable
 
-<StoryEmbed id="inputs-forms-selectdropdown--searchable" height="8rem" />
+<StoryEmbed
+  story="SelectDropdown.stories.tsx"
+  name="Searchable"
+  height="8rem"
+/>
 
 #### Disabled
 
-<StoryEmbed id="inputs-forms-selectdropdown--disabled" height="8rem" />
+<StoryEmbed story="SelectDropdown.stories.tsx" name="Disabled" height="8rem" />
 
 #### Error
 
-<StoryEmbed id="inputs-forms-selectdropdown--error-state" height="8rem" />
+<StoryEmbed
+  story="SelectDropdown.stories.tsx"
+  name="ErrorState"
+  height="8rem"
+/>

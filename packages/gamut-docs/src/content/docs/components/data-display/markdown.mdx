@@ -28,28 +28,28 @@ Use `Markdown` to render a markdown (or markdown-plus-HTML) string with Gamut's 
 
 Pass `overrides`, keyed by tag name, to replace how a specific element renders — for example, changing an `h3`'s font size:
 
-<StoryEmbed id="data-display-markdown--header-override" height="8rem" />
+<StoryEmbed story="Markdown.stories.tsx" name="HeaderOverride" height="8rem" />
 
 ### Replacing a built-in override
 
 `a`, `iframe`, and `table` already have built-in overrides — to Gamut's `Anchor`, `Video`, and a scrollable table wrapper, respectively. Pass your own `overrides` entry for the same tag to replace one; there's no need for `skipDefaultOverrides` unless you want the tag to fall back to plain sanitized HTML instead:
 
-<StoryEmbed id="data-display-markdown--link-override" height="6rem" />
+<StoryEmbed story="Markdown.stories.tsx" name="LinkOverride" height="6rem" />
 
 ### Adding a custom tag
 
 Introduce an entirely custom, non-standard tag name in `overrides`, with `allowedAttributes` to let specific attributes through sanitization:
 
-<StoryEmbed id="data-display-markdown--overrides" height="12rem" />
+<StoryEmbed story="Markdown.stories.tsx" name="Overrides" height="12rem" />
 
 ### Rendering inline
 
 Pass `inline` to render as a `<span>` with no block-level wrapping, for markdown that sits inside a sentence:
 
-<StoryEmbed id="data-display-markdown--inline-markdown" height="8rem" />
+<StoryEmbed story="Markdown.stories.tsx" name="InlineMarkdown" height="8rem" />
 
 ## Playground
 
 The story below renders most of what `Markdown` supports in one pass — headings, lists (including nested lists and task-list checkboxes), blockquotes, code blocks, tables, `<details>`, and embedded video:
 
-<StoryEmbed id="data-display-markdown--full-example" height="40rem" />
+<StoryEmbed story="Markdown.stories.tsx" name="FullExample" height="40rem" />
