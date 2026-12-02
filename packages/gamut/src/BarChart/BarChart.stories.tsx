@@ -6,7 +6,6 @@ import {
 import type { Meta, StoryObj } from '@storybook/react';
 import type { MouseEvent } from 'react';
 import { expect, fn, waitFor, within } from 'storybook/test';
-import type { TypeWithDeepControls } from 'storybook-addon-deep-controls';
 
 import { Box } from '../Box';
 import type { BarProps, PartialBarChartTranslations } from '.';
@@ -27,8 +26,6 @@ const meta: Meta<typeof BarChart> = {
 
 export default meta;
 type Story = StoryObj<typeof BarChart>;
-
-const headingTagOptions = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'] as const;
 
 const simpleBarData: BarProps[] = [
   { categoryLabel: 'Python', seriesOneValue: 1500 },
@@ -470,18 +467,10 @@ export const WithHiddenTitleAndDescription: Story = {
   },
 };
 
-export const WithTitleHeadingLevel: TypeWithDeepControls<Story> = {
+export const WithTitleHeadingLevel: Story = {
   args: {
     barValues: simpleBarData,
     title: { as: 'h3', title: 'Programming Skills Overview' },
-  },
-  parameters: { deepControls: { enabled: true } },
-  argTypes: {
-    'title.as': {
-      control: 'radio',
-      options: headingTagOptions,
-      table: { type: { summary: headingTagOptions.join(' | ') } },
-    },
   },
   play: async ({ canvas }) => {
     await expect(
@@ -669,7 +658,6 @@ export const CustomStyles: Story = {
     title: 'Custom styled skills chart',
     description: 'Custom color scheme applied to chart elements',
   },
-  parameters: { deepControls: { enabled: true } },
 };
 
 export const CustomScale: Story = {

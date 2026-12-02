@@ -134,7 +134,6 @@ export const Table: Story = {
 
 export const WithoutTableOverride: Story = {
   args: { skipDefaultOverrides: { table: true }, text: tableMarkdown },
-  parameters: { deepControls: { enabled: true } },
   play: async ({ canvas }) => {
     const parent = canvas.getByRole('table').parentElement!;
     await expect(getComputedStyle(parent).overflow).toBe('visible');
@@ -593,7 +592,6 @@ export const WithoutDefaultOverrides: Story = {
   },
   parameters: {
     a11y: { config: { rules: [{ id: 'label', enabled: false }] } },
-    deepControls: { enabled: true },
   },
   play: async ({ canvas, canvasElement }) => {
     // TODO: with the checkbox override skipped, task-list checkboxes render as enabled inputs with no label
