@@ -44,37 +44,37 @@ Configure the close button's tooltip, alignment, disabled state, and ref through
 
 Hide the built-in close button with `closeButtonProps={{ hidden: true }}` and provide your own control. Outside-click and Escape still work unless you disable those too:
 
-<StoryEmbed id="molecules-modals-modal--custom-close" height="16rem" />
+<StoryEmbed id="overlays-modal--custom-close" height="16rem" />
 
 ### Closing on outside click or Escape
 
 Both are enabled by default, via `Overlay` underneath — set `clickOutsideCloses={false}` or `escapeCloses={false}` to turn either off:
 
-<StoryEmbed id="molecules-modals-modal--click-outside" height="16rem" />
+<StoryEmbed id="overlays-modal--click-outside" height="16rem" />
 
 ### Scrolling long content
 
 Pass `scrollable` when content is taller than the Modal's fixed height:
 
-<StoryEmbed id="molecules-modals-modal--scrollable" height="20rem" />
+<StoryEmbed id="overlays-modal--scrollable" height="20rem" />
 
 ### Managing focus
 
 Pass `containerFocusRef` to move focus to the Modal's container programmatically — useful for refocusing after an in-modal action, since the container already auto-focuses once on open:
 
-<StoryEmbed id="molecules-modals-modal--focus-management" height="16rem" />
+<StoryEmbed id="overlays-modal--focus-management" height="16rem" />
 
 ### Adding an image
 
 Pass `image` for a full-width, pre-sized illustration or photo above the content:
 
-<StoryEmbed id="molecules-modals-modal--with-image" height="20rem" />
+<StoryEmbed id="overlays-modal--with-image" height="20rem" />
 
 ### Building a multi-step flow
 
 Pass `views` — an array of `{ children, title?, primaryCta, secondaryCta }` — instead of `children`, and `Modal` manages moving between them. `primaryCta`'s `actionType` is `'next'` or `'confirm'`; `secondaryCta`'s is `'back'` or `'cancel'`. `cancel` closes the Modal automatically; `next`, `back`, and `confirm` don't — call `onRequestClose` yourself wherever one of those should close it:
 
-<StoryEmbed id="molecules-modals-modal--multiple-views" height="20rem" />
+<StoryEmbed id="overlays-modal--multiple-views" height="20rem" />
 
 #### Gating progress
 
@@ -89,13 +89,13 @@ Pass `disabled` on a CTA to block moving forward until some condition is met:
 
 Give a `confirm` CTA `variant="danger"`:
 
-<StoryEmbed id="molecules-modals-modal--multiple-views-danger" height="16rem" />
+<StoryEmbed id="overlays-modal--multiple-views-danger" height="16rem" />
 
 ### Confirming before closing
 
 Open a second Modal from `onRequestClose` when there's unsaved state, instead of closing immediately:
 
-<StoryEmbed id="molecules-modals-modal--confirmation-on-close" height="20rem" />
+<StoryEmbed id="overlays-modal--confirmation-on-close" height="20rem" />
 
 ## Prop Reference
 
@@ -103,16 +103,16 @@ Open a second Modal from `onRequestClose` when there's unsaved state, instead of
 
 #### Fluid (default)
 
-<StoryEmbed id="molecules-modals-modal--fluid" height="16rem" />
+<StoryEmbed id="overlays-modal--fluid" height="16rem" />
 
 #### Large
 
-<StoryEmbed id="molecules-modals-modal--large" height="20rem" />
+<StoryEmbed id="overlays-modal--large" height="20rem" />
 
 #### Medium
 
-<StoryEmbed id="molecules-modals-modal--medium" height="16rem" />
+<StoryEmbed id="overlays-modal--medium" height="16rem" />
 
 #### Small
 
-<StoryEmbed id="molecules-modals-modal--small" height="12rem" />
+<StoryEmbed id="overlays-modal--small" height="12rem" />

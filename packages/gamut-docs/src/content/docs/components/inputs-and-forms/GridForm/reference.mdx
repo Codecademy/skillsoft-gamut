@@ -19,11 +19,14 @@ Text inputs support any HTML input type (`text`, `email`, `password`, `number`, 
 
 #### With an explicit type
 
-<StoryEmbed id="organisms-gridform-fields--text-field" height="10rem" />
+<StoryEmbed id="inputs-forms-gridform-fields--text-field" height="10rem" />
 
 #### With type omitted (defaults to text)
 
-<StoryEmbed id="organisms-gridform-fields--default-text-field" height="10rem" />
+<StoryEmbed
+  id="inputs-forms-gridform-fields--default-text-field"
+  height="10rem"
+/>
 
 Placeholder text is a `type: 'text'` field using `placeholder` instead of a visible description — use it sparingly. Browsers often render placeholder text with too little contrast for AA, and it should only rephrase the label, never add information the label doesn't already have:
 
@@ -34,21 +37,27 @@ Placeholder text is a `type: 'text'` field using `placeholder` instead of a visi
 
 ### `textarea`
 
-<StoryEmbed id="organisms-gridform-fields--textarea-field" height="12rem" />
+<StoryEmbed id="inputs-forms-gridform-fields--textarea-field" height="12rem" />
 
 ### `select`
 
-<StoryEmbed id="organisms-gridform-fields--select-field" height="10rem" />
+<StoryEmbed id="inputs-forms-gridform-fields--select-field" height="10rem" />
 
 ### `radio-group`
 
-<StoryEmbed id="organisms-gridform-fields--radio-group-field" height="12rem" />
+<StoryEmbed
+  id="inputs-forms-gridform-fields--radio-group-field"
+  height="12rem"
+/>
 
 ### `file`
 
 Accepts a custom `validate` function for restricting file types/size:
 
-<StoryEmbed id="organisms-gridform-fields--file-upload-field" height="10rem" />
+<StoryEmbed
+  id="inputs-forms-gridform-fields--file-upload-field"
+  height="10rem"
+/>
 
 ### `checkbox`
 
@@ -56,11 +65,14 @@ Accepts a custom `validate` function for restricting file types/size:
 
 #### Default spacing
 
-<StoryEmbed id="organisms-gridform-fields--checkbox-field" height="12rem" />
+<StoryEmbed id="inputs-forms-gridform-fields--checkbox-field" height="12rem" />
 
 #### Tight spacing
 
-<StoryEmbed id="organisms-gridform-fields--checkbox-spacing" height="12rem" />
+<StoryEmbed
+  id="inputs-forms-gridform-fields--checkbox-spacing"
+  height="12rem"
+/>
 
 ### `nested-checkboxes`
 
@@ -75,19 +87,19 @@ Infinite levels of nesting are supported. A parent is `checked` when every child
 
 `custom` takes a `render` prop for a fully custom field. `custom-group` wraps that same render prop in a `FormGroup` — use it when the custom field still needs a label and `GridForm`-managed error region:
 
-<StoryEmbed id="organisms-gridform-fields--custom-inputs" height="14rem" />
+<StoryEmbed id="inputs-forms-gridform-fields--custom-inputs" height="14rem" />
 
 ### `hidden`
 
 Submits `defaultValue` with the rest of the form, with no visible field at all:
 
-<StoryEmbed id="organisms-gridform-fields--hidden-input" height="10rem" />
+<StoryEmbed id="inputs-forms-gridform-fields--hidden-input" height="10rem" />
 
 ### `sweet-container`
 
 A honeypot field — named to avoid tipping off bots that it's a spam trap, unlike the more recognizable "honeypot":
 
-<StoryEmbed id="organisms-gridform-fields--sweet-container" height="10rem" />
+<StoryEmbed id="inputs-forms-gridform-fields--sweet-container" height="10rem" />
 
 ### InfoTips on fields
 
@@ -155,7 +167,10 @@ A honeypot field — named to avoid tipping off bots that it's a spam trap, unli
 
 #### CTA
 
-<StoryEmbed id="organisms-gridform-buttons--submit-button-cta" height="10rem" />
+<StoryEmbed
+  id="inputs-forms-gridform-buttons--submit-button-cta"
+  height="10rem"
+/>
 
 ### Position
 
@@ -195,8 +210,8 @@ A honeypot field — named to avoid tipping off bots that it's a spam trap, unli
 
 #### Loading
 
-<StoryEmbed id="organisms-gridform-buttons--loading" height="10rem" />
+<StoryEmbed id="inputs-forms-gridform-buttons--loading" height="10rem" />
 
 #### Disabled
 
-<StoryEmbed id="organisms-gridform-buttons--disabled" height="10rem" />
+<StoryEmbed id="inputs-forms-gridform-buttons--disabled" height="10rem" />

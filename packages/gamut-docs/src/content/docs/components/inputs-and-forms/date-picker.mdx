@@ -36,11 +36,11 @@ Use `DatePicker` to let a reader select a single date or a date range, either by
 
 ### Building a single date picker
 
-<StoryEmbed id="organisms-datepicker--single-date" height="26rem" />
+<StoryEmbed id="inputs-forms-datepicker--single-date" height="26rem" />
 
 ### Building a range picker
 
-<StoryEmbed id="organisms-datepicker--range" height="26rem" />
+<StoryEmbed id="inputs-forms-datepicker--range" height="26rem" />
 
 ### Starting with a date already selected
 
@@ -55,7 +55,10 @@ Set `selectedDate` (single mode) or `startDate`/`endDate` (range mode) to a non-
 
 #### Range
 
-<StoryEmbed id="organisms-datepicker--with-initial-date-range" height="26rem" />
+<StoryEmbed
+  id="inputs-forms-datepicker--with-initial-date-range"
+  height="26rem"
+/>
 
 ### Disabling specific dates
 
@@ -63,11 +66,14 @@ Pass a `disableDate` function returning `true` for any date that shouldn't be se
 
 #### Disabling a fixed list
 
-<StoryEmbed id="organisms-datepicker--match-disabled-dates" height="26rem" />
+<StoryEmbed id="inputs-forms-datepicker--match-disabled-dates" height="26rem" />
 
 #### Disabling weekends
 
-<StoryEmbed id="organisms-datepicker--range-disabled-weekends" height="26rem" />
+<StoryEmbed
+  id="inputs-forms-datepicker--range-disabled-weekends"
+  height="26rem"
+/>
 
 #### Disabling before today
 
@@ -94,7 +100,10 @@ Pass a `disableDate` function returning `true` for any date that shouldn't be se
 
 Pass `children` to skip the default layout entirely — `DatePicker` still provides context, so you can compose your own arrangement of `DatePickerInput`(s) and `DatePickerCalendar` via `useDatePicker()`:
 
-<StoryEmbed id="organisms-datepicker--composed-with-context" height="26rem" />
+<StoryEmbed
+  id="inputs-forms-datepicker--composed-with-context"
+  height="26rem"
+/>
 
 ### Localizing
 
@@ -102,11 +111,11 @@ Pass `children` to skip the default layout entirely — `DatePicker` still provi
 
 #### Locale
 
-<StoryEmbed id="organisms-datepicker--locale" height="22rem" />
+<StoryEmbed id="inputs-forms-datepicker--locale" height="22rem" />
 
 #### Custom translations
 
-<StoryEmbed id="organisms-datepicker--translations" height="26rem" />
+<StoryEmbed id="inputs-forms-datepicker--translations" height="26rem" />
 
 ## Prop Reference
 
@@ -118,13 +127,13 @@ Covered above under Patterns — [single](#building-a-single-date-picker) and [r
 
 `placement="inline"` (used throughout this page) renders the calendar in normal layout flow; `placement="floating"` escapes via a portal:
 
-<StoryEmbed id="organisms-datepicker--floating-placement" height="26rem" />
+<StoryEmbed id="inputs-forms-datepicker--floating-placement" height="26rem" />
 
 ### Input size
 
 `inputSize="small"` (the default is `"base"`) reduces the date input's padding:
 
-<StoryEmbed id="organisms-datepicker--range-small" height="24rem" />
+<StoryEmbed id="inputs-forms-datepicker--range-small" height="24rem" />
 
 ### Quick actions
 
