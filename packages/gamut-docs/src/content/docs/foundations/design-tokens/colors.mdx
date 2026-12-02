@@ -1,0 +1,53 @@
+---
+title: Colors
+description: The standard colors, solid and semi-transparent swatches, and color mode aliases on the colors key.
+sidebar:
+  order: 1
+---
+
+import DesignTokenTable from '~/components/DesignTokenTable.astro';
+
+**Key**: `colors`
+
+Every visual identity color is available on the `colors` key of the theme object, including the named standard colors and their swatches.
+
+Colors come from the [color system](/concepts/color-system/), in two layers:
+
+- **Roles**, such as `surface-raised`, `text-default` and `action-primary`. Each names a job and resolves to a different color in light and dark mode. Components and app code use roles.
+- **Palette colors**, named `palette-<slot>-<grade>`, such as `palette-primary-800`, plus `white` and `black`. A palette color is the same in every mode. Roles point at these; components shouldn't.
+
+Each color is also a CSS custom property with a `--color-` prefix, such as `var(--color-surface-raised)`, for stylesheets and pages without React.
+
+See [Color modes](/concepts/color-modes/) for how roles follow the mode.
+
+## Standard colors
+
+The color atoms Codecademy designs should draw from. Check accessibility contrast requirements when pairing them.
+
+<DesignTokenTable token="colors" />
+
+## Solid color swatches
+
+Swatch colors are accessed with a dash-case key, `colors['<color>-<weight>']`.
+
+<DesignTokenTable token="swatches" />
+
+## Navy and white color swatches
+
+Except for the `100`, `navy-800`, and `navy-900` weights, navy and white weights are semi-transparent, so take care when layering them. The semi-transparent white weights only show in dark mode, and the semi-transparent navy weights only in light mode. Each swatch below sits on a contrasting backdrop so the transparent weights stay visible.
+
+These are also accessed with a dash-case key, `colors['<color>-<weight>']`.
+
+<DesignTokenTable token="rgbaSwatches" />
+
+## Color modes
+
+Gamut supports two color modes, `light` and `dark`. Each mode maps a set of semantic aliases — like `text`, `background`, and `primary` — to colors, so components can use one alias that resolves differently per mode. See [Color modes](/concepts/color-modes/) for how they work.
+
+### Light mode
+
+<DesignTokenTable token="lightMode" />
+
+### Dark mode
+
+<DesignTokenTable token="darkMode" />
