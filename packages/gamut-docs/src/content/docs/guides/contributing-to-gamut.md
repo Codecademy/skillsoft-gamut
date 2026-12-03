@@ -99,7 +99,7 @@ A few things specific to writing one of these pages:
 
 - Frontmatter needs only `title` and `description` — there's no `parameters` object.
 - The header is a line of plain text, not a component: `**Status:** <Current|Updating|Deprecated|Static> · [Figma](figma-url) · [Source](github-url)` — drop the Figma link when the component has no design file.
-- Pull in a live Storybook example with `<StoryEmbed id="storybook-story-id" height="..." />` instead of retyping a prop table or re-describing a variation — Storybook stays the source of truth for that content. Run `yarn nx run storybook:dev` and copy a story's id from the address bar rather than guessing it.
+- Pull in a live Storybook example with `<StoryEmbed story="CTAButton.stories.tsx" name="Default" height="..." />` instead of retyping a prop table or re-describing a variation — Storybook stays the source of truth for that content. `story` is the end of the stories file's path (add parent folders if the file name alone is ambiguous) and `name` is the story's export name. The embed looks up the Storybook id from those, so it keeps working when a story's title moves. Run `yarn nx run storybook:dev` or `yarn nx run storybook:build-storybook` first so the lookup has an index to read.
 - Embed a Figma frame for the anatomy diagram with `<FigmaEmbed url="figma-url-with-a-node-id" />`.
 
 A page added under a `components/` category folder appears in the sidebar automatically. A page added under `guides/` doesn't — add its slug by hand to the `Guides` section of `packages/gamut-docs/astro.config.mjs`.

@@ -37,13 +37,13 @@ Use `Badge` to display read-only information like statuses, attributes, or other
 
 Use `tertiaryFill` instead of `tertiary` when a badge needs to sit over other content — its opaque background stands in for `tertiary`'s transparent one, which would otherwise let whatever's underneath show through:
 
-<StoryEmbed id="atoms-badge--tertiary-fill" height="8rem" />
+<StoryEmbed story="Badge.stories.tsx" name="TertiaryFill" height="8rem" />
 
 ### Custom colors
 
 Set `variant="custom"` with `bg` or `background` — the two are mutually exclusive — for a badge that doesn't fit any of the built-in color schemes:
 
-<StoryEmbed id="atoms-badge--custom" height="6rem" />
+<StoryEmbed story="Badge.stories.tsx" name="Custom" height="6rem" />
 
 ### Leading icons at each size
 
@@ -51,11 +51,15 @@ Icons are sized and spaced automatically to match `size`.
 
 #### Default size
 
-<StoryEmbed id="atoms-badge--default-size-with-icon" height="4rem" />
+<StoryEmbed
+  story="Badge.stories.tsx"
+  name="DefaultSizeWithIcon"
+  height="4rem"
+/>
 
 #### Small size
 
-<StoryEmbed id="atoms-badge--small-size-with-icon" height="4rem" />
+<StoryEmbed story="Badge.stories.tsx" name="SmallSizeWithIcon" height="4rem" />
 
 ## Prop Reference
 
@@ -63,21 +67,21 @@ Icons are sized and spaced automatically to match `size`.
 
 #### Primary (default)
 
-<StoryEmbed id="atoms-badge--default" height="4rem" />
+<StoryEmbed story="Badge.stories.tsx" name="Default" height="4rem" />
 
 #### Secondary
 
-<StoryEmbed id="atoms-badge--secondary" height="4rem" />
+<StoryEmbed story="Badge.stories.tsx" name="Secondary" height="4rem" />
 
 #### Tertiary
 
-<StoryEmbed id="atoms-badge--tertiary" height="4rem" />
+<StoryEmbed story="Badge.stories.tsx" name="Tertiary" height="4rem" />
 
 #### Accent
 
 Doesn't respond to ColorMode, unlike every other variant.
 
-<StoryEmbed id="atoms-badge--accent" height="4rem" />
+<StoryEmbed story="Badge.stories.tsx" name="Accent" height="4rem" />
 
 `tertiaryFill` and `custom` are covered above, under [sitting above unpredictable content](#sitting-above-unpredictable-content) and [custom colors](#custom-colors).
 
@@ -85,8 +89,8 @@ Doesn't respond to ColorMode, unlike every other variant.
 
 #### Default (base)
 
-<StoryEmbed id="atoms-badge--default-size" height="4rem" />
+<StoryEmbed story="Badge.stories.tsx" name="DefaultSize" height="4rem" />
 
 #### Small
 
-<StoryEmbed id="atoms-badge--small-size" height="4rem" />
+<StoryEmbed story="Badge.stories.tsx" name="SmallSize" height="4rem" />

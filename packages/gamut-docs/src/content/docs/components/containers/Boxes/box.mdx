@@ -28,20 +28,20 @@ import StoryEmbed from '~/components/StoryEmbed.astro';
 
 `Box` is commonly used to build a bordered container with its own padding, rather than reinventing that shape per context:
 
-<StoryEmbed id="layouts-boxes-box--bordered" height="8rem" />
+<StoryEmbed story="Box.stories.tsx" name="Bordered" height="8rem" />
 
 ### Creating a positioning context
 
 Pass `position="relative"` (or the `context` shorthand) on a `Box` to give descendants a stacking/positioning context, then position them with `position="absolute"` and edge props:
 
-<StoryEmbed id="layouts-boxes-box--positioning" height="18rem" />
+<StoryEmbed story="Box.stories.tsx" name="Positioning" height="18rem" />
 
 ### Rendering as a list
 
 Render an outer `Box` `as="ul"` (or `"ol"`) and its children `as="li"` to present a group of boxes as an accessible list. Adjust list markers with `listStyle`, `listStyleType`, `listStylePosition`, and `listStyleImage`:
 
-<StoryEmbed id="layouts-boxes-box--lists" height="14rem" />
+<StoryEmbed story="Box.stories.tsx" name="Lists" height="14rem" />
 
 ## Playground
 
-<StoryEmbed id="layouts-boxes-box--default" />
+<StoryEmbed story="Box.stories.tsx" name="Default" />

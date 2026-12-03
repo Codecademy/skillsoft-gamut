@@ -17,6 +17,7 @@
     },
     "build": {
       "executor": "nx:run-commands",
+      "dependsOn": ["storybook:build-storybook"],
       "outputs": ["{projectRoot}/dist"],
       "options": {
         "cwd": "packages/gamut-docs",

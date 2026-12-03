@@ -29,25 +29,29 @@ Use `ToolTip` to add a short, plain-text hint that appears on hovering or focusi
 
 `IconButton`'s required `tip` prop wires a `ToolTip` automatically. If no `aria-label` is given, `tip`'s value becomes the accessible name; `tipProps` adjusts its alignment and placement:
 
-<StoryEmbed id="molecules-tips-tooltip--with-icon-button" height="10rem" />
+<StoryEmbed story="ToolTip.stories.tsx" name="WithIconButton" height="10rem" />
 
 ### Disabled controls
 
 Use `aria-disabled` instead of `disabled` so the control stays focusable and its tooltip stays reachable by keyboard:
 
-<StoryEmbed id="molecules-tips-tooltip--disabled" height="10rem" />
+<StoryEmbed story="ToolTip.stories.tsx" name="Disabled" height="10rem" />
 
 ### Keeping a tip open through a click
 
 Pass `closeOnClick={false}` to keep the tip open after a click — useful for a "copy → copied" style message:
 
-<StoryEmbed id="molecules-tips-tooltip--close-on-click" height="10rem" />
+<StoryEmbed story="ToolTip.stories.tsx" name="CloseOnClick" height="10rem" />
 
 ### Wrapping an arbitrary interactive element
 
 Wrap `ToolTip` directly around any interactive element, not just `IconButton`, wiring `id` and `aria-describedby` yourself:
 
-<StoryEmbed id="molecules-tips-tooltip--interactive-element" height="14rem" />
+<StoryEmbed
+  story="ToolTip.stories.tsx"
+  name="InteractiveElement"
+  height="14rem"
+/>
 
 ## Prop Reference
 
@@ -55,8 +59,12 @@ Wrap `ToolTip` directly around any interactive element, not just `IconButton`, w
 
 `alignment` accepts `top-center` (default), `bottom-center`, `left-center`, or `right-center`:
 
-<StoryEmbed id="molecules-tips-tooltip--alignments" height="16rem" />
+<StoryEmbed story="ToolTip.stories.tsx" name="Alignments" height="16rem" />
 
 Under RTL layouts, `left-center`/`right-center` mirror to follow reading direction:
 
-<StoryEmbed id="molecules-tips-tooltip--horizontal-alignments" height="16rem" />
+<StoryEmbed
+  story="ToolTip.stories.tsx"
+  name="HorizontalAlignments"
+  height="16rem"
+/>

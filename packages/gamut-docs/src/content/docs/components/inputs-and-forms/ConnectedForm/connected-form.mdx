@@ -29,7 +29,8 @@ import StoryEmbed from '~/components/StoryEmbed.astro';
 Pass `watchedFields` to react to a field's value changing before submission — here, checking a checkbox reveals a radio group:
 
 <StoryEmbed
-  id="organisms-connectedform-connectedform--watched-fields"
+  story="ConnectedForm.stories.tsx"
+  name="WatchedFields"
   height="16rem"
 />
 
@@ -38,13 +39,11 @@ Pass `watchedFields` to react to a field's value changing before submission — 
 `validationRules` is memoized on mount. When a field's valid values depend on another field's current value, pass `customValidations` to that field instead — it re-evaluates on every render:
 
 <StoryEmbed
-  id="organisms-connectedform-connectedform--custom-field-validations"
+  story="ConnectedForm.stories.tsx"
+  name="CustomFieldValidations"
   height="14rem"
 />
 
 ## Playground
 
-<StoryEmbed
-  id="organisms-connectedform-connectedform--default"
-  height="20rem"
-/>
+<StoryEmbed story="ConnectedForm.stories.tsx" name="Default" height="20rem" />
