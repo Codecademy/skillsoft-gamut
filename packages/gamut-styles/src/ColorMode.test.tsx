@@ -1,12 +1,9 @@
-import { matchers } from '@emotion/jest';
 import { ThemeProvider } from '@emotion/react';
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import { ColorMode } from './ColorMode';
 import { skillsoftTheme as theme } from './themes';
-
-expect.extend(matchers);
 
 /* The nearest VariableProvider to a rendered node is the mode that paints it. */
 const providers = (container: HTMLElement) =>
