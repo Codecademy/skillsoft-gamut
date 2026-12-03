@@ -78,7 +78,7 @@ export const resolveStoryId = async (story: string, name: string) => {
   if (matches.length === 1) return matches[0].id;
 
   const files = [...new Set(inFile.map((entry) => entry.importPath))];
-  const hint =
+  const errorMessage =
     files.length === 0
       ? `No stories file ends with "${story}".`
       : matches.length > 1
@@ -88,5 +88,5 @@ export const resolveStoryId = async (story: string, name: string) => {
       : `No export named "${name}" in ${files.join(', ')}. Available: ${inFile
           .map((entry) => entry.exportName)
           .join(', ')}.`;
-  throw new Error(`StoryEmbed: ${hint}`);
+  throw new Error(`StoryEmbed: ${errorMessage}`);
 };
