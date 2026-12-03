@@ -30,7 +30,7 @@ const meta: TypeWithDeepControls<Meta<typeof Coachmark>> = {
       options: ['start', 'end', 'center'],
       table: {
         type: {
-          summary: 'left | right | center',
+          summary: 'start | end | center',
         },
       },
       description:
@@ -65,7 +65,7 @@ const meta: TypeWithDeepControls<Meta<typeof Coachmark>> = {
       options: ['start', 'end', 'center'],
       table: {
         type: {
-          summary: 'left | right | center',
+          summary: 'start | end | center',
         },
       },
       description:
