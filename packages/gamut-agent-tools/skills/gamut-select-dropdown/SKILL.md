@@ -166,15 +166,15 @@ const lastInput = useRef('');
 
 ## Styling & layout props
 
-| Prop                | Type                     | Default  | Notes                                                     |
-| ------------------- | ------------------------ | -------- | --------------------------------------------------------- |
-| `size`              | `'small' \| 'medium'`    | `medium` | Control height/density                                    |
-| `shownOptionsLimit` | `1`–`6`                  | `6`      | Visible options before the menu scrolls                   |
-| `inputWidth`        | `string \| number`       | —        | Width of the input independent of the menu                |
-| `dropdownWidth`     | `string \| number`       | —        | Width of the menu independent of the input                |
-| `menuAlignment`     | `'start' \| 'end'`       | `start`  | Menu edge alignment                                       |
-| `zIndex`            | `number`                 | `2`      | Menu z-index (control container defaults to `3`)          |
-| `inputProps`        | `{ hidden?, combobox? }` | —        | `data-*` / `aria-*` only, forwarded to the input elements |
+| Prop                | Type                     | Default | Notes                                                     |
+| ------------------- | ------------------------ | ------- | --------------------------------------------------------- |
+| `size`              | `'sm' \| 'md'`           | `md`    | Control height/density                                    |
+| `shownOptionsLimit` | `1`–`6`                  | `6`     | Visible options before the menu scrolls                   |
+| `inputWidth`        | `string \| number`       | —       | Width of the input independent of the menu                |
+| `dropdownWidth`     | `string \| number`       | —       | Width of the menu independent of the input                |
+| `menuAlignment`     | `'start' \| 'end'`       | `start` | Menu edge alignment                                       |
+| `zIndex`            | `number`                 | `2`     | Menu z-index (control container defaults to `3`)          |
+| `inputProps`        | `{ hidden?, combobox? }` | —       | `data-*` / `aria-*` only, forwarded to the input elements |
 
 ---
 

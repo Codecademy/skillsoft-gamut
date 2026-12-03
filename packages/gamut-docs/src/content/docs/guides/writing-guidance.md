@@ -15,6 +15,7 @@ The [Naming conventions rationale](/concepts/naming-conventions-rationale/) page
 
 - Names should serve as self-documentation
 - Abbreviations can trip up agents, and even people.
+  - The exception is t-shirt sizing: `size` values use `sm`, `md`, `lg`, and `xl` to match Gamut's tokens. See the [sizing rationale](/concepts/naming-conventions-rationale/#sizing-on-one-scale).
 
 2. Be consistent - there’s a good chance that a name or convention already exists, check for it, use it and continue to use it.
 

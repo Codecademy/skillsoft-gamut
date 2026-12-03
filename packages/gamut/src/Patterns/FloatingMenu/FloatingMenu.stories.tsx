@@ -77,7 +77,7 @@ export const Default: Story = {
               onClick: () => setIsConfirmOpen(false),
             }}
             isOpen={isConfirmOpen}
-            size="small"
+            size="sm"
             title="Delete Intro to JavaScript?"
             onRequestClose={() => setIsConfirmOpen(false)}
           >

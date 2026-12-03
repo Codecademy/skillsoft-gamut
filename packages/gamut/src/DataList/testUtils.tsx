@@ -164,7 +164,7 @@ const CrewMgmtDropdown = ({ row }: { row: CrewMember }) => {
       </PopoverContainer>
       <Modal
         isOpen={isModalOpen}
-        size="small"
+        size="sm"
         views={[
           {
             title: 'Arrest Crew Member',

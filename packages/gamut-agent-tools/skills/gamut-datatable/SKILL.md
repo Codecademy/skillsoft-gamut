@@ -200,7 +200,7 @@ const RowActions = ({ rowId }) => {
       </PopoverContainer>
       <Modal
         isOpen={isModalOpen}
-        size="small"
+        size="sm"
         title="Details"
         onRequestClose={() => setIsModalOpen(false)}
       >
