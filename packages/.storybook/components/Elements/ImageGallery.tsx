@@ -127,7 +127,7 @@ export const ImageGallery: React.FC<ImageGalleryProps> = ({
             max={maxColumns}
             value={columns}
             onChange={handleColumnsChange}
-            size="small"
+            size="sm"
           />
           <StyledLabel htmlFor="image-size">{imageType} size:</StyledLabel>
           <Input
@@ -139,7 +139,7 @@ export const ImageGallery: React.FC<ImageGalleryProps> = ({
             value={imageSizeInput}
             onChange={handleImageSizeChange}
             onBlur={handleImageSizeBlur}
-            size="small"
+            size="sm"
           />
           <Box flex={1} />
           <FlexBox center row gap={12}>
@@ -150,7 +150,7 @@ export const ImageGallery: React.FC<ImageGalleryProps> = ({
               placeholder={`Search ${imageType}s...`}
               value={filter}
               onChange={handleFilterChange}
-              size="small"
+              size="sm"
             />
           </FlexBox>
         </FlexBox>

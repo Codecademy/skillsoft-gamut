@@ -46,14 +46,14 @@ Shared by `FillButton`, `StrokeButton`, `TextButton`, and `IconButton`. `CTAButt
 
 ## Sizes
 
-`small` | `normal` (default) | `large`
+`sm` | `md` (default) | `lg`
 
 ## Key props
 
 | Prop           | Type                                                  | Effect                                           |
 | -------------- | ----------------------------------------------------- | ------------------------------------------------ |
 | `variant`      | `"primary" \| "secondary" \| "danger" \| "interface"` | Color emphasis (see table above)                 |
-| `size`         | `"small" \| "normal" \| "large"`                      | Padding and font size                            |
+| `size`         | `"sm" \| "md" \| "lg"`                                | Padding and font size                            |
 | `icon`         | Icon component                                        | Leading or trailing icon (Fill, Stroke, Text)    |
 | `iconPosition` | `"start" \| "end"`                                    | Defaults to start                                |
 | `disabled`     | boolean                                               | Disabled state styling                           |
