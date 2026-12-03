@@ -1,4 +1,3 @@
-import { matchers } from '@emotion/jest';
 import { GamutProvider, skillsoftTheme } from '@skillsoft/gamut-styles';
 import { getByText, render } from '@testing-library/react';
 import type * as React from 'react';
@@ -10,8 +9,6 @@ import { Checkbox } from '../inputs/Checkbox';
 import { Input } from '../inputs/Input';
 import { Select } from '../inputs/Select';
 import { TextArea } from '../inputs/TextArea';
-
-expect.extend(matchers);
 
 const renderIn = (ui: React.ReactElement) =>
   render(
