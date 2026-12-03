@@ -1,4 +1,3 @@
-import { matchers } from '@emotion/jest';
 import { ThemeProvider, useTheme } from '@emotion/react';
 import { render } from '@testing-library/react';
 import { setupRtl as setupRtlBase } from 'component-test-setup';
@@ -8,8 +7,6 @@ import { describe, expect, it } from 'vitest';
 
 import { Background } from './Background';
 import { skillsoftTheme as theme } from './themes';
-
-expect.extend(matchers);
 
 function withThemeProvider<Props>(
   WrappedComponent: React.ComponentType<Props>
