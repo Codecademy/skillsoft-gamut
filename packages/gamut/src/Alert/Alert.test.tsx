@@ -1,4 +1,3 @@
-import { matchers } from '@emotion/jest';
 import { setupRtl } from '@skillsoft/gamut-tests';
 import { fireEvent } from '@testing-library/dom';
 import { act } from '@testing-library/react';
@@ -6,8 +5,6 @@ import * as React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { Alert } from './Alert';
-
-expect.extend(matchers);
 
 const children = 'Hello';
 const onClose = vi.fn();
