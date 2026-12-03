@@ -8,6 +8,7 @@ import { describe, expect, it } from 'vitest';
 import { tokensCss } from '../../tokens/generated/tokensCss';
 import { skillsoftBrand } from '../brands/skillsoft';
 import { buildTokens, GENERATED_FILES } from '../build';
+import { generateTokensCss } from '../css';
 import { toTsModule } from '../emit';
 import { validateMigration } from '../migration';
 import { createColorSystem } from '../system';
@@ -16,6 +17,8 @@ import { validate } from '../validate';
 /* The full report, including the tokens.css round-trip, is `yarn validate:tokens`. */
 describe('color system', () => {
   const system = createColorSystem(skillsoftBrand);
+  const readGenerated = (file: string) =>
+    readFileSync(join(__dirname, '../../tokens/generated', file), 'utf8');
 
   it.each(
     [...validate(system), ...validateMigration(system)].filter(
@@ -26,19 +29,15 @@ describe('color system', () => {
   });
 
   it('generated values are current — run `yarn build:tokens`', () => {
-    const generated = readFileSync(
-      join(__dirname, '../../tokens/generated/values.ts'),
-      'utf8'
-    );
-    expect(generated).toBe(toTsModule(system));
+    expect(readGenerated('values.ts')).toBe(toTsModule(system));
   });
 
   it('tokensCss is tokens.css — run `yarn build:tokens`', () => {
-    const css = readFileSync(
-      join(__dirname, '../../tokens/generated/tokens.css'),
-      'utf8'
-    );
-    expect(tokensCss).toBe(css);
+    expect(tokensCss).toBe(readGenerated('tokens.css'));
+  });
+
+  it('tokens.css is what the CSS generator emits — run `yarn build:tokens`', async () => {
+    expect(await generateTokensCss(system)).toBe(readGenerated('tokens.css'));
   });
 
   /* Regenerates everything and compares, so a generator change without a rebuild fails here. */

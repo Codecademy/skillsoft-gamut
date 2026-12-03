@@ -8,7 +8,7 @@
  * 2. The guarantees hold on the source system.
  * 3. The guarantees hold again on values parsed back out of tokens.css —
  *    so nothing Style Dictionary did (rounding, references) broke them.
- * 4. The generated files are up to date with the generator.
+ * 4. The generated files (values.ts, tokens.css) match the generator.
  * 5. The content-mode table picks what Background's runtime math picked.
  * 6. Sample tenants, run through the probe.
  */
@@ -21,6 +21,7 @@ import type { BrandInput, Slot } from '../src/colorSystem/brand';
 import { SLOTS } from '../src/colorSystem/brand';
 import { skillsoftBrand } from '../src/colorSystem/brands/skillsoft';
 import { contentModes } from '../src/colorSystem/contentModes';
+import { generateTokensCss } from '../src/colorSystem/css';
 import { toTsModule } from '../src/colorSystem/emit';
 import { validateMigration } from '../src/colorSystem/migration';
 import { probeTenant } from '../src/colorSystem/probe';
@@ -264,6 +265,10 @@ const main = async () => {
   console.log('\n— generated files are current');
   const ts = await readFile(join(GENERATED, 'values.ts'), 'utf8');
   report(ts === toTsModule(system), 'values.ts matches the generator');
+  report(
+    css === (await generateTokensCss(system)),
+    'tokens.css matches the CSS generator'
+  );
 
   console.log('\n— content-mode table vs runtime Background');
   backgroundParity(system);
