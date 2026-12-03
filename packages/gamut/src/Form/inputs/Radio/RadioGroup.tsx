@@ -5,8 +5,8 @@ import * as React from 'react';
 import type { BaseInputProps } from '../../types';
 
 export type RadioGroupProps = Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> &
-  Pick<InputHTMLAttributes<HTMLInputElement>, 'onChange' | 'disabled'> &
-  Pick<BaseInputProps, 'name'> & {
+  Pick<InputHTMLAttributes<HTMLInputElement>, 'onChange'> &
+  Pick<BaseInputProps, 'name' | 'disabled'> & {
     /**
      * @remarks This is meant to be `Radio`s.
      */

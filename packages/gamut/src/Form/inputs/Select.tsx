@@ -22,9 +22,9 @@ export type SelectOptions = string[] | Record<string, number | string>;
 
 export type SelectComponentProps = Pick<
   SelectHTMLAttributes<HTMLSelectElement>,
-  'disabled' | 'id'
+  'id'
 > &
-  Pick<BaseInputProps, 'htmlFor' | 'error'> & {
+  Pick<BaseInputProps, 'htmlFor' | 'error' | 'disabled'> & {
     options?: SelectOptions;
   };
 

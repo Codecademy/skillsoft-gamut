@@ -37,7 +37,7 @@ export type CheckboxProps = Omit<
   CheckboxLabelUnion &
   CheckboxCheckedUnion &
   CheckboxPaddingProps &
-  Pick<BaseInputProps, 'name' | 'required'> & {
+  Pick<BaseInputProps, 'name' | 'required' | 'disabled'> & {
     multiline?: boolean;
     className?: string;
     /**
