@@ -1,7 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-import { matchers } from '@emotion/jest';
 import type { Theme } from '@emotion/react';
 import { render } from '@testing-library/react';
 import { parse } from 'culori';
@@ -24,8 +23,6 @@ import {
 } from './themes';
 import { themed } from './utilities';
 import { css, states, system, variant } from './variance';
-
-expect.extend(matchers);
 
 /*
  * The styling-function contract: every css-in-js function that takes a color
