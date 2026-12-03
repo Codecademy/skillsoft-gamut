@@ -10,7 +10,7 @@ import figma from '@figma/code-connect';
  * return the code example you'd like to see in Figma
  */
 
-// TODO: After the Figma Button files are updated, map their size values to
+// TODO: [GMT-1297] After the Figma Button files are updated, map their size values to
 // 'sm' | 'md' | 'lg' (small -> sm, normal -> md, large -> lg) and update any size props in this file.
 
 figma.connect(
