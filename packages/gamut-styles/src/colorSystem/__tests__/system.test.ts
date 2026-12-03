@@ -46,11 +46,9 @@ describe('color system', () => {
     try {
       await buildTokens(system, dir);
       for (const file of GENERATED_FILES) {
-        const [fresh, checkedIn] = await Promise.all([
-          readFile(join(dir, file), 'utf8'),
-          readFile(join(__dirname, '../../tokens/generated', file), 'utf8'),
-        ]);
-        expect(checkedIn, file).toBe(fresh);
+        expect(readGenerated(file), file).toBe(
+          await readFile(join(dir, file), 'utf8')
+        );
       }
     } finally {
       await rm(dir, { recursive: true, force: true });
