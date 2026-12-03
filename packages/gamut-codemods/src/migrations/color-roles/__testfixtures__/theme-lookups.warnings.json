@@ -1,0 +1,7 @@
+[
+  "fixture.tsx:9 'navy' is an old palette color with no role of its own, used as a theme.colors lookup for `background-color`. A dark navy fill is a dark area: make it dark mode with `<ColorMode mode=\"dark\" bg=\"surface-default\">`",
+  "'navy-300' is an old palette color with no role of its own, used as a theme.colors lookup for `box-shadow`",
+  "'navy-100' is an old palette color with no role of its own, used as a theme.colors lookup.",
+  "'navy' is an old palette color with no role of its own, used as a key destructured from theme.colors",
+  "'--color-navy-300' is an old palette color with no role of its own, used as a CSS variable for `box-shadow`"
+]
