@@ -29,7 +29,6 @@ export interface ConnectedFormGroupBaseProps
   hideLabel?: boolean;
   name: string;
   label: React.ReactNode;
-  required?: boolean;
   /**
    * InfoTip to display next to the field label. The InfoTip button is
    * automatically labelled by the field label. To override this behavior,

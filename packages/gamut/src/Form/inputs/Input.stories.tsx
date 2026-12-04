@@ -144,7 +144,7 @@ export const FormGroupDefault: Story = {
     id: 'example-123',
   },
   render: (args) => (
-    <FormGroup id="example-123" isSoloField label="i am a smol label">
+    <FormGroup htmlFor="example-123" isSoloField label="i am a smol label">
       <Input {...args} />
     </FormGroup>
   ),

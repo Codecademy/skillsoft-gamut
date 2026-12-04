@@ -15,6 +15,10 @@ export interface ButtonBaseProps extends StyleProps<typeof buttonProps> {
   onClick?: HTMLProps<HTMLButtonElement>['onClick'];
   /** If defined, component will use an anchor tag */
   href?: HTMLProps<HTMLAnchorElement>['href'];
+  /**
+   * Disables the button. A disabled button with an `href` renders as a `button`, since anchors can't be disabled.
+   */
+  disabled?: boolean;
   variant?: (typeof buttonVariants)[number];
   size?: 'normal' | 'small' | 'large';
   as?: never;

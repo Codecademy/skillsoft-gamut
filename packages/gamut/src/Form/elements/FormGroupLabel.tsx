@@ -41,7 +41,9 @@ export type FormGroupLabelProps = HTMLAttributes<HTMLDivElement> &
   LabelVariants &
   Pick<BaseInputProps, 'htmlFor' | 'required'> & {
     /**
-     * [The for/id string of a label or labelable form-related element](https://developer.mozilla.org/en-US/docs/Web/API/HTMLLabelElement/htmlFor). The outer FormGroup or FormLabel should have an identical string as the inner FormElement for accessibility purposes.
+     * InfoTip to display next to the field label. The InfoTip button is
+     * automatically labelled by the field label. To override this behavior,
+     * provide `ariaLabel` or `ariaLabelledby`.
      */
     infotip?: InfoTipSubComponentProps;
     size?: 'small' | 'large';

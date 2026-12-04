@@ -98,40 +98,43 @@ const renderColumnChildren = (
 type Story = StoryObj<typeof LayoutGrid>;
 
 export const Default: Story = {
-  render: ({ gap }) => (
-    <LayoutGrid gap={gap}>
+  render: (args) => (
+    <LayoutGrid {...args}>
       {renderColumnChildren(columns, 'rowspan')}
     </LayoutGrid>
   ),
 };
 
 export const GridGap: Story = {
-  render: ({ gap }) => (
-    <LayoutGrid gap={gap}>
+  render: (args) => (
+    <LayoutGrid {...args}>
       {renderColumnChildren(gapColumns, 'grid-gap')}
     </LayoutGrid>
   ),
 };
 
 export const RowHeight: Story = {
-  render: ({ gap }) => (
-    <LayoutGrid gap={gap} rowHeight="75">
+  args: { rowHeight: '75' },
+  render: (args) => (
+    <LayoutGrid {...args}>
       {renderColumnChildren(rowColumns, 'row-height')}
     </LayoutGrid>
   ),
 };
 
 export const Offset: Story = {
-  render: ({ gap }) => (
-    <LayoutGrid gap={gap} rowHeight="75">
+  args: { rowHeight: '75' },
+  render: (args) => (
+    <LayoutGrid {...args}>
       {renderColumnChildren(offsetColumns as any, 'offset')}
     </LayoutGrid>
   ),
 };
 
 export const Rowspans: Story = {
-  render: ({ gap }) => (
-    <LayoutGrid gap={gap} rowHeight="75">
+  args: { rowHeight: '75' },
+  render: (args) => (
+    <LayoutGrid {...args}>
       {renderColumnChildren(rowspanColumns[0], 'rowspan', rowspanColumns[1])}
     </LayoutGrid>
   ),
