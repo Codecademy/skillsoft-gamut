@@ -22,9 +22,16 @@ export const Default: Story = {
   args: {
     label: "Don't you label me!",
     description: 'This is a form group, it is pretty darn cool',
+    htmlFor: 'default-input',
   },
+  render: (args) => (
+    <FormGroup {...args}>
+      <Input disabled={args.disabled} error={!!args.error} id="default-input" />
+    </FormGroup>
+  ),
   play: ({ canvas }) => {
     canvas.getByText('This is a form group, it is pretty darn cool');
+    canvas.getByLabelText("Don't you label me! (optional)");
   },
 };
 

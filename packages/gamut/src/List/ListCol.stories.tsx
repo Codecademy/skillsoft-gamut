@@ -20,7 +20,7 @@ const meta: Meta<typeof ListCol> = {
 };
 
 export default meta;
-type ListCompositionStory = StoryObj<typeof List>;
+type Story = StoryObj<typeof ListCol>;
 
 const rows = [
   { name: 'Jean Luc Picard', role: 'Captain', ship: 'USS Enterprise' },
@@ -42,10 +42,104 @@ const sizes = ['content', 'sm', 'md', 'lg', 'xl'] as const;
 const columnWidth = (cellContent: HTMLElement) =>
   cellContent.parentElement!.getBoundingClientRect().width;
 
-export const ColumnSizing: ListCompositionStory = {
+const ScrollingCrewList = ({ id }: { id?: string }) => (
+  <List id={id} scrollable spacing="condensed">
+    {rows.map(({ name, role, ship }) => (
+      <ListRow key={name}>
+        <ListCol size="lg" type="header">
+          <Text fontWeight="title" truncate="ellipsis" truncateLines={1}>
+            {name}
+          </Text>
+        </ListCol>
+        <ListCol size="lg">
+          <Text
+            color="text-disabled"
+            truncate="ellipsis"
+            truncateLines={1}
+            variant="p-small"
+          >
+            {role}
+          </Text>
+        </ListCol>
+        <ListCol fill size="lg">
+          <Text
+            color="text-disabled"
+            truncate="ellipsis"
+            truncateLines={1}
+            variant="p-small"
+          >
+            {ship}
+          </Text>
+        </ListCol>
+        <ListCol size="sm">
+          <Text color="text-disabled" lineHeight="title" variant="p-small">
+            <StreakIcon mr={8} verticalAlign="bottom" />
+            87%
+          </Text>
+        </ListCol>
+        <ListCol size="sm">
+          <Text color="text-disabled" lineHeight="title" variant="p-small">
+            <TrophyIcon mr={8} verticalAlign="bottom" />
+            48%
+          </Text>
+        </ListCol>
+        <ListCol size="sm">
+          <Text color="text-disabled" lineHeight="title" variant="p-small">
+            <StarIcon mr={8} verticalAlign="bottom" />
+            66%
+          </Text>
+        </ListCol>
+        <ListCol>
+          <FillButton size="small">Engage</FillButton>
+        </ListCol>
+        <ListCol type="control">
+          <IconButton
+            icon={MiniKebabMenuIcon}
+            size="small"
+            tip="Options"
+            tipProps={{ alignment: 'bottom-center', placement: 'floating' }}
+          />
+          <IconButton
+            icon={MiniDeleteIcon}
+            size="small"
+            tip="Delete"
+            tipProps={{ alignment: 'bottom-center', placement: 'floating' }}
+          />
+        </ListCol>
+      </ListRow>
+    ))}
+  </List>
+);
+
+export const Playground: Story = {
+  args: {
+    size: 'md',
+  },
   render: (args) => {
     return (
-      <List {...args}>
+      <List>
+        {rows.map(({ name, role, ship }) => (
+          <ListRow key={name}>
+            <ListCol size="lg" type="header">
+              {name}
+            </ListCol>
+            <ListCol {...args}>
+              <Box bg="background-selected" p={8}>
+                {role}
+              </Box>
+            </ListCol>
+            <ListCol size="md">{ship}</ListCol>
+          </ListRow>
+        ))}
+      </List>
+    );
+  },
+};
+
+export const ColumnSizing: Story = {
+  render: () => {
+    return (
+      <List>
         {sizes.map((size: 'content' | 'sm' | 'md' | 'lg' | 'xl') => (
           <ListRow key={size}>
             <ListCol size={size}>
@@ -67,10 +161,10 @@ export const ColumnSizing: ListCompositionStory = {
   },
 };
 
-export const FillingEmptySpace: ListCompositionStory = {
-  render: (args) => {
+export const FillingEmptySpace: Story = {
+  render: () => {
     return (
-      <List {...args}>
+      <List>
         <ListRow>
           <ListCol size="md">
             <Box bg="background-selected" flex={1} height={1} p={8}>
@@ -109,10 +203,10 @@ export const FillingEmptySpace: ListCompositionStory = {
   },
 };
 
-export const Justification: ListCompositionStory = {
-  render: (args) => {
+export const Justification: Story = {
+  render: () => {
     return (
-      <List {...args}>
+      <List>
         <ListRow>
           <ListCol fill size="md">
             Left
@@ -134,78 +228,8 @@ export const Justification: ListCompositionStory = {
   },
 };
 
-export const HorizontalScrolling: ListCompositionStory = {
-  args: { spacing: 'condensed', scrollable: true },
-  render: (args) => {
-    return (
-      <List {...args}>
-        {rows.map(({ name, role, ship }) => (
-          <ListRow key={name}>
-            <ListCol size="lg" type="header">
-              <Text fontWeight="title" truncate="ellipsis" truncateLines={1}>
-                {name}
-              </Text>
-            </ListCol>
-            <ListCol size="lg">
-              <Text
-                color="text-disabled"
-                truncate="ellipsis"
-                truncateLines={1}
-                variant="p-small"
-              >
-                {role}
-              </Text>
-            </ListCol>
-            <ListCol fill size="lg">
-              <Text
-                color="text-disabled"
-                truncate="ellipsis"
-                truncateLines={1}
-                variant="p-small"
-              >
-                {ship}
-              </Text>
-            </ListCol>
-            <ListCol size="sm">
-              <Text color="text-disabled" lineHeight="title" variant="p-small">
-                <StreakIcon mr={8} verticalAlign="bottom" />
-                87%
-              </Text>
-            </ListCol>
-            <ListCol size="sm">
-              <Text color="text-disabled" lineHeight="title" variant="p-small">
-                <TrophyIcon mr={8} verticalAlign="bottom" />
-                48%
-              </Text>
-            </ListCol>
-            <ListCol size="sm">
-              <Text color="text-disabled" lineHeight="title" variant="p-small">
-                <StarIcon mr={8} verticalAlign="bottom" />
-                66%
-              </Text>
-            </ListCol>
-            <ListCol>
-              <FillButton size="small">Engage</FillButton>
-            </ListCol>
-            <ListCol type="control">
-              <IconButton
-                icon={MiniKebabMenuIcon}
-                size="small"
-                tip="Options"
-                tipProps={{ alignment: 'bottom-center', placement: 'floating' }}
-              />
-              <IconButton
-                icon={MiniDeleteIcon}
-                size="small"
-                tip="Delete"
-                tipProps={{ alignment: 'bottom-center', placement: 'floating' }}
-              />
-            </ListCol>
-          </ListRow>
-        ))}
-      </List>
-    );
-  },
+export const HorizontalScrolling: Story = {
+  render: () => <ScrollingCrewList />,
   play: async ({ canvas }) => {
     const headerCells = canvas.getAllByTestId('header-container');
     await expect(headerCells).toHaveLength(rows.length);
@@ -219,8 +243,7 @@ export const HorizontalScrolling: ListCompositionStory = {
   },
 };
 
-export const HorizontalScrollingInContainer: ListCompositionStory = {
-  args: { id: 'scrolling-list', spacing: 'condensed', scrollable: true },
+export const HorizontalScrollingInContainer: Story = {
   decorators: [
     (StoryComponent) => (
       <Box width="800px">
@@ -228,7 +251,7 @@ export const HorizontalScrollingInContainer: ListCompositionStory = {
       </Box>
     ),
   ],
-  render: HorizontalScrolling.render,
+  render: () => <ScrollingCrewList id="scrolling-list" />,
   play: async ({ canvas }) => {
     const wrapper = canvas.getByTestId('scrollable-scrolling-list');
     await expect(wrapper.scrollWidth).toBeGreaterThan(wrapper.clientWidth);
@@ -248,13 +271,13 @@ export const HorizontalScrollingInContainer: ListCompositionStory = {
   },
 };
 
-export const ResponsiveAnatomy: ListCompositionStory = {
+export const ResponsiveAnatomy: Story = {
   parameters: {
     docs: { inlineStories: false, iframeHeight: 180 },
   },
-  render: (args) => {
+  render: () => {
     return (
-      <List {...args}>
+      <List>
         <ListRow>
           <ListCol size="md" type="header">
             <Box bg="background-selected" flex={1} height={1} p={8}>
@@ -282,17 +305,16 @@ export const ResponsiveAnatomy: ListCompositionStory = {
   },
 };
 
-export const Responsive: ListCompositionStory = {
-  args: { as: 'ol' },
+export const Responsive: Story = {
   parameters: {
     docs: {
       inlineStories: false,
       iframeHeight: 180,
     },
   },
-  render: (args) => {
+  render: () => {
     return (
-      <List {...args}>
+      <List as="ol">
         <ListRow>
           <ListCol size="lg" type="header">
             <Text fontWeight="title" truncate="ellipsis" truncateLines={1}>
@@ -339,11 +361,11 @@ export const Responsive: ListCompositionStory = {
   },
 };
 
-export const ResponsiveInNarrowContainer: ListCompositionStory = {
-  render: (args) => {
+export const ResponsiveInNarrowContainer: Story = {
+  render: () => {
     return (
       <Box width="400px">
-        <List {...args}>
+        <List>
           <ListRow>
             <ListCol size="md" type="header">
               <Box bg="background-selected" flex={1} height={1} p={8}>
@@ -379,12 +401,11 @@ export const ResponsiveInNarrowContainer: ListCompositionStory = {
   },
 };
 
-export const ResponsiveOrderedInNarrowContainer: ListCompositionStory = {
-  args: { as: 'ol' },
-  render: (args) => {
+export const ResponsiveOrderedInNarrowContainer: Story = {
+  render: () => {
     return (
       <Box width="400px">
-        <List {...args}>
+        <List as="ol">
           {rows.map(({ name, role }) => (
             <ListRow key={name}>
               <ListCol size="lg" type="header">
@@ -406,7 +427,7 @@ export const ResponsiveOrderedInNarrowContainer: ListCompositionStory = {
   },
 };
 
-export const SortableHeaders: ListCompositionStory = {
+export const SortableHeaders: Story = {
   render: () => {
     return (
       <List
@@ -452,7 +473,7 @@ export const SortableHeaders: ListCompositionStory = {
   },
 };
 
-export const SortableScrollableHeaders: ListCompositionStory = {
+export const SortableScrollableHeaders: Story = {
   parameters: {
     a11y: {
       config: {
@@ -505,7 +526,7 @@ export const SortableScrollableHeaders: ListCompositionStory = {
   },
 };
 
-export const HeaderColumnCells: ListCompositionStory = {
+export const HeaderColumnCells: Story = {
   render: () => {
     return (
       <List as="table" spacing="condensed" variant="table">
@@ -540,38 +561,5 @@ export const HeaderColumnCells: ListCompositionStory = {
     }
     await expect(canvas.getByText('Jean Luc Picard').tagName).toBe('TH');
     await expect(canvas.getByText('Captain').tagName).toBe('TD');
-  },
-};
-
-export const Playground: ListCompositionStory = {
-  args: {
-    spacing: 'condensed',
-    variant: 'table',
-  },
-  render: (args) => {
-    return (
-      <List {...args} as="table">
-        <TableHeader>
-          <ListCol columnHeader size="md">
-            Name
-          </ListCol>
-          <ListCol columnHeader size="md">
-            Role
-          </ListCol>
-          <ListCol columnHeader size="md">
-            Ship
-          </ListCol>
-        </TableHeader>
-        {rows.map(({ name, role, ship }, i, _, key = `example-row-${i}`) => (
-          <ListRow key={key}>
-            <ListCol size="md" type="header">
-              {name}
-            </ListCol>
-            <ListCol size="md">{role}</ListCol>
-            <ListCol fill>{ship}</ListCol>
-          </ListRow>
-        ))}
-      </List>
-    );
   },
 };

@@ -5,7 +5,11 @@ import { Box, GridBox } from '.';
 const meta: Meta<typeof GridBox> = {
   title: 'Containers/Boxes/GridBox',
   component: GridBox,
-  args: {},
+  args: {
+    columnGap: 16,
+    gridAutoColumns: '1fr',
+    gridAutoFlow: 'column',
+  },
 };
 
 export default meta;
@@ -20,21 +24,6 @@ export const Default: Story = {
     } as const;
     return (
       <GridBox {...args}>
-        <Box {...elProps}>Child Element 1</Box>
-        <Box {...elProps}>Child Element 2</Box>
-      </GridBox>
-    );
-  },
-};
-
-export const FourColumnGrid: Story = {
-  render: () => {
-    const elProps = {
-      border: 1,
-      p: 16,
-    } as const;
-    return (
-      <GridBox columnGap={16} gridAutoColumns="1fr" gridAutoFlow="column">
         <Box {...elProps}>Child Element 1</Box>
         <Box {...elProps}>Child Element 2</Box>
         <Box {...elProps}>Child Element 3</Box>
