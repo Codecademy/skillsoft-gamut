@@ -207,7 +207,13 @@ export const ColorMode = forwardRef<
        * data-color-mode element, so the nested wrapper would fall back to the
        * default surface. With no parent color, nothing is set.
        */
-      const color = bg === 'background-current' ? inheritedBg : bg;
+      /*
+       * A same-mode wrapper with no `bg` inherits too: its data-color-mode
+       * reset would otherwise paint the page color over a parent's surface.
+       */
+      const inherits =
+        bg === 'background-current' || (bg === undefined && active === mode);
+      const color = inherits ? inheritedBg : bg;
       return {
         variables:
           color === undefined
@@ -225,7 +231,7 @@ export const ColorMode = forwardRef<
       'color',
       theme
     );
-  }, [colors, mode, modes, theme, bg, inheritedBg, fromTokensCss]);
+  }, [colors, mode, modes, theme, bg, inheritedBg, fromTokensCss, active]);
 
   if (active === mode) {
     const vars = alwaysSetVariables
