@@ -78,7 +78,7 @@ export const checkboxElementStates = system.states({
     borderColor: 'action-primary',
   },
   disabled: {
-    color: 'action-disabled', // pending design decision: action-disabled as disabled text
+    color: 'action-disabled', // Disabled text is action-disabled.
     [InputSelectors.HOVER]: {
       outline: 'none',
     },

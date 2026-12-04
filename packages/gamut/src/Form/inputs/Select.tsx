@@ -108,7 +108,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectWrapperProps>(
           bottom="0"
           color={
             disabled
-              ? 'action-disabled' // pending design decision: action-disabled as disabled text
+              ? 'action-disabled' // Disabled text is action-disabled.
               : error
               ? 'text-error'
               : 'text-default'
