@@ -27,6 +27,16 @@ Let's explore using an example: `hideLabel` on `ConnectedFormGroup` has no defau
 
 `size="sm"` describes what the prop controls, not how it's built, so it keeps meaning the same thing even if the implementation behind "small" changes later. `smallVariant` or `useSmallStyles` name how "small" happens to be built today instead — the moment that changes, a name like `useSmallStyles` becomes actively wrong.
 
+## Sizing on one scale
+
+Gamut `size` props take their values from one t-shirt scale: `sm`, `md`, and `lg`, plus `xl` on components with a fourth step. `<FillButton size="sm">`, `<Toggle size="md">`, and `<Modal size="lg">` read the same way, and `md` is the middle step on each of them.
+
+These values used to be picked per component. The middle size was `normal` on buttons, `base` on `Input` and `Badge`, and `medium` on `Toggle` and `SelectDropdown`. `Select` took its size through a separate `sizeVariant` prop, and `ProgressBar` mixed full words with an abbreviation: `small`, `medium`, `large`, and `xl`. Developers had to check a component's types to find the word it wanted, and nothing in `normal` or `base` said they were the same step.
+
+The [Writing guidance](/guides/writing-guidance/) discourages abbreviations because they can trip up readers. The t-shirt scale is the exception because it's already the vocabulary of Gamut's own tokens: border radii run `sm` through `xl`, and breakpoints run `xs` through `xl`. A developer who sets `borderRadius="md"` already knows what `size="md"` means, so the short form is consistent rather than cryptic.
+
+A value that isn't a step on the scale keeps a descriptive name. `Modal`'s `fluid` sizes the dialog to its content instead of to a fixed width, so it stays `fluid`.
+
 ## Staying correct in both reading directions
 
 Gamut prop values name inline positions with `start` and `end`: `iconPosition="start"`, `labelSide="end"`, `menuAlignment="end"`. Compound placements make only their inline half logical, so `PopoverContainer` takes `alignment="top-start"` and `ToolTip` takes `alignment="end-center"`. `start` is the side where reading begins, which is the left in a left-to-right (LTR) layout and the right in a right-to-left (RTL) layout. Because the value names a position relative to the reading direction instead of the screen, the same value is correct in both directions with no conditional logic in the calling code.

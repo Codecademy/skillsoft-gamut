@@ -231,7 +231,7 @@ const RowMenu = ({ rowName }: { rowName: string }) => {
           onClick: () => setIsModalOpen(false),
         }}
         isOpen={isModalOpen}
-        size="small"
+        size="sm"
         title={`Clone ${rowName}`}
         onRequestClose={() => setIsModalOpen(false)}
       >
