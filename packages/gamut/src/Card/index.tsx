@@ -1,10 +1,14 @@
+import { useTheme } from '@emotion/react';
 import { CheckerDense } from '@skillsoft/gamut-patterns';
 import type { Colors } from '@skillsoft/gamut-styles';
+import { borderRadii } from '@skillsoft/gamut-styles';
 import type * as React from 'react';
 
 import { DynamicCardWrapper, MotionBox, StaticCardWrapper } from './elements';
-import { patternFadeInOut, useCardElevation } from './styles';
+import { cardSurfaces, patternFadeInOut, useCardElevation } from './styles';
 import type { CardProps } from './types';
+
+type BorderRadiusToken = keyof typeof borderRadii;
 
 export const Card: React.FC<CardProps> = ({
   children,
@@ -17,7 +21,14 @@ export const Card: React.FC<CardProps> = ({
   height = '100%',
   ...rest
 }) => {
-  const trueBorderRadius = borderRadius ?? (isInteractive ? 'md' : 'none');
+  const { borderRadii: themeBorderRadii } = useTheme() as unknown as {
+    borderRadii: typeof borderRadii;
+  };
+  const defaultBorderRadius: BorderRadiusToken = isInteractive ? 'md' : 'none';
+  const trueBorderRadius = borderRadius ?? defaultBorderRadius;
+  /* The active theme's scale, not the shared export: LX Studio's md differs. */
+  const resolvedBorderRadius =
+    themeBorderRadii[trueBorderRadius as BorderRadiusToken];
 
   const SelectedWrapper =
     variant === 'default' ? DynamicCardWrapper : StaticCardWrapper;
@@ -25,7 +36,16 @@ export const Card: React.FC<CardProps> = ({
   const hasPattern = shadow === 'patternLeft' || shadow === 'patternRight';
   const isOutline = shadow === 'outline';
 
-  const setHoverShadow = useCardElevation(shadow, trueBorderRadius);
+  const setHoverShadow = useCardElevation(
+    shadow,
+    resolvedBorderRadius,
+    isInteractive
+  );
+
+  /* A brand card goes through Background, which picks its content mode. */
+  const surface = cardSurfaces[variant as keyof typeof cardSurfaces];
+  const gradient =
+    variant === 'brand' ? 'var(--gradient-surface-brand)' : undefined;
 
   const initialVariant = isOutline ? 'initialOutline' : 'initial';
   const animateVariant = isOutline ? 'animateOutline' : 'animate';
@@ -42,7 +62,7 @@ export const Card: React.FC<CardProps> = ({
       {hasPattern && (
         <MotionBox
           borderRadius={trueBorderRadius}
-          color="text"
+          color="text-default"
           variants={patternFadeInOut}
         >
           <Pattern
@@ -59,10 +79,12 @@ export const Card: React.FC<CardProps> = ({
       <SelectedWrapper
         // setting bg here since Background requires a bg prop
         // the falsy value of '' will not get set since the variant's bg would override it
-        bg={variant !== 'default' ? (variant as Colors) : ('' as Colors)}
+        bg={variant !== 'default' ? surface : ('' as Colors)}
         border={1}
         borderRadius={trueBorderRadius}
         dimensions={1}
+        gradient={gradient}
+        isInteractive={isInteractive}
         maxWidth="100%"
         p={16}
         position="relative"

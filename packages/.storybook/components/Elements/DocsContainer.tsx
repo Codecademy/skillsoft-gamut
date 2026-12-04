@@ -6,7 +6,7 @@ import {
   platformPalette,
   adminTheme,
   lxStudioTheme,
-  CoreTheme,
+  type SkillsoftTheme,
   platformTheme,
   originalCodecademyTheme,
   ColorMode,
@@ -37,7 +37,7 @@ const themeSpecificStories = {
   'foundations-theme-lx-studio-theme--docs': 'lxStudio',
   'foundations-theme-platform-theme--docs': 'platform',
   'foundations-theme-admin-theme--docs': 'admin',
-  'foundations-theme-core-theme--docs': 'core',
+  'foundations-theme-core-theme--docs': 'originalCodecademy',
 };
 export const DocsContainer: React.FC<{
   context: DocsContextProps;
@@ -50,7 +50,7 @@ export const DocsContainer: React.FC<{
     ?.storyId;
 
   const globalTheme =
-    (context as any).store.userGlobals?.globals?.theme || 'core';
+    (context as any).store.userGlobals?.globals?.theme || 'skillsoft';
   const globalLogicalProps = (context as any).store.userGlobals?.globals
     ?.logicalProps;
   const useLogicalProperties = globalLogicalProps !== 'false';
@@ -86,8 +86,8 @@ export const DocsContainer: React.FC<{
     >
       <GamutProvider
         cache={createEmotionCache({ speedy: false })}
-        // This is typed to the CoreTheme in theme.d.ts
-        theme={currentTheme as unknown as CoreTheme}
+        // This is typed to the SkillsoftTheme in theme.d.ts
+        theme={currentTheme as unknown as SkillsoftTheme}
         useLogicalProperties={useLogicalProperties}
       >
         <ColorMode mode="light">
