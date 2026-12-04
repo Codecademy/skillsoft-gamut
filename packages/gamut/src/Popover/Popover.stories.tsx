@@ -134,11 +134,11 @@ export const Below: Story = {
   args: { beak: 'center', position: 'below' },
 };
 
-export const CenterLeft: Story = {
+export const CenterStart: Story = {
   args: { align: 'start', beak: 'center', position: 'center' },
 };
 
-export const CenterRight: Story = {
+export const CenterEnd: Story = {
   args: { align: 'end', beak: 'center', position: 'center' },
 };
 
@@ -217,7 +217,7 @@ export const Variant: Story = {
   },
 };
 
-export const PositionBelowLeft: Story = {
+export const PositionBelowStart: Story = {
   decorators: [centered],
   play: async (context) => {
     await openPopover(context);
@@ -234,7 +234,7 @@ export const PositionBelowLeft: Story = {
   },
 };
 
-export const PositionAboveRight: Story = {
+export const PositionAboveEnd: Story = {
   args: { position: 'above', align: 'end' },
   decorators: [centered],
   play: async (context) => {
@@ -290,7 +290,7 @@ export const ScrolledOutOfView: Story = {
   },
 };
 
-export const RtlAlignLeft: Story = {
+export const RtlAlignStart: Story = {
   tags: ['!autodocs'],
   globals: { direction: 'rtl' },
   args: { align: 'start' },
@@ -305,7 +305,7 @@ export const RtlAlignLeft: Story = {
   },
 };
 
-export const RtlAlignRight: Story = {
+export const RtlAlignEnd: Story = {
   tags: ['!autodocs'],
   globals: { direction: 'rtl' },
   args: { align: 'end' },
@@ -319,7 +319,7 @@ export const RtlAlignRight: Story = {
   },
 };
 
-export const RtlCenterAlignLeft: Story = {
+export const RtlCenterAlignStart: Story = {
   tags: ['!autodocs'],
   globals: { direction: 'rtl' },
   args: {
@@ -340,7 +340,7 @@ export const RtlCenterAlignLeft: Story = {
   },
 };
 
-export const RtlCenterAlignRight: Story = {
+export const RtlCenterAlignEnd: Story = {
   tags: ['!autodocs'],
   globals: { direction: 'rtl' },
   args: {

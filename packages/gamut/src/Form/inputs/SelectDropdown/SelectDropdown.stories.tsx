@@ -1454,10 +1454,10 @@ export const SmallWithAbbreviations: Story = {
   ),
 };
 
-export const MenuAlignmentRight: Story = {
+export const MenuAlignmentEnd: Story = {
   args: {
-    id: 'menu-alignment-right',
-    name: 'menu-alignment-right',
+    id: 'menu-alignment-end',
+    name: 'menu-alignment-end',
     options: [
       {
         label: 'Frontend Developer',
