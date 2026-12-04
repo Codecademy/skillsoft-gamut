@@ -46,4 +46,21 @@ describe('ColorMode with background-current on a generated theme', () => {
       theme.colors['palette-primary-200']
     );
   });
+
+  it('a same-mode wrapper with no bg keeps the parent color, not the mode default', () => {
+    const { container } = render(
+      <ThemeProvider theme={theme}>
+        <ColorMode bg="palette-primary-200" mode="light">
+          <ColorMode mode="light">
+            <div data-testid="inner" />
+          </ColorMode>
+        </ColorMode>
+      </ThemeProvider>
+    );
+    const [, nested] = providers(container);
+    expect(nested).toHaveStyleRule(
+      '--color-background-current',
+      theme.colors['palette-primary-200']
+    );
+  });
 });
