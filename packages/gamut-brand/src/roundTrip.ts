@@ -29,6 +29,33 @@ const refFromKey = (
 };
 
 /*
+ * Drops every /* ... *\/ comment. Plain string search, not a regex: the regex
+ * version backtracked on long lines (CodeQL).
+ */
+const stripComments = (text: string): string => {
+  let out = '';
+  let rest = text;
+  for (let open = rest.indexOf('/*'); open !== -1; open = rest.indexOf('/*')) {
+    const close = rest.indexOf('*/', open + 2);
+    out += rest.slice(0, open);
+    rest = close === -1 ? '' : rest.slice(close + 2);
+  }
+  return out + rest;
+};
+
+/* Reads the `--name: value;` declarations out of one block's body. */
+const declarations = (body: string): Record<string, string> => {
+  const out: Record<string, string> = {};
+  for (const decl of body.split(';')) {
+    const colon = decl.indexOf(':');
+    if (colon === -1) continue;
+    const name = decl.slice(0, colon).trim().split(/\s+/).pop()!;
+    if (name.startsWith('--')) out[name] = decl.slice(colon + 1).trim();
+  }
+  return out;
+};
+
+/*
  * Reads a brand's tokens.css back into a ColorSystem-shaped object: palette
  * values from the `[data-brand]` block, and each role's var() resolved inside
  * its mode block. The generator re-runs every check on the result, so what
@@ -39,12 +66,24 @@ export const parseTokensCss = (
   css: string,
   source: ColorSystem
 ): ColorSystem => {
-  const blocks = [...css.matchAll(/([^{};]+)\{([^{}]*)\}/g)].map((m) => ({
-    selectors: m[1].trim().split('\n').pop()!.trim().split(/,\s*/),
-    decls: Object.fromEntries(
-      [...m[2].matchAll(/(--[\w-]+):\s*([^;]+);/g)].map((d) => [d[1], d[2]])
-    ),
-  }));
+  /* The block's own brace is the chunk's last: `@layer` braces come before it. */
+  const blocks = stripComments(css)
+    .split('}')
+    .flatMap((chunk) => {
+      const open = chunk.lastIndexOf('{');
+      if (open === -1) return [];
+      const selector = chunk
+        .slice(0, open)
+        .split(/[;\n{]/)
+        .pop()!
+        .trim();
+      return [
+        {
+          selectors: selector.split(/,\s*/),
+          decls: declarations(chunk.slice(open + 1)),
+        },
+      ];
+    });
   const block = (selector: string) => {
     const found = blocks.find((b) => b.selectors.includes(selector));
     if (!found) throw new Error(`tokens.css has no ${selector} block`);
