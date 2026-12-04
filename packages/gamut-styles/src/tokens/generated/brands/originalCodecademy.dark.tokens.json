@@ -174,17 +174,17 @@
   },
   "action-primary": {
     "$type": "color",
-    "$value": "{palette.primary.400}",
+    "$value": "{palette.accent.300}",
     "$description": "Primary interactive fills, strokes, links and focus rings."
   },
   "action-primary-hover": {
     "$type": "color",
-    "$value": "{palette.primary.300}",
+    "$value": "{palette.accent.400}",
     "$description": "Hover for action-primary."
   },
   "action-primary-pressed": {
     "$type": "color",
-    "$value": "{palette.primary.200}",
+    "$value": "{palette.accent.500}",
     "$description": "Pressed for action-primary."
   },
   "action-danger": {
@@ -304,7 +304,7 @@
   },
   "shadow-ambient": {
     "$type": "color",
-    "$value": "{black-a24}",
+    "$value": "{black-a0}",
     "$description": "The wide, soft layer of an elevation shadow, always paired with shadow-key. Transparent where a brand has no soft falloff."
   },
   "shadow-scrim": {

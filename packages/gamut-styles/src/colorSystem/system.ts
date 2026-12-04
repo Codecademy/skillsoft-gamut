@@ -24,6 +24,8 @@ export interface Color {
 export interface ResolvedValue extends Color {
   /* The palette key this value comes from, e.g. `palette-primary-800`. */
   key: string;
+  /* The reference and alpha after brand overrides, not the mode's default. */
+  ref: Ref;
 }
 
 export interface ColorSystem {
@@ -125,8 +127,8 @@ export const createColorSystem = (input: BrandInput): ColorSystem => {
   const resolve = (value: RoleValue): ResolvedValue => {
     const base = palette[paletteKey(value.ref)];
     return value.alpha === undefined
-      ? { ...base, key: valueKey(value) }
-      : { ...base, alpha: value.alpha, key: valueKey(value) };
+      ? { ...base, key: valueKey(value), ref: value.ref }
+      : { ...base, alpha: value.alpha, key: valueKey(value), ref: value.ref };
   };
 
   /*

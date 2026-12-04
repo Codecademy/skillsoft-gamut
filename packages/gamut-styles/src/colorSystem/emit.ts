@@ -73,9 +73,11 @@ const setPath = (group: DtcgGroup, path: string[], token: DtcgToken) => {
 };
 
 /*
- * Every translucent value a role uses gets its own palette entry, including
- * the ones a brand's role overrides introduce (Original Codecademy's
- * transparent `shadow-ambient`).
+ * Every translucent value a role resolves to gets its own palette entry. The
+ * resolved roles decide which ones a brand uses, so a bare-ref override keeps
+ * the role's alpha and an alpha override is the one emitted. The shared
+ * defaults stay in the set too: every brand's palette has the same keys
+ * (BrandValues), even where a brand no longer references one.
  */
 const translucentValues = (system: ColorSystem): RoleValue[] => {
   const seen = new Map<string, RoleValue>();
@@ -85,9 +87,10 @@ const translucentValues = (system: ColorSystem): RoleValue[] => {
   for (const role of ROLES) {
     for (const mode of MODES) add(role[mode]);
   }
-  for (const tokens of Object.values(system.brand.overrides?.roles ?? {})) {
-    for (const o of Object.values(tokens ?? {})) {
-      if (typeof o === 'object' && 'alpha' in o) add(o);
+  for (const role of ROLES) {
+    for (const mode of MODES) {
+      const { ref, alpha } = system.roles[mode][role.token];
+      add({ ref, alpha });
     }
   }
   return [...seen.values()];
@@ -158,7 +161,7 @@ export const toDtcgMode = (system: ColorSystem, mode: Mode): DtcgGroup => {
     const gradient = system.gradients[mode][role.token];
     group[role.token] = {
       $type: 'color',
-      $value: refString(role[mode]),
+      $value: refString(system.roles[mode][role.token]),
       $description: role.usage,
       ...(gradient && {
         $extensions: {
