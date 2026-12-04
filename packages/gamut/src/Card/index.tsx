@@ -1,3 +1,4 @@
+import { useTheme } from '@emotion/react';
 import { CheckerDense } from '@skillsoft/gamut-patterns';
 import type { Colors } from '@skillsoft/gamut-styles';
 import { borderRadii } from '@skillsoft/gamut-styles';
@@ -20,10 +21,14 @@ export const Card: React.FC<CardProps> = ({
   height = '100%',
   ...rest
 }) => {
+  const { borderRadii: themeBorderRadii } = useTheme() as unknown as {
+    borderRadii: typeof borderRadii;
+  };
   const defaultBorderRadius: BorderRadiusToken = isInteractive ? 'md' : 'none';
   const trueBorderRadius = borderRadius ?? defaultBorderRadius;
+  /* The active theme's scale, not the shared export: LX Studio's md differs. */
   const resolvedBorderRadius =
-    borderRadii[trueBorderRadius as BorderRadiusToken];
+    themeBorderRadii[trueBorderRadius as BorderRadiusToken];
 
   const SelectedWrapper =
     variant === 'default' ? DynamicCardWrapper : StaticCardWrapper;

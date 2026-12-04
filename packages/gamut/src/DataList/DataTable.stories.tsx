@@ -191,7 +191,7 @@ const RowMenu = ({ rowName }: { rowName: string }) => {
           alignment: 'left-center',
           placement: 'floating',
         }}
-        variant="action-neutral"
+        variant="secondary"
         onClick={() => setIsOpen(!isOpen)}
       />
       <PopoverContainer
