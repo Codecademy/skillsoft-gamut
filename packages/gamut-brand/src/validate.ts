@@ -189,8 +189,13 @@ const hoverPressedStep = (system: ColorSystem): Check => {
   for (const mode of MODES as Mode[]) {
     for (const surface of ELEVATION) {
       const base = asCulori(system.roles[mode][surface]);
+      /* The resolved alpha: a brand can override a state role's strength. */
       const at = (token: keyof typeof STATE_ALPHA) =>
-        composite(system.roles[mode][token], STATE_ALPHA[token], base);
+        composite(
+          system.roles[mode][token],
+          system.roles[mode][token].alpha ?? STATE_ALPHA[token],
+          base
+        );
       t.see(
         deltaE(at('state-hover'), at('state-pressed')),
         `${mode}: ${surface}`
