@@ -623,7 +623,7 @@ export const ConfirmationOnClose: Story = {
           <FlexBox gap={8}>
             <FillButton onClick={() => setIsOpen(true)}>Open modal</FillButton>
             <FillButton
-              variant="action-neutral"
+              variant="secondary"
               onClick={() => setHasUnsavedChanges(!hasUnsavedChanges)}
             >
               {hasUnsavedChanges ? 'Mark as Saved' : 'Mark as Unsaved'}
@@ -665,7 +665,7 @@ export const ConfirmationOnClose: Story = {
             </Text>
             <FlexBox gap={8}>
               <FillButton onClick={handleConfirmClose}>Yes, Close</FillButton>
-              <FillButton variant="action-neutral" onClick={handleCancelClose}>
+              <FillButton variant="secondary" onClick={handleCancelClose}>
                 Cancel
               </FillButton>
             </FlexBox>

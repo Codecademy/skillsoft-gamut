@@ -1,9 +1,32 @@
 import type { Slot } from './brand';
 import { SLOTS } from './brand';
-import type { Ramp } from './ramp';
+import type { Grade, Ramp } from './ramp';
 import { GRADES } from './ramp';
+import type { Ref } from './roles';
 import { MODES, ROLES } from './roles';
 import type { ColorSystem, ResolvedValue } from './system';
+
+/*
+ * The inverse of valueKey: `palette-primary-800-a12` is primary 800 at 12%,
+ * and `black-a24` is the boundary black at 24%.
+ */
+const refFromKey = (
+  key: string
+): Pick<ResolvedValue, 'alpha'> & { ref: Ref } => {
+  const palette = key.match(/^palette-(.+)-(\d+)(?:-a(\d+))?$/);
+  if (palette) {
+    return {
+      ref: { slot: palette[1] as Slot, grade: Number(palette[2]) as Grade },
+      alpha: palette[3] === undefined ? undefined : Number(palette[3]) / 100,
+    };
+  }
+  const boundary = key.match(/^(white|black)(?:-a(\d+))?$/);
+  if (!boundary) throw new Error(`Not a color key: ${key}`);
+  return {
+    ref: boundary[1] as Ref,
+    alpha: boundary[2] === undefined ? undefined : Number(boundary[2]) / 100,
+  };
+};
 
 /*
  * Reads a brand's tokens.css back into a ColorSystem-shaped object: palette
@@ -63,10 +86,12 @@ export const parseTokensCss = (
             const ref =
               decls[`--color-${r.token}`]?.match(/^var\((--[\w-]+)\)$/);
             if (!ref) throw new Error(`${r.token} (${mode}) is not a var()`);
+            const key = ref[1].replace(/^--color-/, '');
             const value: ResolvedValue = {
               ...oklch(palette[ref[1]]),
               hex: '',
-              key: ref[1].replace(/^--color-/, ''),
+              key,
+              ...refFromKey(key),
             };
             return [r.token, value];
           })

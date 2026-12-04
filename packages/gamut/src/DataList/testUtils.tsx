@@ -140,7 +140,7 @@ const CrewMgmtDropdown = ({ row }: { row: CrewMember }) => {
           alignment: 'left-center',
           placement: 'floating',
         }}
-        variant="action-neutral"
+        variant="secondary"
         onClick={() => setIsOpen(!isOpen)}
       />
       <PopoverContainer
