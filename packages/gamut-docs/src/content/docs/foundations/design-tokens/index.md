@@ -22,7 +22,7 @@ Reach for a token directly only when a [system prop](/foundations/system-props/)
 ```tsx
 // on the theme prop of any styled component
 const styles = styled.div`
-  color: ${({ theme }) => theme.colors.blue};
+  color: ${({ theme }) => theme.colors['text-subtle']};
 `;
 
 // or imported directly
