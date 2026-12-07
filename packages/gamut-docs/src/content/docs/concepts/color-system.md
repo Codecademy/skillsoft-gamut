@@ -35,8 +35,8 @@ The generator keeps only the hue of each input. `#3A10E5` means "this blue-viole
 A brand can also set `initialMode`, `'light'` or `'dark'`, the mode a page starts in. It defaults to `'light'`.
 
 ```ts
-export const originalCodecademyBrand: BrandInput = {
-  name: 'originalCodecademy',
+export const codecademyBrand: BrandInput = {
+  name: 'codecademy',
   hues: {
     'neutral-light': '#FFF0E5',
     'neutral-dark': '#10162F',
@@ -47,15 +47,15 @@ export const originalCodecademyBrand: BrandInput = {
 };
 ```
 
-When a brand has to keep an exact color the generator wouldn't produce, it can add overrides. An override pins a palette step to a hex value, points a role at a different palette color in one mode, or moves a gradient's colors to another slot. Original Codecademy uses overrides to keep its exact yellow and to make dark mode's primary action yellow. Its navy and beige aren't pinned: exact, they carry far more chroma than the generated surfaces next to them, so the generated steps at their hues are used instead. Overrides go through the same checks as everything else.
+When a brand has to keep an exact color the generator wouldn't produce, it can add overrides. An override pins a palette step to a hex value, points a role at a different palette color in one mode, or moves a gradient's colors to another slot. Codecademy uses overrides to keep its exact yellow and to make dark mode's primary action yellow. Its navy and beige aren't pinned: exact, they carry far more chroma than the generated surfaces next to them, so the generated steps at their hues are used instead. Overrides go through the same checks as everything else.
 
 Five brands ship today:
 
-- `skillsoft`, the default, which replaces Percipio. Its theme is `skillsoftTheme`: Percipio's fonts, font weights and resting shadow, with colors generated from the Skillsoft brand's hues.
-- `originalCodecademy`, the old Core theme rebuilt as a brand. Its theme is `originalCodecademyTheme`.
-- `admin`, `platform` and `lxStudio`, the other old themes rebuilt the same way. Their themes keep their old names: `adminTheme`, `platformTheme` and `lxStudioTheme`. `percipioTheme` is removed; use `skillsoftTheme` instead.
+- `skillsoft`, the default, which replaces Percipio. Its theme is `gamutTheme`: Percipio's fonts, font weights and resting shadow, with colors generated from the Skillsoft brand's hues.
+- `originalCodecademy`, the old Core theme rebuilt as a brand. Its theme is `codecademyTheme`.
+- `admin`, `platform` and `lxStudio`, the other old themes rebuilt the same way. Their themes keep their old names: `adminTheme`, `platformTheme` and `lxStudioTheme`. `percipioTheme` is removed; use `gamutTheme` instead.
 
-Each rebuilt brand takes its colors from what its old theme showed in each job, and keeps that theme's fonts and weights. Shadows are drawn in the shadow roles: Original Codecademy keeps old Core's hard offset, and every other brand uses a soft shadow. The `platform` brand starts in dark mode, and `platformTheme` keeps its `editor-*` code editor colors, which aren't part of the generated system.
+Each rebuilt brand takes its colors from what its old theme showed in each job, and keeps that theme's fonts and weights. Shadows are drawn in the shadow roles: Codecademy keeps old Core's hard offset, and every other brand uses a soft shadow. The `platform` brand starts in dark mode, and `platformTheme` keeps its `editor-*` code editor colors, which aren't part of the generated system.
 
 ### Palette
 
@@ -113,7 +113,7 @@ Each brand gets its own set of three outputs. No file holds more than one brand:
 | DTCG JSON    | `@skillsoft/gamut-styles/tokens/<brand>/{palette,light,dark}.tokens.json` | Tools outside JavaScript, such as Figma plugins and native apps |
 | TS constants | `@skillsoft/gamut-styles/tokens`                                          | Code that needs the values or the role table itself             |
 
-`@skillsoft/gamut-styles/tokens.css` is the default brand's file, `skillsoft`.
+`@skillsoft/gamut-styles/tokens/gamut.css` is the default brand's file, `skillsoft`.
 
 The JSON follows the [Design Tokens Community Group](https://www.designtokens.org/) (DTCG) format, a shared JSON format for design tokens. There is one file each for the palette, light roles and dark roles, and each color is OKLCH with its hex value alongside. The TypeScript entry exports the default brand's `palette`, `roles`, `gradients`, `contentModes` and `tokensCss`, plus every brand under `brands`, such as `brands.originalCodecademy.palette`. It doesn't depend on React or Emotion.
 
@@ -124,7 +124,7 @@ A brand's `tokens.css` puts every value inside a [cascade layer](https://develop
 
 @layer tokens {
   :root,
-  [data-brand='originalCodecademy'] {
+  [data-brand='codecademy'] {
     --color-palette-primary-800: oklch(0.4115 0.2344 274.1);
     /* ... */
   }
@@ -140,7 +140,7 @@ A brand's `tokens.css` puts every value inside a [cascade layer](https://develop
 }
 ```
 
-A brand's overrides sit in its mode blocks, like Original Codecademy's yellow `action-primary` in dark mode in the previous example.
+A brand's overrides sit in its mode blocks, like Codecademy's yellow `action-primary` in dark mode in the previous example.
 
 Styles inside a layer lose to styles outside any layer, whatever the selector. Emotion's styles and your own unlayered CSS override a token value without needing a more specific selector.
 
@@ -245,11 +245,11 @@ A React app gets the colors from `GamutProvider`. Pass the theme for your brand:
 ```tsx
 import {
   GamutProvider,
-  originalCodecademyTheme,
+  codecademyTheme,
 } from '@skillsoft/gamut-styles';
 
 export const App = ({ children }) => (
-  <GamutProvider theme={originalCodecademyTheme}>{children}</GamutProvider>
+  <GamutProvider theme={codecademyTheme}>{children}</GamutProvider>
 );
 ```
 
@@ -317,7 +317,7 @@ To keep the files current, run `gamut-brand build src/theme/acme.brand.ts --watc
 - Components still use names, not values. The old themes already handed components `var()` names, and the new ones do the same.
 - Color modes still work through CSS custom properties and still nest. An attribute drives them now instead of an injected class.
 - `GamutProvider`, `ColorMode` and `Background` keep the same props, and `GamutProvider` still delivers the colors.
-- The old look comes back as brands. Original Codecademy is old Core rebuilt from its navy, beige, hyper and yellow, with the same fonts and old Core's hard offset shadow. Admin, Platform and LX Studio are rebuilt the same way, under their old theme names.
+- The old look comes back as brands. Codecademy is old Core rebuilt from its navy, beige, hyper and yellow, with the same fonts and old Core's hard offset shadow. Admin, Platform and LX Studio are rebuilt the same way, under their old theme names.
 
 ### What improves
 

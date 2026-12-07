@@ -1,7 +1,7 @@
 /*
  * Starlight's colors, taken from the Skillsoft brand of Gamut's color system.
  *
- * `@skillsoft/gamut-styles/tokens.css`, loaded before this file, puts the
+ * `@skillsoft/gamut-styles/tokens/gamut.css`, loaded before this file, puts the
  * brand's palette on `:root`. Starlight switches modes with `data-theme`, not
  * Gamut's `data-color-mode`, so the roles' mode blocks don't apply here.
  * Instead each Starlight variable points at the palette color its Gamut role

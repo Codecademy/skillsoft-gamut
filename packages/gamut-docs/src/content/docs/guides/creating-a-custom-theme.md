@@ -43,12 +43,12 @@ export default defineBrand({
 Only a color's hue is kept. `#0A5CFF` means "this blue's hue", and the generator sets how light and how colorful each grade is, which is what keeps contrast the same for every brand. To start from one of Gamut's brands, spread it:
 
 ```ts
-import { defineBrand, skillsoftBrand } from '@skillsoft/gamut-brand';
+import { defineBrand, gamutBrand } from '@skillsoft/gamut-brand';
 
 export default defineBrand({
-  ...skillsoftBrand,
+  ...gamutBrand,
   name: 'acme',
-  hues: { ...skillsoftBrand.hues, primary: '#0A5CFF' },
+  hues: { ...gamutBrand.hues, primary: '#0A5CFF' },
 });
 ```
 
@@ -140,7 +140,7 @@ export const acmeTheme = createBrandTheme(values, {
 | `name`        | The theme's name                                                                                                  |
 | `fontFamily`  | Every font family key Gamut uses. `percipioFontFamily` is Skillsoft's                                             |
 | `fontWeight`  | Every font weight key, including `title`. `fontWeightMediumTitle` sets titles to 500                              |
-| `elevation`   | How shadows are drawn. `softElevation` is the soft shadow; `offsetElevation` is Original Codecademy's hard offset |
+| `elevation`   | How shadows are drawn. `softElevation` is the soft shadow; `offsetElevation` is Codecademy's hard offset |
 | `borderRadii` | Optional. Defaults to Gamut's radii                                                                               |
 
 Shadow colors come from the brand's `shadow-key` and `shadow-ambient` roles, so an elevation works with any brand.

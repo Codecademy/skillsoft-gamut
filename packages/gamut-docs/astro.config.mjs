@@ -102,7 +102,7 @@ export default defineConfig({
       // @font-face block and the --sl-font variables in gamut-theme.css to
       // fall back to Starlight's font stack.
       customCss: [
-        '@skillsoft/gamut-styles/tokens.css',
+        '@skillsoft/gamut-styles/tokens/gamut.css',
         './src/styles/gamut-theme.css',
       ],
       plugins: [

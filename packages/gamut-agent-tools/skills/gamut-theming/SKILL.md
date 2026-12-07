@@ -31,7 +31,7 @@ Optionally add a `peerDependencies` block in `package.json` listing `@skillsoft/
 
 Wrap the app root in `<GamutProvider>` from `@skillsoft/gamut-styles`. This wires up the theme, color mode, and logical properties for all child components.
 
-At runtime, `GamutProvider` defaults to Core when `theme` is omitted (`theme = coreTheme` in the implementation). For non-Core products and for TypeScript (`theme` is required on `GamutProviderProps`), pass `theme` explicitly using the table below.
+At runtime, `GamutProvider` defaults to Core when `theme` is omitted (`theme = gamutTheme` in the implementation). For non-Core products and for TypeScript (`theme` is required on `GamutProviderProps`), pass `theme` explicitly using the table below.
 
 ```tsx
 import { GamutProvider, theme } from '@skillsoft/gamut-styles';
@@ -45,7 +45,7 @@ const App = () => (
 
 | Theme     | Used for                                                   | Import from `@skillsoft/gamut-styles` |
 | --------- | ---------------------------------------------------------- | -------------------------------------- |
-| Core      | Codecademy default                                         | `coreTheme` or `theme` (default)       |
+| Core      | Codecademy default                                         | `gamutTheme` or `theme` (default)       |
 | Admin     | Codecademy admin tools                                     | `adminTheme`                           |
 | Platform  | Codecademy learning environment / shared platform surfaces | `platformTheme`                        |
 | LX Studio | Learning Experience Studio                                 | `lxStudioTheme`                        |
@@ -72,7 +72,7 @@ Use the theme interface that matches your provider:
 
 | `GamutProvider` `theme` prop | Import for `Theme extends …` |
 | ---------------------------- | ---------------------------- |
-| `theme` or `coreTheme`       | `CoreTheme`                  |
+| `theme` or `gamutTheme`       | `CoreTheme`                  |
 | `adminTheme`                 | `AdminTheme`                 |
 | `platformTheme`              | `PlatformTheme`              |
 | `lxStudioTheme`              | `LxStudioTheme`              |

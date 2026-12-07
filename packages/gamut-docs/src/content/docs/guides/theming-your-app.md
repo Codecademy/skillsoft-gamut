@@ -7,7 +7,7 @@ Every Emotion component in Gamut has typed access to the current theme's tokens,
 
 ## 1. Choose a theme
 
-See [Themes](/foundations/themes/) for the themes Gamut ships (Skillsoft, Original Codecademy, Admin, Platform, LX Studio) and what each one is for. Use Storybook's Theme Switcher (paintbrush icon in the toolbar) to preview your components in each theme before committing to one, and the Color Mode selector to check light and dark.
+See [Themes](/foundations/themes/) for the themes Gamut ships (Skillsoft, Codecademy, Admin, Platform, LX Studio) and what each one is for. Use Storybook's Theme Switcher (paintbrush icon in the toolbar) to preview your components in each theme before committing to one, and the Color Mode selector to check light and dark.
 
 ## 2. Wire up the theme
 
@@ -16,15 +16,15 @@ Pass the theme to `GamutProvider` (covered in [Installation](/getting-started/in
 ```tsx
 import {
   GamutProvider,
-  originalCodecademyTheme,
+  codecademyTheme,
 } from '@skillsoft/gamut-styles';
 
 export const App = ({ children }) => (
-  <GamutProvider theme={originalCodecademyTheme}>{children}</GamutProvider>
+  <GamutProvider theme={codecademyTheme}>{children}</GamutProvider>
 );
 ```
 
-Without a `theme`, `GamutProvider` uses `skillsoftTheme`. From there, reach a token:
+Without a `theme`, `GamutProvider` uses `gamutTheme`. From there, reach a token:
 
 ```tsx
 import { css } from '@skillsoft/gamut-styles';

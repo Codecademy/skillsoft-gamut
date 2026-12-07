@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { originalCodecademyBrand } from '../brands/originalCodecademy';
-import { skillsoftBrand } from '../brands/skillsoft';
+import { codecademyBrand } from '../brands/codecademy';
+import { gamutBrand } from '../brands/gamut';
 import { gradientCssVars, toDtcgMode, toDtcgPalette } from '../emit';
 import { validateMigration } from '../migration';
 import { ROLE_TOKENS, ROLES } from '../roles';
@@ -14,7 +14,7 @@ import { validate } from '../validate';
   `yarn workspace @skillsoft/gamut-styles validate:tokens`.
 */
 describe('color system', () => {
-  const system = createColorSystem(skillsoftBrand);
+  const system = createColorSystem(gamutBrand);
 
   it.each(
     [...validate(system), ...validateMigration(system)].filter(
@@ -54,7 +54,7 @@ describe('color system', () => {
   });
 
   it('applies palette and role overrides, and still measures them', () => {
-    const ocd = createColorSystem(originalCodecademyBrand);
+    const ocd = createColorSystem(codecademyBrand);
     expect(ocd.palette['palette-accent-300'].hex).toBe('#ffd300');
     expect(ocd.brand.sources!.accent!.deltaE).toBe(0);
     /* Navy and beige aren't pinned: their generated steps are used as is. */
@@ -81,7 +81,7 @@ describe('color system', () => {
 
   /* The Codecademy theme's hard offset has no soft layer. */
   it('lets a role override set alpha, and emits the value it introduces', () => {
-    const ocd = createColorSystem(originalCodecademyBrand);
+    const ocd = createColorSystem(codecademyBrand);
     expect(ocd.roles.light['shadow-ambient'].alpha).toBe(0);
     expect(ocd.roles.dark['shadow-ambient'].key).toBe('black-a0');
     /* A bare ref keeps the role's alpha; only shadow-ambient changes. */
@@ -96,7 +96,7 @@ describe('color system', () => {
 
   /* Figma and other DTCG readers see the brand's overrides, not the defaults. */
   it("writes a brand's role overrides into its DTCG mode file", () => {
-    const ocd = createColorSystem(originalCodecademyBrand);
+    const ocd = createColorSystem(codecademyBrand);
     const dark = toDtcgMode(ocd, 'dark') as Record<string, { $value: string }>;
     expect(dark['action-primary'].$value).toBe('{palette.accent.300}');
     expect(
@@ -111,7 +111,7 @@ describe('color system', () => {
       system.gradients.light['surface-brand'].circles.map((c) =>
         typeof c.ref === 'string' ? c.ref : c.ref.slot
       );
-    const ocd = createColorSystem(originalCodecademyBrand);
+    const ocd = createColorSystem(codecademyBrand);
     expect(slots(ocd)).toEqual(['accent-alt', 'primary']);
     expect(
       ocd.gradients.dark['surface-brand'].circles.map((c) => c.ref)
@@ -119,7 +119,7 @@ describe('color system', () => {
       { slot: 'accent-alt', grade: 900 },
       { slot: 'primary', grade: 900 },
     ]);
-    expect(slots(createColorSystem(skillsoftBrand))).toEqual([
+    expect(slots(createColorSystem(gamutBrand))).toEqual([
       'accent',
       'primary',
     ]);

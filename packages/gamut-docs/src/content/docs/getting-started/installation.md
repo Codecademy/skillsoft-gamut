@@ -48,7 +48,7 @@ render(
 
 `GamutProvider` does four things every Gamut app needs:
 
-1. Wraps your app in the theme context. Without a `theme` prop, it uses `skillsoftTheme`; see [Theming your app](/guides/theming-your-app/) to pick another.
+1. Wraps your app in the theme context. Without a `theme` prop, it uses `gamutTheme`; see [Theming your app](/guides/theming-your-app/) to pick another.
 2. Creates an Emotion cache with Gamut's plugins.
 3. Injects global styles and the theme's brand colors as CSS variables.
 4. Starts the page in the brand's initial color mode.
