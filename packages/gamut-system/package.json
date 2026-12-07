@@ -2,6 +2,7 @@
   "name": "@skillsoft/gamut-system",
   "description": "Build a gamut color brand from a few hues: checked palette, roles, tokens.css and typed values for createBrandTheme",
   "version": "0.0.1",
+  "private": true,
   "author": "Skillsoft Engineering <dev@codecademy.com>",
   "bin": "./dist/cli.mjs",
   "dependencies": {
@@ -33,9 +34,6 @@
   ],
   "license": "MIT",
   "module": "./dist/index.mjs",
-  "publishConfig": {
-    "access": "public"
-  },
   "repository": "git@github.com:Codecademy/skillsoft-gamut.git",
   "scripts": {
     "build": "nx build gamut-system"
