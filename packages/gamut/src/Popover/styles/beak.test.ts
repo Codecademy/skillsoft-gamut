@@ -68,3 +68,10 @@ describe('getBeakVariant', () => {
     ).toBe('below-left-sml');
   });
 });
+
+// Intentional failure to check how CI reports a failure in shard 1. Do not merge.
+describe('intentional shard 1 failure', () => {
+  it('fails on purpose', () => {
+    expect(1).toBe(2);
+  });
+});

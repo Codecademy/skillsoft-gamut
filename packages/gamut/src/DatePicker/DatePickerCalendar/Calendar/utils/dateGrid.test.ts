@@ -167,3 +167,10 @@ describe('getDatesWithRow', () => {
     });
   });
 });
+
+// Intentional failure to check how CI reports a failure in shard 2. Do not merge.
+describe('intentional shard 2 failure', () => {
+  it('fails on purpose', () => {
+    expect('shard 2').toBe('passing');
+  });
+});
