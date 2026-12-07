@@ -14,7 +14,7 @@ import {
   useCurrentMode,
 } from './ColorMode';
 import { GamutProvider } from './GamutProvider';
-import { originalCodecademyTheme, skillsoftTheme } from './themes';
+import { codecademyTheme, gamutTheme } from './themes';
 import { themed } from './utilities';
 import { css, states, system, variant } from './variance';
 
@@ -29,8 +29,8 @@ import { css, states, system, variant } from './variance';
  */
 
 const THEMES = {
-  skillsoft: skillsoftTheme,
-  originalCodecademy: originalCodecademyTheme,
+  gamut: gamutTheme,
+  codecademy: codecademyTheme,
 } as unknown as Record<string, Theme>;
 
 type Mode = 'light' | 'dark';
@@ -294,10 +294,10 @@ it('resolves each brand’s roles against its own palette', () => {
   const primary = (theme: Theme) =>
     resolveVars('var(--color-action-primary)', varsFor(theme, 'light'));
   /* Same lightness and grade, hyper's hue (274.1°) in place of Sapphire's. */
-  expect(primary(THEMES.originalCodecademy)).toBe(
+  expect(primary(THEMES.codecademy)).toBe(
     'oklch(0.4115 0.2344 274.10)'
   );
-  expect(primary(THEMES.skillsoft)).toBe('oklch(0.4115 0.1767 262.40)');
+  expect(primary(THEMES.gamut)).toBe('oklch(0.4115 0.1767 262.40)');
 });
 
 /* An asymmetric matcher, so toHaveStyleRule can check a value resolves. */

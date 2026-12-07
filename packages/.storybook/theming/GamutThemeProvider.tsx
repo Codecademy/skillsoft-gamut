@@ -3,11 +3,11 @@ import {
   Background,
   ColorModes,
   GamutProvider,
-  skillsoftTheme,
-  originalCodecademyTheme,
+  gamutTheme,
+  codecademyTheme,
 } from '@skillsoft/gamut-styles';
 import { Theme } from '@emotion/react';
-import tokensCss from '@skillsoft/gamut-styles/tokens.css?inline';
+import tokensCss from '@skillsoft/gamut-styles/tokens/gamut.css?inline';
 
 const STORYBOOK_CSP_NONCE = 'storybook-csp-nonce';
 
@@ -17,8 +17,8 @@ const STORYBOOK_CSP_NONCE = 'storybook-csp-nonce';
  */
 
 const themeMap = {
-  skillsoft: skillsoftTheme,
-  originalCodecademy: originalCodecademyTheme,
+  gamut: gamutTheme,
+  codecademy: codecademyTheme,
 } as const;
 
 type GlobalsContext = {

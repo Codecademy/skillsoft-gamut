@@ -1,2 +1,2 @@
-export * from './skillsoft';
-export * from './originalCodecademy';
+export * from './gamut';
+export * from './codecademy';

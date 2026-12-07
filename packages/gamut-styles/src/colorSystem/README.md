@@ -11,7 +11,7 @@ output contains and how to use it, see the gamut-styles README.
 ## The pipeline
 
 ```
-brands/skillsoft.ts         one hue per slot (or just `primary`)
+brands/gamut.ts         one hue per slot (or just `primary`)
   → brand.ts                fills missing slots, reports the white-label tier
   → ramp.ts                 11 grades per slot: fixed L, chroma as % of gamut
   → roles.ts                43 roles, light + dark, named by slot not hue
@@ -31,7 +31,7 @@ brands/skillsoft.ts         one hue per slot (or just `primary`)
 
 ## Brands and parity
 
-Brand inputs live in `brands/`: `skillsoft.ts` and `originalCodecademy.ts`, indexed by
+Brand inputs live in `brands/`: `gamut.ts` and `codecademy.ts`, indexed by
 `brands/index.ts`. Each one names the hue for each slot, and the generator fills the rest.
 
 `__fixtures__/sandbox.json` records the design sandbox commit the generator matches.

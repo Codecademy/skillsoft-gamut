@@ -37,7 +37,7 @@ export type HueInput = number | string;
 
 /*
  * Manual overrides, for a brand that has to keep a color the generator
- * wouldn't produce (Original Codecademy's yellow). They depart from the
+ * wouldn't produce (Codecademy's yellow). They depart from the
  * sandbox, whose D1 keeps only a hex's hue, so they're explicit and few. Each
  * one is still measured: the build refuses a brand whose overrides break a
  * guarantee.

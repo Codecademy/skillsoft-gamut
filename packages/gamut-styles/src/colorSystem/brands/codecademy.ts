@@ -1,7 +1,7 @@
 import type { BrandInput } from '../brand';
 
 /*
- * Original Codecademy: old core rebuilt on the generated system, as close to
+ * Codecademy: old core rebuilt on the generated system, as close to
  * old core's own colors as the system allows. Each slot it supplies takes its
  * hue from the color old core used in that job (variables/colors.ts). Yellow
  * is old core's second brand color (Card, Badge accent, ProgressBar, dark-mode
@@ -22,8 +22,8 @@ import type { BrandInput } from '../brand';
  * transparent in both modes and the layer stays in every elevation, keeping
  * the layer count the same at every depth (design's sandbox, df33b47).
  */
-export const originalCodecademyBrand: BrandInput = {
-  name: 'originalCodecademy',
+export const codecademyBrand: BrandInput = {
+  name: 'codecademy',
   hues: {
     'neutral-light': '#FFF0E5', // beige, background-primary
     'neutral-dark': '#10162F', // navy-800, text

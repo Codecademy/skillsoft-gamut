@@ -1,5 +1,5 @@
-import { originalCodecademyBrand } from './originalCodecademy';
-import { skillsoftBrand } from './skillsoft';
+import { codecademyBrand } from './codecademy';
+import { gamutBrand } from './gamut';
 
 /*
  * Every brand the build emits. The default brand's palette sits on :root;
@@ -7,6 +7,6 @@ import { skillsoftBrand } from './skillsoft';
  * reference palette variables and map the same way for every brand, so
  * they're emitted once; a brand's role overrides go in their own block.
  */
-export const DEFAULT_BRAND = skillsoftBrand;
+export const DEFAULT_BRAND = gamutBrand;
 
-export const BRANDS = [skillsoftBrand, originalCodecademyBrand];
+export const BRANDS = [gamutBrand, codecademyBrand];

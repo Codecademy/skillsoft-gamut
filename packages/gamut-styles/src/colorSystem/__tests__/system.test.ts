@@ -6,8 +6,8 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { tokensCss } from '../../tokens/generated/tokensCss';
-import { originalCodecademyBrand } from '../brands/originalCodecademy';
-import { skillsoftBrand } from '../brands/skillsoft';
+import { codecademyBrand } from '../brands/codecademy';
+import { gamutBrand } from '../brands/gamut';
 import { buildTokens } from '../build';
 import { toTsModule } from '../emit';
 import { validateMigration } from '../migration';
@@ -28,7 +28,7 @@ const listFiles = async (dir: string, prefix = ''): Promise<string[]> => {
 };
 
 describe('color system', () => {
-  const system = createColorSystem(skillsoftBrand);
+  const system = createColorSystem(gamutBrand);
 
   it.each(
     [...validate(system), ...validateMigration(system)].filter(
@@ -97,7 +97,7 @@ describe('color system', () => {
   });
 
   it('applies palette and role overrides, and still measures them', () => {
-    const ocd = createColorSystem(originalCodecademyBrand);
+    const ocd = createColorSystem(codecademyBrand);
     expect(ocd.palette['palette-accent-300'].hex).toBe('#ffd300');
     expect(ocd.brand.sources!.accent!.deltaE).toBe(0);
     /* Navy and beige aren't pinned: their generated steps are used as is. */
@@ -124,7 +124,7 @@ describe('color system', () => {
 
   /* The Codecademy theme's hard offset has no soft layer. */
   it('lets a role override set alpha, and emits the value it introduces', () => {
-    const ocd = createColorSystem(originalCodecademyBrand);
+    const ocd = createColorSystem(codecademyBrand);
     expect(ocd.roles.light['shadow-ambient'].alpha).toBe(0);
     expect(ocd.roles.dark['shadow-ambient'].key).toBe('black-a0');
     /* A bare ref keeps the role's alpha; only shadow-ambient changes. */
@@ -138,7 +138,7 @@ describe('color system', () => {
       system.gradients.light['surface-brand'].circles.map((c) =>
         typeof c.ref === 'string' ? c.ref : c.ref.slot
       );
-    const ocd = createColorSystem(originalCodecademyBrand);
+    const ocd = createColorSystem(codecademyBrand);
     expect(slots(ocd)).toEqual(['accent-alt', 'primary']);
     expect(
       ocd.gradients.dark['surface-brand'].circles.map((c) => c.ref)
@@ -146,12 +146,12 @@ describe('color system', () => {
       { slot: 'accent-alt', grade: 900 },
       { slot: 'primary', grade: 900 },
     ]);
-    expect(slots(createColorSystem(skillsoftBrand))).toEqual([
+    expect(slots(createColorSystem(gamutBrand))).toEqual([
       'accent',
       'primary',
     ]);
     const ocdLight = tokensCss
-      .split('[data-brand="originalCodecademy"][data-color-mode="light"] {')[1]
+      .split('[data-brand="codecademy"][data-color-mode="light"] {')[1]
       .split('}')[0];
     expect(ocdLight).toContain(
       '--gradient-surface-brand: radial-gradient(circle calc(0.85 * 100cqw) at 100% -5%, color-mix(in oklab, var(--color-palette-accent-alt-300)'

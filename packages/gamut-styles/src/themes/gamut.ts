@@ -11,13 +11,13 @@ import { createBrandTheme } from './createBrandTheme';
  * typed against. Its type stands for every brand theme: they share palette
  * keys and roles (createBrandTheme.ts).
  */
-export const skillsoftTheme = createBrandTheme(values, {
-  name: 'skillsoft',
+export const gamutTheme = createBrandTheme(values, {
+  name: 'gamut',
   fontFamily: percipioFontFamily,
   fontWeight: fontWeightMediumTitle,
   elevation: softElevation,
 });
 
-export type SkillsoftThemeShape = typeof skillsoftTheme;
+export type SkillsoftThemeShape = typeof gamutTheme;
 
 export interface SkillsoftTheme extends SkillsoftThemeShape {}

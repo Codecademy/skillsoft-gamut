@@ -207,7 +207,7 @@ const config: StorybookConfig = {
           replacement: resolve(__dirname, '../gamut-styles/src/tokens'),
         },
         {
-          find: /^@skillsoft\/gamut-styles\/tokens\.css(\?.*)?$/,
+          find: /^@skillsoft\/gamut-styles\/tokens\/gamut\.css(\?.*)?$/,
           replacement: `${resolve(
             __dirname,
             '../gamut-styles/src/tokens/generated/tokens.css'

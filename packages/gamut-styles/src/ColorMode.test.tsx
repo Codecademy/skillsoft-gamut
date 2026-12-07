@@ -3,7 +3,7 @@ import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import { ColorMode } from './ColorMode';
-import { skillsoftTheme as theme } from './themes';
+import { gamutTheme as theme } from './themes';
 
 /* The nearest VariableProvider to a rendered node is the mode that paints it. */
 const providers = (container: HTMLElement) =>

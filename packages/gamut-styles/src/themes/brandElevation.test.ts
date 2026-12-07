@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { originalCodecademyTheme } from './originalCodecademy';
-import { skillsoftTheme } from './skillsoft';
+import { codecademyTheme } from './codecademy';
+import { gamutTheme } from './gamut';
 
 /*
  * Brand elevations draw every depth in the shadow roles (sandbox df33b47), so
@@ -12,8 +12,8 @@ const STATES = ['rest', 'hover', 'hoverMirrored'] as const;
 
 describe('brand elevation', () => {
   it.each([
-    ['skillsoft', skillsoftTheme],
-    ['originalCodecademy', originalCodecademyTheme],
+    ['gamut', gamutTheme],
+    ['codecademy', codecademyTheme],
   ])('%s composes shadow-key and shadow-ambient at every depth', (_, theme) => {
     const elevation = theme.elevation as Record<string, string>;
     for (const state of STATES) {
@@ -25,7 +25,7 @@ describe('brand elevation', () => {
   });
 
   it('gives Skillsoft the soft raised shadow', () => {
-    expect(skillsoftTheme.elevation).toMatchObject({
+    expect(gamutTheme.elevation).toMatchObject({
       'rest-shadow':
         '0 1px 4px 0 var(--color-shadow-key), 0 2px 7px 0 var(--color-shadow-ambient)',
       'hover-shadow':
@@ -33,8 +33,8 @@ describe('brand elevation', () => {
     });
   });
 
-  it("gives Original Codecademy old core's hard offset", () => {
-    expect(originalCodecademyTheme.elevation).toMatchObject({
+  it("gives Codecademy old core's hard offset", () => {
+    expect(codecademyTheme.elevation).toMatchObject({
       'rest-shadow':
         '-4px 4px 0 0 var(--color-shadow-key), 0 0 0 0 var(--color-shadow-ambient)',
       'hover-shadow':

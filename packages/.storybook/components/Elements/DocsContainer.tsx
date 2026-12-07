@@ -3,8 +3,8 @@ import {
   createEmotionCache,
   GamutProvider,
   platformPalette,
-  skillsoftTheme,
-  originalCodecademyTheme,
+  gamutTheme,
+  codecademyTheme,
   ColorMode,
 } from '@skillsoft/gamut-styles';
 import {
@@ -17,13 +17,13 @@ import { useMemo } from 'react';
 import { HelmetProvider } from 'react-helmet-async';
 import { createGamutDocsTheme } from '../../theming/GamutTheme';
 import { createTheme } from '@skillsoft/variance';
-export const storybookTheme = createTheme(skillsoftTheme)
+export const storybookTheme = createTheme(gamutTheme)
   .addColors(platformPalette)
   .build();
 
 const themeMap = {
-  skillsoft: skillsoftTheme,
-  originalCodecademy: originalCodecademyTheme,
+  gamut: gamutTheme,
+  codecademy: codecademyTheme,
 } as const;
 
 const themeSpecificStories = {};
@@ -38,7 +38,7 @@ export const DocsContainer: React.FC<{
     ?.storyId;
 
   const globalTheme =
-    (context as any).store.userGlobals?.globals?.theme || 'skillsoft';
+    (context as any).store.userGlobals?.globals?.theme || 'gamut';
   const globalLogicalProps = (context as any).store.userGlobals?.globals
     ?.logicalProps;
   const useLogicalProperties = globalLogicalProps !== 'false';
