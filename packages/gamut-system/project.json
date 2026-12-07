@@ -35,23 +35,6 @@
         "cwd": "{projectRoot}",
         "command": "rm -rf ./dist"
       }
-    },
-    "verify-package": {
-      "executor": "nx:run-commands",
-      "dependsOn": ["build"],
-      "options": {
-        "cwd": "{projectRoot}",
-        "commands": ["publint ."],
-        "parallel": false
-      }
-    },
-    "publish-build": {
-      "executor": "nx:run-commands",
-      "dependsOn": ["build"],
-      "options": {
-        "commands": [],
-        "parallel": false
-      }
     }
   }
 }
