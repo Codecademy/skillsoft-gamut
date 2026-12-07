@@ -1,6 +1,6 @@
 ---
 title: Creating a custom theme
-description: Build your own brand with @skillsoft/gamut-brand and turn it into a theme with createBrandTheme.
+description: Build your own brand with @skillsoft/gamut-system and turn it into a theme with createBrandTheme.
 ---
 
 ## When to reach for this
@@ -9,17 +9,17 @@ Most apps should [choose an existing theme](/guides/theming-your-app/). Build yo
 
 A custom theme has two parts:
 
-- **A brand**: a few hues, which `@skillsoft/gamut-brand` turns into a palette, light and dark roles, and the CSS for them, all checked for contrast.
+- **A brand**: a few hues, which `@skillsoft/gamut-system` turns into a palette, light and dark roles, and the CSS for them, all checked for contrast.
 - **A theme**: the brand's generated values plus fonts, font weights and shadows, put together by `createBrandTheme` from `@skillsoft/gamut-styles`.
 
 The result has the same type as Gamut's own themes, so every component, system prop and `css()` call works and stays type-checked. See [Color system](/concepts/color-system/) for how the generator works.
 
 ## 1. Install the generator
 
-`@skillsoft/gamut-brand` runs at build time only, so install it as a dev dependency, on the same version as `@skillsoft/gamut-styles`:
+`@skillsoft/gamut-system` runs at build time only, so install it as a dev dependency, on the same version as `@skillsoft/gamut-styles`:
 
 ```sh
-yarn add -D @skillsoft/gamut-brand
+yarn add -D @skillsoft/gamut-system
 ```
 
 ## 2. Write the brand
@@ -28,7 +28,7 @@ Only `name` and `hues.primary` are required:
 
 ```ts
 // src/theme/acme.brand.ts
-import { defineBrand } from '@skillsoft/gamut-brand';
+import { defineBrand } from '@skillsoft/gamut-system';
 
 export default defineBrand({
   name: 'acme',
@@ -43,7 +43,7 @@ export default defineBrand({
 Only a color's hue is kept. `#0A5CFF` means "this blue's hue", and the generator sets how light and how colorful each grade is, which is what keeps contrast the same for every brand. To start from one of Gamut's brands, spread it:
 
 ```ts
-import { defineBrand, gamutBrand } from '@skillsoft/gamut-brand';
+import { defineBrand, gamutBrand } from '@skillsoft/gamut-system';
 
 export default defineBrand({
   ...gamutBrand,
@@ -73,7 +73,7 @@ overrides: {
 ## 3. Generate the files
 
 ```sh
-gamut-brand build src/theme/acme.brand.ts
+gamut-system build src/theme/acme.brand.ts
 ```
 
 This writes `src/theme/acme/`:
@@ -103,14 +103,14 @@ Add the build to your scripts:
 ```json title="package.json"
 {
   "scripts": {
-    "brand": "gamut-brand build src/theme/acme.brand.ts",
-    "brand:watch": "gamut-brand build src/theme/acme.brand.ts --watch",
-    "brand:check": "gamut-brand build src/theme/acme.brand.ts --check"
+    "brand": "gamut-system build src/theme/acme.brand.ts",
+    "brand:watch": "gamut-system build src/theme/acme.brand.ts --watch",
+    "brand:check": "gamut-system build src/theme/acme.brand.ts --check"
   }
 }
 ```
 
-Run `--watch` next to your dev server. It regenerates when the brand file, or a file next to it, changes, and only rewrites files whose contents changed. Run `--check` in CI: it writes nothing, and fails when the files are out of date, including after an upgrade of `@skillsoft/gamut-brand`. `--out <dir>` writes somewhere other than a folder named after the brand.
+Run `--watch` next to your dev server. It regenerates when the brand file, or a file next to it, changes, and only rewrites files whose contents changed. Run `--check` in CI: it writes nothing, and fails when the files are out of date, including after an upgrade of `@skillsoft/gamut-system`. `--out <dir>` writes somewhere other than a folder named after the brand.
 
 ## 5. Build the theme
 

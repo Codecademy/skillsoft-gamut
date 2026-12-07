@@ -3,7 +3,7 @@ title: Color system
 description: How Gamut generates its colors from a few brand hues, checks them, and ships them as roles for light and dark mode.
 ---
 
-Gamut's colors come from a generator in `@skillsoft/gamut-brand`. A brand supplies a few hues. The generator turns them into a palette, maps the palette onto named roles for light and dark mode, checks every pairing for contrast, and writes the result as CSS, JSON and TypeScript. Components and app code use the role names. `@skillsoft/gamut-styles` ships the result for Gamut's own brands, so an app on one of them never runs the generator. A team that wants its own colors runs it at build time; see [Build your own brand](#build-your-own-brand).
+Gamut's colors come from a generator in `@skillsoft/gamut-system`. A brand supplies a few hues. The generator turns them into a palette, maps the palette onto named roles for light and dark mode, checks every pairing for contrast, and writes the result as CSS, JSON and TypeScript. Components and app code use the role names. `@skillsoft/gamut-styles` ships the result for Gamut's own brands, so an app on one of them never runs the generator. A team that wants its own colors runs it at build time; see [Build your own brand](#build-your-own-brand).
 
 ## How it works
 
@@ -17,7 +17,7 @@ Each step feeds the next one:
 6. `GamutProvider` puts the theme's brand's `tokens.css` on the page.
 7. HTML attributes switch the mode inside the page.
 
-The generator lives in `packages/gamut-brand/src/`, and the output for Gamut's brands is checked in at `packages/gamut-styles/src/tokens/generated/<brand>/`.
+The generator lives in `packages/gamut-system/src/`, and the output for Gamut's brands is checked in at `packages/gamut-styles/src/tokens/generated/<brand>/`.
 
 ### Brand inputs
 
@@ -259,17 +259,17 @@ Pages without React load the brand's file, such as `@skillsoft/gamut-styles/toke
 
 ## Build your own brand
 
-A team that needs its own colors builds a brand with `@skillsoft/gamut-brand`, the same tool that builds Gamut's. It runs at build time only, so install it as a dev dependency:
+A team that needs its own colors builds a brand with `@skillsoft/gamut-system`, the same tool that builds Gamut's. It runs at build time only, so install it as a dev dependency:
 
 ```sh
-yarn add -D @skillsoft/gamut-brand
+yarn add -D @skillsoft/gamut-system
 ```
 
 Write the brand. Only `name` and `hues.primary` are required:
 
 ```ts
 // src/theme/acme.brand.ts
-import { defineBrand } from '@skillsoft/gamut-brand';
+import { defineBrand } from '@skillsoft/gamut-system';
 
 export default defineBrand({
   name: 'acme',
@@ -280,7 +280,7 @@ export default defineBrand({
 Generate it, and check in the `src/theme/acme/` folder it writes:
 
 ```sh
-gamut-brand build src/theme/acme.brand.ts
+gamut-system build src/theme/acme.brand.ts
 ```
 
 Build the theme from the generated values, and pass it to `GamutProvider` like any other theme:
@@ -307,7 +307,7 @@ Every brand has the same palette keys and the same 45 roles, so `acmeTheme` has 
 
 A brand that fails a check isn't written, and the error names the check, its worst value and where. Pick another hue, or pin the color with an override, and run the build again.
 
-To keep the files current, run `gamut-brand build src/theme/acme.brand.ts --watch` next to your dev server, and the same command with `--check` in CI. `--check` writes nothing and fails when the files are out of date, including after an upgrade of `@skillsoft/gamut-brand`. Keep `@skillsoft/gamut-brand` on the same version as `@skillsoft/gamut-styles`.
+To keep the files current, run `gamut-system build src/theme/acme.brand.ts --watch` next to your dev server, and the same command with `--check` in CI. `--check` writes nothing and fails when the files are out of date, including after an upgrade of `@skillsoft/gamut-system`. Keep `@skillsoft/gamut-system` on the same version as `@skillsoft/gamut-styles`.
 
 ## Compared with the old color system
 
@@ -328,7 +328,7 @@ To keep the files current, run `gamut-brand build src/theme/acme.brand.ts --watc
 | `Background`      | Contrast math on every render                           | A table decided at build time                                       |
 | Accessibility     | Colors picked by hand and never checked                 | Every role pairing and 204 component pairings checked at build time |
 | Names             | Ambiguous: `background` is both the page and a card     | One job each: `surface-default`, `surface-raised`                   |
-| New brand         | A hand-written theme and alias table                    | A few hues and `gamut-brand build`, checked automatically           |
+| New brand         | A hand-written theme and alias table                    | A few hues and `gamut-system build`, checked automatically           |
 | Who can read it   | JavaScript only                                         | CSS, DTCG JSON and TypeScript from one source                       |
 | Color space       | Hex, tuned by hand per step                             | OKLCH with fixed lightness per grade, hex alongside in the JSON     |
 

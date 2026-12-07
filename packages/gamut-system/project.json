@@ -1,7 +1,7 @@
 {
-  "name": "gamut-brand",
+  "name": "gamut-system",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "packages/gamut-brand/src",
+  "sourceRoot": "packages/gamut-system/src",
   "projectType": "library",
   "tags": [],
   "targets": {
@@ -12,7 +12,7 @@
       "outputs": ["{projectRoot}/dist"],
       "executor": "nx:run-commands",
       "options": {
-        "cwd": "packages/gamut-brand",
+        "cwd": "packages/gamut-system",
         "commands": [
           "rm -rf ./dist",
           "tsdown",
@@ -24,9 +24,9 @@
     },
     "test": {
       "executor": "nx:run-commands",
-      "outputs": ["{workspaceRoot}/coverage/vitest/gamut-brand"],
+      "outputs": ["{workspaceRoot}/coverage/vitest/gamut-system"],
       "options": {
-        "command": "vitest run --project=node packages/gamut-brand/"
+        "command": "vitest run --project=node packages/gamut-system/"
       }
     },
     "clean": {

@@ -20,7 +20,7 @@ export interface GamutProviderProps {
    * colors only, starting on :root in the brand's initial mode. Turn it off
    * only if the page loads the brand's CSS file itself
    * (`@skillsoft/gamut-styles/tokens/<brand>.css`, or the one a team's
-   * `gamut-brand build` wrote).
+   * `gamut-system build` wrote).
    */
   useTokens?: boolean;
   useCache?: boolean;
