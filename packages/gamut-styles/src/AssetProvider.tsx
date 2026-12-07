@@ -2,7 +2,7 @@ import type { Theme } from '@emotion/react';
 import type * as React from 'react';
 
 import { webFonts } from './remoteAssets/fonts';
-import { skillsoftTheme } from './themes';
+import { gamutTheme } from './themes';
 import type { FontConfig } from './utilities/fontUtils';
 import { getFonts } from './utilities/fontUtils';
 
@@ -50,8 +50,8 @@ export const createFontLinks = (fonts?: readonly FontConfig[]) => {
 
 export const AssetProvider: React.FC<{ theme?: Theme }> = ({ theme }) => {
   try {
-    const defaultTheme = theme ?? skillsoftTheme;
-    const themeName = defaultTheme?.name || 'skillsoft';
+    const defaultTheme = theme ?? gamutTheme;
+    const themeName = defaultTheme?.name || 'gamut';
     const fonts = getFonts(themeName);
 
     return <>{createFontLinks(fonts)}</>;

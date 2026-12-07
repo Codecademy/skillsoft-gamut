@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 
 import { adminTheme } from '../admin';
 import { lxStudioTheme } from '../lxStudio';
-import { originalCodecademyTheme } from '../originalCodecademy';
+import { codecademyTheme } from '../codecademy';
 import { platformTheme } from '../platform';
-import { skillsoftTheme } from '../skillsoft';
+import { gamutTheme } from '../gamut';
 
 /*
  * Brand elevations draw every depth in the shadow roles, so
@@ -15,8 +15,8 @@ const STATES = ['rest', 'hover', 'hoverMirrored'] as const;
 
 describe('brand elevation', () => {
   it.each([
-    ['skillsoft', skillsoftTheme],
-    ['originalCodecademy', originalCodecademyTheme],
+    ['gamut', gamutTheme],
+    ['codecademy', codecademyTheme],
     ['admin', adminTheme],
     ['platform', platformTheme],
     ['lxStudio', lxStudioTheme],
@@ -31,7 +31,7 @@ describe('brand elevation', () => {
   });
 
   it.each([
-    ['skillsoft', skillsoftTheme],
+    ['gamut', gamutTheme],
     ['admin', adminTheme],
     ['platform', platformTheme],
     ['lxStudio', lxStudioTheme],
@@ -44,8 +44,8 @@ describe('brand elevation', () => {
     });
   });
 
-  it("gives Original Codecademy old core's hard offset", () => {
-    expect(originalCodecademyTheme.elevation).toMatchObject({
+  it("gives Codecademy old core's hard offset", () => {
+    expect(codecademyTheme.elevation).toMatchObject({
       'rest-shadow':
         '-4px 4px 0 0 var(--color-shadow-key), 0 0 0 0 var(--color-shadow-ambient)',
       'hover-shadow':
@@ -55,10 +55,10 @@ describe('brand elevation', () => {
   });
 
   /* Admin and platform share old core's pins, not its hard-offset shadow. */
-  it('makes shadow-ambient transparent for Original Codecademy only', () => {
+  it('makes shadow-ambient transparent for Codecademy only', () => {
     const transparent = Object.entries({
-      skillsoft: skillsoftTheme,
-      originalCodecademy: originalCodecademyTheme,
+      gamut: gamutTheme,
+      codecademy: codecademyTheme,
       admin: adminTheme,
       platform: platformTheme,
       lxStudio: lxStudioTheme,
@@ -69,6 +69,6 @@ describe('brand elevation', () => {
         )
       )
       .map(([name]) => name);
-    expect(transparent).toEqual(['originalCodecademy']);
+    expect(transparent).toEqual(['codecademy']);
   });
 });

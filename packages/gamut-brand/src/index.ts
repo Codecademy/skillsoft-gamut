@@ -50,5 +50,5 @@ export {
   writeBrand,
 } from './generate';
 
-/* gamut's own brands, to extend: `{ ...skillsoftBrand, name: 'acme', hues: { ... } }`. */
+/* gamut's own brands, to extend: `{ ...gamutBrand, name: 'acme', hues: { ... } }`. */
 export * from './brands';

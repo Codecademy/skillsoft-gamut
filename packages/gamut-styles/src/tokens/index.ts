@@ -7,6 +7,6 @@
  * (`@skillsoft/gamut-styles/tokens/<brand>/{palette,light,dark}.tokens.json`).
  * Each brand's are complete on their own.
  */
-export * from './generated/skillsoft/values';
-/* Every brand, by name: `brands.originalCodecademy.palette`, `brands.platform.tokensCss`, … */
+export * from './generated/gamut/values';
+/* Every brand, by name: `brands.codecademy.palette`, `brands.platform.tokensCss`, … */
 export * as brands from './generated';

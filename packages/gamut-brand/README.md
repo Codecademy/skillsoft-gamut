@@ -108,12 +108,12 @@ Slots a brand leaves out are filled in: missing neutrals from the primary's hue,
 To start from one of gamut's brands, spread it:
 
 ```ts
-import { defineBrand, skillsoftBrand } from '@skillsoft/gamut-brand';
+import { defineBrand, gamutBrand } from '@skillsoft/gamut-brand';
 
 export default defineBrand({
-  ...skillsoftBrand,
+  ...gamutBrand,
   name: 'acme',
-  hues: { ...skillsoftBrand.hues, primary: '#0A5CFF' },
+  hues: { ...gamutBrand.hues, primary: '#0A5CFF' },
 });
 ```
 
@@ -144,14 +144,14 @@ The CLI is a thin layer over these, for build scripts that generate several bran
 | `writeBrand(brand, dir)`                                                                    | Writes the files that changed; returns their paths                          |
 | `staleFiles(brand, dir)`                                                                    | The files in `dir` that are missing or out of date                          |
 | `createColorSystem(brand)`, `validate(system)`                                              | The generator and its checks, for tooling that wants the numbers            |
-| `skillsoftBrand`, `originalCodecademyBrand`, `adminBrand`, `platformBrand`, `lxStudioBrand` | gamut's own brands                                                          |
+| `gamutBrand`, `codecademyBrand`, `adminBrand`, `platformBrand`, `lxStudioBrand` | gamut's own brands                                                          |
 
 `@skillsoft/gamut-styles`' `build:tokens` script uses `writeBrand` for gamut's five brands.
 
 ## How the generator works
 
 ```
-brands/skillsoft.ts         one hue per slot (or just `primary`)
+brands/gamut.ts         one hue per slot (or just `primary`)
   → brand.ts                fills missing slots, reports the white-label tier
   → ramp.ts                 11 grades per slot: fixed L, chroma as % of gamut
   → roles.ts                45 roles, light + dark, named by slot not hue
@@ -187,3 +187,39 @@ The `--color-` prefix on primitives is there because variance's `addColors` alwa
 - There's no categorical solver. `viz-1` to `viz-8` use a slot and grade order solved for Skillsoft's hues; another brand gets that order unsolved, and categorical separation isn't checked.
 - The theme carries sRGB copies of the values, because `BarChart` runs polished on them and polished can't parse `oklch()`.
 - `tokens.css` needs `oklch()` and `color-mix()`. The hex fallback for older browsers isn't built yet.
+
+## Gamut's own brands
+
+The generator lives in `src/`. Gamut's five brands are inputs in `src/brands/`, and `@skillsoft/gamut-styles` builds its themes from the output.
+
+Each brand goes through the same steps:
+
+```
+brands/<name>.ts     hue per slot (or just `primary`)
+  → brand.ts         fills missing slots, reports the white-label tier
+  → ramp.ts          11 grades per slot: fixed lightness, chroma as a share of the gamut
+  → roles.ts         the roles, light and dark, named by slot rather than hue
+  → system.ts        the resolved system
+  → contentModes.ts  which mode's content goes on each color (build time)
+  → validate.ts      contrast guarantees, veil floors, status trio
+  → migration.ts     old → new color names and component slots, checked per brand
+  → emit.ts          DTCG 2025.10 JSON and the TS constants
+  → generate.ts      Style Dictionary → tokens.css, then writes the files
+  → probe.ts         tenant probes, report-only
+```
+
+### Commands
+
+```sh
+yarn workspace @skillsoft/gamut-styles build:tokens     # regenerate gamut's brands into src/tokens/generated/<brand>/
+yarn workspace @skillsoft/gamut-styles validate:tokens  # per brand: guarantees, tokens.css round-trip, files up to date, probes
+npx nx test gamut-brand                                  # the generator's tests, including the --check drift check
+```
+
+`build:tokens` refuses to write a brand that fails a check, and names the check. Re-run it after any change to a brand input or to the generator, and commit the output with the change.
+
+`validate:tokens` is run by hand. No CI job runs it on this branch; the drift check in the tests is what CI runs.
+
+### Known gaps
+
+- There is no design-sandbox parity check on this branch. There is no sandbox fixture, no `dump:sandbox` script and no test that holds the generator to a design sandbox commit. Brands and static had one. Restoring it needs a decision about where the fixture lives.
