@@ -5,8 +5,8 @@ import type { BrandInput } from '../brand';
  * OKLCH (gamut-sandbox `palette.ts` at dffd84b); only the hue survives, so no
  * brand hex appears verbatim in the ramps.
  */
-export const skillsoftBrand: BrandInput = {
-  name: 'skillsoft',
+export const gamutBrand: BrandInput = {
+  name: 'gamut',
   hues: {
     'neutral-light': 93.7, // Paper #FFFBED
     'neutral-dark': 270.7, // Navy #151C36

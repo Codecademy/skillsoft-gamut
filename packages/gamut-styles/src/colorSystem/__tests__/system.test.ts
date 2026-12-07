@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { tokensCss } from '../../tokens/generated/tokensCss';
-import { skillsoftBrand } from '../brands/skillsoft';
+import { gamutBrand } from '../brands/gamut';
 import { buildTokens, GENERATED_FILES } from '../build';
 import { generateTokensCss } from '../css';
 import { toTsModule } from '../emit';
@@ -16,7 +16,7 @@ import { validate } from '../validate';
 
 /* The full report, including the tokens.css round-trip, is `yarn validate:tokens`. */
 describe('color system', () => {
-  const system = createColorSystem(skillsoftBrand);
+  const system = createColorSystem(gamutBrand);
   const readGenerated = (file: string) =>
     readFileSync(join(__dirname, '../../tokens/generated', file), 'utf8');
 

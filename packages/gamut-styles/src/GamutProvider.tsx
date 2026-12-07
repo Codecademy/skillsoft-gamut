@@ -9,7 +9,7 @@ import * as React from 'react';
 import { createEmotionCache } from './cache';
 import { Reboot, Typography } from './globals';
 import { Variables } from './globals/Variables';
-import { skillsoftTheme } from './themes/skillsoft';
+import { gamutTheme } from './themes/gamut';
 
 export interface GamutProviderProps {
   children?: React.ReactNode;
@@ -17,7 +17,7 @@ export interface GamutProviderProps {
   /*
    * Whether to inject the theme's color tokens (themes on the generated color
    * system carry tokens.css as `tokensCss`). Turn it off only if the page
-   * loads `@skillsoft/gamut-styles/tokens.css` itself.
+   * loads `@skillsoft/gamut-styles/tokens/gamut.css` itself.
    */
   useTokens?: boolean;
   useCache?: boolean;
@@ -57,7 +57,7 @@ export const useNonce = (): string | undefined =>
 export const GamutProvider: React.FC<GamutProviderProps> = ({
   children,
   cache,
-  theme = skillsoftTheme,
+  theme = gamutTheme,
   variables,
   useGlobals = true,
   useTokens = true,

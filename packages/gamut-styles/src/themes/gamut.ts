@@ -67,7 +67,7 @@ const built = createTheme({
   }))
   .addScale('elevation', percipioElevation)
   .createScaleVariables('elements')
-  .addName('skillsoft')
+  .addName('gamut')
   .build();
 
 /*
@@ -80,7 +80,7 @@ const built = createTheme({
  * instead of measuring contrast. `_getColorValue` still returns sRGB for the
  * components that run polished on it (BarChart).
  */
-export const skillsoftTheme = {
+export const gamutTheme = {
   ...built,
   contentModes,
   tokensCss,
@@ -97,6 +97,6 @@ export const skillsoftTheme = {
   },
 };
 
-export type SkillsoftThemeShape = typeof skillsoftTheme;
+export type SkillsoftThemeShape = typeof gamutTheme;
 
 export interface SkillsoftTheme extends SkillsoftThemeShape {}

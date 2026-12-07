@@ -19,7 +19,7 @@ import { getContrast } from 'polished';
 
 import type { BrandInput, Slot } from '../src/colorSystem/brand';
 import { SLOTS } from '../src/colorSystem/brand';
-import { skillsoftBrand } from '../src/colorSystem/brands/skillsoft';
+import { gamutBrand } from '../src/colorSystem/brands/gamut';
 import { contentModes } from '../src/colorSystem/contentModes';
 import { generateTokensCss } from '../src/colorSystem/css';
 import { toTsModule } from '../src/colorSystem/emit';
@@ -245,7 +245,7 @@ const backgroundParity = (system: ColorSystem) => {
 };
 
 const main = async () => {
-  const system = createColorSystem(skillsoftBrand);
+  const system = createColorSystem(gamutBrand);
 
   console.log('\n— sandbox parity (dffd84b)');
   await sandboxParity(system);
@@ -274,7 +274,7 @@ const main = async () => {
   backgroundParity(system);
 
   console.log('\n— tenant probes (reported, not asserted)');
-  for (const tenant of [skillsoftBrand, ...TENANTS]) {
+  for (const tenant of [gamutBrand, ...TENANTS]) {
     const p = probeTenant(tenant);
     console.log(
       `INFO  ${p.brand}: tier ${p.tier}, contrast ${

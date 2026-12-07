@@ -11,7 +11,7 @@
  */
 import { join } from 'node:path';
 
-import { skillsoftBrand } from '../src/colorSystem/brands/skillsoft';
+import { gamutBrand } from '../src/colorSystem/brands/gamut';
 import { buildTokens } from '../src/colorSystem/build';
 import { validateMigration } from '../src/colorSystem/migration';
 import { createColorSystem } from '../src/colorSystem/system';
@@ -20,7 +20,7 @@ import { validate } from '../src/colorSystem/validate';
 const OUT = join(__dirname, '../src/tokens/generated');
 
 const main = async () => {
-  const system = createColorSystem(skillsoftBrand);
+  const system = createColorSystem(gamutBrand);
 
   const failed = [...validate(system), ...validateMigration(system)].filter(
     (c) => !c.pass

@@ -1,5 +1,5 @@
 {
-  "$description": "light mode roles for \"skillsoft\". Do not edit.",
+  "$description": "light mode roles for \"gamut\". Do not edit.",
   "surface-sunken": {
     "$type": "color",
     "$value": "{palette.neutral-light.200}",

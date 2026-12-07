@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { AssetProvider, createFontLinks } from './AssetProvider';
 import { setupRtl } from './testUtils';
-import { skillsoftTheme } from './themes';
+import { gamutTheme } from './themes';
 
 const renderView = setupRtl(AssetProvider, {});
 
@@ -206,7 +206,7 @@ describe('AssetProvider', () => {
   });
 
   describe('AssetProvider component', () => {
-    it('should render font links for skillsoft theme by default', () => {
+    it('should render font links for gamut theme by default', () => {
       mockGetFonts.mockReturnValue([
         {
           filePath: 'https://www.codecademy.com/gamut/apercu-regular-pro',
@@ -218,7 +218,7 @@ describe('AssetProvider', () => {
       const { view } = renderView();
       const links = getPreloadLinks(view.container);
 
-      expect(mockGetFonts).toHaveBeenCalledWith('skillsoft');
+      expect(mockGetFonts).toHaveBeenCalledWith('gamut');
       expect(links).toHaveLength(1);
       expect(links[0]).toHaveAttribute(
         'href',
@@ -235,7 +235,7 @@ describe('AssetProvider', () => {
         },
       ]);
 
-      const { view } = renderView({ theme: skillsoftTheme as any });
+      const { view } = renderView({ theme: gamutTheme as any });
       const links = getPreloadLinks(view.container);
 
       expect(links).toHaveLength(1);
@@ -243,19 +243,19 @@ describe('AssetProvider', () => {
         'href',
         'https://www.codecademy.com/gamut/roboto-regular.woff2'
       );
-      expect(mockGetFonts).toHaveBeenCalledWith('skillsoft');
+      expect(mockGetFonts).toHaveBeenCalledWith('gamut');
     });
 
     it('should handle theme without name property', () => {
-      const themeWithoutName = { ...skillsoftTheme, name: undefined } as any;
+      const themeWithoutName = { ...gamutTheme, name: undefined } as any;
       mockGetFonts.mockReturnValue([]);
 
       renderView({ theme: themeWithoutName });
-      expect(mockGetFonts).toHaveBeenCalledWith('skillsoft');
+      expect(mockGetFonts).toHaveBeenCalledWith('gamut');
     });
 
     it('should handle theme with invalid name', () => {
-      const themeWithInvalidName = { ...skillsoftTheme, name: 'invalid-theme' };
+      const themeWithInvalidName = { ...gamutTheme, name: 'invalid-theme' };
       mockGetFonts.mockReturnValue([]);
 
       renderView({ theme: themeWithInvalidName });

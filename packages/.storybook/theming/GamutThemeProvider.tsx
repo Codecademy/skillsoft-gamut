@@ -3,10 +3,10 @@ import {
   Background,
   ColorModes,
   GamutProvider,
-  skillsoftTheme,
+  gamutTheme,
 } from '@skillsoft/gamut-styles';
 import { Theme } from '@emotion/react';
-import tokensCss from '@skillsoft/gamut-styles/tokens.css?inline';
+import tokensCss from '@skillsoft/gamut-styles/tokens/gamut.css?inline';
 
 const STORYBOOK_CSP_NONCE = 'storybook-csp-nonce';
 
@@ -22,7 +22,7 @@ const skillsoftBackground: Record<ColorModes, string> = {
 };
 
 const themeMap = {
-  skillsoft: skillsoftTheme,
+  gamut: gamutTheme,
 } as const;
 
 type GlobalsContext = {
@@ -42,7 +42,7 @@ export const withEmotion = (Story: any, context: GlobalsContext) => {
   /* The theme takes its values from tokens.css, not Emotion. */
   const tokens = <style>{tokensCss}</style>;
   const bg = skillsoftBackground[colorMode];
-  const background = (skillsoftTheme._tokens.colors as Record<string, string>)[
+  const background = (gamutTheme._tokens.colors as Record<string, string>)[
     bg
   ];
   const storyRef = useRef<HTMLDivElement>(null);

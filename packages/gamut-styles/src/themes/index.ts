@@ -1,1 +1,1 @@
-export * from './skillsoft';
+export * from './gamut';

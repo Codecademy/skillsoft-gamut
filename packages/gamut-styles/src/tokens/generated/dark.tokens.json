@@ -1,5 +1,5 @@
 {
-  "$description": "dark mode roles for \"skillsoft\". Do not edit.",
+  "$description": "dark mode roles for \"gamut\". Do not edit.",
   "surface-sunken": {
     "$type": "color",
     "$value": "{black}",
