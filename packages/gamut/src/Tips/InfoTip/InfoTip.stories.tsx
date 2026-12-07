@@ -539,7 +539,7 @@ export const InfoTipInsideModal: Story = {
 
         <Modal
           isOpen={isModalOpen}
-          size="medium"
+          size="md"
           title="Modal with InfoTip"
           onRequestClose={() => setIsModalOpen(false)}
         >
