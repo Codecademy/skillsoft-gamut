@@ -6,9 +6,9 @@ import { MARK, markedBefore } from '../color-roles/cssVars';
   The old themes' names → the brand themes that replace them, wherever
   they're imported from gamut-styles:
 
-  - `percipioTheme` → `skillsoftTheme`, its replacement (`percipioTheme` is
+  - `percipioTheme` → `gamutTheme`, its replacement (`percipioTheme` is
     removed), and the `PercipioTheme` type → `SkillsoftTheme`.
-  - `coreTheme` → `originalCodecademyTheme`, its rebuild. `coreTheme` still
+  - `coreTheme` → `codecademyTheme`, its rebuild. `coreTheme` still
     exists but defines no roles, so components lose their colors on it.
 
   An aliased import (`percipioTheme as theme`) only has its imported name
@@ -20,8 +20,8 @@ import { MARK, markedBefore } from '../color-roles/cssVars';
 */
 
 const RENAMES: Record<string, string> = {
-  percipioTheme: 'skillsoftTheme',
-  coreTheme: 'originalCodecademyTheme',
+  percipioTheme: 'gamutTheme',
+  coreTheme: 'codecademyTheme',
   PercipioTheme: 'SkillsoftTheme',
   PercipioThemeShape: 'SkillsoftThemeShape',
 };
@@ -85,7 +85,7 @@ export const colorRolesThemes: SpliceMigration<ColorRolesManifest> = {
 
     if (local.size === 0) return edits;
 
-    /* `{ percipioTheme }` keeps its key: `{ percipioTheme: skillsoftTheme }`. */
+    /* `{ percipioTheme }` keeps its key: `{ percipioTheme: gamutTheme }`. */
     root.find(j.Node).forEach((p) => {
       const node = p.node as unknown as Node;
       if (
