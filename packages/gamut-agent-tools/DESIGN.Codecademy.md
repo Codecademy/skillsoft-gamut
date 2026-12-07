@@ -209,7 +209,7 @@ Codecademy products use **Core**, **Admin**, or **Platform** — the same visual
 | **Admin**    | Codecademy admin tools          | Apercu    | ✓ light + dark |
 | **Platform** | Codecademy learning environment | Apercu    | ✓ light + dark |
 
-Set the active theme at the app root via `<GamutProvider theme={coreTheme | adminTheme | platformTheme}>`.
+Set the active theme at the app root via `<GamutProvider theme={gamutTheme | adminTheme | platformTheme}>`.
 
 **Font licensing:** Apercu is licensed for codecademy.com only.
 

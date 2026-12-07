@@ -8,7 +8,7 @@ import { MARK, markedBefore } from '../color-roles/cssVars';
 
   - `percipioTheme` → `gamutTheme`, its replacement (`percipioTheme` is
     removed), and the `PercipioTheme` type → `SkillsoftTheme`.
-  - `coreTheme` → `codecademyTheme`, its rebuild. `coreTheme` still
+  - `coreTheme` → `gamutTheme`, its replacement. `coreTheme` still
     exists but defines no roles, so components lose their colors on it.
 
   An aliased import (`percipioTheme as theme`) only has its imported name
@@ -21,7 +21,7 @@ import { MARK, markedBefore } from '../color-roles/cssVars';
 
 const RENAMES: Record<string, string> = {
   percipioTheme: 'gamutTheme',
-  coreTheme: 'codecademyTheme',
+  coreTheme: 'gamutTheme',
   PercipioTheme: 'SkillsoftTheme',
   PercipioThemeShape: 'SkillsoftThemeShape',
 };
