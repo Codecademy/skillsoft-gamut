@@ -1,10 +1,7 @@
-import { matchers } from '@emotion/jest';
 import { setupRtl } from '@skillsoft/gamut-tests';
 import { describe, expect, it } from 'vitest';
 
 import { Tag } from '..';
-
-expect.extend(matchers);
 
 const renderView = setupRtl(Tag, { children: 'Python' });
 

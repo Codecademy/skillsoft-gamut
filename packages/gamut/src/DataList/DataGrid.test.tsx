@@ -1,4 +1,3 @@
-import { matchers } from '@emotion/jest';
 import { setupRtl } from '@skillsoft/gamut-tests';
 import type { RenderResult } from '@testing-library/react';
 import { screen } from '@testing-library/react';
@@ -7,9 +6,6 @@ import { describe, expect, it, vi } from 'vitest';
 import type { DataGridProps } from './DataGrid';
 import { DataGrid } from './DataGrid';
 import type { ColumnConfig } from './types';
-
-// Add the custom matchers provided by '@emotion/jest'
-expect.extend(matchers);
 
 type Row = { id: string; name: string; sin: string };
 type Columns = ColumnConfig<Row>[];
