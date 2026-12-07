@@ -2,7 +2,7 @@
 /*
  * gamut's own brands → src/tokens/generated/<brand>/, one folder per brand,
  * through the same API a team building its own brand uses
- * (@skillsoft/gamut-brand).
+ * (@skillsoft/gamut-system).
  *
  *   yarn workspace @skillsoft/gamut-styles build:tokens
  *   yarn workspace @skillsoft/gamut-styles build:tokens --check
@@ -11,7 +11,7 @@
  * generator, culori or Style Dictionary. `--check` writes nothing and exits 1
  * if anything is out of date; a test runs it in CI.
  *
- * It imports @skillsoft/gamut-brand from source, not the package, so it
+ * It imports @skillsoft/gamut-system from source, not the package, so it
  * never needs a build first.
  */
 import { readdir, readFile, rm, writeFile } from 'node:fs/promises';
@@ -22,7 +22,7 @@ import {
   DEFAULT_BRAND,
   staleFiles,
   writeBrand,
-} from '../../gamut-brand/src';
+} from '../../gamut-system/src';
 
 const OUT = join(__dirname, '../src/tokens/generated');
 

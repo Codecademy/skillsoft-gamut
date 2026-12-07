@@ -1,4 +1,4 @@
-# @skillsoft/gamut-brand
+# @skillsoft/gamut-system
 
 Builds a gamut color brand from a few hues. Give it a primary color, and optionally the other seven slots, and it writes the brand's palette, light and dark roles, `tokens.css`, DTCG JSON for Figma, and a typed `values.ts` for `createBrandTheme` in `@skillsoft/gamut-styles`. It refuses a brand that fails a contrast check and names the check.
 
@@ -9,14 +9,14 @@ The package is also where gamut's color system lives: the generator, the roles, 
 ## Build a brand
 
 ```sh
-yarn add -D @skillsoft/gamut-brand
+yarn add -D @skillsoft/gamut-system
 ```
 
 Write the brand. Only `name` and `hues.primary` are required:
 
 ```ts
 // src/theme/acme.brand.ts
-import { defineBrand } from '@skillsoft/gamut-brand';
+import { defineBrand } from '@skillsoft/gamut-system';
 
 export default defineBrand({
   name: 'acme',
@@ -27,7 +27,7 @@ export default defineBrand({
 Generate its files:
 
 ```sh
-gamut-brand build src/theme/acme.brand.ts
+gamut-system build src/theme/acme.brand.ts
 ```
 
 That writes `src/theme/acme/`:
@@ -70,8 +70,8 @@ export const acmeTheme = createBrandTheme(values, {
 ## Keep it current
 
 ```sh
-gamut-brand build src/theme/acme.brand.ts --watch   # regenerates when the brand file, or a file next to it, changes
-gamut-brand build src/theme/acme.brand.ts --check   # writes nothing; exits 1 if acme/ is out of date
+gamut-system build src/theme/acme.brand.ts --watch   # regenerates when the brand file, or a file next to it, changes
+gamut-system build src/theme/acme.brand.ts --check   # writes nothing; exits 1 if acme/ is out of date
 ```
 
 Run `--watch` next to your dev server; it only rewrites files whose contents changed, so the dev server reloads once per real change. Run `--check` in CI. `--out <dir>` puts the files somewhere other than a folder named after the brand.
@@ -108,7 +108,7 @@ Slots a brand leaves out are filled in: missing neutrals from the primary's hue,
 To start from one of gamut's brands, spread it:
 
 ```ts
-import { defineBrand, gamutBrand } from '@skillsoft/gamut-brand';
+import { defineBrand, gamutBrand } from '@skillsoft/gamut-system';
 
 export default defineBrand({
   ...gamutBrand,
@@ -168,7 +168,7 @@ brands/gamut.ts         one hue per slot (or just `primary`)
 After changing the generator, regenerate gamut's brands and review the diff:
 
 ```sh
-npx nx test gamut-brand
+npx nx test gamut-system
 yarn workspace @skillsoft/gamut-styles build:tokens      # rewrites src/tokens/generated
 yarn workspace @skillsoft/gamut-styles validate:tokens   # full report for gamut's brands
 ```
@@ -213,7 +213,7 @@ brands/<name>.ts     hue per slot (or just `primary`)
 ```sh
 yarn workspace @skillsoft/gamut-styles build:tokens     # regenerate gamut's brands into src/tokens/generated/<brand>/
 yarn workspace @skillsoft/gamut-styles validate:tokens  # per brand: guarantees, tokens.css round-trip, files up to date, probes
-npx nx test gamut-brand                                  # the generator's tests, including the --check drift check
+npx nx test gamut-system                                  # the generator's tests, including the --check drift check
 ```
 
 `build:tokens` refuses to write a brand that fails a check, and names the check. Re-run it after any change to a brand input or to the generator, and commit the output with the change.

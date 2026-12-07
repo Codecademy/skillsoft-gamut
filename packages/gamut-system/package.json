@@ -1,5 +1,5 @@
 {
-  "name": "@skillsoft/gamut-brand",
+  "name": "@skillsoft/gamut-system",
   "description": "Build a gamut color brand from a few hues: checked palette, roles, tokens.css and typed values for createBrandTheme",
   "version": "0.0.1",
   "author": "Skillsoft Engineering <dev@codecademy.com>",
@@ -38,7 +38,7 @@
   },
   "repository": "git@github.com:Codecademy/skillsoft-gamut.git",
   "scripts": {
-    "build": "nx build gamut-brand"
+    "build": "nx build gamut-system"
   },
   "sideEffects": false,
   "types": "./dist/index.d.ts"

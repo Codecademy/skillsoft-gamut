@@ -28,7 +28,7 @@ const run = (...args: string[]) => {
   };
 };
 
-describe('gamut-brand build', () => {
+describe('gamut-system build', () => {
   let dir: string;
   const brandFile = () => join(dir, 'acme.brand.ts');
   const writeBrand = (body: string) =>
@@ -40,7 +40,7 @@ describe('gamut-brand build', () => {
     );
 
   beforeEach(() => {
-    dir = mkdtempSync(join(tmpdir(), 'gamut-brand-'));
+    dir = mkdtempSync(join(tmpdir(), 'gamut-system-'));
   });
   afterEach(() => rmSync(dir, { recursive: true, force: true }));
 

@@ -7413,16 +7413,16 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@skillsoft/gamut-brand@workspace:*, @skillsoft/gamut-brand@workspace:packages/gamut-brand":
+"@skillsoft/gamut-system@workspace:*, @skillsoft/gamut-system@workspace:packages/gamut-system":
   version: 0.0.0-use.local
-  resolution: "@skillsoft/gamut-brand@workspace:packages/gamut-brand"
+  resolution: "@skillsoft/gamut-system@workspace:packages/gamut-system"
   dependencies:
     "@types/culori": "npm:^4"
     culori: "npm:^4.0.2"
     jiti: "npm:2.4.2"
     style-dictionary: "npm:5.7.0"
   bin:
-    gamut-brand: ./dist/cli.mjs
+    gamut-system: ./dist/cli.mjs
   languageName: unknown
   linkType: soft
 
@@ -7507,7 +7507,7 @@ __metadata:
   resolution: "@skillsoft/gamut-styles@workspace:packages/gamut-styles"
   dependencies:
     "@emotion/is-prop-valid": "npm:^1.1.0"
-    "@skillsoft/gamut-brand": "workspace:*"
+    "@skillsoft/gamut-system": "workspace:*"
     "@skillsoft/variance": "npm:^0.0.1"
     "@types/culori": "npm:^4"
     csstype: "npm:^3.0.7"

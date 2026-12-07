@@ -12,7 +12,7 @@ import { createBrandTheme } from './createBrandTheme';
 
 /*
  * Platform (the learning environment): old platform rebuilt as a brand of
- * the generated color system (@skillsoft/gamut-brand brands/platform.ts). Fonts and
+ * the generated color system (@skillsoft/gamut-system brands/platform.ts). Fonts and
  * weights are old core's, which old platform used, unchanged. Elevation is
  * the soft shadow every brand but the Codecademy theme uses. It starts in
  * dark mode, as old platform did (the brand's `initialMode`).
