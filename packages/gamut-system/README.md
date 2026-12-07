@@ -2,7 +2,7 @@
 
 Builds a gamut color brand from a few hues. Give it a primary color, and optionally the other seven slots, and it writes the brand's palette, light and dark roles, `tokens.css`, DTCG JSON for Figma, and a typed `values.ts` for `createBrandTheme` in `@skillsoft/gamut-styles`. It refuses a brand that fails a contrast check and names the check.
 
-It runs at build time only. Install it as a dev dependency; nothing in it reaches the browser. Apps on gamut's own themes don't need it.
+It runs at build time only. It is a workspace package and is not published to npm, so consume it from the repo; nothing in it reaches the browser. Apps on gamut's own themes don't need it.
 
 The package is also where gamut's color system lives: the generator, the roles, the checks, and gamut's own five brands, which `@skillsoft/gamut-styles` builds its themes from.
 
