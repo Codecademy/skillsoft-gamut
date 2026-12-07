@@ -9,6 +9,6 @@ export const Status = () => (
     <Box /* color-roles: 'navy-800' is an old palette color with no role of its own, used as the `bg` prop. A dark navy fill is a dark area: make it dark mode with `<ColorMode mode="dark" bg="surface-default">`, say why in a comment, and remove this fill. */ bg="navy-800" />
     <Text color="text-default">Heading</Text>
     <Box borderColor="border-default" />
-    <Text /* color-roles: 'navy-300' is an old palette color with no role of its own, used as the `color` prop. Pick the role from design's component map (@skillsoft/gamut-brand src/migration.ts, COMPONENTS). */ color="navy-300">Faint</Text>
+    <Text /* color-roles: 'navy-300' is an old palette color with no role of its own, used as the `color` prop. Pick the role from design's component map (@skillsoft/gamut-system src/migration.ts, COMPONENTS). */ color="navy-300">Faint</Text>
   </Box>
 );

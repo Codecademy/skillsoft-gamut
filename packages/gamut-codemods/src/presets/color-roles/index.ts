@@ -68,7 +68,7 @@ export const colorRolesPreset: Preset<ColorRolesManifest> = {
     'color-roles:palette-default':
       'Some old palette colors were replaced by the defaults in presets/color-roles/decisions.ts: red becomes an error role, green a success role, white a surface or ink, and navy the nearest one by brightness. Check each one in context. A red button fill should be `action-danger`, not `surface-error`.',
     'color-roles:palette':
-      'Some code uses old palette colors (navy, hyper-500, …) directly. No role replaces them by name. Pick each one from design’s component map, in @skillsoft/gamut-brand src/migration.ts (COMPONENTS).',
+      'Some code uses old palette colors (navy, hyper-500, …) directly. No role replaces them by name. Pick each one from design’s component map, in @skillsoft/gamut-system src/migration.ts (COMPONENTS).',
     'color-roles:runtime':
       'Some color names are built at runtime, like `${variant}-hover`. The codemod can’t see their values; check each name the template can produce.',
   },
