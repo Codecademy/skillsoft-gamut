@@ -1,5 +1,5 @@
 import {
-  coreTheme,
+  gamutTheme,
   GamutProvider,
   lxStudioTheme,
   percipioTheme,
@@ -57,7 +57,7 @@ describe('useCardElevation', () => {
   });
 
   it.each([
-    ['coreTheme', coreTheme],
+    ['gamutTheme', gamutTheme],
     ['percipioTheme', percipioTheme],
     ['lxStudioTheme', lxStudioTheme],
   ])('resolves borderRadius from %s', (_name, activeTheme) => {

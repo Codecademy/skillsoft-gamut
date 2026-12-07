@@ -37,6 +37,6 @@ describe('generated tokens', () => {
   });
 
   it('exports the default brand at the top level', () => {
-    expect(tokensCss).toBe(brands.skillsoft.tokensCss);
+    expect(tokensCss).toBe(brands.gamut.tokensCss);
   });
 });

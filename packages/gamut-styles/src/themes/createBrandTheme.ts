@@ -2,7 +2,7 @@ import { createTheme } from '@skillsoft/variance';
 import mapValues from 'lodash/mapValues';
 import pickBy from 'lodash/pickBy';
 
-import type * as defaults from '../tokens/generated/skillsoft/values';
+import type * as defaults from '../tokens/generated/gamut/values';
 import type {
   fontFamily as baseFontFamily,
   fontWeight as baseFontWeight,

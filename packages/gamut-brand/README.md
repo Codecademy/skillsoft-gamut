@@ -108,12 +108,12 @@ Slots a brand leaves out are filled in: missing neutrals from the primary's hue,
 To start from one of gamut's brands, spread it:
 
 ```ts
-import { defineBrand, skillsoftBrand } from '@skillsoft/gamut-brand';
+import { defineBrand, gamutBrand } from '@skillsoft/gamut-brand';
 
 export default defineBrand({
-  ...skillsoftBrand,
+  ...gamutBrand,
   name: 'acme',
-  hues: { ...skillsoftBrand.hues, primary: '#0A5CFF' },
+  hues: { ...gamutBrand.hues, primary: '#0A5CFF' },
 });
 ```
 
@@ -144,14 +144,14 @@ The CLI is a thin layer over these, for build scripts that generate several bran
 | `writeBrand(brand, dir)`                                                                    | Writes the files that changed; returns their paths                          |
 | `staleFiles(brand, dir)`                                                                    | The files in `dir` that are missing or out of date                          |
 | `createColorSystem(brand)`, `validate(system)`                                              | The generator and its checks, for tooling that wants the numbers            |
-| `skillsoftBrand`, `originalCodecademyBrand`, `adminBrand`, `platformBrand`, `lxStudioBrand` | gamut's own brands                                                          |
+| `gamutBrand`, `codecademyBrand`, `adminBrand`, `platformBrand`, `lxStudioBrand` | gamut's own brands                                                          |
 
 `@skillsoft/gamut-styles`' `build:tokens` script uses `writeBrand` for gamut's five brands.
 
 ## How the generator works
 
 ```
-brands/skillsoft.ts         one hue per slot (or just `primary`)
+brands/gamut.ts         one hue per slot (or just `primary`)
   → brand.ts                fills missing slots, reports the white-label tier
   → ramp.ts                 11 grades per slot: fixed L, chroma as % of gamut
   → roles.ts                45 roles, light + dark, named by slot not hue
