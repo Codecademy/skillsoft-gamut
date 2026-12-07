@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { originalCodecademyBrand } from '../brands/originalCodecademy';
-import { skillsoftBrand } from '../brands/skillsoft';
+import { codecademyBrand } from '../brands/codecademy';
+import { gamutBrand } from '../brands/gamut';
 import { toDtcgMode, toDtcgPalette } from '../emit';
 import { MODES } from '../roles';
 import { validate } from '../validate';
@@ -26,7 +26,7 @@ const resolveRef = (root: Record<string, unknown>, ref: string) =>
  */
 describe('brand role overrides', () => {
   it('resolve to the override reference in the mode it is set for', () => {
-    const system = createColorSystem(originalCodecademyBrand);
+    const system = createColorSystem(codecademyBrand);
     expect(system.roles.dark['action-primary'].ref).toEqual({
       slot: 'accent',
       grade: 300,
@@ -53,7 +53,7 @@ describe('brand role overrides', () => {
 
   /* Every reference the emitted JSON makes has a palette entry to resolve to. */
   it('emits a palette entry for every role reference', () => {
-    const system = createColorSystem(originalCodecademyBrand);
+    const system = createColorSystem(codecademyBrand);
     const palette = toDtcgPalette(system) as Record<string, unknown>;
     const dangling = MODES.flatMap((mode) =>
       Object.entries(toDtcgMode(system, mode))
@@ -72,8 +72,8 @@ describe('brand role overrides', () => {
   });
 
   it('keep the role alpha when the override is a bare reference', () => {
-    const system = createColorSystem(originalCodecademyBrand);
-    const base = createColorSystem(skillsoftBrand).roles.light['shadow-key'];
+    const system = createColorSystem(codecademyBrand);
+    const base = createColorSystem(gamutBrand).roles.light['shadow-key'];
     expect(base.alpha).toBeDefined();
     expect(system.roles.light['shadow-key'].alpha).toBe(base.alpha);
   });
@@ -81,7 +81,7 @@ describe('brand role overrides', () => {
   /* An alpha override on a state veil is what the hover → pressed check reads. */
   it('measures hover → pressed at the overridden alpha', () => {
     const system = createColorSystem({
-      ...skillsoftBrand,
+      ...gamutBrand,
       overrides: {
         roles: {
           light: {

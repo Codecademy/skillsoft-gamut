@@ -4,11 +4,11 @@ import {
   corePalette,
   ColorModes,
   GamutProvider,
-  skillsoftTheme,
+  gamutTheme,
   adminTheme,
   lxStudioTheme,
   platformTheme,
-  originalCodecademyTheme,
+  codecademyTheme,
 } from '@skillsoft/gamut-styles';
 import { Theme } from '@emotion/react';
 
@@ -28,8 +28,8 @@ const themeMap = {
   admin: adminTheme,
   lxStudio: lxStudioTheme,
   platform: platformTheme,
-  skillsoft: skillsoftTheme,
-  originalCodecademy: originalCodecademyTheme,
+  gamut: gamutTheme,
+  codecademy: codecademyTheme,
 } as const;
 
 type GlobalsContext = {

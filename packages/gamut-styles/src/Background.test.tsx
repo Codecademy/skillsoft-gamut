@@ -6,7 +6,7 @@ import type * as React from 'react';
 import { describe, expect, it } from 'vitest';
 
 import { Background } from './Background';
-import { skillsoftTheme as theme } from './themes';
+import { gamutTheme as theme } from './themes';
 
 function withThemeProvider<Props>(
   WrappedComponent: React.ComponentType<Props>
@@ -112,7 +112,7 @@ describe('Background', () => {
  * dark mode's primary.
  */
 describe('Background with a semantic color bg', () => {
-  const themes = { skillsoft: theme };
+  const themes = { gamut: theme };
 
   const cases = Object.entries(themes).flatMap(([name, t]) =>
     Object.entries(t.modes).flatMap(([mode, semanticColors]) =>

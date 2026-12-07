@@ -1,6 +1,6 @@
 import {
   AssetProvider,
-  skillsoftTheme,
+  gamutTheme,
   createEmotionCache,
   GamutProvider,
   platformPalette,
@@ -8,7 +8,7 @@ import {
   lxStudioTheme,
   type SkillsoftTheme,
   platformTheme,
-  originalCodecademyTheme,
+  codecademyTheme,
   ColorMode,
 } from '@skillsoft/gamut-styles';
 import {
@@ -21,7 +21,7 @@ import { useMemo } from 'react';
 import { HelmetProvider } from 'react-helmet-async';
 import { createGamutDocsTheme } from '../../theming/GamutTheme';
 import { createTheme } from '@skillsoft/variance';
-export const storybookTheme = createTheme(skillsoftTheme)
+export const storybookTheme = createTheme(gamutTheme)
   .addColors(platformPalette)
   .build();
 
@@ -29,8 +29,8 @@ const themeMap = {
   admin: adminTheme,
   lxStudio: lxStudioTheme,
   platform: platformTheme,
-  skillsoft: skillsoftTheme,
-  originalCodecademy: originalCodecademyTheme,
+  gamut: gamutTheme,
+  codecademy: codecademyTheme,
 } as const;
 
 const themeSpecificStories = {
