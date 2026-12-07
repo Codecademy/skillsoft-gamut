@@ -11,8 +11,8 @@ Each theme is one brand of the [color system](/concepts/color-system/), plus tha
 
 | Theme                     | Brand                | For                                                             |
 | ------------------------- | -------------------- | --------------------------------------------------------------- |
-| `gamutTheme`          | `skillsoft`          | The default. Replaces `percipioTheme`                           |
-| `codecademyTheme` | `originalCodecademy` | Codecademy's public-facing product, rebuilt from the Core theme |
+| `gamutTheme`          | `gamut`          | The default. Replaces `percipioTheme`                           |
+| `codecademyTheme` | `codecademy` | Codecademy's public-facing product, rebuilt from the Core theme |
 | `adminTheme`              | `admin`              | Internal admin and back-office tools                            |
 | `platformTheme`           | `platform`           | The learning environment. Starts in dark mode                   |
 | `lxStudioTheme`           | `lxStudio`           | LX Studio                                                       |

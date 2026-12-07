@@ -51,8 +51,8 @@ When a brand has to keep an exact color the generator wouldn't produce, it can a
 
 Five brands ship today:
 
-- `skillsoft`, the default, which replaces Percipio. Its theme is `gamutTheme`: Percipio's fonts, font weights and resting shadow, with colors generated from the Skillsoft brand's hues.
-- `originalCodecademy`, the old Core theme rebuilt as a brand. Its theme is `codecademyTheme`.
+- `gamut`, the default, which replaces Percipio. Its theme is `gamutTheme`: Percipio's fonts, font weights and resting shadow, with colors generated from the Skillsoft brand's hues.
+- `codecademy`, the old Core theme rebuilt as a brand. Its theme is `codecademyTheme`.
 - `admin`, `platform` and `lxStudio`, the other old themes rebuilt the same way. Their themes keep their old names: `adminTheme`, `platformTheme` and `lxStudioTheme`. `percipioTheme` is removed; use `gamutTheme` instead.
 
 Each rebuilt brand takes its colors from what its old theme showed in each job, and keeps that theme's fonts and weights. Shadows are drawn in the shadow roles: Codecademy keeps old Core's hard offset, and every other brand uses a soft shadow. The `platform` brand starts in dark mode, and `platformTheme` keeps its `editor-*` code editor colors, which aren't part of the generated system.
@@ -113,7 +113,7 @@ Each brand gets its own set of three outputs. No file holds more than one brand:
 | DTCG JSON    | `@skillsoft/gamut-styles/tokens/<brand>/{palette,light,dark}.tokens.json` | Tools outside JavaScript, such as Figma plugins and native apps |
 | TS constants | `@skillsoft/gamut-styles/tokens`                                          | Code that needs the values or the role table itself             |
 
-`@skillsoft/gamut-styles/tokens/gamut.css` is the default brand's file, `skillsoft`.
+`@skillsoft/gamut-styles/tokens/gamut.css` is the default brand's file, `gamut`.
 
 The JSON follows the [Design Tokens Community Group](https://www.designtokens.org/) (DTCG) format, a shared JSON format for design tokens. There is one file each for the palette, light roles and dark roles, and each color is OKLCH with its hex value alongside. The TypeScript entry exports the default brand's `palette`, `roles`, `gradients`, `contentModes` and `tokensCss`, plus every brand under `brands`, such as `brands.originalCodecademy.palette`. It doesn't depend on React or Emotion.
 
