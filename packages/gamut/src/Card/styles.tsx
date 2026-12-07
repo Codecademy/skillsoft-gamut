@@ -39,7 +39,7 @@ const HOVER_TRANSITION = {
 } as const;
 
 /*
- * Design's card map (gamut-brand src/migration.ts, COMPONENTS):
+ * Design's card map (gamut-system src/migration.ts, COMPONENTS):
  * two variants replace the old color names. `default` is `surface-raised`
  * (old default, white, beige and navy); `brand` is the featured card on the
  * `surface-brand` gradient (old yellow and hyper). Every card has a
