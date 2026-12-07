@@ -9,7 +9,7 @@ import { createJiti } from 'jiti';
 import type { BrandInput } from './brand';
 import { BrandCheckError, staleFiles, writeBrand } from './generate';
 
-const USAGE = `Usage: gamut-brand build <brand file> [--out <dir>] [--watch | --check]
+const USAGE = `Usage: gamut-system build <brand file> [--out <dir>] [--watch | --check]
 
   <brand file>   A .ts, .js or .json file whose default export is the brand
                  (defineBrand({ name, hues, ... })).
@@ -98,7 +98,7 @@ const build = async (): Promise<boolean> => {
         console.error(
           `"${brand.name}" is out of date: ${stale
             .map(show)
-            .join(', ')}\nRun gamut-brand build ${file}${
+            .join(', ')}\nRun gamut-system build ${file}${
             flags.out ? ` --out ${flags.out}` : ''
           }.`
         );

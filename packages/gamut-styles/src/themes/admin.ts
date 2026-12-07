@@ -4,7 +4,7 @@ import { createBrandTheme } from './createBrandTheme';
 
 /*
  * Admin: old admin rebuilt as a brand of the generated color system
- * (@skillsoft/gamut-brand brands/admin.ts). Fonts and weights are old core's, which old
+ * (@skillsoft/gamut-system brands/admin.ts). Fonts and weights are old core's, which old
  * admin used, unchanged. Elevation is the soft shadow every brand but the
  * Codecademy theme uses.
  */
