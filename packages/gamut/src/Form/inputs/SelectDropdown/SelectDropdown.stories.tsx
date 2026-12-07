@@ -1454,10 +1454,10 @@ export const SmallWithAbbreviations: Story = {
   ),
 };
 
-export const MenuAlignmentRight: Story = {
+export const MenuAlignmentEnd: Story = {
   args: {
-    id: 'menu-alignment-right',
-    name: 'menu-alignment-right',
+    id: 'menu-alignment-end',
+    name: 'menu-alignment-end',
     options: [
       {
         label: 'Frontend Developer',
@@ -1480,7 +1480,7 @@ export const MenuAlignmentRight: Story = {
     ],
     inputWidth: '150px',
     dropdownWidth: '300px',
-    menuAlignment: 'right',
+    menuAlignment: 'end',
     translations: { placeholder: 'Select a role' },
   },
   render: (args) => (
