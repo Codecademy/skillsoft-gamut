@@ -21,7 +21,7 @@ import type { ElevationScaleFactory } from '../variables/elevation';
 
 /*
  * An Emotion theme for one brand of the generated color system, from the
- * `values.ts` that @skillsoft/gamut-brand writes for it: gamut's own brands
+ * `values.ts` that @skillsoft/gamut-system writes for it: gamut's own brands
  * and any team's. Every brand has the same palette keys and the same roles,
  * so every brand theme has the same shape and type, and gamut's system props
  * and styling functions are typed against all of them (`SkillsoftTheme`).

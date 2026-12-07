@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { brands, tokensCss } from '..';
 
 /*
-  The generated folders are what @skillsoft/gamut-brand writes for gamut's
+  The generated folders are what @skillsoft/gamut-system writes for gamut's
   own brands today, tokens.css round-trip and every check included. A
   subprocess because Style Dictionary is ESM-only and Jest can't load it.
 */

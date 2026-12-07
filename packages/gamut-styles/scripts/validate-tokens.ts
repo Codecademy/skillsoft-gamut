@@ -8,7 +8,7 @@
  * 1. The guarantees hold on the source system.
  * 2. The guarantees hold again on values parsed back out of the brand's
  *    tokens.css, so nothing Style Dictionary did (rounding, references) broke
- *    them. gamut-brand refuses to generate a brand that fails this; the
+ *    them. gamut-system refuses to generate a brand that fails this; the
  *    report shows the numbers.
  * 3. The brand's generated files are up to date with the generator.
  * 4. The content-mode table picks what Background's runtime math picked.
@@ -19,7 +19,7 @@ import { join, relative } from 'node:path';
 
 import { getContrast } from 'polished';
 
-import type { BrandInput, Check } from '../../gamut-brand/src';
+import type { BrandInput, Check } from '../../gamut-system/src';
 import {
   BRANDS,
   createColorSystem,
@@ -28,13 +28,13 @@ import {
   staleFiles,
   validate,
   validateMigration,
-} from '../../gamut-brand/src';
-import { contentModes } from '../../gamut-brand/src/contentModes';
+} from '../../gamut-system/src';
+import { contentModes } from '../../gamut-system/src/contentModes';
 import {
   parseTokensCss,
   roundTripMisses,
-} from '../../gamut-brand/src/roundTrip';
-import type { ColorSystem } from '../../gamut-brand/src/system';
+} from '../../gamut-system/src/roundTrip';
+import type { ColorSystem } from '../../gamut-system/src/system';
 
 const GENERATED = join(__dirname, '../src/tokens/generated');
 

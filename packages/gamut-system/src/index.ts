@@ -1,13 +1,13 @@
 /*
- * @skillsoft/gamut-brand: build a gamut color brand at build time.
+ * @skillsoft/gamut-system: build a gamut color brand at build time.
  *
  *   // acme.brand.ts
- *   import { defineBrand } from '@skillsoft/gamut-brand';
+ *   import { defineBrand } from '@skillsoft/gamut-system';
  *   export default defineBrand({ name: 'acme', hues: { primary: '#0A5CFF' } });
  *
- *   gamut-brand build acme.brand.ts            # writes ./acme/
- *   gamut-brand build acme.brand.ts --watch    # regenerates on save
- *   gamut-brand build acme.brand.ts --check    # CI: fails if ./acme/ is stale
+ *   gamut-system build acme.brand.ts            # writes ./acme/
+ *   gamut-system build acme.brand.ts --watch    # regenerates on save
+ *   gamut-system build acme.brand.ts --check    # CI: fails if ./acme/ is stale
  *
  * The output's `values.ts` goes to `createBrandTheme` in
  * `@skillsoft/gamut-styles`. Nothing here runs in the browser.
