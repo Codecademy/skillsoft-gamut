@@ -101,7 +101,7 @@ export const findOldVars = (
 export const paletteMessage = (name: string, where: string) =>
   `'${name}' is an old palette color with no role of its own, used as ${where}. ${
     paletteAdvice(name.replace(/^--color-/, ''), where) ??
-    "Pick the role from design's component map (@skillsoft/gamut-brand src/migration.ts, COMPONENTS)."
+    "Pick the role from design's component map (@skillsoft/gamut-system src/migration.ts, COMPONENTS)."
   }`;
 
 /* The same, as a comment for a person. Safe inside a block comment. */

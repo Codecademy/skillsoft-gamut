@@ -5,7 +5,7 @@ import { watch } from "node:fs";
 import { parseArgs } from "node:util";
 import { createJiti } from "jiti";
 //#region src/cli.ts
-const USAGE = `Usage: gamut-brand build <brand file> [--out <dir>] [--watch | --check]
+const USAGE = `Usage: gamut-system build <brand file> [--out <dir>] [--watch | --check]
 
   <brand file>   A .ts, .js or .json file whose default export is the brand
                  (defineBrand({ name, hues, ... })).
@@ -79,7 +79,7 @@ const build = async () => {
 		if (flags.check) {
 			const stale = await staleFiles(brand, out);
 			if (stale.length) {
-				console.error(`"${brand.name}" is out of date: ${stale.map(show).join(", ")}\nRun gamut-brand build ${file}${flags.out ? ` --out ${flags.out}` : ""}.`);
+				console.error(`"${brand.name}" is out of date: ${stale.map(show).join(", ")}\nRun gamut-system build ${file}${flags.out ? ` --out ${flags.out}` : ""}.`);
 				return false;
 			}
 			console.log(`"${brand.name}" is up to date in ${show(out)}`);

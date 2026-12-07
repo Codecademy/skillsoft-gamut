@@ -11,12 +11,12 @@ export const NavBar = styled.aside`
   border: 1px solid ${(props) => props.theme.colors['border-subtle']};
   background: ${({ theme }) => theme.colors['surface-default']};
   border-color: ${themed('colors.text-error')};
-  box-shadow: 0 0 0 1px ${({ theme }) => /* color-roles: 'navy-300' is an old palette color with no role of its own, used as a theme.colors lookup for `box-shadow`. Pick the role from design's component map (@skillsoft/gamut-brand src/migration.ts, COMPONENTS). */ theme.colors['navy-300']};
+  box-shadow: 0 0 0 1px ${({ theme }) => /* color-roles: 'navy-300' is an old palette color with no role of its own, used as a theme.colors lookup for `box-shadow`. Pick the role from design's component map (@skillsoft/gamut-system src/migration.ts, COMPONENTS). */ theme.colors['navy-300']};
 `;
 
 /* Inside a function the color is one stop of something else: marked. */
 export const Fade = styled.div`
-  background: linear-gradient(${({ theme }) => /* color-roles: 'navy-100' is an old palette color with no role of its own, used as a theme.colors lookup. Pick the role from design's component map (@skillsoft/gamut-brand src/migration.ts, COMPONENTS). */ theme.colors['navy-100']}, transparent);
+  background: linear-gradient(${({ theme }) => /* color-roles: 'navy-100' is an old palette color with no role of its own, used as a theme.colors lookup. Pick the role from design's component map (@skillsoft/gamut-system src/migration.ts, COMPONENTS). */ theme.colors['navy-100']}, transparent);
 `;
 
 export const Link = styled.a`
@@ -40,7 +40,7 @@ export const Destructured = styled.span`
 
 export const Hooked = () => {
   const { colors } = useTheme();
-  const { 'text-default': text, /* color-roles: 'navy' is an old palette color with no role of its own, used as a key destructured from theme.colors. Pick the role from design's component map (@skillsoft/gamut-brand src/migration.ts, COMPONENTS). */ navy: heading } = useTheme().colors;
+  const { 'text-default': text, /* color-roles: 'navy' is an old palette color with no role of its own, used as a key destructured from theme.colors. Pick the role from design's component map (@skillsoft/gamut-system src/migration.ts, COMPONENTS). */ navy: heading } = useTheme().colors;
   return (
     <>
       <Icon color={colors['text-default']} />
@@ -52,7 +52,7 @@ export const Hooked = () => {
 /* Not the theme: left alone. */
 export const swatch = swatches.navy;
 
-export const Vars = styled.div/* color-roles: 'navy-300' is an old palette color with no role of its own, used as a CSS variable for `box-shadow`. Pick the role from design's component map (@skillsoft/gamut-brand src/migration.ts, COMPONENTS). */ `
+export const Vars = styled.div/* color-roles: 'navy-300' is an old palette color with no role of its own, used as a CSS variable for `box-shadow`. Pick the role from design's component map (@skillsoft/gamut-system src/migration.ts, COMPONENTS). */ `
   color: var(--color-text-error);
   box-shadow: 0 0 0 1px var(--color-navy-300);
 `;
