@@ -168,9 +168,9 @@ const activeStates = system.states({
     bg: 'inherit',
     cursor: 'not-allowed',
     fontWeight: 400,
-    textColor: 'action-disabled', // Disabled text is action-disabled.
+    textColor: 'action-disabled',
     [Selectors.HOVER]: {
-      textColor: 'action-disabled', // Disabled text is action-disabled.
+      textColor: 'action-disabled',
       textDecoration: 'none',
     },
     [Selectors.BEFORE]: {

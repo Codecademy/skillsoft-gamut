@@ -38,7 +38,7 @@ export const infoButtonStyles = css({
     bg: 'state-pressed',
   },
   [InteractiveSelectors.DISABLED]: {
-    color: 'action-disabled', // Disabled text is action-disabled.
+    color: 'action-disabled',
     bg: 'transparent',
   },
 });

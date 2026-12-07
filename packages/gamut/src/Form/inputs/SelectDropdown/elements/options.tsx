@@ -20,7 +20,7 @@ const OptionWrapper: React.FC<
   Pick<ExtendedOption, 'disabled'> & React.PropsWithChildren
 > = ({ children, disabled }) => {
   const textColor = disabled
-    ? 'action-disabled' // Disabled text is action-disabled.
+    ? 'action-disabled'
     : 'inherit';
 
   return (

@@ -14,7 +14,7 @@ const paginationBaseStyles = {
     color: 'text-default',
   },
   [InteractiveSelectors.DISABLED]: {
-    color: 'action-disabled', // Disabled text is action-disabled.
+    color: 'action-disabled',
     bg: 'transparent',
   },
   [InteractiveSelectors.OUTLINE]: { borderColor: 'action-primary' },
