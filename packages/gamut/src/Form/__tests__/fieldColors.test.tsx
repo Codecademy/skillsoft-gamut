@@ -1,4 +1,4 @@
-import { GamutProvider, skillsoftTheme } from '@skillsoft/gamut-styles';
+import { GamutProvider, gamutTheme } from '@skillsoft/gamut-styles';
 import { getByText, render } from '@testing-library/react';
 import type * as React from 'react';
 import { describe, expect, it } from 'vitest';
@@ -12,7 +12,7 @@ import { TextArea } from '../inputs/TextArea';
 
 const renderIn = (ui: React.ReactElement) =>
   render(
-    <GamutProvider theme={skillsoftTheme} useCache={false} useGlobals={false}>
+    <GamutProvider theme={gamutTheme} useCache={false} useGlobals={false}>
       {ui}
     </GamutProvider>
   ).container;

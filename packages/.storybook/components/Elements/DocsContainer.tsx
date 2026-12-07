@@ -37,7 +37,7 @@ const themeSpecificStories = {
   'foundations-theme-lx-studio-theme--docs': 'lxStudio',
   'foundations-theme-platform-theme--docs': 'platform',
   'foundations-theme-admin-theme--docs': 'admin',
-  'foundations-theme-core-theme--docs': 'originalCodecademy',
+  'foundations-theme-core-theme--docs': 'codecademy',
 };
 export const DocsContainer: React.FC<{
   context: DocsContextProps;
@@ -50,7 +50,7 @@ export const DocsContainer: React.FC<{
     ?.storyId;
 
   const globalTheme =
-    (context as any).store.userGlobals?.globals?.theme || 'skillsoft';
+    (context as any).store.userGlobals?.globals?.theme || 'gamut';
   const globalLogicalProps = (context as any).store.userGlobals?.globals
     ?.logicalProps;
   const useLogicalProperties = globalLogicalProps !== 'false';

@@ -14,14 +14,14 @@ export const raisedShadow = ({ theme }: { theme: Theme }) => ({
 
 /*
  * The checker pattern behind Modal, Toast, PreviewTip and the DatePicker
- * calendar is Original Codecademy's alone (design's map), drawn in
+ * calendar is Codecademy's alone (design's map), drawn in
  * `border-subtle`. Skillsoft and the other brands separate those surfaces
  * with their edge and shadow instead (design's elevation proposal). Themes
  * from before the color system keep the pattern.
  */
 export const useCheckerPattern = (): boolean => {
   const { brand } = useTheme() as { brand?: string };
-  return brand === undefined || brand === 'originalCodecademy';
+  return brand === undefined || brand === 'codecademy';
 };
 
 export const checkerPatternColor = 'border-subtle' as const;

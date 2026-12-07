@@ -36,7 +36,7 @@ describe('brand role overrides', () => {
   /* A bare-reference override keeps the role's alpha, so the emitted entry is -a12. */
   it('emit the translucent entry a bare-reference override needs', () => {
     const system = createColorSystem({
-      ...skillsoftBrand,
+      ...gamutBrand,
       overrides: {
         roles: {
           light: { 'shadow-ambient': { slot: 'primary', grade: 800 } },

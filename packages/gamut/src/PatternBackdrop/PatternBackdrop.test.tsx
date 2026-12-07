@@ -1,14 +1,14 @@
 import {
   GamutProvider,
-  originalCodecademyTheme,
-  skillsoftTheme,
+  codecademyTheme,
+  gamutTheme,
 } from '@skillsoft/gamut-styles';
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import { PatternBackdrop } from './PatternBackdrop';
 
-const renderIn = (theme: typeof skillsoftTheme) =>
+const renderIn = (theme: typeof gamutTheme) =>
   render(
     <GamutProvider theme={theme} useCache={false} useGlobals={false}>
       <PatternBackdrop>Float on okay</PatternBackdrop>
@@ -16,14 +16,14 @@ const renderIn = (theme: typeof skillsoftTheme) =>
   );
 
 describe('PatternBackdrop', () => {
-  it('draws the checker pattern in Original Codecademy', () => {
-    const view = renderIn(originalCodecademyTheme);
+  it('draws the checker pattern in Codecademy', () => {
+    const view = renderIn(codecademyTheme);
     view.getByText('Float on okay');
     view.getByTitle('Checker Dense');
   });
 
   it('leaves the pattern out in Skillsoft', () => {
-    const view = renderIn(skillsoftTheme);
+    const view = renderIn(gamutTheme);
     view.getByText('Float on okay');
     expect(view.queryByTitle('Checker Dense')).toBeNull();
   });
