@@ -62,7 +62,7 @@ export const colorRolesPreset: Preset<ColorRolesManifest> = {
     'color-roles:stylesheets':
       'Stylesheets used old `--color-*` variables. Renames are done; the type check can’t see stylesheets, so the leftovers report below is the only list of what’s left. Indented-syntax .sass files aren’t rewritten: search them for `--color-` by hand.',
     'color-roles:themes':
-      'Old theme names moved: `percipioTheme` → `gamutTheme` (its replacement) and `coreTheme` → `codecademyTheme` (its rebuild). A `CoreTheme` type, usually in a Theme augmentation, is left with a comment: brand themes share one shape, typed by `SkillsoftTheme`.',
+      'Old theme names moved: `percipioTheme` → `gamutTheme` (its replacement) and `coreTheme` → `gamutTheme` (its replacement). A `CoreTheme` type, usually in a Theme augmentation, is left with a comment: brand themes share one shape, typed by `SkillsoftTheme`.',
     'color-roles:card-navy':
       'Some Cards used the `navy` variant. It becomes `default`, which renders light; wrap a card in `<ColorMode mode="dark">` where it should stay dark, then delete the comment.',
     'color-roles:palette-default':

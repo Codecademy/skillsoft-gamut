@@ -31,7 +31,7 @@ Optionally add a `peerDependencies` block in `package.json` listing `@skillsoft/
 
 Wrap the app root in `<GamutProvider>` from `@skillsoft/gamut-styles`. This wires up the theme, color mode, and logical properties for all child components.
 
-At runtime, `GamutProvider` defaults to Core when `theme` is omitted (`theme = coreTheme` in the implementation). For non-Core products and for TypeScript (`theme` is required on `GamutProviderProps`), pass `theme` explicitly using the table below.
+At runtime, `GamutProvider` defaults to the default theme when `theme` is omitted (`theme = gamutTheme` in the implementation). For non-default products and for TypeScript (`theme` is required on `GamutProviderProps`), pass `theme` explicitly using the table below.
 
 ```tsx
 import { GamutProvider, theme } from '@skillsoft/gamut-styles';
@@ -45,7 +45,7 @@ const App = () => (
 
 | Theme     | Used for                                                   | Import from `@skillsoft/gamut-styles` |
 | --------- | ---------------------------------------------------------- | -------------------------------------- |
-| Core      | Codecademy default                                         | `coreTheme` or `theme` (default)       |
+| Default   | Default theme                                              | `gamutTheme` or `theme` (default)       |
 | Admin     | Codecademy admin tools                                     | `adminTheme`                           |
 | Platform  | Codecademy learning environment / shared platform surfaces | `platformTheme`                        |
 | LX Studio | Learning Experience Studio                                 | `lxStudioTheme`                        |
@@ -61,10 +61,10 @@ Add a root `theme.d.ts` (or merge into your existing global types):
 // theme.d.ts
 import '@emotion/react';
 
-import type { CoreTheme } from '@skillsoft/gamut-styles';
+import type { SkillsoftTheme } from '@skillsoft/gamut-styles';
 
 declare module '@emotion/react' {
-  export interface Theme extends CoreTheme {}
+  export interface Theme extends SkillsoftTheme {}
 }
 ```
 
@@ -72,7 +72,7 @@ Use the theme interface that matches your provider:
 
 | `GamutProvider` `theme` prop | Import for `Theme extends …` |
 | ---------------------------- | ---------------------------- |
-| `theme` or `coreTheme`       | `CoreTheme`                  |
+| `theme` or `gamutTheme`       | `SkillsoftTheme`                  |
 | `adminTheme`                 | `AdminTheme`                 |
 | `platformTheme`              | `PlatformTheme`              |
 | `lxStudioTheme`              | `LxStudioTheme`              |
