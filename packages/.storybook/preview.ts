@@ -103,10 +103,10 @@ export const globalTypes = {
         { value: 'admin', title: 'Admin' },
         { value: 'lxStudio', title: 'LX Studio' },
         { value: 'platform', title: 'Learning Platform' },
-        { value: 'skillsoft', title: 'Skillsoft (color spike)' },
+        { value: 'gamut', title: 'Skillsoft (color spike)' },
         {
-          value: 'originalCodecademy',
-          title: 'Original Codecademy (color spike)',
+          value: 'codecademy',
+          title: 'Codecademy (color spike)',
         },
       ],
       showName: true,

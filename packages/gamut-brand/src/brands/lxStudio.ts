@@ -4,7 +4,7 @@ import type { BrandInput } from '../brand';
  * LX Studio: old lxStudio rebuilt on the generated system. Old lxStudio was
  * old core with a sapphire primary, a near-white page (lxStudioBgPrimary)
  * and its own success green in light mode. Everything else is core's: navy
- * text, yellow accent, red danger and orange warning (as Original Codecademy
+ * text, yellow accent, red danger and orange warning (as Codecademy
  * reads it). Old lxStudio has no second accent, so `accent-alt` stays on the
  * gamut default.
  *
@@ -12,7 +12,7 @@ import type { BrandInput } from '../brand';
  * grades, and dark mode keeps the generated sapphire primary rather than
  * core's yellow one (2026-10-29).
  *
- * Navy isn't pinned, as for Original Codecademy: pinned, it carries much
+ * Navy isn't pinned, as for Codecademy: pinned, it carries much
  * more chroma than the generated surfaces beside it (design, 2026-10-29).
  * The near-white page is nearly achromatic, so it stays exact.
  *
@@ -35,7 +35,7 @@ export const lxStudioBrand: BrandInput = {
     palette: {
       'neutral-light-100': '#FAFBFC', // lxStudioBgPrimary
     },
-    /* As for Original Codecademy: primary + accent-alt, not blue to yellow. */
+    /* As for Codecademy: primary + accent-alt, not blue to yellow. */
     gradients: {
       'surface-brand': { accent: 'accent-alt' },
     },

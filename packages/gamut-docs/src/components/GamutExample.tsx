@@ -13,17 +13,17 @@
 import type { CSSObject } from '@emotion/react';
 import { ThemeProvider } from '@emotion/react';
 import styled from '@emotion/styled';
-import { coreTheme } from '@skillsoft/gamut-styles';
+import { codecademyTheme } from '@skillsoft/gamut-styles';
 import type { ReactNode } from 'react';
 
 // Each scope of theme variables (the palette, then the color mode aliases) is
 // its own style object, so Emotion merges any per-breakpoint variables they
 // nest under media query keys instead of one overwriting the other.
 const Canvas = styled.div(
-  ...(Object.values(coreTheme._variables) as CSSObject[]),
+  ...(Object.values(codecademyTheme._variables) as CSSObject[]),
   {
-    background: 'var(--color-background)',
-    color: 'var(--color-text)',
+    background: 'var(--color-surface-default)',
+    color: 'var(--color-text-default)',
     border: '1px solid var(--sl-color-gray-5)',
     borderRadius: '0.5rem',
     overflow: 'hidden',
@@ -32,7 +32,7 @@ const Canvas = styled.div(
 );
 
 export const GamutExample = ({ children }: { children: ReactNode }) => (
-  <ThemeProvider theme={coreTheme}>
+  <ThemeProvider theme={codecademyTheme}>
     <Canvas className="not-content">{children}</Canvas>
   </ThemeProvider>
 );

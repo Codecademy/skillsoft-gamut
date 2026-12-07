@@ -24,7 +24,7 @@ import { composite } from './validate';
 
 /*
  * Every semantic color alias Gamut's themes define today, in the order
- * `coreTheme` declares them.
+ * `gamutTheme` declares them.
  *
  * Listed rather than read from the theme because the validator loads this
  * file outside the browser, where `@codecademy/gamut-styles` does not import.

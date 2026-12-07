@@ -1,7 +1,7 @@
 import type { BrandInput, BrandOverrides } from '../brand';
 
 /*
- * What every brand rebuilt from old core shares (Original Codecademy, admin,
+ * What every brand rebuilt from old core shares (Codecademy, admin,
  * platform): the colors the generator wouldn't produce. Old core's yellow
  * exactly, and its yellow dark-mode primary. Navy and beige aren't pinned:
  * pinned, they carry much more chroma than the generated surfaces beside them
@@ -30,7 +30,7 @@ export const coreFamilyOverrides: BrandOverrides = {
 };
 
 /*
- * Original Codecademy: old core rebuilt on the generated system, as close to
+ * Codecademy: old core rebuilt on the generated system, as close to
  * old core's own colors as the system allows. Each slot it supplies takes its
  * hue from the color old core used in that job (variables/colors.ts). Yellow
  * is old core's second brand color (Card, Badge accent, ProgressBar, dark-mode
@@ -45,8 +45,8 @@ export const coreFamilyOverrides: BrandOverrides = {
  * same at every depth (design's call). That's this theme only;
  * admin and platform get the soft shadow.
  */
-export const originalCodecademyBrand: BrandInput = {
-  name: 'originalCodecademy',
+export const codecademyBrand: BrandInput = {
+  name: 'codecademy',
   hues: {
     'neutral-light': '#FFF0E5', // beige, background-primary
     'neutral-dark': '#10162F', // navy-800, text

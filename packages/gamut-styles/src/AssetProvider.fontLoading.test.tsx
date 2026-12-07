@@ -2,7 +2,7 @@ import { render } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { AssetProvider } from './AssetProvider';
-import { lxStudioTheme, skillsoftTheme } from './themes';
+import { lxStudioTheme, gamutTheme } from './themes';
 
 const typedLxStudioTheme = lxStudioTheme as any;
 
@@ -95,7 +95,7 @@ describe('Font Loading and Error Handling', () => {
         },
       ]);
 
-      const { container } = render(<AssetProvider theme={skillsoftTheme} />);
+      const { container } = render(<AssetProvider theme={gamutTheme} />);
 
       const links = getPreloadLinks(container);
       expect(links).toHaveLength(1);
@@ -121,7 +121,7 @@ describe('Font Loading and Error Handling', () => {
         },
       ]);
 
-      const { container } = render(<AssetProvider theme={skillsoftTheme} />);
+      const { container } = render(<AssetProvider theme={gamutTheme} />);
 
       const links = getPreloadLinks(container);
       expect(links).toHaveLength(2);
@@ -144,7 +144,7 @@ describe('Font Loading and Error Handling', () => {
         throw error;
       });
 
-      const { container } = render(<AssetProvider theme={skillsoftTheme} />);
+      const { container } = render(<AssetProvider theme={gamutTheme} />);
 
       const links = getPreloadLinks(container);
       expect(links).toHaveLength(0);
@@ -172,7 +172,7 @@ describe('Font Loading and Error Handling', () => {
         },
       ]);
 
-      const { container } = render(<AssetProvider theme={skillsoftTheme} />);
+      const { container } = render(<AssetProvider theme={gamutTheme} />);
 
       const links = getPreloadLinks(container);
       expect(links).toHaveLength(2);
@@ -194,7 +194,7 @@ describe('Font Loading and Error Handling', () => {
         },
       ]);
 
-      const { container } = render(<AssetProvider theme={skillsoftTheme} />);
+      const { container } = render(<AssetProvider theme={gamutTheme} />);
 
       const links = getPreloadLinks(container);
       expect(links).toHaveLength(2);
@@ -225,7 +225,7 @@ describe('Font Loading and Error Handling', () => {
         },
       ]);
 
-      const { container } = render(<AssetProvider theme={skillsoftTheme} />);
+      const { container } = render(<AssetProvider theme={gamutTheme} />);
 
       const links = getPreloadLinks(container);
       expect(links).toHaveLength(1);
@@ -248,7 +248,7 @@ describe('Font Loading and Error Handling', () => {
         },
       ]);
 
-      const { container } = render(<AssetProvider theme={skillsoftTheme} />);
+      const { container } = render(<AssetProvider theme={gamutTheme} />);
 
       const links = getPreloadLinks(container);
       expect(links).toHaveLength(1);
@@ -268,12 +268,12 @@ describe('Font Loading and Error Handling', () => {
       ]);
 
       for (let i = 0; i < 10; i += 1) {
-        const { unmount } = render(<AssetProvider theme={skillsoftTheme} />);
+        const { unmount } = render(<AssetProvider theme={gamutTheme} />);
         unmount();
       }
 
       expect(() => {
-        render(<AssetProvider theme={skillsoftTheme} />);
+        render(<AssetProvider theme={gamutTheme} />);
       }).not.toThrow();
     });
 
@@ -286,11 +286,11 @@ describe('Font Loading and Error Handling', () => {
         },
       ]);
 
-      const { rerender } = render(<AssetProvider theme={skillsoftTheme} />);
+      const { rerender } = render(<AssetProvider theme={gamutTheme} />);
 
       for (let i = 0; i < 5; i += 1) {
         rerender(<AssetProvider theme={typedLxStudioTheme} />);
-        rerender(<AssetProvider theme={skillsoftTheme} />);
+        rerender(<AssetProvider theme={gamutTheme} />);
       }
 
       expect(() => {
