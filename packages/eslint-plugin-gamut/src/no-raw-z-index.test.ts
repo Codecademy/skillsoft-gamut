@@ -13,9 +13,11 @@ const ruleTester = new TSESLint.RuleTester({
 
 ruleTester.run('no-raw-z-index', rule, {
   valid: [
-    // Semantic tokens are the expected usage.
+    // Token names are the expected usage.
+    `const styles = { zIndex: 'modal' };`,
+    `<Box zIndex="modal" />;`,
+    // The numeric export is allowed where a number is required.
     `const styles = { zIndex: zIndexes.modal };`,
-    `<Box zIndex={zIndexes.stickyHeader} />;`,
     // Arithmetic on a token is allowed (e.g. Tip's shadow).
     `const styles = { zIndex: zIndexes.foreground - 2 };`,
     `<Box zIndex={zIndexes.modal + 5} />;`,

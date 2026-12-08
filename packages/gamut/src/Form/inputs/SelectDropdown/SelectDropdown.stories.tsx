@@ -1541,7 +1541,7 @@ export const zIndexOnMenu: Story = {
             name="hasSetZIndex"
             options={args.options}
             translations={{ placeholder: 'Has a zIndex of 5' }}
-            zIndex={zIndexes.topmost}
+            zIndex="topmost"
           />
         </FormGroup>
       </FlexBox>

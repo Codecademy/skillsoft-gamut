@@ -29,7 +29,7 @@ Tokens are spaced by 100, low to high, leaving room for in-between escape-hatch 
 | `popover`    | 600   | Portal-mode `Popover`, the portaled `SelectDropdown` menu/control, and portalled `PopoverContainer` — above modal |
 | `topmost`    | 700   | Top-most transient overlays: floating tooltips, toasts/notifications — nothing in Gamut sits above this           |
 
-**Talk to web platform before adding a new token to the scale.** Third-party widgets (injected marketing/chat scripts) set their own z-index and are outside Gamut's control — `topmost` is the ceiling for anything Gamut owns.
+Third-party widgets (injected marketing/chat scripts) set their own z-index and are outside Gamut's control — `topmost` is the ceiling for anything Gamut owns.
 
 `AppWrapper` (`packages/gamut/src/AppWrapper/index.tsx`) still hardcodes `position: relative; z-index: 1` in a plain CSS template literal, outside the scale — its own source comment forbids changing it ("do not change the values of position or z-index here"). This is a structural implementation detail (it resets the stacking context for the app root), not a token; `1` sits below every real token except `base` (0), so it never competes with anything in the table above.
 
@@ -42,9 +42,8 @@ Tokens are spaced by 100, low to high, leaving room for in-between escape-hatch 
 Available on `Box`/`FlexBox`/`GridBox` and any styled component composing `system.positioning`. Accepts, in order of preference:
 
 1. A token name: `zIndex="popover"`
-2. The scale's numeric value: `zIndex={zIndexes.popover}`
-3. Arithmetic on a token, for a deliberate offset within a layer: `zIndex={zIndexes.foreground - 2}`
-4. A raw number as an escape hatch for a genuine one-off: `zIndex={550}` — leave a comment justifying it
+2. Arithmetic on the scale's numeric export, for a deliberate offset within a layer: `zIndex={zIndexes.foreground - 2}`
+3. A raw number as an escape hatch for a genuine one-off: `zIndex={550}` — leave a comment justifying it
 
 ```tsx
 <Box position="absolute" zIndex="popover">
@@ -94,7 +93,7 @@ Every component below composes onto the one scale above — no separate tiers to
 
 | Component / element                                            | Default                                                                                                                                                    | Notes                                                                                                                                     |
 | -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| Global header (`elements.headerZ`)                             | `zIndexes.appBar` (300)                                                                                                                                    | Legacy alias — new code should reference `zIndexes.appBar` directly.                                                                      |
+| Global header (`elements.headerZ`)                             | `zIndexes.appBar` (300)                                                                                                                                    | Legacy alias — new code should use `zIndex="appBar"` directly.                                                                            |
 | `SkipToContent`                                                | `zIndexes.appBar + 1`                                                                                                                                      | Computed, not a prop — clears the header once focused.                                                                                    |
 | `BodyPortal`                                                   | `"floating"` (200)                                                                                                                                         | Base portal primitive several others build on.                                                                                            |
 | `Overlay` (→ `Modal`, `Dialog`)                                | `"modal"` (500)                                                                                                                                            | `zIndex` prop, passed straight through by `Modal`/`Dialog`.                                                                               |
@@ -119,7 +118,7 @@ One known gap: `PopoverContainer`'s `inline` path still has a raw `zIndex={inlin
 1. **Reach for the token first.** `zIndex="modal"`, `zIndex="popover"`, etc. — the name documents intent far better than a number, and most floating/portal components already default to the right one.
 2. **Component `zIndex` props are the intended override point.** `Overlay`/`Modal`/`Dialog`, `Flyout`, `SelectDropdown`'s menu, and inline-placement `Tip` all accept a `zIndex` prop for a deliberate custom stacking order — use them instead of wrapping in an extra `Box` with a literal `zIndex`.
 3. **Never touch `AppWrapper`'s `position`/`z-index`.** Its own source comment forbids it.
-4. **If nothing existing fits**, pick the nearest token and offset from it (`zIndexes.foreground - 2`), or use a raw number with a justifying comment and an inline eslint-disable. Only promote a number to a named scale token when the value must be shared across products/themes — talk to web platform first.
+4. **If nothing existing fits**, pick the nearest token and offset from it (`zIndexes.foreground - 2`), or use a raw number with a justifying comment and an inline eslint-disable.
 
 ---
 

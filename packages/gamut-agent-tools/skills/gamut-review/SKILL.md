@@ -445,14 +445,14 @@ Exclude a match when:
 ### Workflow (each match)
 
 1. Record the raw number and whether it's a JSX prop or style-object key.
-2. Suggest the nearest scale token:
+2. Suggest the nearest scale token by name (`zIndex="foreground"`); suggest `zIndexes.<token> ± n` only for an offset:
 
-   | Raw value | Suggested token                                                                                                                                                                                           |
-   | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-   | `-1`      | `zIndexes.underlay`                                                                                                                                                                                       |
-   | `0`       | `zIndexes.base`                                                                                                                                                                                           |
-   | `1`–`3`   | `zIndexes.foreground` (common legacy in-flow/sticky value)                                                                                                                                                |
-   | other     | Nearest token by magnitude (e.g. `12` → `zIndexes.foreground` or `zIndexes.appBar - 288`, depending on stacking intent) — flag `⚠ needs manual review` since intent isn't inferable from the number alone |
+   | Raw value | Suggested token                                                                                                                                                                                                    |
+   | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+   | `-1`      | `"underlay"`                                                                                                                                                                                                       |
+   | `0`       | `"base"`                                                                                                                                                                                                           |
+   | `1`–`3`   | `"foreground"` (common legacy in-flow/sticky value)                                                                                                                                                                |
+   | other     | Nearest token by magnitude (e.g. `12` → `"foreground"`, or an offset like `zIndexes.appBar - 288`, depending on stacking intent) — flag `⚠ needs manual review` since intent isn't inferable from the number alone |
 
 3. For an "other" value with no obvious nearest token, still report the match but mark it for manual review rather than guessing a token — the developer who wrote the number knows what it needed to sit above/below.
 
@@ -580,7 +580,7 @@ Test setup                                                               [→ ga
        src/components/Baz/__tests__/Baz.test.tsx:2
 
 Raw z-index                                                              [→ gamut-z-index]
-  ✗  src/HeroBanner.tsx:9    zIndex={3}   →  suggest: zIndexes.foreground
+  ✗  src/HeroBanner.tsx:9    zIndex={3}   →  suggest: zIndex="foreground"
   ✗  src/Nav.tsx:14     zIndex: 12  →  ⚠ needs manual review — no obvious token
   ℹ  src/Vendor.tsx:31  zIndex={9999}  (eslint-disable-next-line gamut/no-raw-z-index — justified)
   (or: ✓  none found)

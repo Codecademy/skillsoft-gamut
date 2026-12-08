@@ -50,17 +50,17 @@ import { FillButton } from '@skillsoft/gamut';
 
 **Level:** `error`
 
-Discourages raw numeric `zIndex` values — in JSX props (`<Box zIndex={2} />`) and style objects (`zIndex`/`'z-index'` in `css()` or styled-component style objects) — in favor of semantic tokens from the [`zIndexes` scale](/foundations/z-index/):
+Discourages raw numeric `zIndex` values — in JSX props (`<Box zIndex={2} />`) and style objects (`zIndex`/`'z-index'` in `css()` or styled-component style objects) — in favor of token names from the [`zIndexes` scale](/foundations/z-index/):
 
 ```tsx
 // Instead of:
 <Box position="relative" zIndex={100} />;
 
-// Use a semantic token:
-import { zIndexes } from '@skillsoft/gamut-styles';
-
-<Box position="relative" zIndex={zIndexes.foreground} />;
+// Use a token name:
+<Box position="relative" zIndex="foreground" />;
 ```
+
+For an offset from a layer, use arithmetic on the numeric export, such as `zIndexes.modal + 1`.
 
 Disable it inline, with a comment justifying the choice, for a deliberate in-between value that doesn't map to an existing token:
 

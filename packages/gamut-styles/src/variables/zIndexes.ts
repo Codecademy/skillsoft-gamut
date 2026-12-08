@@ -4,14 +4,13 @@ import type { Globals } from 'csstype';
  * Semantic z-index scale. Every z-index in Gamut should reference a token here rather than a
  * magic number.
  *
- * The `zIndex` system prop accepts a token name directly (e.g. `zIndex="modal"`), this object's
- * numeric values (e.g. `zIndex={zIndexes.modal}`), a raw in-between number as an escape hatch
- * (e.g. `zIndex={550}`), or arithmetic on a token (e.g. `zIndexes.foreground - 2`).
+ * Prefer a token name with the `zIndex` system prop (e.g. `zIndex="modal"`). Use this object's
+ * numeric values only for an offset (e.g. `zIndexes.foreground - 2`) or where a plain number is
+ * required, such as a third-party option. A raw in-between number (e.g. `zIndex={550}`) is an
+ * escape hatch.
  *
  * Values are spaced by 100 so in-between escape-hatch numbers are available. `floating` (200) is
  * the floor of the portal band and the default for `BodyPortal`.
- *
- * @remarks PLEASE talk to web platform before adding new z-index tokens.
  */
 export const zIndexes = {
   /** Decorative layer behind content (underlines, backdrops, shadows). */

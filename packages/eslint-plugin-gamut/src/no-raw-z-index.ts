@@ -49,11 +49,11 @@ export default createRule({
   meta: {
     docs: {
       description:
-        'Discourage raw numeric z-index values which can lead to z-index stacking issues and encourage usage of semantic tokens from the `zIndexes` scale.',
+        'Discourage raw numeric z-index values which can lead to z-index stacking issues and encourage token names from the `zIndexes` scale, such as `zIndex="modal"`.',
     },
     messages: {
       noRawZIndex:
-        'Semantic tokens from the `zIndexes` scale (e.g. `zIndexes.modal`) are recommended instead of a raw z-index number. For a deliberate in-between value, disable this rule inline with a justifying comment.',
+        'Use a token name from the `zIndexes` scale (e.g. `zIndex="modal"`) instead of a raw z-index number. For an offset from a layer, use `zIndexes.modal + 1`; for a deliberate in-between value, disable this rule inline with a justifying comment.',
     },
     type: 'suggestion',
     schema: [],

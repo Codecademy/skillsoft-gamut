@@ -68,4 +68,3 @@ Note the tradeoff: a number — whether a bare literal or arithmetic on `zIndexe
 - **Escape hatch sparingly.** A raw number is fine for a genuine one-off, but prefer `zIndexes.<token> ± n` so the relationship to the scale stays visible, and leave a comment.
 - **Scope instead of escalating.** If a component's internal layering is fighting the rest of the page, `isolation="isolate"` on its root is usually the fix — not a bigger number.
 - **Third-party widgets** (e.g. injected marketing/chat scripts) set their own z-index and are out of Gamut's control; `topmost` is the highest Gamut layer.
-- Talk to web platform before adding a new token to the `zIndexes` scale — see [ESLint rules](/foundations/eslint-rules/#gamutno-raw-z-index).
