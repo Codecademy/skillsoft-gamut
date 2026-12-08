@@ -3,23 +3,12 @@ import { join } from 'node:path';
 
 /** @type {Record<string, { sourceFile: string, label: string }>} */
 const THEME_ALIASES = {
-  core: { sourceFile: 'DESIGN.Codecademy.md', label: 'Codecademy (Core)' },
-  codecademy: {
-    sourceFile: 'DESIGN.Codecademy.md',
-    label: 'Codecademy (Core)',
-  },
-  cc: { sourceFile: 'DESIGN.Codecademy.md', label: 'Codecademy (Core)' },
-  admin: { sourceFile: 'DESIGN.Codecademy.md', label: 'Codecademy (Admin)' },
-  platform: {
-    sourceFile: 'DESIGN.Codecademy.md',
-    label: 'Codecademy (Platform)',
-  },
+  codecademy: { sourceFile: 'DESIGN.Codecademy.md', label: 'Codecademy' },
+  cc: { sourceFile: 'DESIGN.Codecademy.md', label: 'Codecademy' },
   percipio: { sourceFile: 'DESIGN.Percipio.md', label: 'Percipio' },
-  lxstudio: { sourceFile: 'DESIGN.LXStudio.md', label: 'LX Studio' },
-  'lx-studio': { sourceFile: 'DESIGN.LXStudio.md', label: 'LX Studio' },
 };
 
-const CANONICAL_THEMES = ['core', 'admin', 'platform', 'percipio', 'lxstudio'];
+const CANONICAL_THEMES = ['codecademy', 'percipio'];
 
 /**
  * @param {string} name
@@ -31,7 +20,7 @@ export function resolveTheme(name) {
   if (!entry) {
     throw new Error(
       `Unknown theme: "${name}". Choose from: ${CANONICAL_THEMES.join(', ')} ` +
-        `(aliases: codecademy, cc, lx-studio, …).`
+        `(alias: cc).`
     );
   }
   return { ...entry, alias };
