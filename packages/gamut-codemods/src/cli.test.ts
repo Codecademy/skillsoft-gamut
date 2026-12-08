@@ -24,20 +24,12 @@ const mockRun = vi.fn();
 
 const SOURCE_EXT = /\.(m?[jt]sx?|c[jt]s)$/;
 
-/* The runner's ignorePattern is `**\/<dir>/**`; the fake honors those names. */
-const ignoredDirs = (options: Record<string, unknown>) =>
-  new Set(
-    ((options.ignorePattern as string[] | undefined) ?? []).map((pattern) =>
-      pattern.replace(/^\*\*\//, '').replace(/\/\*\*$/, '')
-    )
-  );
-
-const listSources = (target: string, ignored: Set<string>): string[] =>
+/* The CLI hands the runner files; the runner keeps the source extensions. */
+const listSources = (target: string): string[] =>
   fs.statSync(target).isDirectory()
     ? fs
         .readdirSync(target)
-        .filter((name) => !ignored.has(name))
-        .flatMap((name) => listSources(path.join(target, name), ignored))
+        .flatMap((name) => listSources(path.join(target, name)))
     : SOURCE_EXT.test(target)
     ? [target]
     : [];
@@ -52,8 +44,7 @@ const simulateRunner = async (
     report: (message: string) => console.log(message),
     stats: () => {},
   };
-  const ignored = ignoredDirs(options);
-  for (const file of paths.flatMap((p) => listSources(p, ignored))) {
+  for (const file of paths.flatMap(listSources)) {
     const source = fs.readFileSync(file, 'utf8');
     const out = transform(
       { path: file, source } as FileInfo,
@@ -275,15 +266,8 @@ describe('main: full run', () => {
     expect(await main(['color-roles', dir, '--force'])).toBe(0);
     expect(output()).not.toMatch(/\.next|\/dist\/|coverage/);
 
-    const options = mockRun.mock.calls[0][2];
-    expect(options.ignorePattern).toEqual(
-      expect.arrayContaining([
-        '**/.next/**',
-        '**/.nx/**',
-        '**/node_modules/**',
-        '**/dist/**',
-      ])
-    );
+    const files: string[] = mockRun.mock.calls[0][1];
+    expect(files.map((f) => path.relative(dir, f))).toEqual(['src/Post.tsx']);
   });
 
   it('skips generated files, which the runner never reads', async () => {
@@ -295,9 +279,20 @@ describe('main: full run', () => {
     });
     expect(await main(['color-roles', dir, '--force'])).toBe(0);
     expect(output()).not.toMatch(/worker-configuration/);
-    expect(mockRun.mock.calls[0][2].ignorePattern).toContain(
-      '**/worker-configuration.d.ts'
-    );
+    const files: string[] = mockRun.mock.calls[0][1];
+    expect(files.map((f) => path.relative(dir, f))).toEqual(['src/Post.tsx']);
+  });
+
+  it('skips build folders only below the target, so a checkout under /tmp still runs', async () => {
+    /* `tmp` and `build` are on the skip list, and here they're above the target. */
+    const parent = project({});
+    const dir = path.join(parent, 'tmp', 'build', 'app');
+    fs.mkdirSync(path.join(dir, 'src'), { recursive: true });
+    fs.writeFileSync(path.join(dir, 'src/Post.tsx'), POST);
+
+    expect(await main(['color-roles', dir, '--force'])).toBe(0);
+    const files: string[] = mockRun.mock.calls[0][1];
+    expect(files.map((f) => path.relative(dir, f))).toEqual(['src/Post.tsx']);
   });
 
   it('warns about tsconfig lib only where gamut is imported', async () => {
