@@ -18,14 +18,14 @@ const meta: TypeWithDeepControls<Meta<typeof Modal>> = {
   parameters: { deepControls: { enabled: true } },
   args: {
     title: 'Modal Modality',
-    size: 'small',
+    size: 'sm',
     children: 'Close the Modal!',
     onRequestClose: fn(),
   },
   argTypes: {
     size: {
       control: 'radio',
-      options: ['small', 'medium', 'large', 'fluid'],
+      options: ['sm', 'md', 'lg', 'fluid'],
     },
     ...closeButtonPropsArgTypes({
       defaultTipText: 'Close modal',
@@ -145,21 +145,21 @@ export const Fluid: Story = {
 
 export const Large: Story = {
   args: {
-    size: 'large',
+    size: 'lg',
     children: <GridContentPlaceholder height="300px" />,
   },
 };
 
 export const Medium: Story = {
   args: {
-    size: 'medium',
+    size: 'md',
     children: <GridContentPlaceholder height="240px" />,
   },
 };
 
 export const Small: Story = {
   args: {
-    size: 'small',
+    size: 'sm',
     children: <GridContentPlaceholder height="240px" />,
   },
 };
@@ -180,7 +180,7 @@ export const CloseButtonCustomization: Story = {
             disabled: isDisabled,
           }}
           isOpen={isOpen}
-          size="medium"
+          size="md"
           title="Close Button Customization Demo"
           onRequestClose={() => setIsOpen(false)}
         >
@@ -239,7 +239,7 @@ export const CustomClose: Story = {
         <Modal
           closeButtonProps={{ hidden: true }}
           isOpen={isOpen}
-          size="small"
+          size="sm"
           title="Modal Modality"
           onRequestClose={() => setIsOpen(false)}
         >
@@ -298,7 +298,7 @@ export const Scrollable: Story = {
   args: {
     closeButtonProps: { hidden: true },
     scrollable: true,
-    size: 'medium',
+    size: 'md',
     title: undefined,
     'aria-label': 'Scrollable modal',
     children: <ScrollableContent />,
@@ -320,7 +320,7 @@ export const FocusManagement: Story = {
         <Modal
           containerFocusRef={containerFocusRef}
           isOpen={isOpen}
-          size="medium"
+          size="md"
           title="Focus Management Demo"
           onRequestClose={() => setIsOpen(false)}
         >
@@ -371,7 +371,7 @@ export const WithImage: Story = {
 export const MultipleViews: Story = {
   args: {
     title: undefined,
-    size: 'medium',
+    size: 'md',
     children: undefined,
     views: [
       {
@@ -437,7 +437,7 @@ export const MultipleViews: Story = {
 export const SingleViewNavigation: Story = {
   args: {
     title: 'Modal title wins',
-    size: 'medium',
+    size: 'md',
     children: undefined,
     views: [
       {
@@ -464,7 +464,7 @@ export const SingleViewNavigation: Story = {
 export const DisabledCtas: Story = {
   args: {
     title: undefined,
-    size: 'medium',
+    size: 'md',
     children: undefined,
     views: [
       {
@@ -497,7 +497,7 @@ export const MultipleViewsDisabled: Story = {
         <FillButton onClick={() => setIsOpen(true)}>Open modal</FillButton>
         <Modal
           isOpen={isOpen}
-          size="medium"
+          size="md"
           views={[
             {
               title: 'First view',
@@ -564,7 +564,7 @@ export const MultipleViewsDanger: Story = {
         <FillButton onClick={() => setIsOpen(true)}>Open modal</FillButton>
         <Modal
           isOpen={isOpen}
-          size="medium"
+          size="md"
           title="Danger!!"
           views={[
             {
@@ -638,7 +638,7 @@ export const ConfirmationOnClose: Story = {
         </FlexBox>
         <Modal
           isOpen={isOpen}
-          size="medium"
+          size="md"
           title="Confirmation on Close Demo"
           onRequestClose={handleClose}
         >
@@ -655,7 +655,7 @@ export const ConfirmationOnClose: Story = {
         </Modal>
         <Modal
           isOpen={showConfirmClose}
-          size="small"
+          size="sm"
           title="Unsaved Changes"
           onRequestClose={handleCancelClose}
         >
