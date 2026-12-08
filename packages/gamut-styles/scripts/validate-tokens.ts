@@ -19,13 +19,13 @@ import { join, relative } from 'node:path';
 
 import { getContrast } from 'polished';
 
-import type { ThemeInput, Check } from '../../gamut-system/src';
+import type { Check, ThemeInput } from '../../gamut-system/src';
 import {
-  THEME_INPUTS,
   createColorSystem,
   DEFAULT_THEME_INPUT,
   probeTenant,
   staleFiles,
+  THEME_INPUTS,
   validate,
   validateMigration,
 } from '../../gamut-system/src';

@@ -96,5 +96,5 @@ export const worstGradientContrast = (
       }
     }
   }
-  return worst as GradientContrast;
+  return worst!;
 };

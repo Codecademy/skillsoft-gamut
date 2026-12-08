@@ -1,11 +1,15 @@
 import { converter, differenceCiede2000, formatHex } from 'culori';
 
+import type { Grade, Ramp } from './ramp';
+import { generateRamp, GRADES, oklchToHex } from './ramp';
+import type { Gradient, Mode, Ref, Role, RoleValue } from './roles';
+import { MODES, ROLES } from './roles';
 import type {
-  ThemeInput,
-  ThemeOverrides,
   ResolvedThemeInput,
   RoleOverride,
   Slot,
+  ThemeInput,
+  ThemeOverrides,
 } from './themeInput';
 import {
   NEUTRAL_SLOTS,
@@ -13,10 +17,6 @@ import {
   SLOTS,
   sourceHexes,
 } from './themeInput';
-import type { Grade, Ramp } from './ramp';
-import { generateRamp, GRADES, oklchToHex } from './ramp';
-import type { Gradient, Mode, Ref, Role, RoleValue } from './roles';
-import { MODES, ROLES } from './roles';
 
 /*
  * A theme in, a fully resolved color system out. Pure: no React, no Emotion,
