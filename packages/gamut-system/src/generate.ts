@@ -4,7 +4,6 @@ import { join } from 'node:path';
 import StyleDictionary from 'style-dictionary';
 import { fileHeader, formattedVariables } from 'style-dictionary/utils';
 
-import type { ThemeInput } from './themeInput';
 import type { DtcgGroup } from './emit';
 import { EXTENSION, toDtcgMode, toDtcgPalette, toTsModule } from './emit';
 import { validateMigration } from './migration';
@@ -13,6 +12,7 @@ import { ROLES } from './roles';
 import { parseTokensCss, roundTripMisses } from './roundTrip';
 import type { ColorSystem } from './system';
 import { createColorSystem } from './system';
+import type { ThemeInput } from './themeInput';
 import type { Check } from './validate';
 import { validate } from './validate';
 

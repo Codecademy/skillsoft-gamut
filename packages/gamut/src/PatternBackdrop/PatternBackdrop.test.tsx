@@ -1,6 +1,6 @@
 import {
-  GamutProvider,
   codecademyTheme,
+  GamutProvider,
   gamutTheme,
 } from '@skillsoft/gamut-styles';
 import { render } from '@testing-library/react';

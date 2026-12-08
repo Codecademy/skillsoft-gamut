@@ -1,10 +1,10 @@
-import type { Slot } from './themeInput';
-import { SLOTS } from './themeInput';
 import type { Grade, Ramp } from './ramp';
 import { GRADES } from './ramp';
 import type { Ref } from './roles';
 import { MODES, ROLES } from './roles';
 import type { ColorSystem, ResolvedValue } from './system';
+import type { Slot } from './themeInput';
+import { SLOTS } from './themeInput';
 
 /*
  * The inverse of valueKey: `palette-primary-800-a12` is primary 800 at 12%,

@@ -18,9 +18,9 @@ import { readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 
 import {
-  THEME_INPUTS,
   DEFAULT_THEME_INPUT,
   staleFiles,
+  THEME_INPUTS,
   writeTheme,
 } from '../../gamut-system/src';
 
