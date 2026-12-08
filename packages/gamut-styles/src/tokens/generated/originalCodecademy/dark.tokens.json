@@ -299,7 +299,7 @@
   },
   "shadow-key": {
     "$type": "color",
-    "$value": "{black-a32}",
+    "$value": "{white-a100}",
     "$description": "The tight, darker layer of an elevation shadow. Box-shadow color only; the elevation supplies offset and blur."
   },
   "shadow-ambient": {

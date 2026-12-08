@@ -84,8 +84,11 @@ describe('color system', () => {
     const ocd = createColorSystem(originalCodecademyBrand);
     expect(ocd.roles.light['shadow-ambient'].alpha).toBe(0);
     expect(ocd.roles.dark['shadow-ambient'].key).toBe('black-a0');
-    /* A bare ref keeps the role's alpha; only shadow-ambient changes. */
-    expect(ocd.roles.light['shadow-key'].alpha).toBe(0.16);
+    /* The hard offset is solid ink: text-default's color, white in dark. */
+    expect(ocd.roles.light['shadow-key'].key).toBe(
+      'palette-neutral-dark-1000-a100'
+    );
+    expect(ocd.roles.dark['shadow-key'].key).toBe('white-a100');
     expect(
       (toDtcgPalette(ocd).palette as Record<string, Record<string, unknown>>)[
         'neutral-dark'

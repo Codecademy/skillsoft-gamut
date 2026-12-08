@@ -40,10 +40,11 @@ export const coreFamilyOverrides: BrandOverrides = {
  * default, which makes this tier 3.
  *
  * On top of the core family's overrides: the Codecademy theme's shadows are a
- * hard offset with no soft falloff, so `shadow-ambient` is transparent in both
- * modes and the layer stays in every elevation, keeping the layer count the
- * same at every depth (design's call). That's this theme only;
- * admin and platform get the soft shadow.
+ * hard offset with no soft falloff. `shadow-key` is solid ink, as old core
+ * drew its offsets: `text-default`'s color in light mode and white in dark.
+ * `shadow-ambient` is transparent in both modes, and the layer stays in every
+ * elevation, keeping the layer count the same at every depth (design's call).
+ * That's this theme only; admin and platform get the soft shadow.
  */
 export const originalCodecademyBrand: BrandInput = {
   name: 'originalCodecademy',
@@ -60,6 +61,7 @@ export const originalCodecademyBrand: BrandInput = {
     ...coreFamilyOverrides,
     roles: {
       light: {
+        'shadow-key': { ref: { slot: 'neutral-dark', grade: 1000 }, alpha: 1 },
         'shadow-ambient': {
           ref: { slot: 'neutral-dark', grade: 1100 },
           alpha: 0,
@@ -67,6 +69,7 @@ export const originalCodecademyBrand: BrandInput = {
       },
       dark: {
         ...coreFamilyOverrides.roles?.dark,
+        'shadow-key': { ref: 'white', alpha: 1 },
         'shadow-ambient': { ref: 'black', alpha: 0 },
       },
     },
