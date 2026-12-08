@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { THEME_INPUTS } from '../themes';
 import { worstGradientContrast } from '../gradientContrast';
 import { MODES } from '../roles';
 import { createColorSystem } from '../system';
+import { THEME_INPUTS } from '../themes';
 
 /* Alert's message is text-default over the gradient fills (variants.tsx). */
 describe('text over gradient fills', () => {
@@ -15,9 +15,7 @@ describe('text over gradient fills', () => {
   )(
     '%s: text-default clears 4.5:1 at every sampled point',
     (_name, themeInput) => {
-      const system = createColorSystem(
-        themeInput as (typeof THEME_INPUTS)[number]
-      );
+      const system = createColorSystem(themeInput);
       for (const mode of MODES) {
         for (const token of Object.keys(system.gradients[mode])) {
           const ink = system.roles[mode]['text-default'].hex;
