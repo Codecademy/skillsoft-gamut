@@ -1,5 +1,6 @@
 ---
 '@skillsoft/gamut-codemods': minor
+'@skillsoft/gamut-agent-tools': minor
 ---
 
 Add a `color-roles` preset that moves Gamut color names onto the generated color system's roles, using design's migration map.
@@ -14,4 +15,5 @@ Add a `color-roles` preset that moves Gamut color names onto the generated color
 - Presets can bring their own manifest type, pre-filter and leftovers report. `scope-swap` is unchanged.
 - The source run skips build output and caches (`.next`, `.nx`, `coverage`, `tmp`, plus the dirs it already skipped), so a dry run over an app no longer reads its bundles. `tsconfig-dom` warns only where gamut is imported.
 - `scope-swap`'s `package-json` migration adds the peers the new packages need at runtime and no longer install: `@vidstack/react` and `react-player` for `@skillsoft/gamut`, at the ranges Gamut declares, only when the app imports `Video` from gamut and doesn't list them yet. It doesn't add `stylis`: `@emotion/cache` brings its own copy, and a second root copy can break emotion's style inserts.
-- Themes differ in their spacing scale. In our repo, numeric spacing values (`padding`, `border` and similar) failed the type check under `skillsoftTheme` and passed under `originalCodecademyTheme`. Switching the theme changes that scale, so pick the theme the app was on, not the one the codemod's docs suggest.
+- Themes differ in their spacing scale. In our repo, numeric spacing values (`padding`, `border` and similar) failed the type check under `gamutTheme` and passed under `codecademyTheme`. Switching the theme changes that scale, so pick the theme the app was on, not the one the codemod's docs suggest.
+- Add the `gamut-migration` agent skill. It covers every `@skillsoft/gamut-codemods` preset: `scope-swap` for the `@codecademy/gamut*` to `@skillsoft/gamut*` move, and `color-roles` for moving color names onto color roles. For each, it explains the warnings, leftovers and comments the codemod leaves, and what to do about them. It replaces the `gamut-scope-swap` skill.
