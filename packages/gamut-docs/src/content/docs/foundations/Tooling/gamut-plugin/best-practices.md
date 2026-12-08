@@ -8,13 +8,13 @@ description: How to use Gamut agent tools, DESIGN.md, and the gamut-review skill
 From your app repo root, install the plugin with the theme matching your product:
 
 ```sh
-gamut plugin install cursor --theme core
+gamut plugin install cursor --theme codecademy
 ```
 
-Use `percipio`, `lxstudio`, `admin`, or `platform` when that matches your product. Refresh after upgrading `@skillsoft/gamut`:
+Use `codecademy` or `percipio` when that matches your product. Refresh after upgrading `@skillsoft/gamut`:
 
 ```sh
-gamut plugin update cursor --theme core --force
+gamut plugin update cursor --theme codecademy --force
 ```
 
 ## Which artifact to use when

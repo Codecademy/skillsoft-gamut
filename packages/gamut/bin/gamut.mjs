@@ -52,7 +52,7 @@ Subcommands:
 
 Targets:   cursor (default)  |  claude
 Scopes:    all (default)     |  skills  |  rules  |  agents
-Themes:    core | admin | platform | percipio | lxstudio  (--theme copies DESIGN.md to repo root)
+Themes:    codecademy | percipio  (--theme copies DESIGN.md to repo root)
 
 Run "gamut plugin <subcommand> --help" for subcommand-specific options.
 
@@ -86,8 +86,8 @@ Options:
   --scope <scope>      Content to install (default: all)
                        all | skills | rules | agents
   --theme <theme>      Copy DESIGN.*.md to ./DESIGN.md in the current directory
-                       core | admin | platform | percipio | lxstudio
-                       (admin/platform use Codecademy DESIGN; aliases: codecademy, cc, lx-studio)
+                       codecademy | percipio
+                       (alias: cc)
   --force              Overwrite existing DESIGN.md when using --theme
   --plugin-dir <path>  Use this directory instead of ${AGENT_TOOLS_PACKAGE}
   --no-install         Don't auto-install ${AGENT_TOOLS_PACKAGE} if missing
@@ -100,7 +100,7 @@ proceeding, unless --no-install is passed.
 Examples:
   gamut plugin install
   gamut plugin install claude
-  gamut plugin install cursor --theme core
+  gamut plugin install cursor --theme codecademy
   gamut plugin install cursor --theme percipio --force
   gamut plugin install cursor --scope skills
   gamut plugin install cursor --plugin-dir ./my-agent-tools
@@ -128,7 +128,7 @@ Options:
 Examples:
   gamut plugin update
   gamut plugin update claude
-  gamut plugin update cursor --theme core --force
+  gamut plugin update cursor --theme codecademy --force
   gamut plugin update cursor --scope skills
 `,
   list: `

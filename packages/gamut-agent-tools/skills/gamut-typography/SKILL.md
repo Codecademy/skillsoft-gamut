@@ -1,6 +1,6 @@
 ---
 name: gamut-typography
-description: Use this skill when applying Gamut typography tokens — font family, font size, line height, or semantic font weight (including the `fontWeight="title"` difference between Core 700 and Percipio/LX 500). See `gamut-system-props` for system.typography props.
+description: Use this skill when applying Gamut typography tokens — font family, font size, line height, or semantic font weight (including the `fontWeight="title"` difference between Codecademy 700 and Percipio 500). See `gamut-system-props` for system.typography props.
 ---
 
 # Gamut Typography
@@ -11,24 +11,22 @@ Implementation source of truth: `packages/gamut-styles/src/variables/typography.
 
 | Themes                | `fontFamily.base`                        | `fontFamily.accent`                       | `fontWeight.title` |
 | --------------------- | ---------------------------------------- | ----------------------------------------- | ------------------ |
-| Core, Admin, Platform | Apercu stack                             | Suisse + Apercu stack                     | 700                |
+| Codecademy | Apercu stack | Suisse + Apercu stack | 700 |
 | Percipio              | Skillsoft Text                           | Skillsoft Sans; `monospace` → Roboto Mono | 500                |
-| LX Studio             | Skillsoft Text / Sans (same as Percipio) | Same                                      | 500                |
 
-Admin and Platform extend Core for colors / modes only — typography matches Core.
 
-Licensing: Apercu is licensed for Codecademy surfaces only; Skillsoft products use Percipio/LX stacks.
+Licensing: Apercu is licensed for Codecademy surfaces only; Skillsoft products use the Percipio stack.
 
-Use `fontWeight="title"` for headlines / emphasis roles — never hardcode `700` on Percipio/LX unless SPECIFICALLY noted in Figma designs.
+Use `fontWeight="title"` for headlines / emphasis roles — never hardcode `700` on Percipio unless SPECIFICALLY noted in Figma designs.
 
 ## Font weight (semantic)
 
-| Token   | Core / Admin / Platform | Percipio / LX Studio |
-| ------- | ----------------------- | -------------------- |
+| Token   | Codecademy | Percipio |
+| ------- | ---------- | -------- |
 | `base`  | 400                     | 400                  |
 | `title` | 700                     | 500                  |
 
-Headlines, CTAs, and buttons should use `fontWeight="title"` so Percipio/LX get 500, Core gets 700. Literal `700` breaks Skillsoft branding on those themes.
+Headlines, CTAs, and buttons should use `fontWeight="title"` so Percipio gets 500, Codecademy gets 700. Literal `700` breaks Skillsoft branding on those themes.
 
 ## Font size scale (`fontSize`)
 
@@ -82,9 +80,9 @@ const Caption = styled.span(
 
 Prefer `<Text>` from `@skillsoft/gamut` with `variant` / `as` — see Storybook [Typography / Text](https://gamut.codecademy.com/?path=/docs-typography-text--docs).
 
-## Codecademy (Core / Admin / Platform) — voice and layout
+## Codecademy — voice and layout
 
-Do not blindly apply to Percipio/LX without brand guidance.
+Do not blindly apply to Percipio without brand guidance.
 
 - `fontFamily="base"` (Apercu): default UI and marketing type. Emphasis inside body copy: Italic, not Bold for intra-paragraph stress.
 - `fontFamily="accent"` (Suisse stack): technical accent — code snippets, captions, labels. Use sparingly; glyph box reads larger — step down ~10–15% vs equivalent `base` size.
