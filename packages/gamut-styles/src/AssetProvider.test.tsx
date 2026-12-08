@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { AssetProvider, createFontLinks } from './AssetProvider';
 import { setupRtl } from './testUtils';
-import { lxStudioTheme, gamutTheme } from './themes';
+import { gamutTheme } from './themes';
 
 const renderView = setupRtl(AssetProvider, {});
 
@@ -48,7 +48,6 @@ vi.mock('./remoteAssets/fonts', () => {
         },
       ],
       percipio,
-      lxStudio: percipio,
     },
   };
 });
@@ -235,7 +234,7 @@ describe('AssetProvider', () => {
         },
       ]);
 
-      const { view } = renderView({ theme: lxStudioTheme as any });
+      const { view } = renderView({ theme: gamutTheme as any });
       const links = getPreloadLinks(view.container);
 
       expect(links).toHaveLength(1);
@@ -243,7 +242,7 @@ describe('AssetProvider', () => {
         'href',
         'https://www.codecademy.com/gamut/roboto-regular.woff2'
       );
-      expect(mockGetFonts).toHaveBeenCalledWith('lxStudio');
+      expect(mockGetFonts).toHaveBeenCalledWith('gamut');
     });
 
     it('should handle theme without name property', () => {

@@ -100,9 +100,6 @@ export const globalTypes = {
       icon: 'paintbrush',
       items: [
         { value: 'core', title: 'Core' },
-        { value: 'admin', title: 'Admin' },
-        { value: 'lxStudio', title: 'LX Studio' },
-        { value: 'platform', title: 'Learning Platform' },
         { value: 'gamut', title: 'Skillsoft (color spike)' },
         {
           value: 'codecademy',
