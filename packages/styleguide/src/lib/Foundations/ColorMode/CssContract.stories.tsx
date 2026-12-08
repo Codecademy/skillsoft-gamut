@@ -79,7 +79,7 @@ const CssSurface: React.FC<{
         {
           ...panel,
           background: bg,
-          '--color-background-current': bg,
+          '--color-surface-current': bg,
         } as React.CSSProperties
       }
     >

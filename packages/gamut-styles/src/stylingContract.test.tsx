@@ -104,7 +104,7 @@ const isColor = (value: unknown, vars: Vars) => {
 /* Every color name a theme's modes define, with a palette color for each. */
 const namesOf = (theme: Theme) =>
   Object.keys(theme.modes.light).filter(
-    (name) => name !== 'background-current'
+    (name) => name !== 'surface-current'
   );
 
 /* Runs `write` for every name and returns the ones whose CSS doesn't resolve. */
@@ -258,7 +258,7 @@ describe.each(CASES)('%s, %s', (_, mode, theme) => {
       const expected = t.colors[t.modes[mode][bg as never]];
       let ok = true;
       try {
-        expect(el).toHaveStyleRule('--color-background-current', expected);
+        expect(el).toHaveStyleRule('--color-surface-current', expected);
         expect(el).toHaveStyleRule('background-color', resolvesToColor(vars));
       } catch {
         ok = false;

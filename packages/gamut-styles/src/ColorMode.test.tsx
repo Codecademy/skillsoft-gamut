@@ -11,7 +11,7 @@ const providers = (container: HTMLElement) =>
     div.className.includes('VariableProvider')
   );
 
-describe('ColorMode with background-current on a generated theme', () => {
+describe('ColorMode with surface-current on a generated theme', () => {
   it('sets the parent color for the outer surface', () => {
     const { container } = render(
       <ThemeProvider theme={theme}>
@@ -21,16 +21,16 @@ describe('ColorMode with background-current on a generated theme', () => {
       </ThemeProvider>
     );
     expect(providers(container)[0]).toHaveStyleRule(
-      '--color-background-current',
+      '--color-surface-current',
       theme.colors['palette-primary-200']
     );
   });
 
-  it('repeats the parent color on a nested background-current, not a self-reference', () => {
+  it('repeats the parent color on a nested surface-current, not a self-reference', () => {
     const { container } = render(
       <ThemeProvider theme={theme}>
         <ColorMode bg="palette-primary-200" mode="light">
-          <ColorMode bg="background-current" mode="light">
+          <ColorMode bg="surface-current" mode="light">
             <div data-testid="inner" />
           </ColorMode>
         </ColorMode>
@@ -38,11 +38,11 @@ describe('ColorMode with background-current on a generated theme', () => {
     );
     const [outer, nested] = providers(container);
     expect(outer).toHaveStyleRule(
-      '--color-background-current',
+      '--color-surface-current',
       theme.colors['palette-primary-200']
     );
     expect(nested).toHaveStyleRule(
-      '--color-background-current',
+      '--color-surface-current',
       theme.colors['palette-primary-200']
     );
   });
@@ -59,7 +59,7 @@ describe('ColorMode with background-current on a generated theme', () => {
     );
     const [, nested] = providers(container);
     expect(nested).toHaveStyleRule(
-      '--color-background-current',
+      '--color-surface-current',
       theme.colors['palette-primary-200']
     );
   });

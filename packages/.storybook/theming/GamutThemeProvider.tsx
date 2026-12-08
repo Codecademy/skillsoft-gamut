@@ -39,7 +39,7 @@ export const withEmotion = (Story: any, context: GlobalsContext) => {
   /*
    * Generated themes (color-system spike; they carry contentModes) take their
    * values from tokens.css, not Emotion. Injected only for those: tokens.css
-   * also sets white, black and background-current on :root, which would leak
+   * also sets white, black and surface-current on :root, which would leak
    * into the other themes. They have none of core's primitives, so `navy`
    * doesn't exist there; the story sits on their own surface-default.
    */
