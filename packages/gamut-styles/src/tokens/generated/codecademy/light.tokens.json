@@ -305,7 +305,7 @@
   "shadow-ambient": {
     "$type": "color",
     "$value": "{palette.neutral-dark.1100-a0}",
-    "$description": "The wide, soft layer of an elevation shadow, always paired with shadow-key. Transparent where a brand has no soft falloff."
+    "$description": "The wide, soft layer of an elevation shadow, always paired with shadow-key. Transparent where a theme has no soft falloff."
   },
   "shadow-scrim": {
     "$type": "color",

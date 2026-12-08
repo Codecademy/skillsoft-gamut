@@ -6,22 +6,22 @@ import { parseArgs } from 'node:util';
 
 import { createJiti } from 'jiti';
 
-import type { BrandInput } from './brand';
-import { BrandCheckError, staleFiles, writeBrand } from './generate';
+import type { ThemeInput } from './themeInput';
+import { ThemeCheckError, staleFiles, writeTheme } from './generate';
 
-const USAGE = `Usage: gamut-system build <brand file> [--out <dir>] [--watch | --check]
+const USAGE = `Usage: gamut-system build <theme file> [--out <dir>] [--watch | --check]
 
-  <brand file>   A .ts, .js or .json file whose default export is the brand
-                 (defineBrand({ name, hues, ... })).
+  <theme file>   A .ts, .js or .json file whose default export is the theme
+                 (defineTheme({ name, hues, ... })).
   --out <dir>    Where the files go. Defaults to a folder named after the
-                 brand, next to the brand file.
-  --watch        Regenerate whenever the brand file, or a file next to it,
+                 theme, next to the theme file.
+  --watch        Regenerate whenever the theme file, or a file next to it,
                  changes.
   --check        Write nothing; exit 1 if the files in --out are missing or
                  out of date. For CI.
 
 Writes values.ts, tokens.css and DTCG JSON (palette, light, dark). Refuses a
-brand that fails a contrast or separation check, and says which.`;
+theme that fails a contrast or separation check, and says which.`;
 
 const fail = (message: string): never => {
   console.error(message);
@@ -52,30 +52,30 @@ const [command, file] = positionals;
 if (command !== 'build' || !file) fail(USAGE);
 if (flags.watch && flags.check) fail('--watch and --check go separately.');
 
-const brandFile = resolve(file);
+const themeFile = resolve(file);
 
 /* Fresh every time, so a watched edit is picked up, imports included. */
-const loadBrand = async (): Promise<BrandInput> => {
+const loadThemeInput = async (): Promise<ThemeInput> => {
   const jiti = createJiti(import.meta.url, {
     moduleCache: false,
     fsCache: false,
   });
-  const brand = await jiti.import<BrandInput>(brandFile, { default: true });
-  if (!brand?.name || !brand.hues?.primary) {
+  const themeInput = await jiti.import<ThemeInput>(themeFile, { default: true });
+  if (!themeInput?.name || !themeInput.hues?.primary) {
     throw new Error(
-      `${file}: the default export has to be a brand with a name and hues.primary`
+      `${file}: the default export has to be a theme with a name and hues.primary`
     );
   }
-  return brand;
+  return themeInput;
 };
 
-const outFor = (brand: BrandInput) =>
-  flags.out ? resolve(flags.out) : resolve(dirname(brandFile), brand.name);
+const outFor = (themeInput: ThemeInput) =>
+  flags.out ? resolve(flags.out) : resolve(dirname(themeFile), themeInput.name);
 
 const show = (path: string) => relative(process.cwd(), path) || '.';
 
 const report = (e: unknown) => {
-  if (e instanceof BrandCheckError) {
+  if (e instanceof ThemeCheckError) {
     console.error(e.message);
     console.error(
       'Pick other hues, or a palette or role override, and run again.'
@@ -89,14 +89,14 @@ let lastOut: string | undefined;
 
 const build = async (): Promise<boolean> => {
   try {
-    const brand = await loadBrand();
-    const out = outFor(brand);
+    const themeInput = await loadThemeInput();
+    const out = outFor(themeInput);
     lastOut = out;
     if (flags.check) {
-      const stale = await staleFiles(brand, out);
+      const stale = await staleFiles(themeInput, out);
       if (stale.length) {
         console.error(
-          `"${brand.name}" is out of date: ${stale
+          `"${themeInput.name}" is out of date: ${stale
             .map(show)
             .join(', ')}\nRun gamut-system build ${file}${
             flags.out ? ` --out ${flags.out}` : ''
@@ -104,16 +104,16 @@ const build = async (): Promise<boolean> => {
         );
         return false;
       }
-      console.log(`"${brand.name}" is up to date in ${show(out)}`);
+      console.log(`"${themeInput.name}" is up to date in ${show(out)}`);
       return true;
     }
-    const written = await writeBrand(brand, out);
+    const written = await writeTheme(themeInput, out);
     console.log(
       written.length
-        ? `wrote "${brand.name}" to ${show(out)}: ${written
+        ? `wrote "${themeInput.name}" to ${show(out)}: ${written
             .map((p) => relative(out, p))
             .join(', ')}`
-        : `"${brand.name}" unchanged in ${show(out)}`
+        : `"${themeInput.name}" unchanged in ${show(out)}`
     );
     return true;
   } catch (e) {
@@ -127,7 +127,7 @@ const ok = await build();
 if (!flags.watch) process.exit(ok ? 0 : 1);
 
 /*
- * Watches the brand file's folder, not only the file, so a brand that
+ * Watches the theme file's folder, not only the file, so a theme that
  * imports another (a shared base) rebuilds when either changes. The output
  * folder is skipped, or every build would trigger the next.
  */
@@ -155,12 +155,12 @@ const rebuild = async () => {
   } while (again);
   running = false;
 };
-watch(dirname(brandFile), (_, name) => {
+watch(dirname(themeFile), (_, name) => {
   if (!name || !SOURCES.has(extname(name))) return;
-  const path = resolve(dirname(brandFile), name);
+  const path = resolve(dirname(themeFile), name);
   const inOut =
     lastOut &&
-    lastOut !== dirname(brandFile) &&
+    lastOut !== dirname(themeFile) &&
     !relative(lastOut, path).startsWith('..');
   if (inOut || path === lastOut) return;
   clearTimeout(timer);
@@ -168,4 +168,4 @@ watch(dirname(brandFile), (_, name) => {
     rebuild().catch(report);
   }, 50);
 });
-console.log(`watching ${show(dirname(brandFile))} for changes`);
+console.log(`watching ${show(dirname(themeFile))} for changes`);

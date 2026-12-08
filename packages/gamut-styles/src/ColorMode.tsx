@@ -184,14 +184,14 @@ export const ColorMode = forwardRef<
   /*
    * Generated themes (they carry `contentModes`) take every color value from
    * tokens.css, keyed on the `data-color-mode` attribute, so a mode switch is
-   * the attribute. `data-brand` goes with it: roles resolve their palette
+   * the attribute. `data-gamut-theme` goes with it: roles resolve their palette
    * where they're declared, so each mode switch re-declares them against
-   * this brand's palette. The only variable left to set is a
+   * this theme's palette. The only variable left to set is a
    * background-current from `bg`. Other themes still serialize the whole mode.
    */
   const fromTokensCss = Boolean(theme.contentModes);
   const modeAttrs = fromTokensCss
-    ? { 'data-color-mode': mode, 'data-brand': theme.brand }
+    ? { 'data-color-mode': mode, 'data-gamut-theme': theme.colorTheme }
     : {};
 
   /** Serialize color variables for the current mode

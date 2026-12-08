@@ -21,7 +21,7 @@ The generator lives in `packages/gamut-system/src/`, and the output for Gamut's 
 
 ### Brand inputs
 
-A brand is a `BrandInput` object with a name and a hue for each of eight slots. A new brand needs only this object, with no hand-written theme or alias table. The slots are:
+A brand is a `ThemeInput` object with a name and a hue for each of eight slots. A new brand needs only this object, with no hand-written theme or alias table. The slots are:
 
 - `neutral-light` and `neutral-dark`, for surfaces, text and borders
 - `primary`, for actions, links and focus rings
@@ -35,7 +35,7 @@ The generator keeps only the hue of each input. `#3A10E5` means "this blue-viole
 A brand can also set `initialMode`, `'light'` or `'dark'`, the mode a page starts in. It defaults to `'light'`.
 
 ```ts
-export const codecademyBrand: BrandInput = {
+export const codecademyThemeInput: ThemeInput = {
   name: 'codecademy',
   hues: {
     'neutral-light': '#FFF0E5',
@@ -124,7 +124,7 @@ A brand's `tokens.css` puts every value inside a [cascade layer](https://develop
 
 @layer tokens {
   :root,
-  [data-brand='codecademy'] {
+  [data-gamut-theme='codecademy'] {
     --color-palette-primary-800: oklch(0.4115 0.2344 274.1);
     /* ... */
   }
@@ -154,9 +154,9 @@ If your app loads the brand's `tokens.css` itself, pass `useTokens={false}` to `
 
 ### Modes and brands at runtime
 
-A mode switch is an HTML attribute. The `ColorMode` component sets two attributes on its element, `data-color-mode` and `data-brand`, and every role inside it points at its color for that mode, through plain CSS. It nests as deep as you need. Each mode block also sets [`color-scheme`](https://developer.mozilla.org/en-US/docs/Web/CSS/color-scheme), so scrollbars and native form controls follow the mode.
+A mode switch is an HTML attribute. The `ColorMode` component sets two attributes on its element, `data-color-mode` and `data-gamut-theme`, and every role inside it points at its color for that mode, through plain CSS. It nests as deep as you need. Each mode block also sets [`color-scheme`](https://developer.mozilla.org/en-US/docs/Web/CSS/color-scheme), so scrollbars and native form controls follow the mode.
 
-`data-brand` names the palette. A page carries one brand's CSS, the theme's, so every `ColorMode` inside it is in that brand, overrides included. Use `ColorMode`, or `Background` for a colored section; if you set the attributes by hand, set both on the same element.
+`data-gamut-theme` names the palette. A page carries one brand's CSS, the theme's, so every `ColorMode` inside it is in that brand, overrides included. Use `ColorMode`, or `Background` for a colored section; if you set the attributes by hand, set both on the same element.
 
 The `Background` component decides its content mode at build time. For each of the 90 opaque palette colors (the 88 ramp steps, white and black), the generator records whether light-mode or dark-mode content reads better on it. `Background` looks the answer up in that table instead of measuring contrast in the browser on every render.
 
@@ -268,10 +268,10 @@ yarn add -D @skillsoft/gamut-system
 Write the brand. Only `name` and `hues.primary` are required:
 
 ```ts
-// src/theme/acme.brand.ts
-import { defineBrand } from '@skillsoft/gamut-system';
+// src/theme/acme.theme.ts
+import { defineTheme } from '@skillsoft/gamut-system';
 
-export default defineBrand({
+export default defineTheme({
   name: 'acme',
   hues: { primary: '#0A5CFF', accent: '#FFB000' },
 });
@@ -280,14 +280,14 @@ export default defineBrand({
 Generate it, and check in the `src/theme/acme/` folder it writes:
 
 ```sh
-gamut-system build src/theme/acme.brand.ts
+gamut-system build src/theme/acme.theme.ts
 ```
 
 Build the theme from the generated values, and pass it to `GamutProvider` like any other theme:
 
 ```ts
 import {
-  createBrandTheme,
+  buildTheme,
   fontWeightMediumTitle,
   percipioFontFamily,
   softElevation,
@@ -295,7 +295,7 @@ import {
 
 import * as values from './acme/values';
 
-export const acmeTheme = createBrandTheme(values, {
+export const acmeTheme = buildTheme(values, {
   name: 'acme',
   fontFamily: percipioFontFamily,
   fontWeight: fontWeightMediumTitle,
@@ -303,11 +303,11 @@ export const acmeTheme = createBrandTheme(values, {
 });
 ```
 
-Every brand has the same palette keys and the same 45 roles, so `acmeTheme` has the same type as Gamut's themes. System props, `css()`, `variant()` and `states()` stay typed, and `bg="surface-raisd"` fails to compile. `defineBrand` is typed too, so a misspelled slot or role fails.
+Every brand has the same palette keys and the same 45 roles, so `acmeTheme` has the same type as Gamut's themes. System props, `css()`, `variant()` and `states()` stay typed, and `bg="surface-raisd"` fails to compile. `defineTheme` is typed too, so a misspelled slot or role fails.
 
 A brand that fails a check isn't written, and the error names the check, its worst value and where. Pick another hue, or pin the color with an override, and run the build again.
 
-To keep the files current, run `gamut-system build src/theme/acme.brand.ts --watch` next to your dev server, and the same command with `--check` in CI. `--check` writes nothing and fails when the files are out of date, including after an upgrade of `@skillsoft/gamut-system`. Keep `@skillsoft/gamut-system` on the same version as `@skillsoft/gamut-styles`.
+To keep the files current, run `gamut-system build src/theme/acme.theme.ts --watch` next to your dev server, and the same command with `--check` in CI. `--check` writes nothing and fails when the files are out of date, including after an upgrade of `@skillsoft/gamut-system`. Keep `@skillsoft/gamut-system` on the same version as `@skillsoft/gamut-styles`.
 
 ## Compared with the old color system
 

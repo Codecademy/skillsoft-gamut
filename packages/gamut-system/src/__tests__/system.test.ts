@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { codecademyBrand } from '../brands/codecademy';
-import { gamutBrand } from '../brands/gamut';
+import { codecademyThemeInput } from '../themes/codecademy';
+import { gamutThemeInput } from '../themes/gamut';
 import { gradientCssVars, toDtcgMode, toDtcgPalette } from '../emit';
 import { validateMigration } from '../migration';
 import { ROLE_TOKENS, ROLES } from '../roles';
@@ -9,12 +9,12 @@ import { createColorSystem } from '../system';
 import { validate } from '../validate';
 
 /*
-  Generating a brand's files, tokens.css round-trip included, is covered end
-  to end in cli.test.ts. The full report for gamut's own brands is
+  Generating a theme's files, tokens.css round-trip included, is covered end
+  to end in cli.test.ts. The full report for gamut's own themes is
   `yarn workspace @skillsoft/gamut-styles validate:tokens`.
 */
 describe('color system', () => {
-  const system = createColorSystem(gamutBrand);
+  const system = createColorSystem(gamutThemeInput);
 
   it.each(
     [...validate(system), ...validateMigration(system)].filter(
@@ -24,15 +24,15 @@ describe('color system', () => {
     expect(check.worst).toBeGreaterThanOrEqual(check.floor);
   });
 
-  /* RoleToken types brand overrides; it has to name exactly the real roles. */
+  /* RoleToken types theme overrides; it has to name exactly the real roles. */
   it('lists every role in ROLE_TOKENS, in order', () => {
     expect(ROLES.map((r) => r.token)).toEqual([...ROLE_TOKENS]);
   });
 
-  it('derives a tier 1 brand from one hue', () => {
+  it('derives a tier 1 theme from one hue', () => {
     const tenant = createColorSystem({ name: 'tenant', hues: { primary: 45 } });
-    expect(tenant.brand.tier).toBe(1);
-    expect(tenant.brand.hues['neutral-dark']).toBe(53.3);
+    expect(tenant.themeInput.tier).toBe(1);
+    expect(tenant.themeInput.hues['neutral-dark']).toBe(53.3);
     expect(
       [...validate(tenant), ...validateMigration(tenant)].every((c) => c.pass)
     ).toBe(true);
@@ -44,22 +44,22 @@ describe('color system', () => {
       name: 'tenant',
       hues: { primary: '#3A10E5' },
     });
-    expect(tenant.brand.hues.primary).toBe(274.1);
-    expect(tenant.brand.derived.accent).toBe('held at the gamut default');
+    expect(tenant.themeInput.hues.primary).toBe(274.1);
+    expect(tenant.themeInput.derived.accent).toBe('held at the gamut default');
 
-    const { hex, nearest, deltaE } = tenant.brand.sources!.primary!;
+    const { hex, nearest, deltaE } = tenant.themeInput.sources!.primary!;
     expect(hex).toBe('#3a10e5');
     expect(tenant.palette[`palette-primary-${nearest}`].hex).not.toBe(hex);
     expect(deltaE).toBeGreaterThan(0);
   });
 
   it('applies palette and role overrides, and still measures them', () => {
-    const ocd = createColorSystem(codecademyBrand);
+    const ocd = createColorSystem(codecademyThemeInput);
     expect(ocd.palette['palette-accent-300'].hex).toBe('#ffd300');
-    expect(ocd.brand.sources!.accent!.deltaE).toBe(0);
+    expect(ocd.themeInput.sources!.accent!.deltaE).toBe(0);
     /* Navy and beige aren't pinned: their generated steps are used as is. */
     expect(ocd.palette['palette-neutral-dark-1100'].hex).not.toBe('#10162f');
-    expect(ocd.brand.sources!['neutral-dark']!.deltaE).toBeGreaterThan(0);
+    expect(ocd.themeInput.sources!['neutral-dark']!.deltaE).toBeGreaterThan(0);
     expect(ocd.roles.dark['action-primary'].key).toBe('palette-accent-300');
     /* Light mode isn't overridden. */
     expect(ocd.roles.light['action-primary'].key).toBe('palette-primary-800');
@@ -81,7 +81,7 @@ describe('color system', () => {
 
   /* The Codecademy theme's hard offset has no soft layer. */
   it('lets a role override set alpha, and emits the value it introduces', () => {
-    const ocd = createColorSystem(codecademyBrand);
+    const ocd = createColorSystem(codecademyThemeInput);
     expect(ocd.roles.light['shadow-ambient'].alpha).toBe(0);
     expect(ocd.roles.dark['shadow-ambient'].key).toBe('black-a0');
     /* A bare ref keeps the role's alpha; only shadow-ambient changes. */
@@ -94,9 +94,9 @@ describe('color system', () => {
     expect(system.roles.light['shadow-ambient'].alpha).toBe(0.12);
   });
 
-  /* Figma and other DTCG readers see the brand's overrides, not the defaults. */
-  it("writes a brand's role overrides into its DTCG mode file", () => {
-    const ocd = createColorSystem(codecademyBrand);
+  /* Figma and other DTCG readers see the theme's overrides, not the defaults. */
+  it("writes a theme's role overrides into its DTCG mode file", () => {
+    const ocd = createColorSystem(codecademyThemeInput);
     const dark = toDtcgMode(ocd, 'dark') as Record<string, { $value: string }>;
     expect(dark['action-primary'].$value).toBe('{palette.accent.300}');
     expect(
@@ -106,12 +106,12 @@ describe('color system', () => {
     ).not.toBe('{palette.accent.300}');
   });
 
-  it('moves a gradient to another slot for one brand only', () => {
+  it('moves a gradient to another slot for one theme only', () => {
     const slots = (system: ReturnType<typeof createColorSystem>) =>
       system.gradients.light['surface-brand'].circles.map((c) =>
         typeof c.ref === 'string' ? c.ref : c.ref.slot
       );
-    const ocd = createColorSystem(codecademyBrand);
+    const ocd = createColorSystem(codecademyThemeInput);
     expect(slots(ocd)).toEqual(['accent-alt', 'primary']);
     expect(
       ocd.gradients.dark['surface-brand'].circles.map((c) => c.ref)
@@ -119,7 +119,7 @@ describe('color system', () => {
       { slot: 'accent-alt', grade: 900 },
       { slot: 'primary', grade: 900 },
     ]);
-    expect(slots(createColorSystem(gamutBrand))).toEqual([
+    expect(slots(createColorSystem(gamutThemeInput))).toEqual([
       'accent',
       'primary',
     ]);
@@ -129,21 +129,21 @@ describe('color system', () => {
   });
 
   it('refuses an override it cannot place', () => {
-    const brand = (overrides: object) => () =>
+    const theme = (overrides: object) => () =>
       createColorSystem({ name: 'x', hues: { primary: 45 }, overrides });
     expect(
-      brand({
+      theme({
         roles: { dark: { 'action-primry': { slot: 'accent', grade: 300 } } },
       })
     ).toThrow('no role action-primry');
-    expect(brand({ palette: { 'primary-150': '#000000' } })).toThrow(
+    expect(theme({ palette: { 'primary-150': '#000000' } })).toThrow(
       'no palette rung primary-150'
     );
     expect(
-      brand({ gradients: { 'text-default': { accent: 'primary' } } })
+      theme({ gradients: { 'text-default': { accent: 'primary' } } })
     ).toThrow('no gradient role text-default');
     expect(
-      brand({ gradients: { 'surface-brand': { accent: 'acent' } } })
+      theme({ gradients: { 'surface-brand': { accent: 'acent' } } })
     ).toThrow('surface-brand moves accent to acent');
   });
 });

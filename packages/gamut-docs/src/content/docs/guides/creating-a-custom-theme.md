@@ -1,6 +1,6 @@
 ---
 title: Creating a custom theme
-description: Build your own brand with @skillsoft/gamut-system and turn it into a theme with createBrandTheme.
+description: Build your own brand with @skillsoft/gamut-system and turn it into a theme with buildTheme.
 ---
 
 ## When to reach for this
@@ -10,7 +10,7 @@ Most apps should [choose an existing theme](/guides/theming-your-app/). Build yo
 A custom theme has two parts:
 
 - **A brand**: a few hues, which `@skillsoft/gamut-system` turns into a palette, light and dark roles, and the CSS for them, all checked for contrast.
-- **A theme**: the brand's generated values plus fonts, font weights and shadows, put together by `createBrandTheme` from `@skillsoft/gamut-styles`.
+- **A theme**: the brand's generated values plus fonts, font weights and shadows, put together by `buildTheme` from `@skillsoft/gamut-styles`.
 
 The result has the same type as Gamut's own themes, so every component, system prop and `css()` call works and stays type-checked. See [Color system](/concepts/color-system/) for how the generator works.
 
@@ -27,28 +27,28 @@ yarn add -D @skillsoft/gamut-system
 Only `name` and `hues.primary` are required:
 
 ```ts
-// src/theme/acme.brand.ts
-import { defineBrand } from '@skillsoft/gamut-system';
+// src/theme/acme.theme.ts
+import { defineTheme } from '@skillsoft/gamut-system';
 
-export default defineBrand({
+export default defineTheme({
   name: 'acme',
   hues: { primary: '#0A5CFF', accent: '#FFB000' },
 });
 ```
 
-`name` becomes the brand's `data-brand` attribute and its output folder: letters, digits and `_`, starting with a letter.
+`name` becomes the brand's `data-gamut-theme` attribute and its output folder: letters, digits and `_`, starting with a letter.
 
 `hues` takes a hue in degrees, or a color to take the hue from, for each of eight slots: `primary`, `neutral-light`, `neutral-dark`, `accent`, `accent-alt`, `danger`, `warning` and `success`. Slots you leave out are filled in: neutrals from the primary's hue, and status and accent slots from Gamut's defaults, so red still means error.
 
 Only a color's hue is kept. `#0A5CFF` means "this blue's hue", and the generator sets how light and how colorful each grade is, which is what keeps contrast the same for every brand. To start from one of Gamut's brands, spread it:
 
 ```ts
-import { defineBrand, gamutBrand } from '@skillsoft/gamut-system';
+import { defineTheme, gamutThemeInput } from '@skillsoft/gamut-system';
 
-export default defineBrand({
-  ...gamutBrand,
+export default defineTheme({
+  ...gamutThemeInput,
   name: 'acme',
-  hues: { ...gamutBrand.hues, primary: '#0A5CFF' },
+  hues: { ...gamutThemeInput.hues, primary: '#0A5CFF' },
 });
 ```
 
@@ -68,19 +68,19 @@ overrides: {
 },
 ```
 
-`defineBrand` is typed, so a misspelled slot, role or palette step fails to compile.
+`defineTheme` is typed, so a misspelled slot, role or palette step fails to compile.
 
 ## 3. Generate the files
 
 ```sh
-gamut-system build src/theme/acme.brand.ts
+gamut-system build src/theme/acme.theme.ts
 ```
 
 This writes `src/theme/acme/`:
 
 | File                                                           | What it is                                                                        |
 | -------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| `values.ts`                                                    | The palette, roles and the brand's CSS as typed constants, for `createBrandTheme` |
+| `values.ts`                                                    | The palette, roles and the brand's CSS as typed constants, for `buildTheme` |
 | `tokens.css`                                                   | The brand's `--color-*` and `--gradient-*` custom properties, and nothing else    |
 | `palette.tokens.json`, `light.tokens.json`, `dark.tokens.json` | DTCG JSON for Figma and other design tools                                        |
 
@@ -103,9 +103,9 @@ Add the build to your scripts:
 ```json title="package.json"
 {
   "scripts": {
-    "brand": "gamut-system build src/theme/acme.brand.ts",
-    "brand:watch": "gamut-system build src/theme/acme.brand.ts --watch",
-    "brand:check": "gamut-system build src/theme/acme.brand.ts --check"
+    "brand": "gamut-system build src/theme/acme.theme.ts",
+    "brand:watch": "gamut-system build src/theme/acme.theme.ts --watch",
+    "brand:check": "gamut-system build src/theme/acme.theme.ts --check"
   }
 }
 ```
@@ -114,12 +114,12 @@ Run `--watch` next to your dev server. It regenerates when the brand file, or a 
 
 ## 5. Build the theme
 
-`createBrandTheme` takes the generated values and everything about the brand that isn't color:
+`buildTheme` takes the generated values and everything about the brand that isn't color:
 
 ```ts
 // src/theme/index.ts
 import {
-  createBrandTheme,
+  buildTheme,
   fontWeightMediumTitle,
   percipioFontFamily,
   softElevation,
@@ -127,7 +127,7 @@ import {
 
 import * as values from './acme/values';
 
-export const acmeTheme = createBrandTheme(values, {
+export const acmeTheme = buildTheme(values, {
   name: 'acme',
   fontFamily: percipioFontFamily,
   fontWeight: fontWeightMediumTitle,

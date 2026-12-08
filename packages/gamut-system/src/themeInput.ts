@@ -4,14 +4,14 @@ import type { Grade } from './ramp';
 import type { Mode, Ref, RoleToken } from './roles';
 
 /*
- * Brands, as data.
+ * Themes, as data.
  *
  * Roles never name a hue ("blue-800"). They name a slot ("primary-800"), and a
- * brand maps slots to hues. White-labelling a tenant means writing a new
- * `BrandInput`, not a new theme.
+ * theme maps slots to hues. White-labelling a tenant means writing a new
+ * `ThemeInput`, not a new theme.
  *
- * A brand only has to supply `primary`. Anything it leaves out is filled in by
- * the derivation rules below, and the resolved brand reports which tier that
+ * A theme only has to supply `primary`. Anything it leaves out is filled in by
+ * the derivation rules below, and the resolved theme reports which tier that
  * puts it on.
  */
 
@@ -36,37 +36,37 @@ export const ACCENT_SLOTS: readonly Slot[] = ['accent', 'accent-alt'];
 export type HueInput = number | string;
 
 /*
- * Manual overrides, for a brand that has to keep a color the generator
+ * Manual overrides, for a theme that has to keep a color the generator
  * wouldn't produce (Codecademy's yellow). Everywhere else only a
  * color's hue is kept, so overrides are explicit and few. Each one is still
- * measured: the build refuses a brand whose overrides break a guarantee.
+ * measured: the build refuses a theme whose overrides break a guarantee.
  *
  * - `palette`: an exact hex in place of a generated rung, keyed `slot-grade`.
  *   Pick the grade whose fixed lightness is nearest, or the ladder bends.
  * - `roles`: a role pointed at another palette color in one mode. A bare ref
  *   keeps the role's alpha; `{ ref, alpha }` sets it too (alpha 0 is
- *   transparent, for a shadow layer a brand doesn't draw).
+ *   transparent, for a shadow layer a theme doesn't draw).
  * - `gradients`: a gradient role's circles moved from one slot to another,
  *   in both modes. Grades, sizes and positions stay design's.
  */
 export type RoleOverride = Ref | { ref: Ref; alpha: number };
 
-export interface BrandOverrides {
+export interface ThemeOverrides {
   palette?: Partial<Record<`${Slot}-${Grade}`, string>>;
   roles?: Partial<Record<Mode, Partial<Record<RoleToken, RoleOverride>>>>;
   gradients?: Partial<Record<RoleToken, Partial<Record<Slot, Slot>>>>;
 }
 
-export interface BrandInput {
+export interface ThemeInput {
   /*
-   * Becomes `data-brand` and the generated files' names. The build takes
+   * Becomes `data-gamut-theme` and the generated files' names. The build takes
    * letters, digits and `_`, starting with a letter (`acme`, `acmeKids`).
    */
   name: string;
   hues: { primary: HueInput } & Partial<Record<Slot, HueInput>>;
-  overrides?: BrandOverrides;
+  overrides?: ThemeOverrides;
   /*
-   * The mode a page starts in before any `ColorMode`: the mode the brand's
+   * The mode a page starts in before any `ColorMode`: the mode the theme's
    * tokens.css puts on `:root`, and the theme's initial mode. Light unless
    * set.
    */
@@ -86,16 +86,16 @@ export interface SourceDistance {
   deltaE: number;
 }
 
-export interface ResolvedBrand {
+export interface ResolvedThemeInput {
   name: string;
   initialMode: Mode;
   hues: Record<Slot, number>;
-  /* Slots the brand didn't supply, and where their hue came from. */
+  /* Slots the theme didn't supply, and where their hue came from. */
   derived: Partial<Record<Slot, string>>;
   tier: Tier;
   /* Slots supplied as a hex, measured after overrides. */
   sources?: Partial<Record<Slot, SourceDistance>>;
-  overrides?: BrandOverrides;
+  overrides?: ThemeOverrides;
 }
 
 /*
@@ -144,10 +144,10 @@ const tierOf = (supplied: Set<Slot>): Tier => {
   return 1;
 };
 
-export const resolveBrand = (input: BrandInput): ResolvedBrand => {
+export const resolveThemeInput = (input: ThemeInput): ResolvedThemeInput => {
   const supplied = new Set(Object.keys(input.hues) as Slot[]);
   const hues = {} as Record<Slot, number>;
-  const derived: ResolvedBrand['derived'] = {};
+  const derived: ResolvedThemeInput['derived'] = {};
 
   for (const slot of supplied) hues[slot] = hueOf(input.hues[slot]!);
 
@@ -179,7 +179,7 @@ export const resolveBrand = (input: BrandInput): ResolvedBrand => {
 };
 
 /* The supplied hexes, normalized, by slot. Numbers carry no source color. */
-export const sourceHexes = (input: BrandInput): Partial<Record<Slot, string>> =>
+export const sourceHexes = (input: ThemeInput): Partial<Record<Slot, string>> =>
   Object.fromEntries(
     Object.entries(input.hues)
       .filter(([, v]) => typeof v === 'string')

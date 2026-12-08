@@ -146,10 +146,10 @@ Warnings start with `[color-roles]`, `[color-roles-themes]` or `[color-roles-sty
   Don't map that blue to the Skillsoft primary by hex. Skillsoft's primary is Sapphire, `#1C50BB`, which is close to Percipio's primary but not the same blue.
 - **`color name built at runtime`.** The codemod can't see the value. Check every name the template can produce, like `${variant}-hover`.
 - **Card `variant="navy"` (`color-roles:card-navy`).** `navy` becomes `default`, which renders light. Wrap the card in `<ColorMode mode="dark">` if it should stay dark, then delete the comment.
-- **`percipioTheme`, `gamutTheme`, `PercipioTheme`, `CoreTheme`.** Theme names move to their replacements: `gamutTheme`, `codecademyTheme`, and `GamutTheme`. A leftover `CoreTheme` type gets a comment. Brand themes share one shape, typed by `GamutTheme`. That is a type, not a theme to switch to: keep the theme the app already uses.
+- **`percipioTheme`, `gamutTheme`, `PercipioTheme`, `CoreTheme`.** Theme names move to their replacements: `gamutTheme`, `codecademyTheme`, and `GamutTheme`. A leftover `CoreTheme` type gets a comment. Themes share one shape, typed by `GamutTheme`. That is a type, not a theme to switch to: keep the theme the app already uses.
 - **`--color-*` in `.css`, `.scss` or `.less`.** The type check can't see stylesheets, so the leftovers report is the only list of what's left. Indented-syntax `.sass` isn't rewritten. Search those by hand for `--color-`.
 
-**Keep each app's theme.** The codemod doesn't choose a brand theme. An app keeps the one it uses (`codecademyTheme` or `gamutTheme`). Changing the theme changes the spacing scale: in one repo, numeric `padding` and `border` values failed the type check under `gamutTheme` and passed under `codecademyTheme`. Type-check after any theme change.
+**Keep each app's theme.** The codemod doesn't choose a theme. An app keeps the one it uses (`codecademyTheme` or `gamutTheme`). Changing the theme changes the spacing scale: in one repo, numeric `padding` and `border` values failed the type check under `gamutTheme` and passed under `codecademyTheme`. Type-check after any theme change.
 
 Checks before you call it done:
 
@@ -168,15 +168,15 @@ The codemod's README (`@skillsoft/gamut-codemods`, "Running color-roles") lists 
 
 ## Working through open color decisions
 
-Some palette names have no default, because the right role depends on the brand or the screen. When the user asks you to work through them, do it with them, one decision at a time. Don't pick a role for them.
+Some palette names have no default, because the right role depends on the theme or the screen. When the user asks you to work through them, do it with them, one decision at a time. Don't pick a role for them.
 
 1. List the open names from the codemod's warnings (`is an old palette color`), grouped by name, with the kind of use (fill, text, border) and a count.
 2. For each name, show the uses the way a person can see them: the file, the component, and the prop. Name the candidate roles from the rules in this section, and say which one you'd pick and why.
 3. Ask one question per name with the candidate roles as options, and leave room for another role or "keep the warning". Use AskUserQuestion when it's available.
 4. Write the answer into `presets/color-roles/decisions.ts` in the codemod, with a comment naming the use it covers. Add a test for it, then run the suite, the type-check and the lint.
-5. Record a decision the user made about a brand (which color is the accent, which blue is the primary) in the brand's own file, not in this skill.
+5. Record a decision the user made about a theme (which color is the accent, which blue is the primary) in the theme's own file, not in this skill.
 
-Start with the names that have the most sites. Open today: `yellow` (its role depends on the brand), dark navy fills (400 and darker, since the closest surface is light), the `blue-500` and `blue` fills and borders, and the palette names the rules above don't cover.
+Start with the names that have the most sites. Open today: `yellow` (its role depends on the theme), dark navy fills (400 and darker, since the closest surface is light), the `blue-500` and `blue` fills and borders, and the palette names the rules above don't cover.
 
 ## Adding a preset
 

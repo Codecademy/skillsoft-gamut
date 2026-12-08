@@ -1,16 +1,16 @@
 import { describe, expect, it } from 'vitest';
 
-import { BRANDS } from '../brands';
+import { THEME_INPUTS } from '../themes';
 import { worstGradientContrast } from '../gradientContrast';
 import { MODES } from '../roles';
 import { createColorSystem } from '../system';
 
 /* Alert's message is text-default over the gradient fills (variants.tsx). */
 describe('text over gradient fills', () => {
-  it.each(BRANDS.map((brand) => [createColorSystem(brand).brand.name, brand]))(
+  it.each(THEME_INPUTS.map((themeInput) => [createColorSystem(themeInput).themeInput.name, themeInput]))(
     '%s: text-default clears 4.5:1 at every sampled point',
-    (_name, brand) => {
-      const system = createColorSystem(brand as (typeof BRANDS)[number]);
+    (_name, themeInput) => {
+      const system = createColorSystem(themeInput as (typeof THEME_INPUTS)[number]);
       for (const mode of MODES) {
         for (const token of Object.keys(system.gradients[mode])) {
           const ink = system.roles[mode]['text-default'].hex;
@@ -26,7 +26,7 @@ describe('text over gradient fills', () => {
 
   /* The sampler has to fail a bad pairing, or the floor above proves nothing. */
   it('flags white ink on the light brand gradient', () => {
-    const system = createColorSystem(BRANDS[0]);
+    const system = createColorSystem(THEME_INPUTS[0]);
     const worst = worstGradientContrast(
       system,
       'light',
