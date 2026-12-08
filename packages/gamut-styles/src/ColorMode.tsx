@@ -75,12 +75,12 @@ export const modeColorProps = ({
 };
 
 interface BackgroundCurrentContextInterface {
-  'background-current'?: keyof typeof GamutTheme.colors;
+  'surface-current'?: keyof typeof GamutTheme.colors;
 }
 
 const BackgroundCurrentContext =
   createContext<BackgroundCurrentContextInterface>({
-    'background-current': undefined,
+    'surface-current': undefined,
   });
 
 export function useColorModes(): [
@@ -94,16 +94,16 @@ export function useColorModes(): [
   const modesCopy = { ...modes };
 
   if (
-    bgCurrent['background-current'] &&
-    modesCopy[mode]['background-current'] !== bgCurrent['background-current']
+    bgCurrent['surface-current'] &&
+    modesCopy[mode]['surface-current'] !== bgCurrent['surface-current']
   ) {
-    /* sets the color to the copy of our modes object, and casts the type as the default color values for background-current.
-    we could potentially alter the Merge type utility function from createTheme, but since 'background-current' is the only exception to the type-merging rule  and this is the only place we override, this seems to be a more straightforward + lower-risk solution.
+    /* sets the color to the copy of our modes object, and casts the type as the default color values for surface-current.
+    we could potentially alter the Merge type utility function from createTheme, but since 'surface-current' is the only exception to the type-merging rule  and this is the only place we override, this seems to be a more straightforward + lower-risk solution.
     */
 
-    modesCopy[mode]['background-current'] = bgCurrent[
-      'background-current'
-    ] as (typeof modesCopy)[typeof mode]['background-current'];
+    modesCopy[mode]['surface-current'] = bgCurrent[
+      'surface-current'
+    ] as (typeof modesCopy)[typeof mode]['surface-current'];
   }
 
   return [mode, modesCopy?.[mode], modes, getColorValue];
@@ -169,16 +169,16 @@ export const ColorMode = forwardRef<
 
   const theme = useTheme();
   const { modes, mode: active, colors } = theme;
-  const contextBg = bg ? 'background-current' : undefined;
-  // This makes sure the background-current context is always set to the correct color + not the semantic color name.
+  const contextBg = bg ? 'surface-current' : undefined;
+  // This makes sure the surface-current context is always set to the correct color + not the semantic color name.
   const currentParentBg = useContext(BackgroundCurrentContext);
-  const inheritedBg = currentParentBg['background-current'];
+  const inheritedBg = currentParentBg['surface-current'];
 
   const bgCurrent =
-    bg === 'background-current'
-      ? currentParentBg['background-current']
-        ? currentParentBg['background-current']
-        : modes[active]['background-current']
+    bg === 'surface-current'
+      ? currentParentBg['surface-current']
+        ? currentParentBg['surface-current']
+        : modes[active]['surface-current']
       : bg;
 
   /*
@@ -187,7 +187,7 @@ export const ColorMode = forwardRef<
    * the attribute. `data-gamut-theme` goes with it: roles resolve their palette
    * where they're declared, so each mode switch re-declares them against
    * this theme's palette. The only variable left to set is a
-   * background-current from `bg`. Other themes still serialize the whole mode.
+   * surface-current from `bg`. Other themes still serialize the whole mode.
    */
   const fromTokensCss = Boolean(theme.contentModes);
   const modeAttrs = fromTokensCss
@@ -202,7 +202,7 @@ export const ColorMode = forwardRef<
   const { variables } = useMemo(() => {
     if (fromTokensCss) {
       /*
-       * A nested `background-current` repeats the parent's palette color. It
+       * A nested `surface-current` repeats the parent's palette color. It
        * can't just inherit the variable: tokens.css resets it on every
        * data-color-mode element, so the nested wrapper would fall back to the
        * default surface. With no parent color, nothing is set.
@@ -212,18 +212,18 @@ export const ColorMode = forwardRef<
        * reset would otherwise paint the page color over a parent's surface.
        */
       const inherits =
-        bg === 'background-current' || (bg === undefined && active === mode);
+        bg === 'surface-current' || (bg === undefined && active === mode);
       const color = inherits ? inheritedBg : bg;
       return {
         variables:
           color === undefined
             ? {}
-            : { '--color-background-current': colors[color] as string },
+            : { '--color-surface-current': colors[color] as string },
       };
     }
     return serializeTokens(
       mapValues(modes[mode], (color, key) => {
-        if (key === 'background-current' && typeof bg !== 'undefined') {
+        if (key === 'surface-current' && typeof bg !== 'undefined') {
           return colors[bg];
         }
         return colors[color];
@@ -236,11 +236,11 @@ export const ColorMode = forwardRef<
   if (active === mode) {
     const vars = alwaysSetVariables
       ? variables
-      : pick(variables, ['--color-background-current']);
+      : pick(variables, ['--color-surface-current']);
 
     return (
       <BackgroundCurrentContext.Provider
-        value={{ 'background-current': bgCurrent }}
+        value={{ 'surface-current': bgCurrent }}
       >
         <VariableProvider
           {...modeAttrs}
