@@ -1,7 +1,7 @@
 import { useTheme } from '@emotion/react';
 import { CheckerDense } from '@skillsoft/gamut-patterns';
 import type { Colors } from '@skillsoft/gamut-styles';
-import { borderRadii } from '@skillsoft/gamut-styles';
+import type { borderRadii } from '@skillsoft/gamut-styles';
 import type * as React from 'react';
 
 import { DynamicCardWrapper, MotionBox, StaticCardWrapper } from './elements';

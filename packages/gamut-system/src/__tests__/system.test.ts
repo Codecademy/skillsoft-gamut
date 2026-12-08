@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { codecademyThemeInput } from '../themes/codecademy';
-import { gamutThemeInput } from '../themes/gamut';
 import { gradientCssVars, toDtcgMode, toDtcgPalette } from '../emit';
 import { validateMigration } from '../migration';
 import { ROLE_TOKENS, ROLES } from '../roles';
 import { createColorSystem } from '../system';
+import { codecademyThemeInput } from '../themes/codecademy';
+import { gamutThemeInput } from '../themes/gamut';
 import { validate } from '../validate';
 
 /*

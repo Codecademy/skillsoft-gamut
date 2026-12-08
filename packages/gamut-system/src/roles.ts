@@ -1,5 +1,5 @@
-import type { Slot } from './themeInput';
 import type { Grade } from './ramp';
+import type { Slot } from './themeInput';
 
 /*
  * The role layer, as data: each role's palette color in both modes, the
