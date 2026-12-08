@@ -53,9 +53,9 @@ export const aliases: Record<string, ColorAlias> = {
     rule: 'The page background, the base every other surface is placed on.',
   },
   'background-current': {
-    kind: 'split',
-    to: ['surface-default', 'surface-raised', 'surface-sunken'],
-    rule: 'Whatever surface the element sits on. Becomes a `surface-current` alias that every surface container (the page, raised, sunken, `Background`) sets to its own role, so it always resolves to one of these three. Masks and backdrops that must match their parent read it: sticky List headers, scroll and truncation fades, Drawer, DataList empty rows, the transparent Disclosure. Nothing sets it by hand.',
+    kind: 'rename',
+    to: ['surface-current'],
+    rule: 'Whatever surface the element sits on. Every surface container (the page, raised, sunken, `Background`) sets `surface-current` to its own role, so it always resolves to one of those three. Masks and backdrops that must match their parent read it: sticky List headers, scroll and truncation fades, Drawer, DataList empty rows, the transparent Disclosure. Nothing sets it by hand.',
   },
   'background-contrast': {
     kind: 'retire',
@@ -169,11 +169,16 @@ export const aliases: Record<string, ColorAlias> = {
   },
 };
 
-/* Every role the generated system has (gamut-system src/roles.ts), so the manifest test can check targets. */
+/*
+  Every role the generated system has (gamut-system src/roles.ts), plus
+  `surface-current`, which ColorMode sets, so the manifest test can check
+  targets.
+*/
 export const roles: ColorRolesManifest['roles'] = [
   'surface-sunken',
   'surface-default',
   'surface-raised',
+  'surface-current',
   'surface-success',
   'surface-warning',
   'surface-error',
