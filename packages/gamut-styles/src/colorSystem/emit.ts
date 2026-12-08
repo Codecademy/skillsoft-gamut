@@ -72,14 +72,25 @@ const setPath = (group: DtcgGroup, path: string[], token: DtcgToken) => {
   node[path[path.length - 1]] = token;
 };
 
-/* Every translucent value a role uses gets its own palette entry. */
-const translucentValues = (): RoleValue[] => {
+/*
+ * Every translucent value a role resolves to gets its own palette entry. The
+ * resolved roles decide which ones a theme uses, so a bare-ref override keeps
+ * the role's alpha and an alpha override is the one emitted. The shared
+ * defaults stay in the set too: every theme's palette has the same keys
+ * (ThemeValues), even where a theme no longer references one.
+ */
+const translucentValues = (system: ColorSystem): RoleValue[] => {
   const seen = new Map<string, RoleValue>();
+  const add = (value: RoleValue) => {
+    if (value.alpha !== undefined) seen.set(valueKey(value), value);
+  };
+  for (const role of ROLES) {
+    for (const mode of MODES) add(role[mode]);
+  }
   for (const role of ROLES) {
     for (const mode of MODES) {
-      if (role[mode].alpha !== undefined) {
-        seen.set(valueKey(role[mode]), role[mode]);
-      }
+      const { ref, alpha } = system.roles[mode][role.token];
+      add({ ref, alpha });
     }
   }
   return [...seen.values()];
@@ -91,6 +102,25 @@ export const gradientCss = (system: ColorSystem, gradient: Gradient) =>
       const color = system.palette[paletteKey(ref)];
       const stops = FALLOFF.map(
         ([pos, alpha]) => `${oklchCss(color, alpha)} ${pos}%`
+      ).join(', ');
+      return `radial-gradient(circle calc(${radius} * 100cqw) at ${at}, ${stops})`;
+    })
+    .join(', ');
+
+/*
+ * The same gradient against palette variables, for tokens.css. Each stop is
+ * the palette color at the stop's alpha (`color-mix` with transparent in
+ * oklab), so it follows whichever theme's palette is in scope and is emitted
+ * once for every theme.
+ */
+export const gradientCssVars = (gradient: Gradient) =>
+  gradient.circles
+    .map(({ ref, radius, at }) => {
+      const stops = FALLOFF.map(
+        ([pos, alpha]) =>
+          `color-mix(in oklab, var(--color-${paletteKey(ref)}) ${Number(
+            (alpha * 100).toFixed(2)
+          )}%, transparent) ${pos}%`
       ).join(', ');
       return `radial-gradient(circle calc(${radius} * 100cqw) at ${at}, ${stops})`;
     })
@@ -113,7 +143,7 @@ export const toDtcgPalette = (system: ColorSystem): DtcgGroup => {
       $extensions: { [EXTENSION]: { contentMode: modes[key] } },
     });
   }
-  for (const value of translucentValues()) {
+  for (const value of translucentValues(system)) {
     const color = system.palette[paletteKey(value.ref)];
     setPath(group, refPath(value.ref, value.alpha), {
       $type: 'color',
@@ -128,10 +158,10 @@ export const toDtcgMode = (system: ColorSystem, mode: Mode): DtcgGroup => {
     $description: `${mode} mode roles for "${system.themeInput.name}". Do not edit.`,
   };
   for (const role of ROLES) {
-    const gradient = role.gradient?.[mode];
+    const gradient = system.gradients[mode][role.token];
     group[role.token] = {
       $type: 'color',
-      $value: refString(role[mode]),
+      $value: refString(system.roles[mode][role.token]),
       $description: role.usage,
       ...(gradient && {
         $extensions: {
@@ -144,6 +174,7 @@ export const toDtcgMode = (system: ColorSystem, mode: Mode): DtcgGroup => {
               })),
               falloff: FALLOFF,
               css: gradientCss(system, gradient),
+              cssVars: gradientCssVars(gradient),
             },
           },
         },
@@ -165,7 +196,7 @@ export const toTsModule = (system: ColorSystem): string => {
   for (const [key, color] of Object.entries(system.palette)) {
     palette[key] = entry(color);
   }
-  for (const value of translucentValues()) {
+  for (const value of translucentValues(system)) {
     palette[valueKey(value)] = entry(
       system.palette[paletteKey(value.ref)],
       value.alpha
@@ -189,9 +220,9 @@ export const toTsModule = (system: ColorSystem): string => {
     MODES.map((mode) => [
       mode,
       Object.fromEntries(
-        ROLES.filter((r) => r.gradient).map((r) => [
-          r.token,
-          gradientCss(system, r.gradient![mode]),
+        Object.entries(system.gradients[mode]).map(([token, gradient]) => [
+          token,
+          gradientCss(system, gradient),
         ])
       ),
     ])

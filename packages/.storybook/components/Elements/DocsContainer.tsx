@@ -4,6 +4,7 @@ import {
   GamutProvider,
   platformPalette,
   gamutTheme,
+  codecademyTheme,
   ColorMode,
 } from '@skillsoft/gamut-styles';
 import {
@@ -22,6 +23,7 @@ export const storybookTheme = createTheme(gamutTheme)
 
 const themeMap = {
   gamut: gamutTheme,
+  codecademy: codecademyTheme,
 } as const;
 
 const themeSpecificStories = {};

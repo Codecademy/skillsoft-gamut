@@ -56,7 +56,7 @@ const themeScales = gamutTheme as unknown as Record<
   Record<string, unknown> | undefined
 >;
 
-// Token names come from the skillsoft theme.
+// Token names come from the gamut theme.
 const getScaleTokens = ({ scale }: SystemPropConfig) =>
   typeof scale === 'string' ? Object.keys(themeScales[scale] ?? {}) : [];
 

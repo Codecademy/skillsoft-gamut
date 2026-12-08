@@ -4,13 +4,14 @@
  *
  *   yarn workspace @skillsoft/gamut-styles validate:tokens
  *
- * 1. The ported generator reproduces gamut-sandbox at dffd84b exactly.
- * 2. The guarantees hold on the source system.
- * 3. The guarantees hold again on values parsed back out of tokens.css —
+ * 1. The guarantees hold on the source system.
+ * 2. The guarantees hold again on values parsed back out of tokens.css —
  *    so nothing Style Dictionary did (rounding, references) broke them.
- * 4. The generated files (values.ts, tokens.css) match the generator.
- * 5. The content-mode table picks what Background's runtime math picked.
- * 6. Sample tenants, run through the probe.
+ * 3. The generated files (values.ts, tokens.css) match the generator.
+ * 4. The content-mode table picks what Background's runtime math picked.
+ * 5. Sample tenants, run through the probe.
+ *
+ * Parity with design's sandbox is a test: `__tests__/sandboxParity.test.ts`.
  */
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -22,30 +23,19 @@ import { generateTokensCss } from '../src/colorSystem/css';
 import { toTsModule } from '../src/colorSystem/emit';
 import { validateMigration } from '../src/colorSystem/migration';
 import { probeTenant } from '../src/colorSystem/probe';
-import type { Grade, Ramp } from '../src/colorSystem/ramp';
+import type { Ramp } from '../src/colorSystem/ramp';
 import { GRADES } from '../src/colorSystem/ramp';
 import { MODES, ROLES } from '../src/colorSystem/roles';
 import type { ColorSystem, ResolvedValue } from '../src/colorSystem/system';
 import { createColorSystem } from '../src/colorSystem/system';
 import type { Slot, ThemeInput } from '../src/colorSystem/themeInput';
 import { SLOTS } from '../src/colorSystem/themeInput';
-import { gamutThemeInput } from '../src/colorSystem/themes/gamut';
+import { DEFAULT_THEME_INPUT, THEME_INPUTS } from '../src/colorSystem/themes';
 import type { Check } from '../src/colorSystem/validate';
 import { validate } from '../src/colorSystem/validate';
 
 const ROOT = join(__dirname, '..');
 const GENERATED = join(ROOT, 'src/tokens/generated');
-
-const FAMILY_TO_SLOT: Record<string, Slot> = {
-  'neutral-light': 'neutral-light',
-  'neutral-dark': 'neutral-dark',
-  blue: 'primary',
-  magenta: 'accent',
-  violet: 'accent-alt',
-  red: 'danger',
-  amber: 'warning',
-  teal: 'success',
-};
 
 let failures = 0;
 const report = (ok: boolean, line: string) => {
@@ -60,69 +50,24 @@ const printChecks = (checks: Check[]) => {
   }
 };
 
-const sandboxParity = async (system: ColorSystem) => {
-  const fixture = JSON.parse(
-    await readFile(
-      join(ROOT, 'src/colorSystem/__fixtures__/sandbox-dffd84b.json'),
-      'utf8'
-    )
-  );
-  let rungs = 0;
-  const rungMisses: string[] = [];
-  for (const [family, f] of Object.entries<any>(fixture.families)) {
-    for (const [grade, r] of Object.entries<any>(f.rungs)) {
-      rungs += 1;
-      const mine = system.ramps[FAMILY_TO_SLOT[family]][Number(grade) as Grade];
-      if (mine.l !== r.l || mine.c !== r.c || mine.hex !== r.hex) {
-        rungMisses.push(`${family}-${grade}`);
-      }
-    }
-  }
-  report(
-    rungMisses.length === 0,
-    `${rungs} rungs match sandbox (l, c to 4 dp; hex exact)${
-      rungMisses.length ? `: ${rungMisses.join(', ')}` : ''
-    }`
-  );
-
-  const toKey = (primitive: string) => {
-    const base = primitive.split(' @ ')[0];
-    if (base === 'white' || base === 'black') return base;
-    const i = base.lastIndexOf('-');
-    return `palette-${FAMILY_TO_SLOT[base.slice(0, i)]}-${base.slice(i + 1)}`;
-  };
-  const roleMisses: string[] = [];
-  for (const r of fixture.roles) {
-    for (const mode of MODES) {
-      const mine = system.roles[mode][r.token];
-      const gradient = r[mode].primitive.includes(' on ');
-      const sameRef =
-        gradient || mine.key.replace(/-a\d+$/, '') === toKey(r[mode].primitive);
-      if (!mine || !sameRef || mine.hex !== r[mode].hex) {
-        roleMisses.push(`${r.token} (${mode})`);
-      }
-    }
-  }
-  report(
-    roleMisses.length === 0,
-    `${fixture.roles.length} roles × 2 modes match sandbox (primitive + hex)${
-      roleMisses.length ? `: ${roleMisses.join(', ')}` : ''
-    }`
-  );
-};
-
 /*
- * Read tokens.css back into a ColorSystem-shaped object: palette values from
- * the :root block, each role's var() resolved inside its mode block.
+ * Read tokens.css back into a ColorSystem-shaped object for one theme:
+ * palette values from the :root block with the theme's `[data-gamut-theme]` block
+ * over it, each role's var() resolved inside its mode block.
  */
 const parseCss = (css: string, source: ColorSystem): ColorSystem => {
-  const blocks = [...css.matchAll(/([^{}]+)\{([^}]*)\}/g)].map((m) => ({
+  const blocks = [...css.matchAll(/([^{};]+)\{([^{}]*)\}/g)].map((m) => ({
     selector: m[1].trim().split('\n').pop()!.trim(),
     decls: Object.fromEntries(
       [...m[2].matchAll(/(--[\w-]+):\s*([^;]+);/g)].map((d) => [d[1], d[2]])
     ),
   }));
-  const root = blocks.find((b) => b.selector === ':root')!.decls;
+  const brandBlock = (selector: string) =>
+    blocks.find((b) => b.selector.split(', ').includes(selector))?.decls;
+  const root = {
+    ...brandBlock(':root')!,
+    ...brandBlock(`[data-gamut-theme="${source.themeInput.name}"]`)!,
+  };
   const oklch = (value: string) => {
     const m = value.match(
       /^oklch\(([\d.]+) ([\d.]+) ([\d.]+)(?: \/ ([\d.]+))?\)$/
@@ -150,9 +95,17 @@ const parseCss = (css: string, source: ColorSystem): ColorSystem => {
 
   const roles = Object.fromEntries(
     MODES.map((mode) => {
-      const block = blocks.find((b) =>
-        b.selector.includes(`data-color-mode="${mode}"`)
-      )!.decls;
+      /* The shared mode block, with this theme's role overrides over it. */
+      const block = {
+        ...blocks.find((b) =>
+          b.selector.split(', ').includes(`[data-color-mode="${mode}"]`)
+        )!.decls,
+        ...blocks.find(
+          (b) =>
+            b.selector ===
+            `[data-gamut-theme="${source.themeInput.name}"][data-color-mode="${mode}"]`
+        )?.decls,
+      };
       return [
         mode,
         Object.fromEntries(
@@ -245,36 +198,41 @@ const backgroundParity = (system: ColorSystem) => {
 };
 
 const main = async () => {
-  const system = createColorSystem(gamutThemeInput);
-
-  console.log('\n— sandbox parity (dffd84b)');
-  await sandboxParity(system);
-
-  console.log('\n— guarantees, source system');
-  printChecks(validate(system));
-
-  console.log('\n— migration map (sandbox 4b73c2a)');
-  printChecks(validateMigration(system));
-
-  console.log('\n— guarantees, re-measured on tokens.css');
   const css = await readFile(join(GENERATED, 'tokens.css'), 'utf8');
-  const parsed = parseCss(css, system);
-  emittedMatchesSource(parsed, system);
-  printChecks([...validate(parsed), ...validateMigration(parsed)]);
-
-  console.log('\n— generated files are current');
-  const ts = await readFile(join(GENERATED, 'values.ts'), 'utf8');
-  report(ts === toTsModule(system), 'values.ts matches the generator');
   report(
-    css === (await generateTokensCss(system)),
+    css === (await generateTokensCss(THEME_INPUTS.map(createColorSystem))),
     'tokens.css matches the CSS generator'
   );
 
-  console.log('\n— content-mode table vs runtime Background');
-  backgroundParity(system);
+  for (const themeInput of THEME_INPUTS) {
+    const system = createColorSystem(themeInput);
+    const isDefault = themeInput.name === DEFAULT_THEME_INPUT.name;
+    console.log(`\n══ ${themeInput.name}${isDefault ? ' (default)' : ''}`);
+
+    console.log('\n— guarantees, source system');
+    printChecks(validate(system));
+
+    console.log('\n— migration map');
+    printChecks(validateMigration(system));
+
+    console.log('\n— guarantees, re-measured on tokens.css');
+    const parsed = parseCss(css, system);
+    emittedMatchesSource(parsed, system);
+    printChecks([...validate(parsed), ...validateMigration(parsed)]);
+
+    console.log('\n— generated files are current');
+    const file = isDefault
+      ? 'values.ts'
+      : `themes/${themeInput.name}.values.ts`;
+    const ts = await readFile(join(GENERATED, file), 'utf8');
+    report(ts === toTsModule(system), `${file} matches the generator`);
+
+    console.log('\n— content-mode table vs runtime Background');
+    backgroundParity(system);
+  }
 
   console.log('\n— tenant probes (reported, not asserted)');
-  for (const tenant of [gamutThemeInput, ...TENANTS]) {
+  for (const tenant of [...THEME_INPUTS, ...TENANTS]) {
     const p = probeTenant(tenant);
     console.log(
       `INFO  ${p.theme}: tier ${p.tier}, contrast ${
