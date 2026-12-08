@@ -70,11 +70,11 @@ Gamut components read their allowed props from your Emotion theme shape, so decl
 ```tsx title="theme.d.ts"
 import '@emotion/react';
 
-// Every brand theme has the same shape, typed by `SkillsoftTheme`.
-import { SkillsoftTheme } from '@skillsoft/gamut-styles';
+// Every brand theme has the same shape, typed by `GamutTheme`.
+import { GamutTheme } from '@skillsoft/gamut-styles';
 
 declare module '@emotion/react' {
-  export interface Theme extends SkillsoftTheme {}
+  export interface Theme extends GamutTheme {}
 }
 ```
 
