@@ -188,7 +188,6 @@ export const percipio: readonly FontConfig[] = [
 export const webFonts = {
   core,
   percipio,
-  lxStudio: percipio,
   gamut: percipio,
   codecademy: core,
 } as const;

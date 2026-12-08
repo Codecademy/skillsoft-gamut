@@ -1,6 +1,6 @@
 ---
 name: gamut-theming
-description: Use this skill when choosing or extending Gamut themes (Core, Admin, Platform, LX Studio, Percipio), wiring GamutProvider and Emotion theme TypeScript augmentation, or following CreatingThemes — not for day-to-day css(), variant(), or states() patterns (see gamut-style-utilities).
+description: Use this skill when choosing or extending Gamut themes (Gamut, Codecademy, Percipio), wiring GamutProvider and Emotion theme TypeScript augmentation, or following CreatingThemes — not for day-to-day css(), variant(), or states() patterns (see gamut-style-utilities).
 ---
 
 # Gamut Theming
@@ -46,9 +46,6 @@ const App = () => (
 | Theme     | Used for                                                   | Import from `@skillsoft/gamut-styles` |
 | --------- | ---------------------------------------------------------- | -------------------------------------- |
 | Core      | Codecademy default                                         | `gamutTheme` or `theme` (default)       |
-| Admin     | Codecademy admin tools                                     | `adminTheme`                           |
-| Platform  | Codecademy learning environment / shared platform surfaces | `platformTheme`                        |
-| LX Studio | Learning Experience Studio                                 | `lxStudioTheme`                        |
 | Percipio  | Skillsoft Percipio platform                                | `percipioTheme`                        |
 
 ## TypeScript (`theme.d.ts`)
@@ -73,9 +70,6 @@ Use the theme interface that matches your provider:
 | `GamutProvider` `theme` prop | Import for `Theme extends …` |
 | ---------------------------- | ---------------------------- |
 | `theme` or `gamutTheme`       | `CoreTheme`                  |
-| `adminTheme`                 | `AdminTheme`                 |
-| `platformTheme`              | `PlatformTheme`              |
-| `lxStudioTheme`              | `LxStudioTheme`              |
 | `percipioTheme`              | `PercipioTheme`              |
 
 Example when the app uses Percipio:
