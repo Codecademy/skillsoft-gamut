@@ -1,0 +1,22 @@
+import type { /* color-roles: 'CoreTheme' typed the old core theme, which has no color roles. Brand themes share one shape, typed by 'GamutTheme': use that type, and keep the theme the app already uses. The brand is a per-app choice, and changing it changes the spacing scale. */ CoreTheme, GamutTheme } from '@skillsoft/gamut-styles';
+import {
+  gamutTheme,
+  GamutProvider,
+  gamutTheme as theme,
+} from '@skillsoft/gamut-styles';
+
+import { settings } from './settings';
+
+export const Percipio = () => <GamutProvider theme={theme} />;
+
+export const Core = () => <GamutProvider theme={gamutTheme} />;
+
+export const themes = { coreTheme: gamutTheme, dark: { ...gamutTheme, mode: 'dark' } };
+
+export const label = settings.coreTheme;
+
+export type Typed = GamutTheme;
+
+declare module '@emotion/react' {
+  export interface Theme extends CoreTheme {}
+}
