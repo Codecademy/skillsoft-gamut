@@ -23,9 +23,8 @@ export const Default: Story = {
   },
 };
 
-export const Medium: Story = {
+export const AriaLabelOnly: Story = {
   args: {
-    size: 'medium',
     label: undefined,
     ariaLabel: 'Accessible toggle',
   },

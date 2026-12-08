@@ -42,6 +42,12 @@ Pass a `ReactNode` to `label` when the label needs its own markup or styling —
 
 <StoryEmbed id="atoms-toggle--react-component-label" height="6rem" />
 
+### Toggling without a visible label
+
+Omit `label` and pass `ariaLabel` when the surrounding UI already makes the toggle's purpose clear:
+
+<StoryEmbed id="atoms-toggle--aria-label-only" height="6rem" />
+
 ## Prop Reference
 
 ### Element
@@ -53,8 +59,6 @@ Pass a `ReactNode` to `label` when the label needs its own markup or styling —
 ### Size
 
 `size` defaults to `medium`. Set it to `small` with the `size` control in Storybook.
-
-<StoryEmbed id="atoms-toggle--medium" height="6rem" />
 
 ### Label side
 
