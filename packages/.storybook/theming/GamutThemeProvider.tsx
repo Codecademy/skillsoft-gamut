@@ -45,7 +45,7 @@ export const withEmotion = (Story: any, context: GlobalsContext) => {
    * Generated themes (they carry contentModes) take their values from their
    * theme's tokens.css, not Emotion. GamutProvider injects it; the test
    * provider below runs without globals, so it injects the theme's own copy.
-   * Only for those: tokens.css also sets white, black and background-current
+   * Only for those: tokens.css also sets white, black and surface-current
    * on :root, which would leak into the other themes. They have none of
    * core's primitives, so `navy` doesn't exist there; the story sits on their
    * own surface-default.
