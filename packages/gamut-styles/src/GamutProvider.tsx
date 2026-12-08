@@ -21,7 +21,8 @@ export interface GamutProviderProps {
    */
   useTokens?: boolean;
   useCache?: boolean;
-  theme: Theme;
+  /* The theme to provide. Defaults to `gamutTheme`. */
+  theme?: Theme;
   variables?: Record<string, CSSObject>;
   /**
    * Pass a cache to the provider to override the default cache
