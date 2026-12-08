@@ -6,6 +6,6 @@ import type { GamutTheme } from '@skillsoft/gamut-styles';
 
 export const themes = [gamutTheme, gamutTheme, gamutTheme];
 
-export const App = () => <GamutProvider theme={gamutTheme} />;
+export const App = () => <GamutProvider />;
 
 export type Typed = GamutTheme | GamutTheme;
