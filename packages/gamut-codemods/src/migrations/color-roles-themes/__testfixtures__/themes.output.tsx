@@ -2,12 +2,11 @@ import type { GamutTheme } from '@skillsoft/gamut-styles';
 import {
   codecademyTheme,
   GamutProvider,
-  gamutTheme as theme,
 } from '@skillsoft/gamut-styles';
 
 import { settings } from './settings';
 
-export const Percipio = () => <GamutProvider theme={theme} />;
+export const Percipio = () => <GamutProvider />;
 
 export const Core = () => <GamutProvider theme={codecademyTheme} />;
 
