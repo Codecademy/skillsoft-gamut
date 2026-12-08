@@ -42,9 +42,7 @@ export const withEmotion = (Story: any, context: GlobalsContext) => {
   /* The theme takes its values from tokens.css, not Emotion. */
   const tokens = <style>{tokensCss}</style>;
   const bg = skillsoftBackground[colorMode];
-  const background = (gamutTheme._tokens.colors as Record<string, string>)[
-    bg
-  ];
+  const background = (gamutTheme._tokens.colors as Record<string, string>)[bg];
   const storyRef = useRef<HTMLDivElement>(null);
   const currentTheme = themeMap[selectedTheme];
 
