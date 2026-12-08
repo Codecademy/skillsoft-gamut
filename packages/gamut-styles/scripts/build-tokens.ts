@@ -1,6 +1,6 @@
 /* eslint-disable no-console -- CLI script; the console is its output. */
 /*
- * Brand → DTCG token files → tokens.css (via Style Dictionary) + TS constants.
+ * Theme → DTCG token files → tokens.css (via Style Dictionary) + TS constants.
  *
  *   yarn workspace @skillsoft/gamut-styles build:tokens
  *

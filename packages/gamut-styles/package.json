@@ -26,7 +26,7 @@
     },
     "./tokens/gamut.css": "./dist/tokens/generated/tokens.css",
     "./tokens/*.tokens.json": "./dist/tokens/generated/*.tokens.json",
-    "./tokens/brands/*.tokens.json": "./dist/tokens/generated/brands/*.tokens.json"
+    "./tokens/themes/*.tokens.json": "./dist/tokens/generated/themes/*.tokens.json"
   },
   "files": [
     "dist",

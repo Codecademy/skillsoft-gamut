@@ -43,20 +43,20 @@ const tokensCss = readFileSync(
 ).replace(/\/\*[\s\S]*?\*\//g, '');
 
 /*
- * Custom properties tokens.css declares for a brand and mode, in cascade
- * order: the default palette on :root, the brand's palette over it, then the
- * mode's roles, then this brand's own role overrides for the mode. Innermost blocks only, so the @layer wrapper is skipped.
+ * Custom properties tokens.css declares for a theme and mode, in cascade
+ * order: the default palette on :root, the theme's palette over it, then the
+ * mode's roles, then this theme's own role overrides for the mode. Innermost blocks only, so the @layer wrapper is skipped.
  */
-const tokensCssVars = (mode: Mode, brand: string): Vars => {
+const tokensCssVars = (mode: Mode, theme: string): Vars => {
   const vars: Vars = {};
   for (const [, selector, body] of tokensCss.matchAll(
     /([^{};]+)\{([^{}]*)\}/g
   )) {
-    const ownBrand = selector.includes(`[data-brand="${brand}"]`);
+    const ownTheme = selector.includes(`[data-gamut-theme="${theme}"]`);
     const applies = selector.includes('data-color-mode')
       ? selector.includes(`"${mode}"`) &&
-        (!selector.includes('data-brand') || ownBrand)
-      : selector.includes(':root') || ownBrand;
+        (!selector.includes('data-gamut-theme') || ownTheme)
+      : selector.includes(':root') || ownTheme;
     if (!applies) continue;
     for (const [, name, value] of body.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) {
       vars[name] = value.trim();
@@ -71,7 +71,7 @@ const hasStaticValues = (theme: Theme) =>
 /* The variables in scope inside a `mode` subtree of `theme`. */
 const varsFor = (theme: Theme, mode: Mode): Vars =>
   hasStaticValues(theme)
-    ? tokensCssVars(mode, theme.brand)
+    ? tokensCssVars(mode, theme.colorTheme)
     : ({
         ...theme._variables.root,
         ...modeColorProps({
@@ -281,7 +281,7 @@ describe.each(CASES)('%s, %s', (_, mode, theme) => {
     const someName = namesOf(t)[0];
     if (t.contentModes) {
       expect(el.getAttribute('data-color-mode')).toBe(other);
-      expect(el.getAttribute('data-brand')).toBe(t.brand);
+      expect(el.getAttribute('data-gamut-theme')).toBe(t.colorTheme);
       expect(el).not.toHaveStyleRule(`--color-${someName}`, expect.anything());
     } else {
       expect(el.getAttribute('data-color-mode')).toBeNull();
@@ -290,7 +290,7 @@ describe.each(CASES)('%s, %s', (_, mode, theme) => {
   });
 });
 
-it('resolves each brand’s roles against its own palette', () => {
+it('resolves each theme’s roles against its own palette', () => {
   const primary = (theme: Theme) =>
     resolveVars('var(--color-action-primary)', varsFor(theme, 'light'));
   /* Same lightness and grade, hyper's hue (274.1°) in place of Sapphire's. */

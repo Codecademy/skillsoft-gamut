@@ -1,4 +1,4 @@
-import type { BrandInput } from '../brand';
+import type { ThemeInput } from '../themeInput';
 
 /*
  * Codecademy: old core rebuilt on the generated system, as close to
@@ -22,7 +22,7 @@ import type { BrandInput } from '../brand';
  * transparent in both modes and the layer stays in every elevation, keeping
  * the layer count the same at every depth (design's sandbox, df33b47).
  */
-export const codecademyBrand: BrandInput = {
+export const codecademyThemeInput: ThemeInput = {
   name: 'codecademy',
   hues: {
     'neutral-light': '#FFF0E5', // beige, background-primary

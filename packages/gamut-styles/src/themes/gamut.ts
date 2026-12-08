@@ -4,14 +4,14 @@ import {
   percipioFontFamily,
   softElevation,
 } from '../variables';
-import { createBrandTheme } from './createBrandTheme';
+import { buildTheme } from './buildTheme';
 
 /*
- * The default brand of the generated color system, and the theme gamut is
- * typed against. Its type stands for every brand theme: they share palette
- * keys and roles (createBrandTheme.ts).
+ * The default theme of the generated color system, and the theme gamut is
+ * typed against. Its type stands for every theme: they share palette
+ * keys and roles (buildTheme.ts).
  */
-export const gamutTheme = createBrandTheme(values, {
+export const gamutTheme = buildTheme(values, {
   name: 'gamut',
   fontFamily: percipioFontFamily,
   fontWeight: fontWeightMediumTitle,

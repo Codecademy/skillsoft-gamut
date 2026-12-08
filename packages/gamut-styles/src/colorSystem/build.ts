@@ -1,6 +1,6 @@
 /*
  * Color system → the checked-in generated files (src/tokens/generated/):
- * Brand → DTCG token files → tokens.css (via Style Dictionary) + TS constants.
+ * Theme → DTCG token files → tokens.css (via Style Dictionary) + TS constants.
  *
  * The build script writes these into the source tree; the color system test
  * writes them into a temp directory and compares, so drift in any generator
@@ -12,7 +12,7 @@ import { join } from 'node:path';
 import StyleDictionary from 'style-dictionary';
 import { fileHeader, formattedVariables } from 'style-dictionary/utils';
 
-import { BRANDS, DEFAULT_BRAND } from './brands';
+import { THEME_INPUTS, DEFAULT_THEME_INPUT } from './themes';
 import {
   EXTENSION,
   gradientCssVars,
@@ -38,7 +38,7 @@ const SELECTORS: Record<Mode, string> = {
 /*
  * css/variables, plus a `--gradient-<role>` line for any role carrying a
  * gradient in its $extensions. DTCG's gradient type can't describe the
- * brand's stacked circles, so the CSS is precomputed by the emitter.
+ * theme's stacked circles, so the CSS is precomputed by the emitter.
  *
  * Mode blocks also get:
  * - `color-scheme`, so native controls and scrollbars follow the mode;
@@ -117,21 +117,21 @@ const cssFor = async (
 };
 
 /*
- * A brand's role overrides: the roles whose palette reference differs from
- * the default brand's in this mode, and the gradients whose circles do, on
+ * A theme's role overrides: the roles whose palette reference differs from
+ * the default theme's in this mode, and the gradients whose circles do, on
  * the element that carries both attributes (ColorMode sets them together).
  * Empty when nothing differs.
  */
 const roleOverrideCss = (
-  brand: ColorSystem,
+  system: ColorSystem,
   base: ColorSystem,
   mode: Mode
 ): string => {
   const lines = [
-    ...Object.entries(brand.roles[mode])
+    ...Object.entries(system.roles[mode])
       .filter(([token, v]) => v.key !== base.roles[mode][token].key)
       .map(([token, v]) => `  --color-${token}: var(--color-${v.key});`),
-    ...Object.entries(brand.gradients[mode])
+    ...Object.entries(system.gradients[mode])
       .map(([token, g]) => [token, gradientCssVars(g)] as const)
       .filter(
         ([token, css]) => css !== gradientCssVars(base.gradients[mode][token])
@@ -139,33 +139,33 @@ const roleOverrideCss = (
       .map(([token, css]) => `  --gradient-${token}: ${css};`),
   ];
   return lines.length
-    ? `[data-brand="${
-        brand.brand.name
+    ? `[data-gamut-theme="${
+        system.themeInput.name
       }"][data-color-mode="${mode}"] {\n${lines.join('\n')}\n}\n`
     : '';
 };
 
 export const buildTokens = async (outDir: string): Promise<void> => {
-  const systems = BRANDS.map(createColorSystem);
+  const systems = THEME_INPUTS.map(createColorSystem);
 
-  /* Every brand has to pass, or nothing is emitted. */
+  /* Every theme has to pass, or nothing is emitted. */
   const failed = systems.flatMap((s) =>
     [...validate(s), ...validateMigration(s)]
       .filter((c) => !c.pass)
-      .map((c) => `  ${s.brand.name}: ${c.name}: ${c.worst} at ${c.at}`)
+      .map((c) => `  ${s.themeInput.name}: ${c.name}: ${c.worst} at ${c.at}`)
   );
   if (failed.length) {
     throw new Error(`refusing to emit; failed checks:\n${failed.join('\n')}`);
   }
 
   const [system, ...others] = systems;
-  if (system.brand.name !== DEFAULT_BRAND.name) {
-    throw new Error('BRANDS must start with DEFAULT_BRAND');
+  if (system.themeInput.name !== DEFAULT_THEME_INPUT.name) {
+    throw new Error('THEME_INPUTS must start with DEFAULT_THEME_INPUT');
   }
 
-  /* Cleared first, so a renamed or removed brand leaves nothing behind. */
-  await rm(join(outDir, 'brands'), { recursive: true, force: true });
-  await mkdir(join(outDir, 'brands'), { recursive: true });
+  /* Cleared first, so a renamed or removed theme leaves nothing behind. */
+  await rm(join(outDir, 'themes'), { recursive: true, force: true });
+  await mkdir(join(outDir, 'themes'), { recursive: true });
   const files = {
     palette: join(outDir, 'palette.tokens.json'),
     light: join(outDir, 'light.tokens.json'),
@@ -177,50 +177,50 @@ export const buildTokens = async (outDir: string): Promise<void> => {
   await writeFile(files.dark, json(toDtcgMode(system, 'dark')));
 
   /*
-   * Other brands: their palette, TS values and mode files (identical to the
-   * default's unless the brand overrides a role).
+   * Other themes: their palette, TS values and mode files (identical to the
+   * default's unless the theme overrides a role).
    */
-  const brandPalettes: [string, string][] = [];
+  const themePalettes: [string, string][] = [];
   for (const other of others) {
-    const { name } = other.brand;
-    const file = join(outDir, 'brands', `${name}.palette.tokens.json`);
+    const { name } = other.themeInput;
+    const file = join(outDir, 'themes', `${name}.palette.tokens.json`);
     await writeFile(file, json(toDtcgPalette(other)));
     for (const mode of MODES) {
       await writeFile(
-        join(outDir, 'brands', `${name}.${mode}.tokens.json`),
+        join(outDir, 'themes', `${name}.${mode}.tokens.json`),
         json(toDtcgMode(other, mode))
       );
     }
     await writeFile(
-      join(outDir, 'brands', `${name}.values.ts`),
+      join(outDir, 'themes', `${name}.values.ts`),
       toTsModule(other)
     );
-    brandPalettes.push([name, file]);
+    themePalettes.push([name, file]);
   }
   await writeFile(
-    join(outDir, 'brands', 'index.ts'),
+    join(outDir, 'themes', 'index.ts'),
     [
       '/* Generated by scripts/build-tokens.ts. Do not edit. */',
-      '/* Every brand but the default, whose values are the top-level exports. */',
+      '/* Every theme but the default, whose values are the top-level exports. */',
       ...others.map(
-        ({ brand }) =>
-          `export * as ${brand.name} from './${brand.name}.values';`
+        ({ themeInput }) =>
+          `export * as ${themeInput.name} from './${themeInput.name}.values';`
       ),
       '',
     ].join('\n')
   );
 
   /*
-   * The default palette is on :root; each other brand's replaces it under
-   * `[data-brand]`. Roles resolve their palette var() where they're declared,
-   * so a `[data-brand]` element also needs `data-color-mode` to re-declare
+   * The default palette is on :root; each other theme's replaces it under
+   * `[data-gamut-theme]`. Roles resolve their palette var() where they're declared,
+   * so a `[data-gamut-theme]` element also needs `data-color-mode` to re-declare
    * them against its palette. ColorMode sets both.
    */
   const blocks = [
-    await cssFor([files.palette], `:root, [data-brand="${system.brand.name}"]`),
+    await cssFor([files.palette], `:root, [data-gamut-theme="${system.themeInput.name}"]`),
     ...(await Promise.all(
-      brandPalettes.map(([name, file]) =>
-        cssFor([file], `[data-brand="${name}"]`)
+      themePalettes.map(([name, file]) =>
+        cssFor([file], `[data-gamut-theme="${name}"]`)
       )
     )),
     await cssFor(
@@ -247,9 +247,9 @@ export const buildTokens = async (outDir: string): Promise<void> => {
    */
   const css = [
     `/* Generated by scripts/build-tokens.ts from the ${systems
-      .map((s) => `"${s.brand.name}"`)
-      .join(', ')} brands ("${
-      system.brand.name
+      .map((s) => `"${s.themeInput.name}"`)
+      .join(', ')} themes ("${
+      system.themeInput.name
     }" is the default). Do not edit. */`,
     `@layer ${LAYERS.join(', ')};`,
     '',

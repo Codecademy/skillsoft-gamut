@@ -4,13 +4,13 @@ import { codecademyTheme } from './codecademy';
 import { gamutTheme } from './gamut';
 
 /*
- * Brand elevations draw every depth in the shadow roles (sandbox df33b47), so
- * no shadow names a color the brand theme doesn't have. The theme flattens
+ * Theme elevations draw every depth in the shadow roles (sandbox df33b47), so
+ * no shadow names a color the theme doesn't have. The theme flattens
  * the scale to `<state>-shadow` and `<state>-transform`.
  */
 const STATES = ['rest', 'hover', 'hoverMirrored'] as const;
 
-describe('brand elevation', () => {
+describe('theme elevation', () => {
   it.each([
     ['gamut', gamutTheme],
     ['codecademy', codecademyTheme],

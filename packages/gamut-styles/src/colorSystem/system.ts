@@ -1,14 +1,14 @@
 import { converter, differenceCiede2000, formatHex } from 'culori';
 
-import type { BrandInput, ResolvedBrand, Slot } from './brand';
-import { NEUTRAL_SLOTS, resolveBrand, SLOTS, sourceHexes } from './brand';
+import type { ThemeInput, ResolvedThemeInput, Slot } from './themeInput';
+import { NEUTRAL_SLOTS, resolveThemeInput, SLOTS, sourceHexes } from './themeInput';
 import type { Grade, Ramp } from './ramp';
 import { generateRamp, GRADES, oklchToHex } from './ramp';
 import type { Gradient, Mode, Ref, Role, RoleValue } from './roles';
 import { MODES, ROLES } from './roles';
 
 /*
- * A brand in, a fully resolved color system out. Pure: no React, no Emotion,
+ * A theme in, a fully resolved color system out. Pure: no React, no Emotion,
  * no DOM. The build script calls it today; a server or runtime can call it
  * later for tenant themes without a rewrite.
  */
@@ -24,17 +24,17 @@ export interface Color {
 export interface ResolvedValue extends Color {
   /* The palette key this value comes from, e.g. `palette-primary-800`. */
   key: string;
-  /* The reference and alpha after brand overrides, not the mode's default. */
+  /* The reference and alpha after theme overrides, not the mode's default. */
   ref: Ref;
 }
 
 export interface ColorSystem {
-  brand: ResolvedBrand;
+  themeInput: ResolvedThemeInput;
   ramps: Record<Slot, Ramp>;
   /* Every opaque primitive, keyed as the theme and CSS name it. */
   palette: Record<string, Color>;
   roles: Record<Mode, Record<string, ResolvedValue>>;
-  /* Each gradient role's circles, after the brand's gradient overrides. */
+  /* Each gradient role's circles, after the theme's gradient overrides. */
   gradients: Record<Mode, Record<string, Gradient>>;
 }
 
@@ -55,13 +55,13 @@ export const valueKey = ({ ref, alpha }: RoleValue): string =>
     ? paletteKey(ref)
     : `${paletteKey(ref)}-a${Math.round(alpha * 100)}`;
 
-export const createColorSystem = (input: BrandInput): ColorSystem => {
-  const brand = resolveBrand(input);
+export const createColorSystem = (input: ThemeInput): ColorSystem => {
+  const themeInput = resolveThemeInput(input);
 
   const ramps = Object.fromEntries(
     SLOTS.map((slot) => [
       slot,
-      generateRamp(brand.hues[slot], NEUTRAL_SLOTS.includes(slot)),
+      generateRamp(themeInput.hues[slot], NEUTRAL_SLOTS.includes(slot)),
     ])
   ) as Record<Slot, Ramp>;
 
@@ -77,7 +77,7 @@ export const createColorSystem = (input: BrandInput): ColorSystem => {
     const [, slot, g] = /^(.+)-(\d+)$/.exec(key)!;
     const grade = Number(g) as Grade;
     if (!SLOTS.includes(slot as Slot) || !GRADES.includes(grade)) {
-      throw new Error(`${brand.name}: no palette rung ${key}`);
+      throw new Error(`${themeInput.name}: no palette rung ${key}`);
     }
     const hex = formatHex(value)!;
     const exact = toOklch(hex)!;
@@ -85,18 +85,18 @@ export const createColorSystem = (input: BrandInput): ColorSystem => {
       grade,
       l: Number(exact.l.toFixed(4)),
       c: Number(exact.c.toFixed(4)),
-      h: Number((exact.h ?? brand.hues[slot as Slot]).toFixed(2)),
+      h: Number((exact.h ?? themeInput.hues[slot as Slot]).toFixed(2)),
       hex,
     };
     if (oklchToHex(rung.l, rung.c, rung.h) !== hex) {
       throw new Error(
-        `${brand.name}: ${key} ${hex} doesn't survive 4-dp OKLCH`
+        `${themeInput.name}: ${key} ${hex} doesn't survive 4-dp OKLCH`
       );
     }
     ramps[slot as Slot][grade] = rung;
   }
   if (input.overrides) {
-    brand.overrides = {
+    themeInput.overrides = {
       ...input.overrides,
       palette: Object.fromEntries(
         paletteOverrides.map(([k, v]) => [k, formatHex(v)!])
@@ -106,7 +106,7 @@ export const createColorSystem = (input: BrandInput): ColorSystem => {
 
   const sources = Object.entries(sourceHexes(input)) as [Slot, string][];
   if (sources.length) {
-    brand.sources = Object.fromEntries(
+    themeInput.sources = Object.fromEntries(
       sources.map(([slot, hex]) => {
         const [nearest, deltaE] = GRADES.map(
           (g) => [g, deltaE2000(hex, ramps[slot][g].hex)] as const
@@ -140,7 +140,7 @@ export const createColorSystem = (input: BrandInput): ColorSystem => {
     for (const token of Object.keys(tokens ?? {})) {
       if (!ROLES.some((r) => r.token === token)) {
         throw new Error(
-          `${brand.name}: no role ${token} to override (${mode})`
+          `${themeInput.name}: no role ${token} to override (${mode})`
         );
       }
     }
@@ -166,11 +166,11 @@ export const createColorSystem = (input: BrandInput): ColorSystem => {
   const gradientOverrides = input.overrides?.gradients ?? {};
   for (const [token, slots] of Object.entries(gradientOverrides)) {
     if (!ROLES.some((r) => r.token === token && r.gradient)) {
-      throw new Error(`${brand.name}: no gradient role ${token} to override`);
+      throw new Error(`${themeInput.name}: no gradient role ${token} to override`);
     }
     for (const [from, to] of Object.entries(slots)) {
       if (!SLOTS.includes(from as Slot) || !SLOTS.includes(to)) {
-        throw new Error(`${brand.name}: ${token} moves ${from} to ${to}`);
+        throw new Error(`${themeInput.name}: ${token} moves ${from} to ${to}`);
       }
     }
   }
@@ -193,5 +193,5 @@ export const createColorSystem = (input: BrandInput): ColorSystem => {
     ])
   ) as ColorSystem['gradients'];
 
-  return { brand, ramps, palette, roles, gradients };
+  return { themeInput, ramps, palette, roles, gradients };
 };

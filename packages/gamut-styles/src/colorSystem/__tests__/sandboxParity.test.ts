@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
 import sandbox from '../__fixtures__/sandbox.json';
-import type { Slot } from '../brand';
-import { DEFAULT_BRAND } from '../brands';
+import type { Slot } from '../themeInput';
+import { DEFAULT_THEME_INPUT } from '../themes';
 import type { Grade } from '../ramp';
 import { MODES } from '../roles';
 import { createColorSystem } from '../system';
@@ -10,8 +10,8 @@ import { createColorSystem } from '../system';
 /*
   The generator is a port of design's sandbox. This test holds it to the
   sandbox's own output, saved in `__fixtures__/sandbox.json`: every palette
-  step and every role, in both modes, for the default brand (the sandbox's
-  only brand).
+  step and every role, in both modes, for the default theme (the sandbox's
+  only theme).
 
   The fixture records which sandbox commit it came from. When design changes
   the sandbox, re-dump it with `yarn workspace @skillsoft/gamut-styles
@@ -43,7 +43,7 @@ const paletteKey = (primitive: string) => {
 };
 
 describe(`color system matches design's sandbox (${source})`, () => {
-  const system = createColorSystem(DEFAULT_BRAND);
+  const system = createColorSystem(DEFAULT_THEME_INPUT);
 
   it('has every sandbox family as a slot', () => {
     const unmapped = Object.keys(sandbox.families).filter(

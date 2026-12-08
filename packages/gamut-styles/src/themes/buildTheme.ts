@@ -16,40 +16,40 @@ import {
 import type { ElevationScaleFactory } from '../variables/elevation';
 
 /*
- * An Emotion theme for one brand of the generated color system (see
- * colorSystem/README.md). Every brand has the same palette keys and the same
- * roles, so every brand theme has the same shape and gamut is typed against
+ * An Emotion theme for one theme of the generated color system (see
+ * colorSystem/README.md). Every theme has the same palette keys and the same
+ * roles, so every theme has the same shape and gamut is typed against
  * any of them. Only `white` and `black` survive from the old themes, as the
  * system's boundary tokens.
  *
  * `background-current` stays: it's ColorMode's mechanism for the color under
  * a Background, not a color of its own. Values are sRGB, not OKLCH:
  * Background and BarChart run polished's color math on theme values, and
- * polished can't parse oklch(). tokens.css carries the OKLCH, and the brand
+ * polished can't parse oklch(). tokens.css carries the OKLCH, and the theme
  * gradients (--gradient-*), which the theme doesn't model.
  */
 
 type PaletteKey = keyof typeof defaults.palette;
 type RoleName = keyof typeof defaults.roles.light;
 
-export interface BrandValues {
-  brand: { name: string };
+export interface ThemeValues {
+  colorTheme: { name: string };
   palette: Record<PaletteKey, { srgb: string }>;
   roles: Record<'light' | 'dark', Record<RoleName, { ref: string }>>;
   contentModes: Record<string, 'light' | 'dark'>;
 }
 
-/* What a brand keeps from its old theme: everything that isn't color. */
-export interface BrandBase {
+/* What a theme keeps from its old theme: everything that isn't color. */
+export interface ThemeBase {
   name: string;
   fontFamily: Record<string, string>;
   fontWeight: Record<string | number, number | string>;
   elevation: ElevationScaleFactory;
 }
 
-export const createBrandTheme = (
-  values: BrandValues,
-  { name, fontFamily, fontWeight, elevation }: BrandBase
+export const buildTheme = (
+  values: ThemeValues,
+  { name, fontFamily, fontWeight, elevation }: ThemeBase
 ) => {
   const refs = (mode: 'light' | 'dark') => ({
     ...(mapValues(values.roles[mode], (v) => v.ref) as Record<
@@ -85,17 +85,17 @@ export const createBrandTheme = (
 
   /*
    * tokens.css owns the color values, and the theme carries it as
-   * `tokensCss` for GamutProvider to inject. It holds every brand, keyed on
-   * `data-brand`. The theme doesn't also inject the palette as variables, so
+   * `tokensCss` for GamutProvider to inject. It holds every theme, keyed on
+   * `data-gamut-theme`. The theme doesn't also inject the palette as variables, so
    * the OKLCH in tokens.css is what renders. The theme keeps names
-   * (`var(--color-*)`), `brand` (ColorMode sets it as `data-brand`), and
+   * (`var(--color-*)`), `colorTheme` (ColorMode sets it as `data-gamut-theme`), and
    * `contentModes`, which Background reads instead of measuring contrast.
    * `_getColorValue` still returns sRGB for the components that run polished
    * on it (BarChart).
    */
   return {
     ...built,
-    brand: values.brand.name,
+    colorTheme: values.colorTheme.name,
     contentModes: values.contentModes,
     tokensCss,
     _variables: {

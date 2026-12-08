@@ -1,4 +1,4 @@
-import type { Slot } from './brand';
+import type { Slot } from './themeInput';
 import type { Grade } from './ramp';
 
 /*
@@ -441,7 +441,7 @@ export const ROLES: Role[] = [
     light: veil('neutral-dark', 1100, SHADOW_ALPHA['shadow-ambient'].light),
     dark: { ref: 'black', alpha: SHADOW_ALPHA['shadow-ambient'].dark },
     usage:
-      'The wide, soft layer of an elevation shadow, always paired with shadow-key. Transparent where a brand has no soft falloff.',
+      'The wide, soft layer of an elevation shadow, always paired with shadow-key. Transparent where a theme has no soft falloff.',
   },
   {
     token: 'shadow-scrim',

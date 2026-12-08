@@ -18,9 +18,9 @@ import { join } from 'node:path';
 
 import { getContrast } from 'polished';
 
-import type { BrandInput, Slot } from '../src/colorSystem/brand';
-import { SLOTS } from '../src/colorSystem/brand';
-import { BRANDS, DEFAULT_BRAND } from '../src/colorSystem/brands';
+import type { ThemeInput, Slot } from '../src/colorSystem/theme';
+import { SLOTS } from '../src/colorSystem/theme';
+import { THEME_INPUTS, DEFAULT_THEME_INPUT } from '../src/colorSystem/themes';
 import { contentModes } from '../src/colorSystem/contentModes';
 import { toTsModule } from '../src/colorSystem/emit';
 import { validateMigration } from '../src/colorSystem/migration';
@@ -50,8 +50,8 @@ const printChecks = (checks: Check[]) => {
 };
 
 /*
- * Read tokens.css back into a ColorSystem-shaped object for one brand:
- * palette values from the :root block with the brand's `[data-brand]` block
+ * Read tokens.css back into a ColorSystem-shaped object for one theme:
+ * palette values from the :root block with the theme's `[data-gamut-theme]` block
  * over it, each role's var() resolved inside its mode block.
  */
 const parseCss = (css: string, source: ColorSystem): ColorSystem => {
@@ -65,7 +65,7 @@ const parseCss = (css: string, source: ColorSystem): ColorSystem => {
     blocks.find((b) => b.selector.split(', ').includes(selector))?.decls;
   const root = {
     ...brandBlock(':root')!,
-    ...brandBlock(`[data-brand="${source.brand.name}"]`)!,
+    ...brandBlock(`[data-gamut-theme="${source.themeInput.name}"]`)!,
   };
   const oklch = (value: string) => {
     const m = value.match(
@@ -94,7 +94,7 @@ const parseCss = (css: string, source: ColorSystem): ColorSystem => {
 
   const roles = Object.fromEntries(
     MODES.map((mode) => {
-      /* The shared mode block, with this brand's role overrides over it. */
+      /* The shared mode block, with this theme's role overrides over it. */
       const block = {
         ...blocks.find((b) =>
           b.selector.split(', ').includes(`[data-color-mode="${mode}"]`)
@@ -102,7 +102,7 @@ const parseCss = (css: string, source: ColorSystem): ColorSystem => {
         ...blocks.find(
           (b) =>
             b.selector ===
-            `[data-brand="${source.brand.name}"][data-color-mode="${mode}"]`
+            `[data-gamut-theme="${source.themeInput.name}"][data-color-mode="${mode}"]`
         )?.decls,
       };
       return [
@@ -151,7 +151,7 @@ const emittedMatchesSource = (parsed: ColorSystem, source: ColorSystem) => {
   );
 };
 
-const TENANTS: BrandInput[] = [
+const TENANTS: ThemeInput[] = [
   { name: 'tier 1: warm primary (orange)', hues: { primary: 45 } },
   { name: 'tier 1: primary near our accent', hues: { primary: 290 } },
   { name: 'tier 1: from a hex (#E4002B)', hues: { primary: '#E4002B' } },
@@ -199,10 +199,10 @@ const backgroundParity = (system: ColorSystem) => {
 const main = async () => {
   const css = await readFile(join(GENERATED, 'tokens.css'), 'utf8');
 
-  for (const brand of BRANDS) {
-    const system = createColorSystem(brand);
-    const isDefault = brand.name === DEFAULT_BRAND.name;
-    console.log(`\n══ ${brand.name}${isDefault ? ' (default)' : ''}`);
+  for (const themeInput of THEME_INPUTS) {
+    const system = createColorSystem(themeInput);
+    const isDefault = themeInput.name === DEFAULT_THEME_INPUT.name;
+    console.log(`\n══ ${themeInput.name}${isDefault ? ' (default)' : ''}`);
 
     console.log('\n— guarantees, source system');
     printChecks(validate(system));
@@ -216,7 +216,7 @@ const main = async () => {
     printChecks([...validate(parsed), ...validateMigration(parsed)]);
 
     console.log('\n— generated files are current');
-    const file = isDefault ? 'values.ts' : `brands/${brand.name}.values.ts`;
+    const file = isDefault ? 'values.ts' : `themes/${themeInput.name}.values.ts`;
     const ts = await readFile(join(GENERATED, file), 'utf8');
     report(ts === toTsModule(system), `${file} matches the generator`);
 
@@ -225,10 +225,10 @@ const main = async () => {
   }
 
   console.log('\n— tenant probes (reported, not asserted)');
-  for (const tenant of [...BRANDS, ...TENANTS]) {
+  for (const tenant of [...THEME_INPUTS, ...TENANTS]) {
     const p = probeTenant(tenant);
     console.log(
-      `INFO  ${p.brand}: tier ${p.tier}, contrast ${
+      `INFO  ${p.theme}: tier ${p.tier}, contrast ${
         p.contrastHolds ? 'holds' : `fails (${p.failedChecks.join('; ')})`
       }, status trio ${p.statusSeparation.toFixed(2)} ΔE (${p.statusWorst})${
         p.derived.length ? `, derived: ${p.derived.join(', ')}` : ''
