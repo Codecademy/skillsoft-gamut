@@ -7,7 +7,7 @@ import jscodeshift from 'jscodeshift';
 
 import { gamutUsage, videoUsage } from './lib/gamut-imports';
 import { dirtyTreeReason } from './lib/git';
-import { GENERATED_FILES, SKIP_DIRS, walk } from './lib/leftovers';
+import { walk } from './lib/leftovers';
 import { activeSourceMigrations, runSourceMigrations } from './lib/run-source';
 import type { FileMigration, Preset } from './lib/types';
 import { getPreset, presets } from './presets';
@@ -152,6 +152,20 @@ const printWarnings = (dir: string) => {
     });
 };
 
+/*
+  The files the source runner gets, from the same walk as the leftovers
+  report: it leaves out build output and caches (minified bundles that won't
+  parse) and generated files, but only below each root. jscodeshift's
+  ignorePattern matches the absolute path, so a `tmp` pattern skips a whole
+  project checked out under /tmp.
+*/
+const sourceFiles = (roots: string[]) =>
+  roots.flatMap((root) =>
+    fs.existsSync(root) && fs.statSync(root).isDirectory()
+      ? [...walk(root)]
+      : [root]
+  );
+
 const printChecklist = (preset: Preset<any>, notes: Set<string>) => {
   heading('next steps');
   const items = [
@@ -215,7 +229,7 @@ export const main = async (argv: string[]) => {
     heading('source files');
     const result = await Runner.run(
       path.join(__dirname, 'transform.js'),
-      opts.paths,
+      sourceFiles(opts.paths),
       {
         preset: preset.name,
         only: opts.only,
@@ -225,12 +239,6 @@ export const main = async (argv: string[]) => {
         dry: opts.dry,
         extensions: 'ts,tsx,js,jsx,mjs,cjs,mts,cts',
         /* .d.ts stays in: Emotion theme augmentations import gamut-styles. */
-        /* Same list as the leftovers walk: build output and caches, which hold
-           minified bundles that aren't source and won't parse. */
-        ignorePattern: [
-          ...[...SKIP_DIRS].map((dir) => `**/${dir}/**`),
-          ...[...GENERATED_FILES].map((file) => `**/${file}`),
-        ],
         parser: 'tsx',
         babel: false,
         verbose: 0,
