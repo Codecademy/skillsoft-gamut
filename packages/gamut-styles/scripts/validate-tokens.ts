@@ -7,7 +7,7 @@
  * 1. The guarantees hold on the source system.
  * 2. The guarantees hold again on values parsed back out of tokens.css —
  *    so nothing Style Dictionary did (rounding, references) broke them.
- * 3. The generated files are up to date with the generator.
+ * 3. The generated files (values.ts, tokens.css) match the generator.
  * 4. The content-mode table picks what Background's runtime math picked.
  * 5. Sample tenants, run through the probe.
  *
@@ -19,6 +19,7 @@ import { join } from 'node:path';
 import { getContrast } from 'polished';
 
 import { contentModes } from '../src/colorSystem/contentModes';
+import { generateTokensCss } from '../src/colorSystem/css';
 import { toTsModule } from '../src/colorSystem/emit';
 import { validateMigration } from '../src/colorSystem/migration';
 import { probeTenant } from '../src/colorSystem/probe';
@@ -27,8 +28,8 @@ import { GRADES } from '../src/colorSystem/ramp';
 import { MODES, ROLES } from '../src/colorSystem/roles';
 import type { ColorSystem, ResolvedValue } from '../src/colorSystem/system';
 import { createColorSystem } from '../src/colorSystem/system';
-import type { Slot, ThemeInput } from '../src/colorSystem/theme';
-import { SLOTS } from '../src/colorSystem/theme';
+import type { Slot, ThemeInput } from '../src/colorSystem/themeInput';
+import { SLOTS } from '../src/colorSystem/themeInput';
 import { DEFAULT_THEME_INPUT, THEME_INPUTS } from '../src/colorSystem/themes';
 import type { Check } from '../src/colorSystem/validate';
 import { validate } from '../src/colorSystem/validate';
@@ -198,6 +199,10 @@ const backgroundParity = (system: ColorSystem) => {
 
 const main = async () => {
   const css = await readFile(join(GENERATED, 'tokens.css'), 'utf8');
+  report(
+    css === (await generateTokensCss(THEME_INPUTS.map(createColorSystem))),
+    'tokens.css matches the CSS generator'
+  );
 
   for (const themeInput of THEME_INPUTS) {
     const system = createColorSystem(themeInput);

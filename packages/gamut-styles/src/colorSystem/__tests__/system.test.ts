@@ -7,9 +7,11 @@ import { describe, expect, it } from 'vitest';
 
 import { tokensCss } from '../../tokens/generated/tokensCss';
 import { buildTokens } from '../build';
+import { generateTokensCss } from '../css';
 import { toTsModule } from '../emit';
 import { validateMigration } from '../migration';
 import { createColorSystem } from '../system';
+import { THEME_INPUTS } from '../themes';
 import { codecademyThemeInput } from '../themes/codecademy';
 import { gamutThemeInput } from '../themes/gamut';
 import { validate } from '../validate';
@@ -29,6 +31,8 @@ const listFiles = async (dir: string, prefix = ''): Promise<string[]> => {
 
 describe('color system', () => {
   const system = createColorSystem(gamutThemeInput);
+  const readGenerated = (file: string) =>
+    readFileSync(join(__dirname, '../../tokens/generated', file), 'utf8');
 
   it.each(
     [...validate(system), ...validateMigration(system)].filter(
@@ -39,19 +43,17 @@ describe('color system', () => {
   });
 
   it('generated values are current — run `yarn build:tokens`', () => {
-    const generated = readFileSync(
-      join(__dirname, '../../tokens/generated/values.ts'),
-      'utf8'
-    );
-    expect(generated).toBe(toTsModule(system));
+    expect(readGenerated('values.ts')).toBe(toTsModule(system));
   });
 
   it('tokensCss is tokens.css — run `yarn build:tokens`', () => {
-    const css = readFileSync(
-      join(__dirname, '../../tokens/generated/tokens.css'),
-      'utf8'
+    expect(tokensCss).toBe(readGenerated('tokens.css'));
+  });
+
+  it('tokens.css is what the CSS generator emits — run `yarn build:tokens`', async () => {
+    expect(await generateTokensCss(THEME_INPUTS.map(createColorSystem))).toBe(
+      readGenerated('tokens.css')
     );
-    expect(tokensCss).toBe(css);
   });
 
   /* Regenerates everything and compares, so a generator change without a rebuild fails here. */
@@ -63,7 +65,7 @@ describe('color system', () => {
       const fresh = await listFiles(dir);
       expect(await listFiles(generated)).toEqual(fresh);
       for (const file of fresh) {
-        expect(await readFile(join(generated, file), 'utf8'), file).toBe(
+        expect(readGenerated(file), file).toBe(
           await readFile(join(dir, file), 'utf8')
         );
       }
