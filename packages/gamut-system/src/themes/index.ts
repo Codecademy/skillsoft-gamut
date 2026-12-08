@@ -1,10 +1,7 @@
 import { codecademyThemeInput } from './codecademy';
 import { gamutThemeInput } from './gamut';
 
-export {
-  codecademyThemeInput,
-  gamutThemeInput,
-};
+export { codecademyThemeInput, gamutThemeInput };
 export { coreFamilyOverrides } from './codecademy';
 
 /*
@@ -14,7 +11,4 @@ export { coreFamilyOverrides } from './codecademy';
  */
 export const DEFAULT_THEME_INPUT = gamutThemeInput;
 
-export const THEME_INPUTS = [
-  gamutThemeInput,
-  codecademyThemeInput,
-];
+export const THEME_INPUTS = [gamutThemeInput, codecademyThemeInput];
