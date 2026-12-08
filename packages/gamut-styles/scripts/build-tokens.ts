@@ -11,10 +11,10 @@
  */
 import { join } from 'node:path';
 
-import { gamutThemeInput } from '../src/colorSystem/themes/gamut';
 import { buildTokens } from '../src/colorSystem/build';
 import { validateMigration } from '../src/colorSystem/migration';
 import { createColorSystem } from '../src/colorSystem/system';
+import { gamutThemeInput } from '../src/colorSystem/themes/gamut';
 import { validate } from '../src/colorSystem/validate';
 
 const OUT = join(__dirname, '../src/tokens/generated');

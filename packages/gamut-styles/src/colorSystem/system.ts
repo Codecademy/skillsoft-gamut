@@ -1,9 +1,9 @@
-import type { ThemeInput, ResolvedThemeInput, Slot } from './themeInput';
-import { NEUTRAL_SLOTS, resolveThemeInput, SLOTS } from './themeInput';
 import type { Ramp } from './ramp';
 import { generateRamp, GRADES } from './ramp';
 import type { Mode, Ref, Role, RoleValue } from './roles';
 import { MODES, ROLES } from './roles';
+import type { ResolvedThemeInput, Slot, ThemeInput } from './themeInput';
+import { NEUTRAL_SLOTS, resolveThemeInput, SLOTS } from './themeInput';
 
 /*
  * A theme in, a fully resolved color system out. Pure: no React, no Emotion,

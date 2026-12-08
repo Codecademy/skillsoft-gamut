@@ -1,5 +1,5 @@
-import type { Slot } from './themeInput';
 import type { Grade } from './ramp';
+import type { Slot } from './themeInput';
 
 /*
  * The role layer, as data. Ported from gamut-sandbox `roles.ts` at dffd84b

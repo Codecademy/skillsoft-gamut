@@ -6,10 +6,10 @@ import {
   filterDeficiencyTrit,
 } from 'culori';
 
-import type { ThemeInput, Tier } from './themeInput';
 import { validateMigration } from './migration';
 import type { Grade } from './ramp';
 import { createColorSystem } from './system';
+import type { ThemeInput, Tier } from './themeInput';
 import { validate } from './validate';
 
 /*
