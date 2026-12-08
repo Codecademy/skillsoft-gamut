@@ -28,7 +28,7 @@ import type { ElevationScaleFactory } from '../variables/elevation';
  * Only `white` and `black` survive from the old themes, as the system's
  * boundary tokens.
  *
- * `surface-current`, the old `surface-current`, stays: it's ColorMode's mechanism for the color under
+ * `surface-current`, the old `background-current`, stays: it's ColorMode's mechanism for the color under
  * a Background, not a color of its own. Values are sRGB, not OKLCH:
  * Background and BarChart run polished's color math on theme values, and
  * polished can't parse oklch(). tokens.css carries the OKLCH, and the theme
