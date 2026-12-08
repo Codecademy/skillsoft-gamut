@@ -28,13 +28,16 @@ describe('generated tokens', () => {
   }, 120000);
 
   /* Each theme carries its own colors, and no other theme's. */
-  it.each(Object.entries(colorThemes))('%s ships only itself', (name, values) => {
-    const named = [...values.tokensCss.matchAll(/data-gamut-theme="(\w+)"/g)].map(
-      (m) => m[1]
-    );
-    expect(new Set(named)).toEqual(new Set([name]));
-    expect(values.colorTheme.name).toBe(name);
-  });
+  it.each(Object.entries(colorThemes))(
+    '%s ships only itself',
+    (name, values) => {
+      const named = [
+        ...values.tokensCss.matchAll(/data-gamut-theme="(\w+)"/g),
+      ].map((m) => m[1]);
+      expect(new Set(named)).toEqual(new Set([name]));
+      expect(values.colorTheme.name).toBe(name);
+    }
+  );
 
   it('exports the default theme at the top level', () => {
     expect(tokensCss).toBe(colorThemes.gamut.tokensCss);
