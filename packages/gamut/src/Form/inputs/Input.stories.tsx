@@ -127,3 +127,21 @@ export const WithinFormGroup: Story = {
     </FormGroup>
   ),
 };
+
+export const WithinFormGroupError: Story = {
+  args: {
+    defaultValue: '123',
+    id: 'example-123',
+    error: true,
+  },
+  render: (args) => (
+    <FormGroup
+      error="this is not updog."
+      htmlFor="example-123"
+      isSoloField
+      label="i am a smol label"
+    >
+      <Input {...args} />
+    </FormGroup>
+  ),
+};
