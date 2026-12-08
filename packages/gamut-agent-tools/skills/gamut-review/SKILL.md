@@ -49,7 +49,7 @@ Search source files (`.ts`, `.tsx`, `.js`, `.jsx`) for these symbols. Skip `node
 | `GamutProvider`                   | Required — must appear at least once (app root wrapper)                                                                                                                                                                                                                                                                                 |
 | `ColorMode`                       | Recommended — enables semantic light/dark theming                                                                                                                                                                                                                                                                                       |
 | `Background`                      | Recommended — semantic surface color via `@skillsoft/gamut-styles`                                                                                                                                                                                                                                                                     |
-| `declare module '@emotion/react'` | **Required if TypeScript** — `Theme` must be augmented with the active theme type (e.g. `SkillsoftTheme`) so scale props type-check correctly; grep `.d.ts` and `.ts`/`.tsx` source files for this string. **Recommended if not TypeScript** — note that adopting TypeScript is recommended and that `theme.d.ts` will be needed when it is. |
+| `declare module '@emotion/react'` | **Required if TypeScript** — `Theme` must be augmented with the active theme type (e.g. `GamutTheme`) so scale props type-check correctly; grep `.d.ts` and `.ts`/`.tsx` source files for this string. **Recommended if not TypeScript** — note that adopting TypeScript is recommended and that `theme.d.ts` will be needed when it is. |
 
 For each found symbol report the first file path where it appears.
 
@@ -488,8 +488,8 @@ Setup
   ✓  GamutProvider   found (src/App.tsx)
   ⚠  ColorMode       not found — use ColorMode for light/dark theming  [→ gamut-color-mode]
   ⚠  Background      not found — use <Background> for semantic surfaces  [→ gamut-color-mode]
-  ✗  Theme augmentation   not found — create src/theme.d.ts extending SkillsoftTheme  [→ gamut-theming]
-  (⚠ if TypeScript not detected: TypeScript not detected — recommended to adopt TypeScript; add src/theme.d.ts extending SkillsoftTheme when you do  [→ gamut-theming])
+  ✗  Theme augmentation   not found — create src/theme.d.ts extending GamutTheme  [→ gamut-theming]
+  (⚠ if TypeScript not detected: TypeScript not detected — recommended to adopt TypeScript; add src/theme.d.ts extending GamutTheme when you do  [→ gamut-theming])
 
 Import patterns
   ✓  Deep dist imports         none found

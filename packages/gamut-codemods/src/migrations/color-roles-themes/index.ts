@@ -7,7 +7,7 @@ import { MARK, markedBefore } from '../color-roles/cssVars';
   they're imported from gamut-styles:
 
   - `percipioTheme` → `gamutTheme`, its replacement (`percipioTheme` is
-    removed), and the `PercipioTheme` type → `SkillsoftTheme`.
+    removed), and the `PercipioTheme` type → `GamutTheme`.
   - `coreTheme` → `gamutTheme`, its replacement. `coreTheme` still
     exists but defines no roles, so components lose their colors on it.
 
@@ -15,19 +15,19 @@ import { MARK, markedBefore } from '../color-roles/cssVars';
   changed. An unaliased one is renamed everywhere the file uses it.
 
   The `CoreTheme` type has no same-named successor: brand themes share one
-  shape, typed by `SkillsoftTheme`. It gets a `color-roles:` comment for a
+  shape, typed by `GamutTheme`. It gets a `color-roles:` comment for a
   person, since it's usually a Theme augmentation the app owns.
 */
 
 const RENAMES: Record<string, string> = {
   percipioTheme: 'gamutTheme',
   coreTheme: 'gamutTheme',
-  PercipioTheme: 'SkillsoftTheme',
-  PercipioThemeShape: 'SkillsoftThemeShape',
+  PercipioTheme: 'GamutTheme',
+  PercipioThemeShape: 'GamutThemeShape',
 };
 
 const MANUAL: Record<string, string> = {
-  CoreTheme: `/* ${MARK} 'CoreTheme' typed the old core theme, which has no color roles. Brand themes share one shape, typed by 'SkillsoftTheme': use that type, and keep the theme the app already uses. The brand is a per-app choice, and changing it changes the spacing scale. */ `,
+  CoreTheme: `/* ${MARK} 'CoreTheme' typed the old core theme, which has no color roles. Brand themes share one shape, typed by 'GamutTheme': use that type, and keep the theme the app already uses. The brand is a per-app choice, and changing it changes the spacing scale. */ `,
 };
 
 const GAMUT_STYLES = /(^|\/)gamut-styles$/;
@@ -76,7 +76,7 @@ export const colorRolesThemes: SpliceMigration<ColorRolesManifest> = {
           }
           warn(
             spec,
-            `'${name}' typed the old core theme, which has no color roles. Type brand themes with 'SkillsoftTheme', and keep the theme the app already uses: the brand is a per-app choice.`
+            `'${name}' typed the old core theme, which has no color roles. Type brand themes with 'GamutTheme', and keep the theme the app already uses: the brand is a per-app choice.`
           );
           note('color-roles:themes');
         }
