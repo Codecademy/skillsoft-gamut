@@ -1,14 +1,8 @@
-import { adminBrand } from './admin';
-import { lxStudioBrand } from './lxStudio';
 import { codecademyBrand } from './codecademy';
-import { platformBrand } from './platform';
 import { gamutBrand } from './gamut';
 
 export {
-  adminBrand,
-  lxStudioBrand,
   codecademyBrand,
-  platformBrand,
   gamutBrand,
 };
 export { coreFamilyOverrides } from './codecademy';
@@ -23,7 +17,4 @@ export const DEFAULT_BRAND = gamutBrand;
 export const BRANDS = [
   gamutBrand,
   codecademyBrand,
-  adminBrand,
-  platformBrand,
-  lxStudioBrand,
 ];

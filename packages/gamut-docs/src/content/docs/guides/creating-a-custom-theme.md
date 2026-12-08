@@ -5,7 +5,7 @@ description: Build a custom theme with gamut-styles' createTheme builder.
 
 ## When to reach for this
 
-Most apps should [choose an existing theme](/guides/theming-your-app/) rather than build a new one — reach for a custom theme only for a genuinely new product surface that doesn't fit Core, Admin, LX Studio or Platform.
+Most apps should [choose an existing theme](/guides/theming-your-app/) rather than build a new one — reach for a custom theme only for a genuinely new product surface that doesn't fit Gamut or Codecademy.
 
 ## The `createTheme` builder
 
@@ -132,8 +132,6 @@ To preview it against real components in Storybook before shipping, register it 
 // packages/.storybook/theming/GamutThemeProvider.tsx
 const themeMap = {
   core: gamutTheme,
-  admin: adminTheme,
-  lxStudio: lxStudioTheme,
   'your-theme-here': yourCustomTheme,
 } as const;
 ```

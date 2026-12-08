@@ -1,9 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { adminTheme } from '../admin';
-import { lxStudioTheme } from '../lxStudio';
 import { codecademyTheme } from '../codecademy';
-import { platformTheme } from '../platform';
 import { gamutTheme } from '../gamut';
 
 /*
@@ -17,9 +14,6 @@ describe('brand elevation', () => {
   it.each([
     ['gamut', gamutTheme],
     ['codecademy', codecademyTheme],
-    ['admin', adminTheme],
-    ['platform', platformTheme],
-    ['lxStudio', lxStudioTheme],
   ])('%s composes shadow-key and shadow-ambient at every depth', (_, theme) => {
     const elevation = theme.elevation as Record<string, string>;
     for (const state of STATES) {
@@ -32,9 +26,6 @@ describe('brand elevation', () => {
 
   it.each([
     ['gamut', gamutTheme],
-    ['admin', adminTheme],
-    ['platform', platformTheme],
-    ['lxStudio', lxStudioTheme],
   ])('gives %s the soft raised shadow', (_, theme) => {
     expect(theme.elevation).toMatchObject({
       'rest-shadow':
@@ -54,14 +45,10 @@ describe('brand elevation', () => {
     });
   });
 
-  /* Admin and platform share old core's pins, not its hard-offset shadow. */
   it('makes shadow-ambient transparent for Codecademy only', () => {
     const transparent = Object.entries({
       gamut: gamutTheme,
       codecademy: codecademyTheme,
-      admin: adminTheme,
-      platform: platformTheme,
-      lxStudio: lxStudioTheme,
     })
       .filter(([, theme]) =>
         /--color-shadow-ambient: var\(--color-[\w-]+-a0\);/.test(

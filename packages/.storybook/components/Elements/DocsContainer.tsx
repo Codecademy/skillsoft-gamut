@@ -4,10 +4,7 @@ import {
   createEmotionCache,
   GamutProvider,
   platformPalette,
-  adminTheme,
-  lxStudioTheme,
   CoreTheme,
-  platformTheme,
   codecademyTheme,
   ColorMode,
 } from '@skillsoft/gamut-styles';
@@ -26,17 +23,11 @@ export const storybookTheme = createTheme(gamutTheme)
   .build();
 
 const themeMap = {
-  admin: adminTheme,
-  lxStudio: lxStudioTheme,
-  platform: platformTheme,
   gamut: gamutTheme,
   codecademy: codecademyTheme,
 } as const;
 
 const themeSpecificStories = {
-  'foundations-theme-lx-studio-theme--docs': 'lxStudio',
-  'foundations-theme-platform-theme--docs': 'platform',
-  'foundations-theme-admin-theme--docs': 'admin',
   'foundations-theme-core-theme--docs': 'core',
 };
 export const DocsContainer: React.FC<{
