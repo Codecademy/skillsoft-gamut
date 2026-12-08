@@ -1,8 +1,8 @@
-import { describe, expect, it } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 
 import ts from 'typescript';
+import { describe, expect, it } from 'vitest';
 
 import {
   type DeepImport,

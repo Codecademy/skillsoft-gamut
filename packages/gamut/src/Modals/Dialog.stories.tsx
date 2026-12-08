@@ -121,7 +121,7 @@ export const CustomClose: Story = {
 
 export const CloseButtonCustomization: Story = {
   args: {
-    size: 'medium',
+    size: 'md',
     title: 'Close Button Customization Demo',
   },
   render: function CloseButtonCustomizationDialog(args) {
@@ -188,7 +188,7 @@ export const CloseButtonCustomization: Story = {
 
 export const FocusManagement: Story = {
   args: {
-    size: 'medium',
+    size: 'md',
     title: 'Focus Management Demo',
   },
   render: function FocusManagementDialog(args) {

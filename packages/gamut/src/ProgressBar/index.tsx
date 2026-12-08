@@ -10,7 +10,7 @@ export type ProgressBarProps = {
   /**
    * Whether to increase size and display the percentage as text.
    */
-  size?: 'small' | 'medium' | 'large' | 'xl';
+  size?: 'sm' | 'md' | 'lg' | 'xl';
 
   /**
    * Minimum amount of the bar to fill in visually.
@@ -25,7 +25,7 @@ export type ProgressBarProps = {
   /**
    * Base variant display themes.
    */
-  variant: 'blue' | 'yellow' | 'default';
+  variant?: 'blue' | 'yellow' | 'default';
 
   /**
    * Whether to flatten the bottom or top of the progress bar.
@@ -53,7 +53,7 @@ const progressBarFlatVariants = variant({
 });
 
 const progressBarSizeVariants = variant({
-  defaultVariant: 'small',
+  defaultVariant: 'sm',
   prop: 'size',
   base: {
     display: 'flex',
@@ -61,15 +61,15 @@ const progressBarSizeVariants = variant({
     position: 'relative',
   },
   variants: {
-    small: {
+    sm: {
       height: '6px',
       borderRadius: 'sm',
     },
-    medium: {
+    md: {
       height: '8px',
       borderRadius: 'md',
     },
-    large: {
+    lg: {
       height: '18px',
       borderRadius: 'lg',
       fontSize: 14,
@@ -157,7 +157,7 @@ const Bar = styled(Box)(progressBarForegroundVariants);
 const DisplayedPercent = styled.span`
   font-weight: bold;
   padding: 0.5rem;
-  text-align: right;
+  text-align: end;
   white-space: nowrap;
   width: 100%;
 `;
@@ -185,12 +185,12 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
   minimumPercent = 0,
   percent,
   pattern: Pattern,
-  size = 'small',
-  variant,
+  size = 'sm',
+  variant = 'default',
 }) => {
   const id = React.useId();
   const width = `${Math.max(minimumPercent, percent)}%`;
-  const showLabel = ['large', 'xl'].includes(size);
+  const showLabel = ['lg', 'xl'].includes(size);
   return (
     <ProgressBarWrapper
       aria-labelledby={id}

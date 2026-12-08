@@ -1,6 +1,7 @@
 import type { Preset } from '../lib/types';
 import { colorRolesPreset } from './color-roles';
 import { scopeSwap } from './scope-swap';
+import { sizeAndAlignment } from './size-and-alignment';
 
 /*
   Every preset the CLI can run. A preset is one upgrade: its own manifest,
@@ -12,6 +13,7 @@ import { scopeSwap } from './scope-swap';
 export const presets: Record<string, Preset<any>> = {
   [scopeSwap.name]: scopeSwap,
   [colorRolesPreset.name]: colorRolesPreset,
+  [sizeAndAlignment.name]: sizeAndAlignment,
 };
 
 /*

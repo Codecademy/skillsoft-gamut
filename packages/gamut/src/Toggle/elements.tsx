@@ -13,11 +13,11 @@ import { variance } from '@skillsoft/variance';
 import { Box } from '../Box';
 
 export const sizes = {
-  medium: {
+  md: {
     height: '30px',
     width: '60px',
   },
-  small: {
+  sm: {
     height: '18px',
     width: '36px',
   },
@@ -51,7 +51,7 @@ const ToggleTrackVariants = variant({
     },
   },
   prop: 'size',
-  defaultVariant: 'medium',
+  defaultVariant: 'md',
   variants: sizes,
 });
 
@@ -72,7 +72,7 @@ export const ToggleInput = styled.input(screenReaderOnly);
 
 const ToggleLabelStates = states({
   disabled: { cursor: 'not-allowed', color: 'action-disabled' },
-  labelRight: { flexDirection: 'row-reverse' },
+  labelEnd: { flexDirection: 'row-reverse' },
 });
 
 export type ToggleStyleProps = StyleProps<typeof system.space>;
