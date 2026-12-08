@@ -106,7 +106,7 @@
   :root, [data-color-mode="light"] {
     color-scheme: light;
     color: var(--color-text-default);
-    --color-background-current: var(--color-surface-default);
+    --color-surface-current: var(--color-surface-default);
     --color-surface-sunken: var(--color-palette-neutral-light-200); /** Wells, insets, code blocks — anything recessed into the page. */
     --color-surface-default: var(--color-palette-neutral-light-100); /** The page background — the base every other surface elevates from. */
     --color-surface-raised: var(--color-white); /** The lighter surface step, not a depth: cards, menus, dialogs, fields, and flat bordered sections. Shadow, not the fill, says how high something sits. */
@@ -159,7 +159,7 @@
   [data-color-mode="dark"] {
     color-scheme: dark;
     color: var(--color-text-default);
-    --color-background-current: var(--color-surface-default);
+    --color-surface-current: var(--color-surface-default);
     --color-surface-sunken: var(--color-black); /** Wells, insets, code blocks — anything recessed into the page. */
     --color-surface-default: var(--color-palette-neutral-dark-1100); /** The page background — the base every other surface elevates from. */
     --color-surface-raised: var(--color-palette-neutral-dark-1000); /** The lighter surface step, not a depth: cards, menus, dialogs, fields, and flat bordered sections. Shadow, not the fill, says how high something sits. */
