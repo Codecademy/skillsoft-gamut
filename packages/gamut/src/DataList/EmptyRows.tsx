@@ -9,7 +9,7 @@ export const EmptyRows = () => {
   return (
     <FlexBox
       as="tbody"
-      bg="background-current"
+      bg="surface-current"
       left="calc(50% - 160px)"
       p={32}
       position="sticky"

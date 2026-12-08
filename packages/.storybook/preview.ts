@@ -19,8 +19,7 @@ const preview: Preview = {
     },
     options: {
       storySort: {
-        method: 'alphabetical',
-        order: ['Foundations', '*', 'Patterns'],
+        order: ['Actions', ['Buttons', ['Button Examples', '*']], '*'],
       },
     },
     docs: {
@@ -95,15 +94,12 @@ export const globalTypes = {
   theme: {
     name: 'Theme',
     description: 'Global theme for components',
-    defaultValue: 'core',
+    defaultValue: 'gamut',
     toolbar: {
       icon: 'paintbrush',
       items: [
-        { value: 'core', title: 'Core' },
-        { value: 'admin', title: 'Admin' },
-        { value: 'lxStudio', title: 'LX Studio' },
-        { value: 'percipio', title: 'Percipio' },
-        { value: 'platform', title: 'Learning Platform' },
+        { value: 'gamut', title: 'Skillsoft' },
+        { value: 'codecademy', title: 'Codecademy' },
       ],
       showName: true,
     },

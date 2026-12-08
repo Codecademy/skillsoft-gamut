@@ -2,9 +2,9 @@ import { render } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { AssetProvider } from './AssetProvider';
-import { coreTheme, percipioTheme } from './themes';
+import { gamutTheme } from './themes';
 
-const typedPercipioTheme = percipioTheme as any;
+const typedGamutTheme = gamutTheme as any;
 
 const { getFontsMock } = vi.hoisted(() => ({ getFontsMock: vi.fn() }));
 
@@ -35,7 +35,6 @@ vi.mock('./remoteAssets/fonts', () => {
         },
       ],
       percipio,
-      lxStudio: percipio,
     },
   };
 });
@@ -95,7 +94,7 @@ describe('Font Loading and Error Handling', () => {
         },
       ]);
 
-      const { container } = render(<AssetProvider theme={coreTheme} />);
+      const { container } = render(<AssetProvider theme={gamutTheme} />);
 
       const links = getPreloadLinks(container);
       expect(links).toHaveLength(1);
@@ -121,7 +120,7 @@ describe('Font Loading and Error Handling', () => {
         },
       ]);
 
-      const { container } = render(<AssetProvider theme={coreTheme} />);
+      const { container } = render(<AssetProvider theme={gamutTheme} />);
 
       const links = getPreloadLinks(container);
       expect(links).toHaveLength(2);
@@ -144,7 +143,7 @@ describe('Font Loading and Error Handling', () => {
         throw error;
       });
 
-      const { container } = render(<AssetProvider theme={coreTheme} />);
+      const { container } = render(<AssetProvider theme={gamutTheme} />);
 
       const links = getPreloadLinks(container);
       expect(links).toHaveLength(0);
@@ -172,7 +171,7 @@ describe('Font Loading and Error Handling', () => {
         },
       ]);
 
-      const { container } = render(<AssetProvider theme={coreTheme} />);
+      const { container } = render(<AssetProvider theme={gamutTheme} />);
 
       const links = getPreloadLinks(container);
       expect(links).toHaveLength(2);
@@ -194,7 +193,7 @@ describe('Font Loading and Error Handling', () => {
         },
       ]);
 
-      const { container } = render(<AssetProvider theme={coreTheme} />);
+      const { container } = render(<AssetProvider theme={gamutTheme} />);
 
       const links = getPreloadLinks(container);
       expect(links).toHaveLength(2);
@@ -225,7 +224,7 @@ describe('Font Loading and Error Handling', () => {
         },
       ]);
 
-      const { container } = render(<AssetProvider theme={coreTheme} />);
+      const { container } = render(<AssetProvider theme={gamutTheme} />);
 
       const links = getPreloadLinks(container);
       expect(links).toHaveLength(1);
@@ -248,7 +247,7 @@ describe('Font Loading and Error Handling', () => {
         },
       ]);
 
-      const { container } = render(<AssetProvider theme={coreTheme} />);
+      const { container } = render(<AssetProvider theme={gamutTheme} />);
 
       const links = getPreloadLinks(container);
       expect(links).toHaveLength(1);
@@ -268,12 +267,12 @@ describe('Font Loading and Error Handling', () => {
       ]);
 
       for (let i = 0; i < 10; i += 1) {
-        const { unmount } = render(<AssetProvider theme={coreTheme} />);
+        const { unmount } = render(<AssetProvider theme={gamutTheme} />);
         unmount();
       }
 
       expect(() => {
-        render(<AssetProvider theme={coreTheme} />);
+        render(<AssetProvider theme={gamutTheme} />);
       }).not.toThrow();
     });
 
@@ -286,15 +285,15 @@ describe('Font Loading and Error Handling', () => {
         },
       ]);
 
-      const { rerender } = render(<AssetProvider theme={coreTheme} />);
+      const { rerender } = render(<AssetProvider theme={gamutTheme} />);
 
       for (let i = 0; i < 5; i += 1) {
-        rerender(<AssetProvider theme={typedPercipioTheme} />);
-        rerender(<AssetProvider theme={coreTheme} />);
+        rerender(<AssetProvider theme={typedGamutTheme} />);
+        rerender(<AssetProvider theme={gamutTheme} />);
       }
 
       expect(() => {
-        rerender(<AssetProvider theme={typedPercipioTheme} />);
+        rerender(<AssetProvider theme={typedGamutTheme} />);
       }).not.toThrow();
     });
   });
