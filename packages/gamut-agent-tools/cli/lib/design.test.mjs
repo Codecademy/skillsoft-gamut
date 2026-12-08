@@ -65,7 +65,7 @@ describe('installDesignMd', () => {
     const cwd = join(dir, 'app');
     await mkdir(cwd);
 
-    await installDesignMd(sourceRoot, cwd, 'core');
+    await installDesignMd(sourceRoot, cwd, 'codecademy');
 
     const content = await readFile(join(cwd, 'DESIGN.md'), 'utf8');
     assert.match(
@@ -94,9 +94,9 @@ describe('installDesignMd', () => {
     const cwd = join(dir, 'app');
     await mkdir(cwd);
 
-    await installDesignMd(sourceRoot, cwd, 'core');
+    await installDesignMd(sourceRoot, cwd, 'codecademy');
     await assert.rejects(
-      () => installDesignMd(sourceRoot, cwd, 'core'),
+      () => installDesignMd(sourceRoot, cwd, 'codecademy'),
       /already exists/
     );
   });
@@ -108,9 +108,9 @@ describe('installDesignMd', () => {
     const cwd = join(dir, 'app');
     await mkdir(cwd);
 
-    await installDesignMd(sourceRoot, cwd, 'core');
+    await installDesignMd(sourceRoot, cwd, 'codecademy');
     await assert.doesNotReject(() =>
-      installDesignMd(sourceRoot, cwd, 'core', { force: true })
+      installDesignMd(sourceRoot, cwd, 'codecademy', { force: true })
     );
   });
 
@@ -122,7 +122,7 @@ describe('installDesignMd', () => {
     const cwd = join(dir, 'app');
     await mkdir(cwd);
 
-    await installDesignMd(sourceRoot, cwd, 'core');
+    await installDesignMd(sourceRoot, cwd, 'codecademy');
 
     const content = await readFile(join(cwd, 'DESIGN.md'), 'utf8');
     assert.match(
@@ -142,7 +142,7 @@ describe('installDesignMd', () => {
       join(sourceRoot, 'DESIGN.Codecademy.md'),
       'utf8'
     );
-    await installDesignMd(sourceRoot, cwd, 'core');
+    await installDesignMd(sourceRoot, cwd, 'codecademy');
     const sourceAfter = await readFile(
       join(sourceRoot, 'DESIGN.Codecademy.md'),
       'utf8'
