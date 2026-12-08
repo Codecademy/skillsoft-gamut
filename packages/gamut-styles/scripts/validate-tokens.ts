@@ -216,7 +216,9 @@ const main = async () => {
     printChecks([...validate(parsed), ...validateMigration(parsed)]);
 
     console.log('\n— generated files are current');
-    const file = isDefault ? 'values.ts' : `themes/${themeInput.name}.values.ts`;
+    const file = isDefault
+      ? 'values.ts'
+      : `themes/${themeInput.name}.values.ts`;
     const ts = await readFile(join(GENERATED, file), 'utf8');
     report(ts === toTsModule(system), `${file} matches the generator`);
 

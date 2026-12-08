@@ -217,7 +217,10 @@ export const buildTokens = async (outDir: string): Promise<void> => {
    * them against its palette. ColorMode sets both.
    */
   const blocks = [
-    await cssFor([files.palette], `:root, [data-gamut-theme="${system.themeInput.name}"]`),
+    await cssFor(
+      [files.palette],
+      `:root, [data-gamut-theme="${system.themeInput.name}"]`
+    ),
     ...(await Promise.all(
       themePalettes.map(([name, file]) =>
         cssFor([file], `[data-gamut-theme="${name}"]`)

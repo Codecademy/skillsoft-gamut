@@ -56,8 +56,7 @@ export const buildTheme = (
       RoleName,
       PaletteKey
     >),
-    'surface-current': values.roles[mode]['surface-default']
-      .ref as PaletteKey,
+    'surface-current': values.roles[mode]['surface-default'].ref as PaletteKey,
   });
 
   const built = createTheme({
