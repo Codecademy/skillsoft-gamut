@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import type { BrandInput } from '../brand';
-import { BRANDS, DEFAULT_BRAND } from '../brands';
+import type { ThemeInput } from '../themeInput';
+import { THEME_INPUTS, DEFAULT_THEME_INPUT } from '../themes';
 import { validateMigration } from '../migration';
 import type { Grade } from '../ramp';
 import {
@@ -20,8 +20,8 @@ import { createColorSystem } from '../system';
 import { validate } from '../validate';
 
 /*
-  What the generator promises for any brand, not just ours. The values gamut's
-  own brands generate are checked in under gamut-styles' src/tokens/generated,
+  What the generator promises for any theme, not just ours. The values gamut's
+  own themes generate are checked in under gamut-styles' src/tokens/generated,
   and `build:tokens --check` fails if they drift, so a change to a value shows
   up as a diff there. These tests hold the rules those values come from.
 */
@@ -29,7 +29,7 @@ import { validate } from '../validate';
 /* Every 5°, enough to cross each sRGB gamut corner. */
 const HUES = Array.from({ length: 72 }, (_, i) => i * 5);
 
-const brands = BRANDS.map((b) => [b.name, b] as const);
+const themeInputs = THEME_INPUTS.map((b) => [b.name, b] as const);
 
 describe('ramps', () => {
   it.each(HUES)('hue %i° keeps every rule of the ladder', (hue) => {
@@ -77,10 +77,10 @@ describe('ramps', () => {
 });
 
 describe('roles', () => {
-  it.each(brands)(
+  it.each(themeInputs)(
     '%s resolves every role to a palette color in both modes',
-    (_, brand) => {
-      const system = createColorSystem(brand);
+    (_, themeInput) => {
+      const system = createColorSystem(themeInput);
       const misses = MODES.flatMap((mode) =>
         ROLE_TOKENS.flatMap((token) => {
           const value = system.roles[mode][token];
@@ -93,19 +93,19 @@ describe('roles', () => {
     }
   );
 
-  /* One role mapping for every brand; only a brand's own role overrides differ. */
-  it.each(brands)(
-    '%s maps roles like the default brand, except where it overrides them',
-    (_, brand) => {
-      const base = createColorSystem(DEFAULT_BRAND);
-      const system = createColorSystem(brand);
+  /* One role mapping for every theme; only a theme's own role overrides differ. */
+  it.each(themeInputs)(
+    '%s maps roles like the default theme, except where it overrides them',
+    (_, themeInput) => {
+      const base = createColorSystem(DEFAULT_THEME_INPUT);
+      const system = createColorSystem(themeInput);
       const differ = MODES.flatMap((mode) =>
         ROLE_TOKENS.filter(
           (t) => system.roles[mode][t].key !== base.roles[mode][t].key
         ).map((t) => `${mode}: ${t}`)
       );
       const overridden = MODES.flatMap((mode) =>
-        Object.keys(brand.overrides?.roles?.[mode] ?? {}).map(
+        Object.keys(themeInput.overrides?.roles?.[mode] ?? {}).map(
           (t) => `${mode}: ${t}`
         )
       );
@@ -115,20 +115,20 @@ describe('roles', () => {
 });
 
 describe('checks', () => {
-  const failing = (brand: BrandInput) => {
-    const system = createColorSystem(brand);
+  const failing = (themeInput: ThemeInput) => {
+    const system = createColorSystem(themeInput);
     return [...validate(system), ...validateMigration(system)]
       .filter((c) => !c.pass)
       .map((c) => `${c.name}: ${c.worst.toFixed(2)} at ${c.at}`);
   };
 
-  it.each(brands)('%s passes every check', (_, brand) => {
-    expect(failing(brand)).toEqual([]);
+  it.each(themeInputs)('%s passes every check', (_, themeInput) => {
+    expect(failing(themeInput)).toEqual([]);
   });
 
   /* Contrast comes from the fixed lightness, so it can't depend on the hue. */
   it.each(HUES)(
-    'a brand with only a primary at %i° passes every check',
+    'a theme with only a primary at %i° passes every check',
     (hue) => {
       expect(failing({ name: 'sweep', hues: { primary: hue } })).toEqual([]);
     }

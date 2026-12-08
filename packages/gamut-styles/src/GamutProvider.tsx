@@ -16,10 +16,10 @@ export interface GamutProviderProps {
   useGlobals?: boolean;
   /*
    * Whether to inject the theme's color tokens. A theme on the generated
-   * color system carries its brand's tokens.css as `tokensCss`: that brand's
-   * colors only, starting on :root in the brand's initial mode. Turn it off
-   * only if the page loads the brand's CSS file itself
-   * (`@skillsoft/gamut-styles/tokens/<brand>.css`, or the one a team's
+   * color system carries its theme's tokens.css as `tokensCss`: that theme's
+   * colors only, starting on :root in the theme's initial mode. Turn it off
+   * only if the page loads the theme's CSS file itself
+   * (`@skillsoft/gamut-styles/tokens/<theme>.css`, or the one a team's
    * `gamut-system build` wrote).
    */
   useTokens?: boolean;

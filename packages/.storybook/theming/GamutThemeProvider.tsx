@@ -43,7 +43,7 @@ export const withEmotion = (Story: any, context: GlobalsContext) => {
   const currentTheme = themeMap[selectedTheme];
   /*
    * Generated themes (they carry contentModes) take their values from their
-   * brand's tokens.css, not Emotion. GamutProvider injects it; the test
+   * theme's tokens.css, not Emotion. GamutProvider injects it; the test
    * provider below runs without globals, so it injects the theme's own copy.
    * Only for those: tokens.css also sets white, black and background-current
    * on :root, which would leak into the other themes. They have none of

@@ -6,7 +6,7 @@ import { dirname, join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 /*
-  The CLI end to end, from source, the way a team building its own brand
+  The CLI end to end, from source, the way a team building its own theme
   runs it. A subprocess because Style Dictionary is ESM-only and Jest can't
   load it.
 */
@@ -30,13 +30,13 @@ const run = (...args: string[]) => {
 
 describe('gamut-system build', () => {
   let dir: string;
-  const brandFile = () => join(dir, 'acme.brand.ts');
-  const writeBrand = (body: string) =>
+  const themeFile = () => join(dir, 'acme.theme.ts');
+  const writeTheme = (body: string) =>
     writeFileSync(
-      brandFile(),
-      `import { defineBrand } from ${JSON.stringify(
+      themeFile(),
+      `import { defineTheme } from ${JSON.stringify(
         INDEX
-      )};\nexport default defineBrand(${body});\n`
+      )};\nexport default defineTheme(${body});\n`
     );
 
   beforeEach(() => {
@@ -44,20 +44,20 @@ describe('gamut-system build', () => {
   });
   afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
-  it('writes one brand, checks it, and notices when its input changes', () => {
-    writeBrand(`{ name: 'acme', hues: { primary: '#0A5CFF' } }`);
+  it('writes one theme, checks it, and notices when its input changes', () => {
+    writeTheme(`{ name: 'acme', hues: { primary: '#0A5CFF' } }`);
 
-    const built = run('build', brandFile());
+    const built = run('build', themeFile());
     expect(built.output).toContain('wrote "acme"');
     expect(built.status).toBe(0);
 
     const out = join(dir, 'acme');
     const css = readFileSync(join(out, 'tokens.css'), 'utf8');
-    /* This brand only, starting on :root in light mode. */
-    expect(css).toContain(':root, [data-brand="acme"] {');
+    /* This theme only, starting on :root in light mode. */
+    expect(css).toContain(':root, [data-gamut-theme="acme"] {');
     expect(css).toContain(':root, [data-color-mode="light"] {');
     expect(css).toContain('[data-color-mode="dark"] {');
-    expect(css).not.toMatch(/data-brand="(?!acme")/);
+    expect(css).not.toMatch(/data-gamut-theme="(?!acme")/);
 
     const values = readFileSync(join(out, 'values.ts'), 'utf8');
     expect(values).toContain('"initialMode": "light"');
@@ -70,36 +70,36 @@ describe('gamut-system build', () => {
       ).not.toThrow();
     }
 
-    expect(run('build', brandFile(), '--check').status).toBe(0);
-    expect(run('build', brandFile()).output).toContain('"acme" unchanged');
+    expect(run('build', themeFile(), '--check').status).toBe(0);
+    expect(run('build', themeFile()).output).toContain('"acme" unchanged');
 
-    writeBrand(
+    writeTheme(
       `{ name: 'acme', hues: { primary: '#0A5CFF' }, initialMode: 'dark' }`
     );
-    const stale = run('build', brandFile(), '--check');
+    const stale = run('build', themeFile(), '--check');
     expect(stale.status).toBe(1);
     expect(stale.output).toContain('"acme" is out of date');
 
-    expect(run('build', brandFile()).status).toBe(0);
+    expect(run('build', themeFile()).status).toBe(0);
     expect(readFileSync(join(out, 'tokens.css'), 'utf8')).toContain(
       ':root, [data-color-mode="dark"] {'
     );
   }, 60000);
 
-  it('refuses a brand that fails a check, and says which', () => {
+  it('refuses a theme that fails a check, and says which', () => {
     /* Pins primary-800 near white: text on it can't reach 4.5:1. */
-    writeBrand(
+    writeTheme(
       `{ name: 'acme', hues: { primary: 262 }, overrides: { palette: { 'primary-800': '#E8EEFF' } } }`
     );
-    const result = run('build', brandFile(), '--out', join(dir, 'out'));
+    const result = run('build', themeFile(), '--out', join(dir, 'out'));
     expect(result.status).toBe(1);
     expect(result.output).toContain('refusing to generate "acme"');
   }, 60000);
 
   it('refuses a name that would break CSS or an import', () => {
-    writeBrand(`{ name: 'acme corp', hues: { primary: 262 } }`);
-    const result = run('build', brandFile());
+    writeTheme(`{ name: 'acme corp', hues: { primary: 262 } }`);
+    const result = run('build', themeFile());
     expect(result.status).toBe(1);
-    expect(result.output).toContain('brand name "acme corp"');
+    expect(result.output).toContain('theme name "acme corp"');
   }, 60000);
 });

@@ -39,7 +39,7 @@ type Vars = Record<string, string>;
 
 /*
  * Custom properties a theme's injected tokens.css declares for a mode, in
- * cascade order: the brand's palette, then the mode's roles (the brand's
+ * cascade order: the theme's palette, then the mode's roles (the theme's
  * overrides are already in them). Innermost blocks only, so the @layer
  * wrapper is skipped. It's the theme's own string, so platform's editor
  * colors are in it too.
@@ -275,7 +275,7 @@ describe.each(CASES)('%s, %s', (_, mode, theme) => {
     const someName = namesOf(t)[0];
     if (t.contentModes) {
       expect(el.getAttribute('data-color-mode')).toBe(other);
-      expect(el.getAttribute('data-brand')).toBe(t.brand);
+      expect(el.getAttribute('data-gamut-theme')).toBe(t.colorTheme);
       expect(el).not.toHaveStyleRule(`--color-${someName}`, expect.anything());
     } else {
       expect(el.getAttribute('data-color-mode')).toBeNull();
@@ -284,7 +284,7 @@ describe.each(CASES)('%s, %s', (_, mode, theme) => {
   });
 });
 
-it('resolves each brand’s roles against its own palette', () => {
+it('resolves each theme’s roles against its own palette', () => {
   const primary = (theme: Theme) =>
     resolveVars('var(--color-action-primary)', varsFor(theme, 'light'));
   /* Same lightness and grade, hyper's hue (274.1°) in place of Sapphire's. */

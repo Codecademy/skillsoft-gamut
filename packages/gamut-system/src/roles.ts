@@ -1,10 +1,10 @@
-import type { Slot } from './brand';
+import type { Slot } from './themeInput';
 import type { Grade } from './ramp';
 
 /*
  * The role layer, as data: each role's palette color in both modes, the
  * contrast floor it's held to, and what it's held against. Roles name slots
- * (primary, accent, danger), never hues, so one mapping fits every brand.
+ * (primary, accent, danger), never hues, so one mapping fits every theme.
  */
 
 export type Mode = 'light' | 'dark';
@@ -373,7 +373,7 @@ export const ROLES: Role[] = [
 
   /*
    * Categorical viz. The slot order was solved for Skillsoft's hues and is
-   * fixed: there's no categorical solver here yet, so another brand gets these
+   * fixed: there's no categorical solver here yet, so another theme gets these
    * slots and grades unsolved.
    */
   ...(
@@ -437,7 +437,7 @@ export const ROLES: Role[] = [
     light: veil('neutral-dark', 1100, SHADOW_ALPHA['shadow-ambient'].light),
     dark: { ref: 'black', alpha: SHADOW_ALPHA['shadow-ambient'].dark },
     usage:
-      'The wide, soft layer of an elevation shadow, always paired with shadow-key. Transparent where a brand has no soft falloff.',
+      'The wide, soft layer of an elevation shadow, always paired with shadow-key. Transparent where a theme has no soft falloff.',
   },
   {
     token: 'shadow-scrim',
