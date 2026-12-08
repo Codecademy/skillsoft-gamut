@@ -31,7 +31,7 @@ loads it itself passes `useTokens={false}` to avoid injecting it twice.
 - A mode switch is an attribute: `data-color-mode="light"` or `"dark"` on any
   element, nested as deep as you like. Each mode block also sets
   `color-scheme`, `color: var(--color-text-default)` and a default
-  `--color-background-current`.
+  `--color-surface-current`.
 - Outside Emotion, paint a surface by resolving the role to its palette color
   in the outer mode (`roles[mode][role].ref`), using `var(--color-<palette>)`,
   and set `data-color-mode` to `contentModes[palette]`. The palette color is

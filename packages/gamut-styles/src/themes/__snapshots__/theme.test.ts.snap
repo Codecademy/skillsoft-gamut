@@ -120,7 +120,6 @@ exports[`themes > gamut - theme shape 1`] = `
         "action-primary-hover": "#c0cee9",
         "action-primary-pressed": "#e6eaf2",
         "backdrop": "rgba(0, 0, 0, 0.6)",
-        "background-current": "#11141d",
         "border-default": "#807b6c",
         "border-strong": "#fbfaf7",
         "border-subtle": "#383730",
@@ -129,6 +128,7 @@ exports[`themes > gamut - theme shape 1`] = `
         "state-selected": "rgba(39, 110, 255, 0.08)",
         "surface-brand": "#11141d",
         "surface-brand-subtle": "#11141d",
+        "surface-current": "#11141d",
         "surface-default": "#11141d",
         "surface-error": "#410912",
         "surface-raised": "#1d212f",
@@ -166,7 +166,6 @@ exports[`themes > gamut - theme shape 1`] = `
         "action-primary-hover": "#082e7d",
         "action-primary-pressed": "#051c50",
         "backdrop": "rgba(0, 0, 0, 0.6)",
-        "background-current": "#fbfaf7",
         "border-default": "#717a97",
         "border-strong": "#11141d",
         "border-subtle": "#cbcdd3",
@@ -175,6 +174,7 @@ exports[`themes > gamut - theme shape 1`] = `
         "state-selected": "rgba(39, 110, 255, 0.08)",
         "surface-brand": "#fbfaf7",
         "surface-brand-subtle": "#fbfaf7",
+        "surface-current": "#fbfaf7",
         "surface-default": "#fbfaf7",
         "surface-error": "#f2e7e7",
         "surface-raised": "#ffffff",
@@ -249,7 +249,6 @@ exports[`themes > gamut - theme shape 1`] = `
     "action-primary-hover": "var(--color-action-primary-hover)",
     "action-primary-pressed": "var(--color-action-primary-pressed)",
     "backdrop": "var(--color-backdrop)",
-    "background-current": "var(--color-background-current)",
     "black": "var(--color-black)",
     "black-a60": "var(--color-black-a60)",
     "border-default": "var(--color-border-default)",
@@ -351,6 +350,7 @@ exports[`themes > gamut - theme shape 1`] = `
     "state-selected": "var(--color-state-selected)",
     "surface-brand": "var(--color-surface-brand)",
     "surface-brand-subtle": "var(--color-surface-brand-subtle)",
+    "surface-current": "var(--color-surface-current)",
     "surface-default": "var(--color-surface-default)",
     "surface-error": "var(--color-surface-error)",
     "surface-raised": "var(--color-surface-raised)",
@@ -529,7 +529,6 @@ sans-serif",
       "action-primary-hover": "palette-primary-300",
       "action-primary-pressed": "palette-primary-200",
       "backdrop": "black-a60",
-      "background-current": "palette-neutral-dark-1100",
       "border-default": "palette-neutral-light-600",
       "border-strong": "palette-neutral-light-100",
       "border-subtle": "palette-neutral-light-900",
@@ -538,6 +537,7 @@ sans-serif",
       "state-selected": "palette-primary-600-a8",
       "surface-brand": "palette-neutral-dark-1100",
       "surface-brand-subtle": "palette-neutral-dark-1100",
+      "surface-current": "palette-neutral-dark-1100",
       "surface-default": "palette-neutral-dark-1100",
       "surface-error": "palette-danger-1000",
       "surface-raised": "palette-neutral-dark-1000",
@@ -575,7 +575,6 @@ sans-serif",
       "action-primary-hover": "palette-primary-900",
       "action-primary-pressed": "palette-primary-1000",
       "backdrop": "black-a60",
-      "background-current": "palette-neutral-light-100",
       "border-default": "palette-neutral-dark-600",
       "border-strong": "palette-neutral-dark-1100",
       "border-subtle": "palette-neutral-dark-300",
@@ -584,6 +583,7 @@ sans-serif",
       "state-selected": "palette-primary-600-a8",
       "surface-brand": "palette-neutral-light-100",
       "surface-brand-subtle": "palette-neutral-light-100",
+      "surface-current": "palette-neutral-light-100",
       "surface-default": "palette-neutral-light-100",
       "surface-error": "palette-danger-200",
       "surface-raised": "white",
@@ -725,7 +725,7 @@ sans-serif",
 :root, [data-color-mode="light"] {
   color-scheme: light;
   color: var(--color-text-default);
-  --color-background-current: var(--color-surface-default);
+  --color-surface-current: var(--color-surface-default);
   --color-surface-sunken: var(--color-palette-neutral-light-200); /** Wells, insets, code blocks — anything recessed into the page. */
   --color-surface-default: var(--color-palette-neutral-light-100); /** The page background — the base every other surface elevates from. */
   --color-surface-raised: var(--color-white); /** Cards, panels, dialogs, menus. Higher elevation is lighter. */
@@ -776,7 +776,7 @@ sans-serif",
 [data-color-mode="dark"] {
   color-scheme: dark;
   color: var(--color-text-default);
-  --color-background-current: var(--color-surface-default);
+  --color-surface-current: var(--color-surface-default);
   --color-surface-sunken: var(--color-black); /** Wells, insets, code blocks — anything recessed into the page. */
   --color-surface-default: var(--color-palette-neutral-dark-1100); /** The page background — the base every other surface elevates from. */
   --color-surface-raised: var(--color-palette-neutral-dark-1000); /** Cards, panels, dialogs, menus. Higher elevation is lighter. */

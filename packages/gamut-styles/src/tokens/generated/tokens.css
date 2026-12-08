@@ -99,7 +99,7 @@
 :root, [data-color-mode="light"] {
   color-scheme: light;
   color: var(--color-text-default);
-  --color-background-current: var(--color-surface-default);
+  --color-surface-current: var(--color-surface-default);
   --color-surface-sunken: var(--color-palette-neutral-light-200); /** Wells, insets, code blocks — anything recessed into the page. */
   --color-surface-default: var(--color-palette-neutral-light-100); /** The page background — the base every other surface elevates from. */
   --color-surface-raised: var(--color-white); /** Cards, panels, dialogs, menus. Higher elevation is lighter. */
@@ -150,7 +150,7 @@
 [data-color-mode="dark"] {
   color-scheme: dark;
   color: var(--color-text-default);
-  --color-background-current: var(--color-surface-default);
+  --color-surface-current: var(--color-surface-default);
   --color-surface-sunken: var(--color-black); /** Wells, insets, code blocks — anything recessed into the page. */
   --color-surface-default: var(--color-palette-neutral-dark-1100); /** The page background — the base every other surface elevates from. */
   --color-surface-raised: var(--color-palette-neutral-dark-1000); /** Cards, panels, dialogs, menus. Higher elevation is lighter. */

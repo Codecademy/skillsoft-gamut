@@ -32,7 +32,7 @@ const SELECTORS: Record<Mode, string> = {
  * - `color: var(--color-text-default)`, because `color` inherits as a computed
  *   value — without it, text under a nested `[data-color-mode]` keeps the
  *   parent mode's color (ColorMode sets it on its wrapper for the same reason);
- * - a default `--color-background-current`, which ColorMode sets at runtime
+ * - a default `--color-surface-current`, which ColorMode sets at runtime
  *   and a CSS-only subtree needs from somewhere.
  */
 StyleDictionary.registerFormat({
@@ -58,7 +58,7 @@ StyleDictionary.registerFormat({
       ? [
           `  color-scheme: ${mode};`,
           '  color: var(--color-text-default);',
-          '  --color-background-current: var(--color-surface-default);',
+          '  --color-surface-current: var(--color-surface-default);',
         ]
       : [];
     return `${header}${options.selector} {\n${[

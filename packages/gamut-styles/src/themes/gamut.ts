@@ -25,7 +25,7 @@ import {
  * background, primary, …) come along; only `white` and `black` survive, as
  * the system's boundary tokens.
  *
- * `background-current` stays: it's ColorMode's mechanism for the color under
+ * `surface-current` stays: it's ColorMode's mechanism for the color under
  * a Background, not a color of its own. Values are sRGB, not
  * OKLCH: Background and BarChart run polished's color math on theme values,
  * and polished can't parse oklch(). tokens.css carries the OKLCH, and the
@@ -54,11 +54,11 @@ const built = createTheme({
   .addColorModes('light', {
     light: {
       ...refsOf(roles.light),
-      'background-current': roles.light['surface-default'].ref,
+      'surface-current': roles.light['surface-default'].ref,
     },
     dark: {
       ...refsOf(roles.dark),
-      'background-current': roles.dark['surface-default'].ref,
+      'surface-current': roles.dark['surface-default'].ref,
     },
   })
   .addScale('borders', ({ colors }: { colors: Record<string, string> }) => ({

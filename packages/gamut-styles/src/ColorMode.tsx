@@ -75,12 +75,12 @@ export const modeColorProps = ({
 };
 
 interface BackgroundCurrentContextInterface {
-  'background-current'?: keyof typeof GamutTheme.colors;
+  'surface-current'?: keyof typeof GamutTheme.colors;
 }
 
 const BackgroundCurrentContext =
   createContext<BackgroundCurrentContextInterface>({
-    'background-current': undefined,
+    'surface-current': undefined,
   });
 
 export function useColorModes(): [
@@ -94,16 +94,16 @@ export function useColorModes(): [
   const modesCopy = { ...modes };
 
   if (
-    bgCurrent['background-current'] &&
-    modesCopy[mode]['background-current'] !== bgCurrent['background-current']
+    bgCurrent['surface-current'] &&
+    modesCopy[mode]['surface-current'] !== bgCurrent['surface-current']
   ) {
-    /* sets the color to the copy of our modes object, and casts the type as the default color values for background-current.
-    we could potentially alter the Merge type utility function from createTheme, but since 'background-current' is the only exception to the type-merging rule  and this is the only place we override, this seems to be a more straightforward + lower-risk solution.
+    /* sets the color to the copy of our modes object, and casts the type as the default color values for surface-current.
+    we could potentially alter the Merge type utility function from createTheme, but since 'surface-current' is the only exception to the type-merging rule  and this is the only place we override, this seems to be a more straightforward + lower-risk solution.
     */
 
-    modesCopy[mode]['background-current'] = bgCurrent[
-      'background-current'
-    ] as (typeof modesCopy)[typeof mode]['background-current'];
+    modesCopy[mode]['surface-current'] = bgCurrent[
+      'surface-current'
+    ] as (typeof modesCopy)[typeof mode]['surface-current'];
   }
 
   return [mode, modesCopy?.[mode], modes, getColorValue];
@@ -169,15 +169,15 @@ export const ColorMode = forwardRef<
 
   const theme = useTheme();
   const { modes, mode: active, colors } = theme;
-  const contextBg = bg ? 'background-current' : undefined;
-  // This makes sure the background-current context is always set to the correct color + not the semantic color name.
+  const contextBg = bg ? 'surface-current' : undefined;
+  // This makes sure the surface-current context is always set to the correct color + not the semantic color name.
   const currentParentBg = useContext(BackgroundCurrentContext);
 
   const bgCurrent =
-    bg === 'background-current'
-      ? currentParentBg['background-current']
-        ? currentParentBg['background-current']
-        : modes[active]['background-current']
+    bg === 'surface-current'
+      ? currentParentBg['surface-current']
+        ? currentParentBg['surface-current']
+        : modes[active]['surface-current']
       : bg;
 
   /** Serialize color variables for the current mode
@@ -188,7 +188,7 @@ export const ColorMode = forwardRef<
   const { variables } = useMemo(() => {
     return serializeTokens(
       mapValues(modes[mode], (color, key) => {
-        if (key === 'background-current' && typeof bg !== 'undefined') {
+        if (key === 'surface-current' && typeof bg !== 'undefined') {
           return colors[bg];
         }
         return colors[color];
@@ -201,11 +201,11 @@ export const ColorMode = forwardRef<
   if (active === mode) {
     const vars = alwaysSetVariables
       ? variables
-      : pick(variables, ['--color-background-current']);
+      : pick(variables, ['--color-surface-current']);
 
     return (
       <BackgroundCurrentContext.Provider
-        value={{ 'background-current': bgCurrent }}
+        value={{ 'surface-current': bgCurrent }}
       >
         <VariableProvider {...rest} bg={contextBg} ref={ref} variables={vars} />
       </BackgroundCurrentContext.Provider>

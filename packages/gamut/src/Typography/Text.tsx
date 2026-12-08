@@ -33,7 +33,7 @@ const truncateVariants = variant({
       '&:after': {
         content: '""',
         position: 'absolute',
-        textColor: 'background-current',
+        textColor: 'surface-current',
         inset: 0,
         left: 0.65,
         background:
