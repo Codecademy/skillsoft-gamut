@@ -59,6 +59,10 @@ export const ListEl = styled('ul', styledOptions<'ul'>())<ListProps>(
   space
 );
 
+/* A veil as a background layer, so it sits over the row's own fill. */
+const veil = (role: 'state-hover' | 'state-selected') =>
+  `linear-gradient(${theme.colors[role]}, ${theme.colors[role]})`;
+
 const rowStates = states({
   isOl: {
     '&::before': {
@@ -81,19 +85,29 @@ const rowStates = states({
   transparentBg: {
     bg: 'transparent',
   },
+  /*
+   * A selected row takes the `state-selected` veil over its own fill
+   * (design's list map). Hovering it stacks the hover veil on top.
+   */
+  isSelected: {
+    backgroundImage: veil('state-selected'),
+    '&:hover': {
+      backgroundImage: `${veil('state-hover')}, ${veil('state-selected')}`,
+    },
+  },
 });
 
 const interactiveState = states({
   interactive: {
     cursor: 'pointer',
 
+    /* Hover is a veil over the row's own fill; focus is the ring alone. */
     '&:hover': {
-      bg: 'state-hover',
+      backgroundImage: veil('state-hover'),
     },
     '&:focus-visible, &:focus-within': {
       outline: `1px solid ${theme.colors['action-primary']}`,
       boxShadow: `0 0 0 1px ${theme.colors['action-primary']} inset`,
-      bg: 'state-selected',
     },
   },
 });
@@ -129,11 +143,12 @@ const rowVariants = variant({
       borderTop: 'none',
       '&:first-of-type': {
         borderTop: 1,
+        borderColorTop: 'border-subtle',
       },
     },
+    /* Rows are `surface-raised`; a stripe is sunken, so it never reads as a selection. */
     table: {
-      bg: 'transparent',
-      /* A stripe is a sunken surface, so it never reads as a selection. */
+      bg: 'surface-raised',
       '&:nth-of-type(2n)': {
         bg: 'surface-sunken',
       },
@@ -204,6 +219,7 @@ const headerVariants = variant({
     block: {},
     table: {
       borderBottom: 2,
+      borderColorBottom: 'border-default',
     },
     plain: {},
   },
@@ -533,14 +549,14 @@ export const AnimatedListWrapper = styled(motion.create(Box))(
 );
 
 export const hiddenVariant = {
-  background: `linear-gradient(90deg, transparent 0%, transparent 40%, ${theme.colors['state-selected']} 50%, ${theme.colors['border-subtle']} 100%)`,
+  background: `linear-gradient(90deg, transparent 0%, transparent 40%, ${theme.colors['border-subtle']} 100%)`,
   backgroundSize: '0px 100%',
   backgroundPosition: 'right',
   backgroundRepeat: 'no-repeat',
 } as const;
 
 export const shadowVariant = {
-  background: `linear-gradient(90deg, transparent 0%, transparent 40%, ${theme.colors['state-selected']} 50%, ${theme.colors['border-subtle']} 100%)`,
+  background: `linear-gradient(90deg, transparent 0%, transparent 40%, ${theme.colors['border-subtle']} 100%)`,
   backgroundSize: '124px 100%',
   backgroundPosition: 'right',
   backgroundRepeat: 'no-repeat',

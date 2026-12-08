@@ -1,5 +1,5 @@
-import type { Theme } from '@emotion/react';
 import { transitionConcat, variant } from '@skillsoft/gamut-styles';
+import type { CSSObject, ThemeProps } from '@skillsoft/variance';
 
 import { InteractiveSelectors } from '../../ButtonBase/ButtonBase';
 import { buttonVariants, templateVariants } from './styles';
@@ -11,7 +11,7 @@ const hoverBackgroundTransition = transitionConcat(
 );
 
 /*
- * Design's button map (colorSystem/migration.ts, COMPONENTS): each variant
+ * Design's button map (gamut-brand src/migration.ts, COMPONENTS): each variant
  * takes an action family, and interface merges into primary. Every variant
  * gets the one `action-primary` focus ring.
  */
@@ -118,16 +118,18 @@ export const strokeButtonVariants = templateVariants(
 );
 
 /*
- * Design's CTAButton map (sandbox df33b47): fills follow primary FillButton,
+ * Design's CTAButton map: fills follow primary FillButton,
  * and the shadow comes from the theme's elevation, raised at rest and
  * raised-hover on hover. That's the soft shadow on most brands and the hard
  * offset in the Codecademy theme. `ctaButtonElevation` runs before the
  * variants, so pressed and disabled still clear it.
  */
-export const ctaButtonElevation = ({ theme }: { theme: Theme }) => ({
-  boxShadow: theme.elevation['rest-shadow'],
+export const ctaButtonElevation = <T extends ThemeProps>({
+  theme,
+}: T): CSSObject => ({
+  boxShadow: theme?.elevation?.['rest-shadow'],
   [InteractiveSelectors.HOVER]: {
-    boxShadow: theme.elevation['hover-shadow'],
+    boxShadow: theme?.elevation?.['hover-shadow'],
   },
 });
 
