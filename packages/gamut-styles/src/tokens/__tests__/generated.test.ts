@@ -3,11 +3,11 @@ import { dirname, join } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { brands, tokensCss } from '..';
+import { colorThemes, tokensCss } from '..';
 
 /*
   The generated folders are what @skillsoft/gamut-system writes for gamut's
-  own brands today, tokens.css round-trip and every check included. A
+  own themes today, tokens.css round-trip and every check included. A
   subprocess because Style Dictionary is ESM-only and Jest can't load it.
 */
 describe('generated tokens', () => {
@@ -27,16 +27,16 @@ describe('generated tokens', () => {
     expect(result.status).toBe(0);
   }, 120000);
 
-  /* Each brand carries its own colors, and no other brand's. */
-  it.each(Object.entries(brands))('%s ships only itself', (name, values) => {
-    const named = [...values.tokensCss.matchAll(/data-brand="(\w+)"/g)].map(
+  /* Each theme carries its own colors, and no other theme's. */
+  it.each(Object.entries(colorThemes))('%s ships only itself', (name, values) => {
+    const named = [...values.tokensCss.matchAll(/data-gamut-theme="(\w+)"/g)].map(
       (m) => m[1]
     );
     expect(new Set(named)).toEqual(new Set([name]));
-    expect(values.brand.name).toBe(name);
+    expect(values.colorTheme.name).toBe(name);
   });
 
-  it('exports the default brand at the top level', () => {
-    expect(tokensCss).toBe(brands.gamut.tokensCss);
+  it('exports the default theme at the top level', () => {
+    expect(tokensCss).toBe(colorThemes.gamut.tokensCss);
   });
 });

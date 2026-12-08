@@ -1061,7 +1061,7 @@ export const COMPONENTS: ComponentMapping[] = [
         ],
       },
       {
-        name: 'Brand',
+        name: 'Theme',
         legacyName: 'yellow, hyper',
         slots: [
           s('Fill', 'fill', 'yellow / hyper', 'surface-brand', {

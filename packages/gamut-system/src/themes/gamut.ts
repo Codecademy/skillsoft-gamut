@@ -1,11 +1,11 @@
-import type { BrandInput } from '../brand';
+import type { ThemeInput } from '../themeInput';
 
 /*
  * Skillsoft is tier 4: every slot supplied. Hues are the OKLCH hues of the
  * brand deck's colors; only the hue survives, so no brand hex appears verbatim
  * in the ramps.
  */
-export const gamutBrand: BrandInput = {
+export const gamutThemeInput: ThemeInput = {
   name: 'gamut',
   hues: {
     'neutral-light': 93.7, // Paper #FFFBED

@@ -1,5 +1,5 @@
-import type { Slot } from './brand';
-import { SLOTS } from './brand';
+import type { Slot } from './themeInput';
+import { SLOTS } from './themeInput';
 import type { Grade, Ramp } from './ramp';
 import { GRADES } from './ramp';
 import type { Ref } from './roles';
@@ -56,8 +56,8 @@ const declarations = (body: string): Record<string, string> => {
 };
 
 /*
- * Reads a brand's tokens.css back into a ColorSystem-shaped object: palette
- * values from the `[data-brand]` block, and each role's var() resolved inside
+ * Reads a theme's tokens.css back into a ColorSystem-shaped object: palette
+ * values from the `[data-gamut-theme]` block, and each role's var() resolved inside
  * its mode block. The generator re-runs every check on the result, so what
  * ships is what was checked, whatever Style Dictionary did to the values
  * (rounding, references) on the way out.
@@ -89,7 +89,7 @@ export const parseTokensCss = (
     if (!found) throw new Error(`tokens.css has no ${selector} block`);
     return found.decls;
   };
-  const palette = block(`[data-brand="${source.brand.name}"]`);
+  const palette = block(`[data-gamut-theme="${source.themeInput.name}"]`);
   const oklch = (value: string) => {
     const m = value.match(
       /^oklch\(([\d.]+) ([\d.]+) ([\d.]+)(?: \/ ([\d.]+))?\)$/

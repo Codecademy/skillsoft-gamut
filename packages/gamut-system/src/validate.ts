@@ -1,7 +1,7 @@
 import type { Color as CuloriColor } from 'culori';
 import { converter, differenceCiede2000, wcagContrast } from 'culori';
 
-import { SLOTS } from './brand';
+import { SLOTS } from './themeInput';
 import { contentModeFor } from './contentModes';
 import { contrast, GRADES, SEPARATION_GUARANTEE } from './ramp';
 import type { Mode } from './roles';
@@ -189,7 +189,7 @@ const hoverPressedStep = (system: ColorSystem): Check => {
   for (const mode of MODES as Mode[]) {
     for (const surface of ELEVATION) {
       const base = asCulori(system.roles[mode][surface]);
-      /* The resolved alpha: a brand can override a state role's strength. */
+      /* The resolved alpha: a theme can override a state role's strength. */
       const at = (token: keyof typeof STATE_ALPHA) =>
         composite(
           system.roles[mode][token],
