@@ -97,6 +97,6 @@ export const gamutTheme = {
   },
 };
 
-export type SkillsoftThemeShape = typeof gamutTheme;
+export type GamutThemeShape = typeof gamutTheme;
 
-export interface SkillsoftTheme extends SkillsoftThemeShape {}
+export interface GamutTheme extends GamutThemeShape {}
