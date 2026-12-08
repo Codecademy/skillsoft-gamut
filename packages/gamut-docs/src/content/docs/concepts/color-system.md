@@ -51,13 +51,13 @@ export const codecademyBrand: BrandInput = {
 
 When a brand has to keep an exact color the generator wouldn't produce, it can add overrides. An override pins a palette step to a hex value, points a role at a different palette color in one mode, or moves a gradient's colors to another slot. Codecademy uses overrides to keep its exact yellow and to make dark mode's primary action yellow. Its navy and beige aren't pinned: exact, they carry far more chroma than the generated surfaces next to them, so the generated steps at their hues are used instead. Overrides go through the same checks as everything else.
 
-Five brands ship today:
+Two brands ship today:
 
 - `gamut`, the default, which replaces Percipio. Its theme is `gamutTheme`: Percipio's fonts, font weights and resting shadow, with colors generated from the Skillsoft brand's hues.
 - `codecademy`, the old Core theme rebuilt as a brand. Its theme is `codecademyTheme`.
-- `admin`, `platform` and `lxStudio`, the other old themes rebuilt the same way. Their themes keep their old names: `adminTheme`, `platformTheme` and `lxStudioTheme`. `percipioTheme` is removed; use `gamutTheme` instead.
+- `percipioTheme`, `adminTheme`, `platformTheme` and `lxStudioTheme` are removed. Use `gamutTheme` or `codecademyTheme`, whichever is closer to the product.
 
-Each rebuilt brand takes its colors from what its old theme showed in each job, and keeps that theme's fonts and weights. Shadows are drawn in the shadow roles: Codecademy keeps old Core's hard offset, and every other brand uses a soft shadow. The `platform` brand starts in dark mode, and `platformTheme` keeps its `editor-*` code editor colors, which aren't part of the generated system.
+The `codecademy` brand takes its colors from what old Core showed in each job, and keeps its fonts and weights. Shadows are drawn in the shadow roles: Codecademy keeps old Core's hard offset, and `gamut` uses a soft shadow.
 
 ### Palette
 
@@ -319,7 +319,7 @@ To keep the files current, run `gamut-system build src/theme/acme.brand.ts --wat
 - Components still use names, not values. The old themes already handed components `var()` names, and the new ones do the same.
 - Color modes still work through CSS custom properties and still nest. An attribute drives them now instead of an injected class.
 - `GamutProvider`, `ColorMode` and `Background` keep the same props, and `GamutProvider` still delivers the colors.
-- The old look comes back as brands. Codecademy is old Core rebuilt from its navy, beige, hyper and yellow, with the same fonts and old Core's hard offset shadow. Admin, Platform and LX Studio are rebuilt the same way, under their old theme names.
+- The old look comes back as brands. Codecademy is old Core rebuilt from its navy, beige, hyper and yellow, with the same fonts and old Core's hard offset shadow.
 
 ### What improves
 
@@ -338,7 +338,7 @@ To keep the files current, run `gamut-system build src/theme/acme.brand.ts --wat
 
 - Every color name changes. `text` becomes `text-default` and `primary` becomes `action-primary`. Some old names split into several roles depending on where they're used: `background` becomes `surface-raised` on a card and `surface-default` on the page, so a person has to choose each time. The type check fails on every old name until it's moved.
 - Rebuilt themes aren't pixel-identical. Roles use the same grades on every brand, so some colors move noticeably even when the brand hues match the old theme. Overrides cover colors that have to stay exact.
-- Colors that only one old theme had are gone, such as LX Studio's `lxStudioBgPrimary`. Use the role for the job instead.
+- Colors that only one old theme had are gone. Use the role for the job instead.
 - The browser floor goes up. `tokens.css` uses `oklch()`, [`color-mix()`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/color-mix), `@layer` and [container query units](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries#container_query_length_units) with no hex fallback. Browsers older than about Chrome and Edge 111, Safari 16.2 or Firefox 113 get no color. Check [oklch support](https://caniuse.com/mdn-css_types_color_oklch) and [color-mix support](https://caniuse.com/mdn-css_types_color_color-mix) against your app's browser list.
 - Any unlayered CSS overrides a token. That's on purpose, but a stray global rule can now change a color.
 - Some pieces are missing. Shadow geometry lives in each brand's theme for now, and floating surfaces borrow the raised shadow until there's an overlay depth. The chart colors use the order solved for Skillsoft's hues, so another brand gets that order without it being re-solved for its own hues.
