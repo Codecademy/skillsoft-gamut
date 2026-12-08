@@ -61,10 +61,10 @@ Add a root `theme.d.ts` (or merge into your existing global types):
 // theme.d.ts
 import '@emotion/react';
 
-import type { SkillsoftTheme } from '@skillsoft/gamut-styles';
+import type { GamutTheme } from '@skillsoft/gamut-styles';
 
 declare module '@emotion/react' {
-  export interface Theme extends SkillsoftTheme {}
+  export interface Theme extends GamutTheme {}
 }
 ```
 
@@ -72,7 +72,7 @@ Use the theme interface that matches your provider:
 
 | `GamutProvider` `theme` prop | Import for `Theme extends …` |
 | ---------------------------- | ---------------------------- |
-| `theme` or `gamutTheme`       | `SkillsoftTheme`                  |
+| `theme` or `gamutTheme`       | `GamutTheme`                      |
 | `adminTheme`                 | `AdminTheme`                 |
 | `platformTheme`              | `PlatformTheme`              |
 | `lxStudioTheme`              | `LxStudioTheme`              |
