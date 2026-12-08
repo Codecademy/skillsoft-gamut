@@ -165,38 +165,6 @@ export const Floating: Story = {
   },
 };
 
-export const InteractiveElement: Story = {
-  render: () => (
-    <FlexBox center justifyContent="space-around">
-      <ToolTip id="stroke-button-ex" info="And here's a tooltip">
-        <StrokeButton aria-describedby="stroke-button-ex">
-          I&apos;ve got my own text
-        </StrokeButton>
-      </ToolTip>
-      <ToolTip
-        alignment="left-center"
-        id="floating-ex-lc"
-        info="Tooltip for a FillButton"
-        placement="floating"
-      >
-        <FillButton aria-describedby="floating-ex-lc" icon={StudyBookIcon}>
-          Left center
-        </FillButton>
-      </ToolTip>
-      <ToolTip
-        alignment="right-center"
-        id="floating-ex-rc"
-        info="Tooltip for a FillButton"
-        placement="floating"
-      >
-        <FillButton aria-describedby="floating-ex-rc" icon={StudyBookIcon}>
-          Right center
-        </FillButton>
-      </ToolTip>
-    </FlexBox>
-  ),
-};
-
 export const Disabled: Story = {
   render: () => (
     <FlexBox center m={24}>

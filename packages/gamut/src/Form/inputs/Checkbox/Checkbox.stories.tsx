@@ -1,7 +1,6 @@
 import { MiniStarIcon } from '@skillsoft/gamut-icons';
-import { Background } from '@skillsoft/gamut-styles';
 import type { Meta, StoryObj } from '@storybook/react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { expect, fn, screen, waitFor } from 'storybook/test';
 import type { TypeWithDeepControls } from 'storybook-addon-deep-controls';
 
@@ -9,7 +8,6 @@ import { infotipNestedArgTypes } from '~storybook/argTypes';
 
 import { Anchor } from '../../../Anchor';
 import { Box, FlexBox } from '../../../Box';
-import { Column, LayoutGrid } from '../../../Layout';
 import { Text } from '../../../Typography';
 import type { CheckboxProps } from './Checkbox';
 import { Checkbox } from './Checkbox';
@@ -35,32 +33,40 @@ export default meta;
 type Story = StoryObj<typeof Checkbox>;
 
 export const Default: Story = {
-  args: {},
-};
-
-export const Unchecked: Story = {
   args: {
-    htmlFor: 'example-unchecked',
-    label: 'unchecked',
-    name: 'example-unchecked',
-    checked: false,
-    indeterminate: false,
+    onChange: fn(),
   },
-  play: async ({ canvas }) => {
-    const checkbox = canvas.getByRole('checkbox', { checked: false });
+  render: function ControlledCheckbox(args) {
+    const [checked, setChecked] = useState(args.checked);
+
+    useEffect(() => setChecked(args.checked), [args.checked]);
+
+    if (args.indeterminate) return <Checkbox {...args} />;
+
+    return (
+      <Checkbox
+        {...args}
+        checked={checked}
+        indeterminate={undefined}
+        onChange={(event) => {
+          setChecked(event.target.checked);
+          args.onChange?.(event);
+        }}
+      />
+    );
+  },
+  play: async ({ args, canvas, userEvent }) => {
+    const checkbox = canvas.getByRole('checkbox', { name: 'A Checkbox Label' });
+    await expect(checkbox).toBeChecked();
     await expect(checkbox).toHaveProperty('indeterminate', false);
-  },
-};
 
-export const Checked: Story = {
-  args: {
-    htmlFor: 'example-checked',
-    label: 'checked',
-    name: 'example-checked',
-    checked: true,
-  },
-  play: ({ canvas }) => {
-    canvas.getByRole('checkbox', { checked: true });
+    await userEvent.click(checkbox);
+    await expect(checkbox).not.toBeChecked();
+    await expect(args.onChange).toHaveBeenCalledTimes(1);
+
+    await userEvent.click(checkbox);
+    await expect(checkbox).toBeChecked();
+    await expect(args.onChange).toHaveBeenCalledTimes(2);
   },
 };
 
@@ -114,17 +120,6 @@ export const CheckedAndDisabled: Story = {
     name: 'example-checked-disabled',
     disabled: true,
     checked: true,
-  },
-};
-
-export const Multiline: Story = {
-  args: {
-    htmlFor: 'example-multiline',
-    name: 'example-multiline',
-    label:
-      'I am a longer label and will displayed at a smaller size in order to conserve valuable space.  This can be used to display some disclaimer about terms or conditions that might be a bit too long for a normal label area',
-    multiline: true,
-    checked: false,
   },
 };
 
@@ -282,79 +277,6 @@ export const InfoTipLabelling: Story = {
     await expect(
       canvas.queryByRole('button', { name: 'With ariaLabelledBy' })
     ).toBeNull();
-  },
-};
-
-export const CustomCheckbox: Story = {
-  args: {
-    onChange: fn(),
-  },
-  render: function CustomControlledCheckbox(args) {
-    const [checked, setChecked] = useState(false);
-
-    return (
-      <Checkbox
-        checked={checked}
-        htmlFor="a-custom-checkbox"
-        label="a custom controlled checkbox"
-        name="a-custom-checkbox"
-        onChange={(event) => {
-          setChecked(!checked);
-          args.onChange?.(event);
-        }}
-      />
-    );
-  },
-  play: async ({ args, canvas, userEvent }) => {
-    const checkbox = canvas.getByRole('checkbox');
-    await expect(checkbox).not.toBeChecked();
-
-    await userEvent.click(checkbox);
-    await expect(checkbox).toBeChecked();
-    await expect(args.onChange).toHaveBeenCalled();
-  },
-};
-
-export const ControlledCheckbox: Story = {
-  render: function ControlledCheckboxes() {
-    const [fancyChecked, setFancyChecked] = useState(false);
-    const [disabledChecked, setDisabledChecked] = useState(true);
-    const [darkChecked, setDarkChecked] = useState(false);
-
-    return (
-      <Box border={1} p={16}>
-        <LayoutGrid>
-          <Column size={4}>
-            <Checkbox
-              checked={fancyChecked}
-              htmlFor="a-custom-checkbox"
-              label="a fancy custom checkbox made with the example below, isn't it so so nice?"
-              multiline
-              onChange={() => setFancyChecked(!fancyChecked)}
-            />
-          </Column>
-          <Column size={4}>
-            <Checkbox
-              checked={disabledChecked}
-              disabled
-              htmlFor="a-custom-checkbox-again"
-              label="disabled custom checkbox"
-              onChange={() => setDisabledChecked(!disabledChecked)}
-            />
-          </Column>
-          <Column size={4}>
-            <Background bg="black" pl={8}>
-              <Checkbox
-                checked={darkChecked}
-                htmlFor="a-custom-checkbox-the-third"
-                label="a dark mode fancy checkbox"
-                onChange={() => setDarkChecked(!darkChecked)}
-              />
-            </Background>
-          </Column>
-        </LayoutGrid>
-      </Box>
-    );
   },
 };
 

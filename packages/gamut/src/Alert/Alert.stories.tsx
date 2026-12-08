@@ -220,14 +220,6 @@ export const SmallWidth: Story = {
   },
 };
 
-export const WithCloseButton: Story = {
-  args: {
-    children: 'This is an alert',
-    type: 'general',
-    onClose: fn(),
-  },
-};
-
 export const CloseButtonDisabled: Story = {
   args: {
     children: 'This alert cannot be closed yet',

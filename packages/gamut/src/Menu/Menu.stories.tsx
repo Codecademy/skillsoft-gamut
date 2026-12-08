@@ -194,20 +194,6 @@ export const NavMenu: Story = {
   },
 };
 
-export const NoRoleMenu: Story = {
-  args: {
-    variant: 'popover',
-    children: (
-      <>
-        <MenuItem>Menu item</MenuItem>
-        <MenuItem active>Active item</MenuItem>
-        <MenuItem icon={MultipleUsersIcon}>Icon item</MenuItem>
-        <MenuItem>Menu item</MenuItem>
-      </>
-    ),
-  },
-};
-
 export const PopoverCondensed: Story = {
   args: {
     variant: 'popover',
@@ -246,24 +232,6 @@ export const PopoverMenuSeparator: Story = {
         <MenuItem>Menu item</MenuItem>
         <MenuItem active>Active item</MenuItem>
         <MenuSeparator />
-        <MenuItem icon={MultipleUsersIcon}>Icon item</MenuItem>
-        <MenuItem>Menu item</MenuItem>
-      </>
-    ),
-  },
-  play: ({ canvas }) => {
-    canvas.getByRole('separator');
-  },
-};
-
-export const FixedMenuSeparator: Story = {
-  args: {
-    variant: 'fixed',
-    children: (
-      <>
-        <MenuItem>Menu item</MenuItem>
-        <MenuItem active>Active item</MenuItem>
-        <MenuSeparator my={4} />
         <MenuItem icon={MultipleUsersIcon}>Icon item</MenuItem>
         <MenuItem>Menu item</MenuItem>
       </>

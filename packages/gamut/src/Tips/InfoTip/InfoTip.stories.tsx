@@ -173,21 +173,10 @@ export const Default: Story = {
   },
 };
 
-export const Emphasis: Story = {
+export const Alignments: Story = {
   args: {
     emphasis: 'high',
   },
-  render: (args) => (
-    <FlexBox center m={24} py={64}>
-      <Text id="emphasis-text" mr={4}>
-        Some text that needs info
-      </Text>
-      <InfoTip {...args} ariaLabel={undefined} ariaLabelledby="emphasis-text" />
-    </FlexBox>
-  ),
-};
-
-export const Alignments: Story = {
   render: (args) => (
     <GridBox gap={24} gridTemplateColumns="1fr 1fr" ml={8} py={64}>
       {(['top-right', 'top-left', 'bottom-right', 'bottom-left'] as const).map(

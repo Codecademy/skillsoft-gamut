@@ -20,9 +20,3 @@ type Story = StoryObj<typeof ContentContainer>;
 export const Default: Story = {
   args: { size: 'medium' },
 };
-
-export const Wide: Story = {
-  args: {
-    size: 'wide',
-  },
-};

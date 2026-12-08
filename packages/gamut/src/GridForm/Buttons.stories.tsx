@@ -47,61 +47,6 @@ export const SubmitButtonRight: Story = {
   },
 };
 
-export const SubmitButtonLeft: Story = {
-  args: {
-    submit: {
-      contents: 'Left Submit!?',
-      position: 'left',
-      size: 12,
-    },
-  },
-};
-
-export const SubmitButtonCenter: Story = {
-  args: {
-    submit: {
-      contents: 'Center Submit!?',
-      position: 'center',
-      size: 12,
-    },
-  },
-};
-
-export const SubmitButtonStretch: Story = {
-  args: {
-    submit: {
-      contents: 'Stretch Submit!?',
-      position: 'stretch',
-      size: 12,
-    },
-  },
-};
-
-export const SubmitButtonFill: Story = {
-  args: {
-    submit: {
-      contents: 'Fill Submit!?',
-      type: 'fill',
-      size: 12,
-    },
-  },
-};
-
-export const SubmitButtonCTA: Story = {
-  args: {
-    submit: {
-      contents: 'CTA Submit!?',
-      type: 'cta',
-      size: 12,
-    },
-  },
-  play: async ({ canvas }) => {
-    await expect(
-      canvas.getByRole('button', { name: 'CTA Submit!?' })
-    ).toHaveAttribute('type', 'submit');
-  },
-};
-
 export const SubmitButtonInline: Story = {
   args: {
     fields: [

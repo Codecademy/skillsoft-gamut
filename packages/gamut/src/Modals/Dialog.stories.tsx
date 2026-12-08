@@ -1,4 +1,3 @@
-import { ColorMode } from '@skillsoft/gamut-styles';
 import type { Meta, StoryObj } from '@storybook/react';
 import { useRef, useState } from 'react';
 import { expect, fn, screen } from 'storybook/test';
@@ -61,20 +60,6 @@ const meta: TypeWithDeepControls<Meta<typeof Dialog>> = {
 export default meta;
 
 export const Default: Story = {};
-
-export const Danger: Story = {
-  args: { variant: 'danger' },
-};
-
-export const DarkMode: Story = {
-  decorators: [
-    (StoryComponent) => (
-      <ColorMode mode="dark">
-        <StoryComponent />
-      </ColorMode>
-    ),
-  ],
-};
 
 export const CustomClose: Story = {
   args: {

@@ -122,52 +122,12 @@ export const Beak: Story = {
   },
 };
 
-export const BeakCentered: Story = {
-  args: { beak: 'center' },
-};
-
-export const Above: Story = {
-  args: { beak: 'center', position: 'above' },
-};
-
-export const Below: Story = {
-  args: { beak: 'center', position: 'below' },
-};
-
-export const CenterLeft: Story = {
-  args: { align: 'left', beak: 'center', position: 'center' },
-};
-
-export const CenterRight: Story = {
-  args: { align: 'right', beak: 'center', position: 'center' },
-};
-
 export const PopoverCheckerDense: Story = {
   args: { pattern: patterns.CheckerDense, position: 'below' },
   play: async (context) => {
     await openPopover(context);
     screen.getByTestId('popover-pattern');
   },
-};
-
-export const PopoverCheckerLoose: Story = {
-  args: { pattern: patterns.CheckerLoose, position: 'below' },
-};
-
-export const PopoverCheckerRegular: Story = {
-  args: { pattern: patterns.CheckerRegular, position: 'below' },
-};
-
-export const PopoverDiagonalADense: Story = {
-  args: { pattern: patterns.DiagonalADense, position: 'below' },
-};
-
-export const PopoverDiagonalALoose: Story = {
-  args: { pattern: patterns.DiagonalALoose, position: 'below' },
-};
-
-export const PopoverDiagonalARegular: Story = {
-  args: { pattern: patterns.DiagonalARegular, position: 'below' },
 };
 
 export const WithoutFocus: Story = {
@@ -201,11 +161,6 @@ export const WithoutFocus: Story = {
       expect(screen.getByTestId('popover-content-container')).toHaveFocus()
     );
   },
-};
-
-export const Animation: Story = {
-  args: { animation: 'fade' },
-  render: WithoutFocus.render,
 };
 
 export const Variant: Story = {

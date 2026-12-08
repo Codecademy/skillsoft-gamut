@@ -86,22 +86,6 @@ export const XL: Story = {
   },
 };
 
-export const MinimumPercent: Story = {
-  args: {
-    percent: 1,
-    minimumPercent: 10,
-  },
-};
-
-export const PatternBackgroundStripesRegular: Story = {
-  args: {
-    size: 'large',
-    variant: 'yellow',
-    pattern: patterns.DiagonalARegular,
-    percent: 50,
-  },
-};
-
 export const PatternBackgroundStripesDense: Story = {
   args: {
     size: 'medium',
@@ -112,25 +96,5 @@ export const PatternBackgroundStripesDense: Story = {
   play: ({ canvas }) => {
     canvas.getByRole('img', { hidden: true });
     canvas.getByTitle('Diagonal A Dense');
-  },
-};
-
-export const FlatTop: Story = {
-  args: {
-    flat: 'flat-top',
-    variant: 'yellow',
-    size: 'xl',
-    pattern: patterns.DiagonalADense,
-    percent: 33,
-  },
-};
-
-export const FlatBottom: Story = {
-  args: {
-    flat: 'flat-bottom',
-    variant: 'yellow',
-    size: 'xl',
-    pattern: patterns.DiagonalADense,
-    percent: 33,
   },
 };

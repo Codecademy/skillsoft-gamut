@@ -63,22 +63,6 @@ const openModal: NonNullable<Story['play']> = async ({ canvas, userEvent }) => {
 const expectModalClosed = () =>
   waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
 
-const GridContentPlaceholder = ({
-  height,
-  width = 'auto',
-}: {
-  height: string;
-  width?: string;
-}) => (
-  <FlexBox flexDirection="column">
-    <FlexBox height="2rem" justifyContent="space-between" mb={12} width="100%">
-      <Box bg="beige" height="inherit" width="85%" />
-      <Box bg="beige" height="inherit" width="10%" />
-    </FlexBox>
-    <Box bg="beige" height={height} width={width} />
-  </FlexBox>
-);
-
 const CodeCelebrationImage = () => (
   <FlexBox
     aria-label="Code celebration"
@@ -133,34 +117,6 @@ export const Dismissal: Story = {
     await userEvent.click(screen.getByTestId('overlay-content-container'));
     await expect(args.onRequestClose).toHaveBeenCalledTimes(2);
     await expectModalClosed();
-  },
-};
-
-export const Fluid: Story = {
-  args: {
-    size: 'fluid',
-    children: <GridContentPlaceholder height="350px" width="540px" />,
-  },
-};
-
-export const Large: Story = {
-  args: {
-    size: 'large',
-    children: <GridContentPlaceholder height="300px" />,
-  },
-};
-
-export const Medium: Story = {
-  args: {
-    size: 'medium',
-    children: <GridContentPlaceholder height="240px" />,
-  },
-};
-
-export const Small: Story = {
-  args: {
-    size: 'small',
-    children: <GridContentPlaceholder height="240px" />,
   },
 };
 
@@ -265,20 +221,6 @@ export const CustomClose: Story = {
 
     await context.userEvent.click(
       screen.getByRole('button', { name: 'Close' })
-    );
-    await expectModalClosed();
-  },
-};
-
-export const ClickOutside: Story = {
-  args: {
-    closeButtonProps: { hidden: true },
-    children: 'You can close this modal by clicking outside of it',
-  },
-  play: async (context) => {
-    await openModal(context);
-    await context.userEvent.click(
-      screen.getByTestId('overlay-content-container')
     );
     await expectModalClosed();
   },

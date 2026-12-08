@@ -1295,38 +1295,6 @@ export const GroupedIcons: Story = {
   },
 };
 
-export const ShownOptionsDefault: Story = {
-  args: {
-    id: 'shownOptionsLimit01',
-    options: [
-      'i am not small',
-      ':)',
-      'a',
-      'b',
-      'g',
-      'v',
-      'g',
-      'asdf',
-      'fasdfas;',
-      'hi',
-      'asdfsadf',
-    ],
-    name: 'shownOptionsLimit01',
-    translations: { placeholder: 'six is the magic number' },
-  },
-  render: (args) => (
-    <Box height="22rem">
-      <FormGroup
-        htmlFor="shownOptionsLimit01"
-        isSoloField
-        label="i have the default shownOptionsLimit"
-      >
-        <SelectDropdown {...args} />
-      </FormGroup>
-    </Box>
-  ),
-};
-
 export const ShownOptionsThree: Story = {
   args: {
     id: 'shownOptionsLimit02',

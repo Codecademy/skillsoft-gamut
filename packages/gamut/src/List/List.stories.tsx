@@ -7,7 +7,6 @@ import {
   TrophyIcon,
 } from '@skillsoft/gamut-icons';
 import { Keyhole } from '@skillsoft/gamut-illustrations';
-import { Background } from '@skillsoft/gamut-styles';
 import type { Meta, StoryObj } from '@storybook/react';
 import { useState } from 'react';
 import { expect, waitFor } from 'storybook/test';
@@ -408,105 +407,6 @@ export const CondensedSpacingGuide: Story = {
         ))}
       </List>
     );
-  },
-};
-
-export const CondensedTableGuide: Story = {
-  args: { spacing: 'condensed', variant: 'table' },
-  render: (args) => {
-    return (
-      <List {...args}>
-        {rows.map(({ name, role, ship }, i, _, key = `example-row-${i}`) => (
-          <ListRow key={key}>
-            <ListCol size="lg" type="header">
-              <Text fontWeight="title" truncate="ellipsis" truncateLines={1}>
-                {name}
-              </Text>
-            </ListCol>
-            <ListCol size="lg">
-              <Text
-                color="text-disabled"
-                truncate="ellipsis"
-                truncateLines={1}
-                variant="p-small"
-              >
-                {role}
-              </Text>
-            </ListCol>
-            <ListCol fill size="lg">
-              <Text
-                color="text-disabled"
-                truncate="ellipsis"
-                truncateLines={1}
-                variant="p-small"
-              >
-                {ship}
-              </Text>
-            </ListCol>
-            <ListCol size="sm">
-              <Text color="text-disabled" lineHeight="title" variant="p-small">
-                <StreakIcon mr={8} verticalAlign="bottom" />
-                87%
-              </Text>
-            </ListCol>
-            <ListCol size="sm">
-              <Text color="text-disabled" lineHeight="title" variant="p-small">
-                <TrophyIcon mr={8} verticalAlign="bottom" />
-                48%
-              </Text>
-            </ListCol>
-            <ListCol size="sm">
-              <Text color="text-disabled" lineHeight="title" variant="p-small">
-                <StarIcon mr={8} verticalAlign="bottom" />
-                66%
-              </Text>
-            </ListCol>
-            <ListCol>
-              <FillButton size="small">Engage</FillButton>
-            </ListCol>
-            <ListCol type="control">
-              <IconButton
-                icon={MiniKebabMenuIcon}
-                size="small"
-                tip="Options"
-                tipProps={{ alignment: 'bottom-center', placement: 'floating' }}
-              />
-              <IconButton
-                icon={MiniDeleteIcon}
-                size="small"
-                tip="Delete"
-                tipProps={{ alignment: 'bottom-center', placement: 'floating' }}
-              />
-            </ListCol>
-          </ListRow>
-        ))}
-      </List>
-    );
-  },
-};
-
-export const SpaceSystemProps: Story = {
-  args: {
-    p: 16,
-  },
-  render: (args) => {
-    return (
-      <Background bg="beige">
-        <List {...args}>
-          {rows.map(({ name, ship }) => (
-            <ListRow key={name}>
-              <ListCol size="md" type="header">
-                {name}
-              </ListCol>
-              <ListCol fill>{ship}</ListCol>
-            </ListRow>
-          ))}
-        </List>
-      </Background>
-    );
-  },
-  play: async ({ canvas }) => {
-    await expect(canvas.getByRole('list')).toHaveStyle({ padding: '16px' });
   },
 };
 

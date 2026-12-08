@@ -305,62 +305,6 @@ export const ResponsiveAnatomy: Story = {
   },
 };
 
-export const Responsive: Story = {
-  parameters: {
-    docs: {
-      inlineStories: false,
-      iframeHeight: 180,
-    },
-  },
-  render: () => {
-    return (
-      <List as="ol">
-        <ListRow>
-          <ListCol size="lg" type="header">
-            <Text fontWeight="title" truncate="ellipsis" truncateLines={1}>
-              Ordered List Header
-            </Text>
-          </ListCol>
-          <ListCol size="lg">
-            <Text
-              color="text-disabled"
-              truncate="ellipsis"
-              truncateLines={1}
-              variant="p-small"
-            >
-              Content
-            </Text>
-          </ListCol>
-          <ListCol fill size="lg">
-            <Text
-              color="text-disabled"
-              truncate="ellipsis"
-              truncateLines={1}
-              variant="p-small"
-            >
-              Content
-            </Text>
-          </ListCol>
-          <ListCol type="control">
-            <IconButton
-              icon={MiniKebabMenuIcon}
-              size="small"
-              tip="Options"
-              tipProps={{ placement: 'floating' }}
-            />
-            <IconButton
-              icon={MiniDeleteIcon}
-              size="small"
-              tip="Delete"
-              tipProps={{ placement: 'floating' }}
-            />
-          </ListCol>
-        </ListRow>
-      </List>
-    );
-  },
-};
-
 export const ResponsiveInNarrowContainer: Story = {
   render: () => {
     return (

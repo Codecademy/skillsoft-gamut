@@ -82,12 +82,6 @@ export const Custom: Story = {
   ),
 };
 
-export const DefaultSize: Story = {
-  args: {
-    children: 'default size',
-  },
-};
-
 export const SmallSize: Story = {
   args: {
     children: 'sm size',

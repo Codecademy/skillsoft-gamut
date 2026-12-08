@@ -33,20 +33,6 @@ export const Default: Story = {
   },
 };
 
-export const Text: Story = {
-  args: {
-    id: 'example-text',
-    defaultValue: 'Text',
-    type: 'text',
-    required: true,
-  },
-  play: async ({ canvas }) => {
-    const input = canvas.getByRole('textbox');
-    await expect(input).toHaveValue('Text');
-    await expect(canvas.queryByRole('img', { hidden: true })).toBeNull();
-  },
-};
-
 export const Number: Story = {
   args: {
     id: 'example-number',
@@ -106,14 +92,6 @@ export const Validated: Story = {
   },
 };
 
-export const Placeholder: Story = {
-  args: {
-    id: 'example-placeholder',
-    placeholder: 'Placeholder',
-    defaultValue: undefined,
-  },
-};
-
 export const Disabled: Story = {
   args: {
     id: 'example-disabled',
@@ -138,7 +116,7 @@ export const CustomIcon: Story = {
   },
 };
 
-export const FormGroupDefault: Story = {
+export const WithinFormGroup: Story = {
   args: {
     defaultValue: '123',
     id: 'example-123',
@@ -148,112 +126,4 @@ export const FormGroupDefault: Story = {
       <Input {...args} />
     </FormGroup>
   ),
-};
-
-export const FormGroupError: Story = {
-  args: {
-    defaultValue: '123',
-    id: 'example-123',
-    error: true,
-  },
-  render: (args) => (
-    <FormGroup
-      error="this is not updog."
-      htmlFor="example-123"
-      isSoloField
-      label="i am a smol label"
-    >
-      <Input {...args} />
-    </FormGroup>
-  ),
-};
-
-export const FormGroupLarge: Story = {
-  args: {
-    defaultValue: '123',
-    id: 'example-123',
-    placeholder: 'Placeholder',
-  },
-  render: (args) => (
-    <FormGroup
-      disabled
-      htmlFor="example-123"
-      isSoloField
-      label="i am a large disabled label"
-      labelSize="large"
-    >
-      <Input {...args} />
-    </FormGroup>
-  ),
-};
-
-export const FormGroupErrorLarge: Story = {
-  args: {
-    defaultValue: '123',
-    id: 'example-123',
-    error: true,
-  },
-  render: (args) => (
-    <FormGroup
-      error="this is still not updog..."
-      htmlFor="example-123"
-      isSoloField
-      label="i am also large label, but something is wrong."
-      labelSize="large"
-    >
-      <Input {...args} />
-    </FormGroup>
-  ),
-};
-
-export const TextSmall: Story = {
-  args: {
-    id: 'example-text',
-    defaultValue: 'This input has less padding!',
-    type: 'text',
-    required: true,
-    size: 'small',
-  },
-};
-
-export const TextSmallError: Story = {
-  args: {
-    id: 'example-text',
-    defaultValue: 'Still works like a charm!',
-    type: 'text',
-    required: true,
-    size: 'small',
-    error: true,
-  },
-};
-
-export const NumberSmall: Story = {
-  args: {
-    id: 'example-number',
-    type: 'number',
-    defaultValue: 1,
-    size: 'small',
-    icon: icons.ViewIcon,
-  },
-};
-
-export const FileSmall: Story = {
-  args: {
-    id: 'example-file',
-    type: 'file',
-    value: '',
-    onChange: () => {},
-    size: 'small',
-    valid: true,
-  },
-};
-
-export const DisabledSmall: Story = {
-  args: {
-    id: 'example-disabled',
-    placeholder: 'Disabled',
-    disabled: true,
-    defaultValue: undefined,
-    size: 'small',
-  },
 };

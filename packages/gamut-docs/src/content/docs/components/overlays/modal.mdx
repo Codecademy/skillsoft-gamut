@@ -50,7 +50,7 @@ Hide the built-in close button with `closeButtonProps={{ hidden: true }}` and pr
 
 Both are enabled by default, via `Overlay` underneath — set `clickOutsideCloses={false}` or `escapeCloses={false}` to turn either off:
 
-<StoryEmbed id="molecules-modals-modal--click-outside" height="16rem" />
+<StoryEmbed id="molecules-modals-modal--dismissal" height="16rem" />
 
 ### Scrolling long content
 
@@ -101,18 +101,8 @@ Open a second Modal from `onRequestClose` when there's unsaved state, instead of
 
 ### Size
 
-#### Fluid (default)
+`size` accepts `small`, `medium`, `large`, or `fluid` (default). Try each with the `size` control in the [playground](#playground).
 
-<StoryEmbed id="molecules-modals-modal--fluid" height="16rem" />
+## Playground
 
-#### Large
-
-<StoryEmbed id="molecules-modals-modal--large" height="20rem" />
-
-#### Medium
-
-<StoryEmbed id="molecules-modals-modal--medium" height="16rem" />
-
-#### Small
-
-<StoryEmbed id="molecules-modals-modal--small" height="12rem" />
+<StoryEmbed id="molecules-modals-modal--default" height="16rem" />

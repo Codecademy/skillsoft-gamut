@@ -32,12 +32,6 @@ Use `Dialog` for a structured confirmation prompt with two options — for examp
 
 ## Usage examples
 
-### Confirming a destructive action
-
-Pass `variant="danger"` for a destructive confirm action, paired with a `cancelCta` as the safe way out:
-
-<StoryEmbed id="molecules-modals-dialog--danger" height="12rem" />
-
 ### Customizing the close button
 
 The same `closeButtonProps` shape as [Modal](/components/overlays/modal/#customizing-the-close-button):
@@ -55,16 +49,12 @@ The same `closeButtonProps` shape as [Modal](/components/overlays/modal/#customi
 
 <StoryEmbed id="molecules-modals-dialog--focus-management" height="14rem" />
 
-### Responding to ColorMode
-
-<StoryEmbed id="molecules-modals-dialog--dark-mode" height="12rem" />
-
 ## Prop Reference
 
 ### Variant
 
-#### Primary (default)
+`variant` accepts `primary` (default) or `danger`. Use `danger` for a destructive confirm action, paired with a `cancelCta` as the safe way out. Switch between them with the `variant` control in the [playground](#playground).
+
+## Playground
 
 <StoryEmbed id="molecules-modals-dialog--default" height="12rem" />
-
-`danger` is covered above, under [confirming a destructive action](#confirming-a-destructive-action).

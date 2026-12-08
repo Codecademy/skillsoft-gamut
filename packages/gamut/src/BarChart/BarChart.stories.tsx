@@ -400,25 +400,6 @@ export const WithLinksAndClickHandlers: Story = {
   },
 };
 
-export const WithVisualTitleAndDescription: Story = {
-  args: {
-    barValues: simpleBarData,
-    title: 'Programming Skills Overview',
-    description:
-      'Experience points earned across different programming languages',
-  },
-  play: async ({ canvas }) => {
-    await expect(
-      canvas.getByRole('heading', { name: 'Programming Skills Overview' })
-    ).toBeVisible();
-    await expect(
-      canvas.getByText(
-        'Experience points earned across different programming languages'
-      )
-    ).toBeVisible();
-  },
-};
-
 export const WithHiddenTitleAndSorting: Story = {
   args: {
     barValues: simpleBarData,

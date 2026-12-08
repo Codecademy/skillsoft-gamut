@@ -45,10 +45,3 @@ export const Error: Story = {
     error: true,
   },
 };
-
-export const Placeholder: Story = {
-  args: {
-    placeholder: 'Placeholder',
-    defaultValue: undefined,
-  },
-};

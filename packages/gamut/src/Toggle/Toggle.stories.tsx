@@ -34,12 +34,6 @@ export const Medium: Story = {
   },
 };
 
-export const Small: Story = {
-  args: {
-    size: 'small',
-  },
-};
-
 export const Disabled: Story = {
   args: {
     disabled: true,
@@ -54,27 +48,6 @@ export const Disabled: Story = {
   },
 };
 
-export const DisabledChecked: Story = {
-  args: {
-    disabled: true,
-    checked: true,
-  },
-};
-
-export const LabelLeft: Story = {
-  args: {
-    label: 'My label is to the left',
-    labelSide: 'left',
-  },
-};
-
-export const LabelRight: Story = {
-  args: {
-    label: 'My label is to the right',
-    labelSide: 'right',
-  },
-};
-
 export const ReactComponentLabel: Story = {
   args: {
     checked: false,
@@ -85,16 +58,6 @@ export const ReactComponentLabel: Story = {
   play: ({ canvas }) => {
     canvas.getByText('I am a Text component');
     canvas.getByLabelText('Hello there');
-  },
-};
-
-export const InputElement: Story = {
-  args: {
-    label: 'input toggle',
-    onChange: () => null,
-  },
-  play: ({ canvas }) => {
-    canvas.getByRole('checkbox', { name: 'input toggle' });
   },
 };
 

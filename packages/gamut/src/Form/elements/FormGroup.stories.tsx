@@ -104,40 +104,6 @@ export const ErrorState: Story = {
   },
 };
 
-export const Valid: Story = {
-  args: {
-    required: true,
-    label: 'I am also required!!',
-    htmlFor: 'required-valid',
-    children: <Input defaultValue="Good job!" id="required-valid" valid />,
-  },
-};
-
-export const LowEmphasisInfoTip: Story = {
-  args: {
-    label: 'Low emphasis',
-    htmlFor: 'low-emphasis-input',
-    infotip: {
-      alignment: 'bottom-left',
-      info: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-    },
-    children: <Input id="low-emphasis-input" />,
-  },
-};
-
-export const HighEmphasisInfoTip: Story = {
-  args: {
-    label: 'High emphasis',
-    htmlFor: 'high-emphasis-input',
-    infotip: {
-      emphasis: 'high',
-      alignment: 'bottom-left',
-      info: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-    },
-    children: <Input id="high-emphasis-input" />,
-  },
-};
-
 export const InfoTipAutoLabelling: Story = {
   render: () => (
     <Box display="flex" flexDirection="column" gap={32}>
@@ -166,6 +132,7 @@ export const InfoTipAutoLabelling: Story = {
         htmlFor="aria-labelledby-input"
         infotip={{
           ariaLabelledby: 'custom-label-id',
+          emphasis: 'high',
           info: 'We will never share your email with third parties.',
         }}
         label="With ariaLabelledBy"

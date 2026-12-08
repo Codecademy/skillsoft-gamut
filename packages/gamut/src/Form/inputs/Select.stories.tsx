@@ -52,22 +52,6 @@ export const ObjectOptions: Story = {
   },
 };
 
-export const Base: Story = {
-  args: {
-    options: ['Base', 'Regular Size', 'Normal'],
-    defaultValue: 'Regular Size',
-  },
-};
-
-export const Small: Story = {
-  args: {
-    options: ['Small', 'Quite little'],
-    defaultValue: 'Small',
-    sizeVariant: 'small',
-    id: 'small-variant',
-  },
-};
-
 export const Disabled: Story = {
   args: {
     options: ['Disabled'],

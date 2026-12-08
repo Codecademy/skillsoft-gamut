@@ -358,11 +358,6 @@ export const FloatingPlacement: Story = {
   },
 };
 
-export const RangeSmall: Story = {
-  args: { mode: 'range', inputSize: 'small', placement: 'floating' },
-  argTypes: fixedMode,
-};
-
 export const SingleDefaultQuickActions: Story = {
   args: { mode: 'single', placement: 'floating' },
   argTypes: fixedMode,

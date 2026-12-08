@@ -333,20 +333,3 @@ export const Dynamic: Story = {
     </FlexBox>
   ),
 };
-
-export const BorderRadius: Story = {
-  render: () => (
-    <FlexBox border={1} gap={16} p={24}>
-      <Box flexGrow={1}>
-        <Card borderRadius="sm" isInteractive shadow="outline" variant="yellow">
-          Yellow, isInteractive, outline, and borderRadius is &apos;sm&apos;
-        </Card>
-      </Box>
-      <Box flexGrow={1}>
-        <Card borderRadius="xl" shadow="patternLeft" variant="beige">
-          Beige, patternLeft, and borderRadius is &apos;xl&apos;
-        </Card>
-      </Box>
-    </FlexBox>
-  ),
-};

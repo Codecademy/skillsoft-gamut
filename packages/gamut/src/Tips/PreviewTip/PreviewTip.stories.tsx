@@ -144,17 +144,3 @@ export const LoadingTip: Story = {
     ).toHaveAccessibleDescription('Preview content is loading');
   },
 };
-
-export const Truncation: Story = {
-  render: (args) => (
-    <FlexBox justifyContent="space-around" py={96} width="100%">
-      <PreviewTip {...args} alignment="top-right" truncateLines={2} />
-      <PreviewTip
-        {...args}
-        alignment="bottom-left"
-        linkDescription="This is a long link description. There is nothing fun or funny in this PreviewTip, and this definitely is way too long to be a 'summary' of anything at all. No one wants to read a preview that's as long as the article, its like a trailer that gives away the whole movie. Be better than that. Be a serious person."
-        truncateLines={5}
-      />
-    </FlexBox>
-  ),
-};

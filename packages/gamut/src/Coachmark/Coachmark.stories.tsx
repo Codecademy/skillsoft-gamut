@@ -154,14 +154,3 @@ export const Delay: Story = {
     await screen.findByText(popoverText, undefined, { timeout: 2000 });
   },
 };
-
-export const Customized: Story = {
-  args: {
-    popoverProps: {
-      beak: 'left',
-      outline: true,
-      pattern: patterns.CheckerDense,
-      position: 'above',
-    },
-  },
-};
