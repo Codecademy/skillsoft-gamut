@@ -53,7 +53,7 @@ describe('ProgressBar label', () => {
 
   /* Design's two-tone label: text-inverse on the bar, text-default on the track. */
   it('draws the label on the bar and on the track at large sizes', () => {
-    renderBar({ size: 'large' });
+    renderBar({ size: 'lg' });
 
     const labels = screen.getAllByText('10%');
     expect(labels).toHaveLength(2);
@@ -69,7 +69,7 @@ describe('ProgressBar label', () => {
   });
 
   it('draws no label at small sizes', () => {
-    renderBar({ size: 'small' });
+    renderBar({ size: 'sm' });
 
     expect(screen.queryByText('10%')).toBeNull();
   });
