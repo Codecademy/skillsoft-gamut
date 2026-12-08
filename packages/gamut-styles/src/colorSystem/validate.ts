@@ -1,12 +1,12 @@
 import type { Color as CuloriColor } from 'culori';
 import { converter, differenceCiede2000, wcagContrast } from 'culori';
 
-import { SLOTS } from './themeInput';
 import { contentModeFor } from './contentModes';
 import { contrast, GRADES, SEPARATION_GUARANTEE } from './ramp';
 import type { Mode } from './roles';
 import { MODES, ROLES, STATE_ALPHA } from './roles';
 import type { Color, ColorSystem } from './system';
+import { SLOTS } from './themeInput';
 
 /*
  * The guarantees, as a function of any color system — ours or a tenant's.

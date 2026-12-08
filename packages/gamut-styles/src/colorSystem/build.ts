@@ -12,7 +12,6 @@ import { join } from 'node:path';
 import StyleDictionary from 'style-dictionary';
 import { fileHeader, formattedVariables } from 'style-dictionary/utils';
 
-import { THEME_INPUTS, DEFAULT_THEME_INPUT } from './themes';
 import {
   EXTENSION,
   gradientCssVars,
@@ -25,6 +24,7 @@ import type { Mode } from './roles';
 import { MODES } from './roles';
 import type { ColorSystem } from './system';
 import { createColorSystem } from './system';
+import { DEFAULT_THEME_INPUT, THEME_INPUTS } from './themes';
 import { validate } from './validate';
 
 /* Cascade layer order: Panda's default, which is Chakra's plus `utilities`. */

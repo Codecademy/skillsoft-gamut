@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
 import sandbox from '../__fixtures__/sandbox.json';
-import type { Slot } from '../themeInput';
-import { DEFAULT_THEME_INPUT } from '../themes';
 import type { Grade } from '../ramp';
 import { MODES } from '../roles';
 import { createColorSystem } from '../system';
+import type { Slot } from '../themeInput';
+import { DEFAULT_THEME_INPUT } from '../themes';
 
 /*
   The generator is a port of design's sandbox. This test holds it to the

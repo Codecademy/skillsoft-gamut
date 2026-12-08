@@ -18,9 +18,6 @@ import { join } from 'node:path';
 
 import { getContrast } from 'polished';
 
-import type { ThemeInput, Slot } from '../src/colorSystem/theme';
-import { SLOTS } from '../src/colorSystem/theme';
-import { THEME_INPUTS, DEFAULT_THEME_INPUT } from '../src/colorSystem/themes';
 import { contentModes } from '../src/colorSystem/contentModes';
 import { toTsModule } from '../src/colorSystem/emit';
 import { validateMigration } from '../src/colorSystem/migration';
@@ -30,6 +27,9 @@ import { GRADES } from '../src/colorSystem/ramp';
 import { MODES, ROLES } from '../src/colorSystem/roles';
 import type { ColorSystem, ResolvedValue } from '../src/colorSystem/system';
 import { createColorSystem } from '../src/colorSystem/system';
+import type { Slot, ThemeInput } from '../src/colorSystem/theme';
+import { SLOTS } from '../src/colorSystem/theme';
+import { DEFAULT_THEME_INPUT, THEME_INPUTS } from '../src/colorSystem/themes';
 import type { Check } from '../src/colorSystem/validate';
 import { validate } from '../src/colorSystem/validate';
 

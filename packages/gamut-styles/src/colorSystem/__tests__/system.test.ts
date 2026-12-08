@@ -6,12 +6,12 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { tokensCss } from '../../tokens/generated/tokensCss';
-import { codecademyThemeInput } from '../themes/codecademy';
-import { gamutThemeInput } from '../themes/gamut';
 import { buildTokens } from '../build';
 import { toTsModule } from '../emit';
 import { validateMigration } from '../migration';
 import { createColorSystem } from '../system';
+import { codecademyThemeInput } from '../themes/codecademy';
+import { gamutThemeInput } from '../themes/gamut';
 import { validate } from '../validate';
 
 /* The full report, including the tokens.css round-trip, is `yarn validate:tokens`. */
