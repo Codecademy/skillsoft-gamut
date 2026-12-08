@@ -2,8 +2,6 @@
   "name": "app",
   "dependencies": {
     "@skillsoft/gamut": "^{{version}}",
-    "@skillsoft/gamut-styles": "^{{version}}",
-    "@vidstack/react": "~1.12.12",
-    "react-player": "^3.4.0"
+    "@skillsoft/gamut-styles": "^{{version}}"
   }
 }

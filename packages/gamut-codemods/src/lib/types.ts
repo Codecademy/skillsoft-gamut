@@ -1,6 +1,5 @@
 import type { Collection, JSCodeshift } from 'jscodeshift';
 
-import type { Leftover } from './leftovers';
 import type { Manifest } from './manifest';
 
 /* Anything with a source location, so warnings can point at a line. */
@@ -17,15 +16,11 @@ export type Warn = (node: Locatable, message: string) => void;
 */
 export type Note = (checklistKey: string) => void;
 
-/*
-  `M` is the preset's manifest type. It defaults to scope-swap's Manifest, so
-  migrations written for that preset don't name it.
-*/
-export interface SourceContext<M = Manifest> {
+export interface SourceContext {
   j: JSCodeshift;
   root: Collection;
   source: string;
-  manifest: M;
+  manifest: Manifest;
   warn: Warn;
   note: Note;
 }
@@ -36,7 +31,7 @@ export interface Edit {
   text: string;
 }
 
-interface MigrationBase<M = Manifest> {
+interface MigrationBase {
   name: string;
   description: string;
   /*
@@ -44,7 +39,7 @@ interface MigrationBase<M = Manifest> {
     skip this migration for the whole run (the CLI prints it and notes
     `skipped:<name>`), or null to run it.
   */
-  skipReason?(roots: string[], manifest: M): string | null;
+  skipReason?(roots: string[], manifest: Manifest): string | null;
 }
 
 /*
@@ -52,24 +47,24 @@ interface MigrationBase<M = Manifest> {
   whatever it thinks changed, and in semicolon-less files that has spread to
   neighbouring statements. Return true if anything changed.
 */
-export interface AstMigration<M = Manifest> extends MigrationBase<M> {
+export interface AstMigration extends MigrationBase {
   kind: 'ast';
-  run(ctx: SourceContext<M>): boolean;
+  run(ctx: SourceContext): boolean;
   /* Formatting fixes on the printed output that the AST can't express. */
-  postPrint?(source: string, ctx: { manifest: M }): string;
+  postPrint?(source: string, ctx: { manifest: Manifest }): string;
 }
 
 /*
   Uses the AST to find ranges, then edits the original text by offset. The
   default for anything that swaps one string for another.
 */
-export interface SpliceMigration<M = Manifest> extends MigrationBase<M> {
+export interface SpliceMigration extends MigrationBase {
   kind: 'splice';
-  edits(ctx: SourceContext<M>): Edit[];
+  edits(ctx: SourceContext): Edit[];
 }
 
 /* Gets raw text for non-source files (package.json, .eslintrc, .mdx). */
-export interface FileMigration<M = Manifest> extends MigrationBase<M> {
+export interface FileMigration extends MigrationBase {
   kind: 'file';
   /*
     Not `match`: CodeQL reads `migration.match(file)` as
@@ -78,16 +73,9 @@ export interface FileMigration<M = Manifest> extends MigrationBase<M> {
   appliesTo(path: string): boolean;
   run(ctx: {
     source: string;
-    manifest: M;
+    manifest: Manifest;
     warn: (message: string) => void;
     note: Note;
-    /*
-      Whether the source under this file's directory imports gamut. For
-      warnings that only matter where gamut is used, like a worker's tsconfig.
-    */
-    usesGamut: () => boolean;
-    /* Whether the source under this file's directory imports Video from gamut. */
-    usesVideo: () => boolean;
     /*
       Runs the preset's source migrations (respecting --only) over a
       snippet of JS/TS, for files that embed code, like MDX's ESM blocks.
@@ -96,24 +84,15 @@ export interface FileMigration<M = Manifest> extends MigrationBase<M> {
   }): string | null;
 }
 
-export type SourceMigration<M = Manifest> =
-  | AstMigration<M>
-  | SpliceMigration<M>;
-export type Migration<M = Manifest> = SourceMigration<M> | FileMigration<M>;
+export type SourceMigration = AstMigration | SpliceMigration;
+export type Migration = SourceMigration | FileMigration;
 
-export interface Preset<M = Manifest> {
+export interface Preset {
   name: string;
   description: string;
-  manifest: M;
-  /*
-    The cheap pre-filter every caller uses, so big repos don't parse every
-    file: false means no migration in this preset could change `source`.
-  */
-  mentions(source: string): boolean;
-  /* After a write run, what's left for a person. Omit for no report. */
-  leftovers?(roots: string[]): Leftover[];
+  manifest: Manifest;
   /* Run in order. All `ast` migrations must come before any `splice` one. */
-  migrations: Migration<M>[];
+  migrations: Migration[];
   /* Printed at the end of every run. */
   checklist: string[];
   /* Printed only when a migration calls note(key). */

@@ -7,8 +7,6 @@
     "@skillsoft/gamut-patterns": "^{{version}}",
     "@skillsoft/gamut-styles": "^{{version}}",
     "@skillsoft/gamut-tests": "^{{version}}",
-    "@skillsoft/variance": "^{{version}}",
-    "@vidstack/react": "~1.12.12",
-    "react-player": "^3.4.0"
+    "@skillsoft/variance": "^{{version}}"
   }
 }
