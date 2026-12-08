@@ -136,8 +136,9 @@ Warnings start with `[color-roles]`, `[color-roles-themes]` or `[color-roles-sty
 
 - **`'name' splits into …`, `is retired`, or `is pending`.** The name stays, so it fails the type check. The `color-roles:` comment gives design's rule. Pick the role that rule names for where the color is used, replace the name, then delete the comment. Don't pick by name alone.
 - **Palette defaults (`color-roles:palette-default`).** The codemod replaces some old palette names in color props without a comment, because the use is known from the prop. Red becomes an error role: `surface-error` as a fill, `text-error` for text and borders. Green is the same with success (`surface-success`, `text-success`). White becomes `surface-raised` as a fill, `text-inverse` as text, and `border-subtle` as a border. Navy takes the nearest role by brightness: `surface-default` or `surface-sunken` for light fills, `text-subtle` or `text-default` for text, `border-*` for borders. The rules are in `presets/color-roles/decisions.ts`.
-  Check each one in context. A red button fill should be `action-danger`, not `surface-error`, so that's the one to look at first. Navy fills at 400 and darker, and any palette name inside a theme lookup or a CSS variable, stay warnings for design.
-- **`is an old palette color with no role of its own`.** No role replaces a palette name, and one name can map to different roles by slot: `navy` is a border in one place and text in another. The `color-roles:` comment says where the name is used (a prop, a `theme.colors` lookup, or a CSS variable). Pick the role for that use from design's component map, `COMPONENTS` in `@skillsoft/gamut-theme`'s `src/migration.ts`, then delete the comment.
+  Check each one in context. A red button fill should be `action-danger`, not `surface-error`, so that's the one to look at first. A theme lookup or CSS variable gets the same defaults when the CSS property or style key it's the value of says the use (`background-color: ${theme.colors['navy-100']}` becomes `surface-default`); without one, it stays a warning. Navy fills at 400 and darker never get a default.
+- **Dark navy fills.** A fill of `navy`, `navy-700` or `navy-800` is a dark area, and no surface is dark on a light page. Make the area dark mode with `<ColorMode mode="dark" bg="surface-default">`, say why in a comment, and remove the fill. When a `ColorMode mode="dark"` already sits inside the element that paints the fill (a sidebar `aside` with the scope inside it), move the fill onto that `ColorMode` as `bg="surface-default"`. The comment the codemod leaves says this.
+- **`is an old palette color with no role of its own`.** No role replaces a palette name, and one name can map to different roles by slot: `navy` is a border in one place and text in another. The `color-roles:` comment says where the name is used (a prop, a `theme.colors` lookup, or a CSS variable). Pick the role for that use from design's component map, `COMPONENTS` in `@skillsoft/gamut-system`'s `src/migration.ts`, then delete the comment.
 - **`hyper` and `yellow` (no default yet).** Both stay warnings. They are the old primary and second brand color, so they don't map to a role by name, and the brand decides where they go.
   - `hyper` is the primary. In the light theme it fills primary buttons and marks links and focus. Map it to `action-primary` (with its hover and pressed roles), not to `accent-alt`: `accent-alt` is a second brand color, and it would turn primary buttons into that color.
   - `yellow` is the second brand color. It is the warning feedback color (`surface-warning` and `text-warning`), the dark-mode primary (`action-primary` through the brand's override), and decoration: Gantt tracks, badges, card fills, callouts. Split it by use. Warning goes to the warning roles; decoration goes to `surface-brand` or a `viz-*` series.
@@ -145,7 +146,7 @@ Warnings start with `[color-roles]`, `[color-roles-themes]` or `[color-roles-sty
 - **`blue-500` and `blue` (partly defaulted).** `blue-500` is admin's light-mode primary (`#1557FF`), and bare `blue` is the same color. The codemod maps their text to `action-primary`, because link and focus text is interactive. Fills and borders stay warnings: they mix interactive uses (selection buttons) with decoration (the Skillsoft family block), and only a person can tell them apart. Map those to `action-primary` when they're interactive, and to `surface-brand` or a `viz-*` series when they're decoration.
   Don't map the theme's blue to the Skillsoft primary by hex. Skillsoft's primary is Sapphire, `#1C50BB`, which is close to LX Studio's and Percipio's primary but not the same as admin's blue.
 - **`color name built at runtime`.** The codemod can't see the value. Check every name the template can produce, like `${variant}-hover`.
-- **Card `variant="navy"` (`color-roles:card-navy`).** `navy` becomes `default`, which renders light. Wrap the card in `<ColorMode mode="dark">` if it should stay dark, then delete the comment.
+- **Card `variant="navy"` (`color-roles:card-navy`).** `navy` becomes `default`, which renders light. If the card should stay dark, wrap it in `<ColorMode mode="dark">` with a comment saying why, then delete the comment the codemod left. The card's `default` variant is `surface-raised`, which is dark in dark mode. See "Background or ColorMode" below.
 - **Old theme names.** `coreTheme` becomes `codecademyTheme`, its rebuild. `percipioTheme`, `adminTheme`, `platformTheme` and `lxStudioTheme` become `gamutTheme`. Every old theme type (`CoreTheme`, `PercipioTheme`, …) becomes `GamutTheme`, which types every theme. That is a type, not a theme to switch to. `<GamutProvider theme={gamutTheme}>` loses the prop, since `gamutTheme` is the default.
 - **`--color-*` in `.css`, `.scss` or `.less`.** The type check can't see stylesheets, so the leftovers report is the only list of what's left. Indented-syntax `.sass` isn't rewritten. Search those by hand for `--color-`.
 
@@ -166,6 +167,15 @@ Don't:
 
 The codemod's README (`@skillsoft/gamut-codemods`, "Running color-roles") lists the positions it covers and its limits.
 
+### Background or ColorMode
+
+`ColorMode` sets the mode for everything inside it. Use it once, at the top of the app or page, where the mode is decided. Inside that, reach for `Background` for any surface that has its own color.
+
+- **`ColorMode`** sets the mode you pass: `mode="light"`, `"dark"` or `"system"`. It doesn't look at the color behind it. Put it at the highest level, the app or page root, and leave it there. Add a nested `ColorMode` only when a smaller area has to be a different mode from the page around it, like a sidebar or a navy card that is always dark, and say why in a comment. Give it `bg="surface-default"` when the area paints its own ground.
+- **`Background`** paints a `bg` color and picks the mode itself, choosing the one with the most contrast against that color. Its children stay readable whatever mode the page is in. Use it for any surface with a color of its own: a brand gradient, a featured panel, a status fill. It takes no `mode` prop; that's omitted from its props on purpose.
+
+The test is which one decides: the color or the mode. When the color decides (`surface-brand`, a gradient), use `Background`. When the mode decides (this area is always dark), use `ColorMode`. `Background` can't make an area dark with a role, because it looks its `bg` up in the page's mode, and every surface is light in light mode: `<Background bg="surface-default">` on a light page paints light and stays light.
+
 ## Working through open color decisions
 
 Some palette names have no default, because the right role depends on the theme or the screen. When the user asks you to work through them, do it with them, one decision at a time. Don't pick a role for them.
@@ -176,7 +186,7 @@ Some palette names have no default, because the right role depends on the theme 
 4. Write the answer into `presets/color-roles/decisions.ts` in the codemod, with a comment naming the use it covers. Add a test for it, then run the suite, the type-check and the lint.
 5. Record a decision the user made about a theme (which color is the accent, which blue is the primary) in the theme's own file, not in this skill.
 
-Start with the names that have the most sites. Open today: `yellow` (its role depends on the theme), dark navy fills (400 and darker, since the closest surface is light), the `blue-500` and `blue` fills and borders, and the palette names the rules above don't cover.
+Start with the names that have the most sites. Open today: `yellow` (its role depends on the theme), navy fills at 400 to 600 (translucent, so they look different on every surface), the `blue-500` and `blue` fills and borders, and the palette names the rules above don't cover.
 
 ## Adding a preset
 
