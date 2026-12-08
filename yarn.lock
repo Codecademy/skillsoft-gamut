@@ -7964,6 +7964,17 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@skillsoft/gamut-codemods@https://pkg.pr.new/Codecademy/skillsoft-gamut/@skillsoft/gamut-codemods@73.tgz":
+  version: 0.0.1
+  resolution: "@skillsoft/gamut-codemods@https://pkg.pr.new/Codecademy/skillsoft-gamut/@skillsoft/gamut-codemods@73.tgz"
+  dependencies:
+    jscodeshift: "npm:^17.3.0"
+  bin:
+    gamut-codemods: ./dist/bin.js
+  checksum: 10c0/336393b1ebd6db6a590d3ed80d3e8936fafc2a22f968c5dbe4f23debbe4e018c60e6cf59faddc1be7f489f457a7d0a181a2deac3063f0604a41fd5731ea5024e
+  languageName: node
+  linkType: hard
+
 "@skillsoft/gamut-codemods@workspace:packages/gamut-codemods":
   version: 0.0.0-use.local
   resolution: "@skillsoft/gamut-codemods@workspace:packages/gamut-codemods"
@@ -7998,6 +8009,20 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@skillsoft/gamut-icons@https://pkg.pr.new/Codecademy/skillsoft-gamut/@skillsoft/gamut-icons@1549c305423c94c48313a827632fc29c9b03b0b4":
+  version: 0.0.1
+  resolution: "@skillsoft/gamut-icons@https://pkg.pr.new/Codecademy/skillsoft-gamut/@skillsoft/gamut-icons@1549c305423c94c48313a827632fc29c9b03b0b4"
+  dependencies:
+    "@skillsoft/gamut-styles": "https://pkg.pr.new/Codecademy/skillsoft-gamut/@skillsoft/gamut-styles@1549c305423c94c48313a827632fc29c9b03b0b4"
+    "@skillsoft/variance": "https://pkg.pr.new/Codecademy/skillsoft-gamut/@skillsoft/variance@1549c305423c94c48313a827632fc29c9b03b0b4"
+  peerDependencies:
+    "@emotion/react": ^11.4.0
+    "@emotion/styled": ^11.3.0
+    react: ^17.0.2 || ^18.3.0 || ^19.0.0
+  checksum: 10c0/7963daa34e37568ca8f1e873d2b440088d93668e49a8a5f6cc25ab9cd6a186d5bbdebc9bc4d9a261f5e0d2401c674832cd48c9b39dc27a9f8f09c785c22f78f7
+  languageName: node
+  linkType: hard
+
 "@skillsoft/gamut-icons@npm:^0.0.1, @skillsoft/gamut-icons@workspace:*, @skillsoft/gamut-icons@workspace:packages/gamut-icons":
   version: 0.0.0-use.local
   resolution: "@skillsoft/gamut-icons@workspace:packages/gamut-icons"
@@ -8010,6 +8035,21 @@ __metadata:
     react: ^17.0.2 || ^18.3.0 || ^19.0.0
   languageName: unknown
   linkType: soft
+
+"@skillsoft/gamut-illustrations@https://pkg.pr.new/Codecademy/skillsoft-gamut/@skillsoft/gamut-illustrations@1549c305423c94c48313a827632fc29c9b03b0b4":
+  version: 0.0.1
+  resolution: "@skillsoft/gamut-illustrations@https://pkg.pr.new/Codecademy/skillsoft-gamut/@skillsoft/gamut-illustrations@1549c305423c94c48313a827632fc29c9b03b0b4"
+  dependencies:
+    "@skillsoft/gamut-styles": "https://pkg.pr.new/Codecademy/skillsoft-gamut/@skillsoft/gamut-styles@1549c305423c94c48313a827632fc29c9b03b0b4"
+    classnames: "npm:^2.2.5"
+  peerDependencies:
+    "@emotion/react": ^11.4.0
+    "@emotion/styled": ^11.3.0
+    react: ^17.0.2 || ^18.3.0 || ^19.0.0
+    react-dom: ^17.0.2 || ^18.3.0 || ^19.0.0
+  checksum: 10c0/34e4f5db6c1a06afbe414a6023143e8da1f453a2b53b4c54770673e3210b4ac3701c7c4c36f4c439f9f90966bcbca3618e7d907a9419ea1dc77f10ce120bf3f0
+  languageName: node
+  linkType: hard
 
 "@skillsoft/gamut-illustrations@npm:^0.0.1, @skillsoft/gamut-illustrations@workspace:packages/gamut-illustrations":
   version: 0.0.0-use.local
@@ -8025,6 +8065,22 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@skillsoft/gamut-patterns@https://pkg.pr.new/Codecademy/skillsoft-gamut/@skillsoft/gamut-patterns@1549c305423c94c48313a827632fc29c9b03b0b4":
+  version: 0.0.1
+  resolution: "@skillsoft/gamut-patterns@https://pkg.pr.new/Codecademy/skillsoft-gamut/@skillsoft/gamut-patterns@1549c305423c94c48313a827632fc29c9b03b0b4"
+  dependencies:
+    "@skillsoft/gamut-styles": "https://pkg.pr.new/Codecademy/skillsoft-gamut/@skillsoft/gamut-styles@1549c305423c94c48313a827632fc29c9b03b0b4"
+    "@skillsoft/variance": "https://pkg.pr.new/Codecademy/skillsoft-gamut/@skillsoft/variance@1549c305423c94c48313a827632fc29c9b03b0b4"
+    classnames: "npm:^2.2.5"
+  peerDependencies:
+    "@emotion/react": ^11.4.0
+    "@emotion/styled": ^11.3.0
+    react: ^17.0.2 || ^18.3.0 || ^19.0.0
+    react-dom: ^17.0.2 || ^18.3.0 || ^19.0.0
+  checksum: 10c0/e82ab3444ff1552fe370e3382cbdb35bee7687b17d82895815cbc9a3e1118adf44de480dd502cd79e535d6c9c805bea7242bf5825be0443ca6d7ba0596a2eeb5
+  languageName: node
+  linkType: hard
+
 "@skillsoft/gamut-patterns@npm:^0.0.1, @skillsoft/gamut-patterns@workspace:packages/gamut-patterns":
   version: 0.0.0-use.local
   resolution: "@skillsoft/gamut-patterns@workspace:packages/gamut-patterns"
@@ -8039,6 +8095,48 @@ __metadata:
     react-dom: ^17.0.2 || ^18.3.0 || ^19.0.0
   languageName: unknown
   linkType: soft
+
+"@skillsoft/gamut-styles@https://pkg.pr.new/Codecademy/skillsoft-gamut/@skillsoft/gamut-styles@1549c305423c94c48313a827632fc29c9b03b0b4":
+  version: 0.0.1
+  resolution: "@skillsoft/gamut-styles@https://pkg.pr.new/Codecademy/skillsoft-gamut/@skillsoft/gamut-styles@1549c305423c94c48313a827632fc29c9b03b0b4"
+  dependencies:
+    "@emotion/is-prop-valid": "npm:^1.1.0"
+    "@skillsoft/variance": "https://pkg.pr.new/Codecademy/skillsoft-gamut/@skillsoft/variance@1549c305423c94c48313a827632fc29c9b03b0b4"
+    csstype: "npm:^3.0.7"
+    framer-motion: "npm:^12.0.0"
+    get-nonce: "npm:^1.0.0"
+    lodash: "npm:^4.17.23"
+    polished: "npm:^4.1.2"
+  peerDependencies:
+    "@emotion/cache": ^11.4.0
+    "@emotion/react": ^11.4.0
+    "@emotion/styled": ^11.3.0
+    react: ^17.0.2 || ^18.3.0 || ^19.0.0
+    stylis: ^4.0.7
+  checksum: 10c0/68997bdc5cbe2ab794b797ec48b17360ef126aa08a9ba70fdd8f728333f4d8f352d8e222c1d955f08f6824c7686d895840260d3bc2320f8b13216739069505b0
+  languageName: node
+  linkType: hard
+
+"@skillsoft/gamut-styles@https://pkg.pr.new/Codecademy/skillsoft-gamut/@skillsoft/gamut-styles@73.tgz":
+  version: 0.0.1
+  resolution: "@skillsoft/gamut-styles@https://pkg.pr.new/Codecademy/skillsoft-gamut/@skillsoft/gamut-styles@73.tgz"
+  dependencies:
+    "@emotion/is-prop-valid": "npm:^1.1.0"
+    "@skillsoft/variance": "https://pkg.pr.new/Codecademy/skillsoft-gamut/@skillsoft/variance@1549c305423c94c48313a827632fc29c9b03b0b4"
+    csstype: "npm:^3.0.7"
+    framer-motion: "npm:^12.0.0"
+    get-nonce: "npm:^1.0.0"
+    lodash: "npm:^4.17.23"
+    polished: "npm:^4.1.2"
+  peerDependencies:
+    "@emotion/cache": ^11.4.0
+    "@emotion/react": ^11.4.0
+    "@emotion/styled": ^11.3.0
+    react: ^17.0.2 || ^18.3.0 || ^19.0.0
+    stylis: ^4.0.7
+  checksum: 10c0/68997bdc5cbe2ab794b797ec48b17360ef126aa08a9ba70fdd8f728333f4d8f352d8e222c1d955f08f6824c7686d895840260d3bc2320f8b13216739069505b0
+  languageName: node
+  linkType: hard
 
 "@skillsoft/gamut-styles@npm:^0.0.1, @skillsoft/gamut-styles@workspace:*, @skillsoft/gamut-styles@workspace:packages/gamut-styles":
   version: 0.0.0-use.local
@@ -8075,6 +8173,49 @@ __metadata:
     react: ^17.0.2 || ^18.3.0 || ^19.0.0
   languageName: unknown
   linkType: soft
+
+"@skillsoft/gamut@https://pkg.pr.new/Codecademy/skillsoft-gamut/@skillsoft/gamut@73.tgz":
+  version: 0.0.1
+  resolution: "@skillsoft/gamut@https://pkg.pr.new/Codecademy/skillsoft-gamut/@skillsoft/gamut@73.tgz"
+  dependencies:
+    "@formatjs/intl-locale": "npm:5.3.1"
+    "@react-aria/interactions": "npm:3.25.0"
+    "@skillsoft/gamut-icons": "https://pkg.pr.new/Codecademy/skillsoft-gamut/@skillsoft/gamut-icons@1549c305423c94c48313a827632fc29c9b03b0b4"
+    "@skillsoft/gamut-illustrations": "https://pkg.pr.new/Codecademy/skillsoft-gamut/@skillsoft/gamut-illustrations@1549c305423c94c48313a827632fc29c9b03b0b4"
+    "@skillsoft/gamut-patterns": "https://pkg.pr.new/Codecademy/skillsoft-gamut/@skillsoft/gamut-patterns@1549c305423c94c48313a827632fc29c9b03b0b4"
+    "@skillsoft/gamut-styles": "https://pkg.pr.new/Codecademy/skillsoft-gamut/@skillsoft/gamut-styles@1549c305423c94c48313a827632fc29c9b03b0b4"
+    "@skillsoft/variance": "https://pkg.pr.new/Codecademy/skillsoft-gamut/@skillsoft/variance@1549c305423c94c48313a827632fc29c9b03b0b4"
+    "@types/marked": "npm:^4.0.8"
+    classnames: "npm:^2.2.5"
+    framer-motion: "npm:^12.0.0"
+    html-to-react: "npm:^1.6.0"
+    invariant: "npm:^2.2.4"
+    lodash: "npm:^4.17.23"
+    marked: "npm:^4.3.0"
+    polished: "npm:^4.1.2"
+    react-aria-components: "npm:1.7.1"
+    react-focus-on: "npm:3.10.0"
+    react-hook-form: "npm:^7.71.2"
+    react-select: "npm:^5.2.2"
+    react-truncate-markup: "npm:^5.1.2"
+    react-use: "npm:^17.6.1"
+    sanitize-markdown: "npm:^2.6.7"
+  peerDependencies:
+    "@emotion/react": ^11.4.0
+    "@emotion/styled": ^11.3.0
+    "@vidstack/react": ~1.12.12
+    css-loader: ">=4.0.0"
+    react: ^17.0.2 || ^18.3.0 || ^19.0.0
+    react-dom: ^17.0.2 || ^18.3.0 || ^19.0.0
+    react-player: ^3.4.0
+  peerDependenciesMeta:
+    css-loader:
+      optional: true
+  bin:
+    gamut: ./bin/gamut.mjs
+  checksum: 10c0/779e8c89676c14744b87356f021fb6e38ce67cc2bba1da10e8d357fd944979f9a50ac21b2619a670774da01766f745da04faeb5a9512de8bb1c8d914539e6a12
+  languageName: node
+  linkType: hard
 
 "@skillsoft/gamut@workspace:*, @skillsoft/gamut@workspace:packages/gamut":
   version: 0.0.0-use.local
@@ -8133,6 +8274,22 @@ __metadata:
   resolution: "@skillsoft/styleguide@workspace:packages/styleguide"
   languageName: unknown
   linkType: soft
+
+"@skillsoft/variance@https://pkg.pr.new/Codecademy/skillsoft-gamut/@skillsoft/variance@1549c305423c94c48313a827632fc29c9b03b0b4":
+  version: 0.0.1
+  resolution: "@skillsoft/variance@https://pkg.pr.new/Codecademy/skillsoft-gamut/@skillsoft/variance@1549c305423c94c48313a827632fc29c9b03b0b4"
+  dependencies:
+    csstype: "npm:^3.0.7"
+    lodash: "npm:^4.17.23"
+  peerDependencies:
+    "@emotion/react": "*"
+    typescript: ">=4.3.5"
+  peerDependenciesMeta:
+    typescript:
+      optional: true
+  checksum: 10c0/22573114f075ecdcb3ca44bd4744714599506a828f258040391f3150b0ac160c6b76d8c49304c8dd88e8eaeae2fc78af4e6de65e5a58ae2d0e374489dee1c5bb
+  languageName: node
+  linkType: hard
 
 "@skillsoft/variance@npm:^0.0.1, @skillsoft/variance@workspace:packages/variance":
   version: 0.0.0-use.local
@@ -11565,7 +11722,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"call-bind-apply-helpers@npm:^1.0.0, call-bind-apply-helpers@npm:^1.0.1, call-bind-apply-helpers@npm:^1.0.2":
+"call-bind-apply-helpers@npm:^1.0.1, call-bind-apply-helpers@npm:^1.0.2":
   version: 1.0.2
   resolution: "call-bind-apply-helpers@npm:1.0.2"
   dependencies:
@@ -11575,7 +11732,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"call-bind@npm:^1.0.0, call-bind@npm:^1.0.9":
+"call-bind@npm:^1.0.0, call-bind@npm:^1.0.2, call-bind@npm:^1.0.7, call-bind@npm:^1.0.8, call-bind@npm:^1.0.9":
   version: 1.0.9
   resolution: "call-bind@npm:1.0.9"
   dependencies:
@@ -11584,18 +11741,6 @@ __metadata:
     get-intrinsic: "npm:^1.3.0"
     set-function-length: "npm:^1.2.2"
   checksum: 10c0/a6621f6da1444481919ce3b4983dff725691e0754d3507ae483ce56e54985f2da7d6f1df512c56dbf28660745cf1ca52553f1fc9aef5557f3ce353ef14fab714
-  languageName: node
-  linkType: hard
-
-"call-bind@npm:^1.0.2, call-bind@npm:^1.0.7, call-bind@npm:^1.0.8":
-  version: 1.0.8
-  resolution: "call-bind@npm:1.0.8"
-  dependencies:
-    call-bind-apply-helpers: "npm:^1.0.0"
-    es-define-property: "npm:^1.0.0"
-    get-intrinsic: "npm:^1.2.4"
-    set-function-length: "npm:^1.2.2"
-  checksum: 10c0/a13819be0681d915144467741b69875ae5f4eba8961eb0bf322aab63ec87f8250eb6d6b0dcbb2e1349876412a56129ca338592b3829ef4343527f5f18a0752d4
   languageName: node
   linkType: hard
 
@@ -16472,16 +16617,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"is-generator-function@npm:^1.0.10":
-  version: 1.0.10
-  resolution: "is-generator-function@npm:1.0.10"
-  dependencies:
-    has-tostringtag: "npm:^1.0.0"
-  checksum: 10c0/df03514df01a6098945b5a0cfa1abff715807c8e72f57c49a0686ad54b3b74d394e2d8714e6f709a71eb00c9630d48e73ca1796c1ccc84ac95092c1fecc0d98b
-  languageName: node
-  linkType: hard
-
-"is-generator-function@npm:^1.0.7":
+"is-generator-function@npm:^1.0.10, is-generator-function@npm:^1.0.7":
   version: 1.1.2
   resolution: "is-generator-function@npm:1.1.2"
   dependencies:
@@ -21123,7 +21259,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"qs@npm:6.13.0, qs@npm:^6.4.0":
+"qs@npm:6.13.0":
   version: 6.13.0
   resolution: "qs@npm:6.13.0"
   dependencies:
@@ -21132,7 +21268,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"qs@npm:^6.12.3":
+"qs@npm:^6.12.3, qs@npm:^6.4.0":
   version: 6.16.1
   resolution: "qs@npm:6.16.1"
   dependencies:
@@ -23063,16 +23199,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"side-channel-list@npm:^1.0.0":
-  version: 1.0.0
-  resolution: "side-channel-list@npm:1.0.0"
-  dependencies:
-    es-errors: "npm:^1.3.0"
-    object-inspect: "npm:^1.13.3"
-  checksum: 10c0/644f4ac893456c9490ff388bf78aea9d333d5e5bfc64cfb84be8f04bf31ddc111a8d4b83b85d7e7e8a7b845bc185a9ad02c052d20e086983cf59f0be517d9b3d
-  languageName: node
-  linkType: hard
-
 "side-channel-list@npm:^1.0.1":
   version: 1.0.1
   resolution: "side-channel-list@npm:1.0.1"
@@ -23108,20 +23234,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"side-channel@npm:^1.0.6, side-channel@npm:^1.1.0":
-  version: 1.1.0
-  resolution: "side-channel@npm:1.1.0"
-  dependencies:
-    es-errors: "npm:^1.3.0"
-    object-inspect: "npm:^1.13.3"
-    side-channel-list: "npm:^1.0.0"
-    side-channel-map: "npm:^1.0.1"
-    side-channel-weakmap: "npm:^1.0.2"
-  checksum: 10c0/cb20dad41eb032e6c24c0982e1e5a24963a28aa6122b4f05b3f3d6bf8ae7fd5474ef382c8f54a6a3ab86e0cac4d41a23bd64ede3970e5bfb50326ba02a7996e6
-  languageName: node
-  linkType: hard
-
-"side-channel@npm:^1.1.1":
+"side-channel@npm:^1.0.6, side-channel@npm:^1.1.0, side-channel@npm:^1.1.1":
   version: 1.1.1
   resolution: "side-channel@npm:1.1.1"
   dependencies:
@@ -23212,7 +23325,9 @@ __metadata:
     "@nx/storybook": "npm:22.6.0"
     "@nx/web": "npm:22.6.0"
     "@skillsoft/eslint-plugin-gamut": "workspace:*"
-    "@skillsoft/gamut": "workspace:*"
+    "@skillsoft/gamut": "https://pkg.pr.new/Codecademy/skillsoft-gamut/@skillsoft/gamut@73.tgz"
+    "@skillsoft/gamut-codemods": "https://pkg.pr.new/Codecademy/skillsoft-gamut/@skillsoft/gamut-codemods@73.tgz"
+    "@skillsoft/gamut-styles": "https://pkg.pr.new/Codecademy/skillsoft-gamut/@skillsoft/gamut-styles@73.tgz"
     "@storybook/addon-a11y": "npm:^10.3.1"
     "@storybook/addon-designs": "npm:^11.1.2"
     "@storybook/addon-docs": "npm:^10.3.1"
@@ -26073,22 +26188,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"which-typed-array@npm:^1.1.16, which-typed-array@npm:^1.1.19":
-  version: 1.1.20
-  resolution: "which-typed-array@npm:1.1.20"
-  dependencies:
-    available-typed-arrays: "npm:^1.0.7"
-    call-bind: "npm:^1.0.8"
-    call-bound: "npm:^1.0.4"
-    for-each: "npm:^0.3.5"
-    get-proto: "npm:^1.0.1"
-    gopd: "npm:^1.2.0"
-    has-tostringtag: "npm:^1.0.2"
-  checksum: 10c0/16fcdada95c8afb821cd1117f0ab50b4d8551677ac08187f21d4e444530913c9ffd2dac634f0c1183345f96344b69280f40f9a8bc52164ef409e555567c2604b
-  languageName: node
-  linkType: hard
-
-"which-typed-array@npm:^1.1.2":
+"which-typed-array@npm:^1.1.16, which-typed-array@npm:^1.1.19, which-typed-array@npm:^1.1.2":
   version: 1.1.24
   resolution: "which-typed-array@npm:1.1.24"
   dependencies:
