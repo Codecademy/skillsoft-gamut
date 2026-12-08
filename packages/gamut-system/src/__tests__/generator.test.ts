@@ -1,7 +1,5 @@
 import { describe, expect, it } from 'vitest';
 
-import type { ThemeInput } from '../themeInput';
-import { THEME_INPUTS, DEFAULT_THEME_INPUT } from '../themes';
 import { validateMigration } from '../migration';
 import type { Grade } from '../ramp';
 import {
@@ -17,6 +15,8 @@ import {
 } from '../ramp';
 import { MODES, ROLE_TOKENS } from '../roles';
 import { createColorSystem } from '../system';
+import type { ThemeInput } from '../themeInput';
+import { DEFAULT_THEME_INPUT, THEME_INPUTS } from '../themes';
 import { validate } from '../validate';
 
 /*
