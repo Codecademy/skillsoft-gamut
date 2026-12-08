@@ -4,7 +4,7 @@ import { codecademyTheme } from './codecademy';
 import { gamutTheme } from './gamut';
 
 /*
- * Theme elevations draw every depth in the shadow roles (sandbox df33b47), so
+ * Theme elevations draw every depth in the shadow roles, so
  * no shadow names a color the theme doesn't have. The theme flattens
  * the scale to `<state>-shadow` and `<state>-transform`.
  */
