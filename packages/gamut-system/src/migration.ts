@@ -3,11 +3,11 @@
  * land on the role layer: design's map, every old alias to a role and every
  * component slot by slot.
  *
- * Every target is a role token, never a primitive or a hex. `validateMigration`
- * holds the file to that for any color system, not just Skillsoft's: each
- * alias mapped exactly once, every target a real role, and each component's
- * text and icon slots clearing their tier on the fills they sit on, in both
- * modes.
+ * Every target is a role token or `surface-current`, never a primitive or a
+ * hex. `validateMigration` holds the file to that for any color system, not
+ * just Skillsoft's: each alias mapped exactly once, every target a real role,
+ * and each component's text and icon slots clearing their tier on the fills
+ * they sit on, in both modes.
  */
 
 import type { Color as CuloriColor } from 'culori';
@@ -177,9 +177,9 @@ export const TOKEN_MAP: TokenMapping[] = [
   },
   {
     legacy: 'background-current',
-    kind: 'split',
-    to: ['surface-default', 'surface-raised', 'surface-sunken'],
-    rule: 'Whatever surface the element sits on. Becomes a `surface-current` alias that every surface container (the page, raised, sunken, `Background`) sets to its own role, so it always resolves to one of these three. Masks and backdrops that must match their parent read it: sticky List headers, scroll and truncation fades, Drawer, DataList empty rows, the transparent Disclosure. Nothing sets it by hand.',
+    kind: 'rename',
+    to: ['surface-current'],
+    rule: 'Whatever surface the element sits on. Every surface container (the page, raised, sunken, `Background`) sets `surface-current` to its own role, so it always resolves to one of those three. Masks and backdrops that must match their parent read it: sticky List headers, scroll and truncation fades, Drawer, DataList empty rows, the transparent Disclosure. Nothing sets it by hand.',
   },
   {
     legacy: 'background-contrast',
@@ -1544,6 +1544,15 @@ export const componentChecks = (
 export const isExempt = (check: SlotCheck): boolean =>
   check.bg === 'action-disabled' || check.fg === 'action-disabled';
 
+/*
+ * Not a role, but a valid target: the surface an element sits on. ColorMode
+ * sets it to `surface-default`, `surface-raised` or `surface-sunken`.
+ */
+export const SURFACE_CURRENT = 'surface-current';
+
+const isTarget = (token: string): boolean =>
+  token === SURFACE_CURRENT || Boolean(roleFor(token));
+
 /* The migration map's checks, for any color system. */
 export const validateMigration = (system: ColorSystem): Check[] => {
   const legacy: string[] = [...LEGACY_TOKENS];
@@ -1552,7 +1561,7 @@ export const validateMigration = (system: ColorSystem): Check[] => {
   const twice = mapped.filter((t, i) => mapped.indexOf(t) !== i);
 
   const badTargets = TOKEN_MAP.flatMap((m) => [
-    ...m.to.filter((t) => !roleFor(t)).map((t) => `${m.legacy} → ${t}`),
+    ...m.to.filter((t) => !isTarget(t)).map((t) => `${m.legacy} → ${t}`),
     ...(m.kind !== 'retire' && m.kind !== 'pending' && m.to.length === 0
       ? [`${m.legacy} has no target`]
       : []),
