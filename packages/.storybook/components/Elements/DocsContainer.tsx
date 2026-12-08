@@ -1,9 +1,10 @@
 import {
   AssetProvider,
+  gamutTheme,
   createEmotionCache,
   GamutProvider,
   platformPalette,
-  gamutTheme,
+  CoreTheme,
   codecademyTheme,
   ColorMode,
 } from '@skillsoft/gamut-styles';
@@ -26,7 +27,9 @@ const themeMap = {
   codecademy: codecademyTheme,
 } as const;
 
-const themeSpecificStories = {};
+const themeSpecificStories = {
+  'foundations-theme-core-theme--docs': 'core',
+};
 export const DocsContainer: React.FC<{
   context: DocsContextProps;
   children: React.ReactNode;
@@ -38,7 +41,7 @@ export const DocsContainer: React.FC<{
     ?.storyId;
 
   const globalTheme =
-    (context as any).store.userGlobals?.globals?.theme || 'gamut';
+    (context as any).store.userGlobals?.globals?.theme || 'core';
   const globalLogicalProps = (context as any).store.userGlobals?.globals
     ?.logicalProps;
   const useLogicalProperties = globalLogicalProps !== 'false';

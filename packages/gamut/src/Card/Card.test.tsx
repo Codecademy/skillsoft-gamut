@@ -1,7 +1,6 @@
 import {
-  coreTheme,
   GamutProvider,
-  lxStudioTheme,
+  gamutTheme,
   percipioTheme,
   theme,
 } from '@skillsoft/gamut-styles';
@@ -57,9 +56,8 @@ describe('useCardElevation', () => {
   });
 
   it.each([
-    ['coreTheme', coreTheme],
+    ['gamutTheme', gamutTheme],
     ['percipioTheme', percipioTheme],
-    ['lxStudioTheme', lxStudioTheme],
   ])('resolves borderRadius from %s', (_name, activeTheme) => {
     (['sm', 'md', 'lg'] as const).forEach((token) => {
       const { result } = renderHook(() => useCardElevation('none', token), {

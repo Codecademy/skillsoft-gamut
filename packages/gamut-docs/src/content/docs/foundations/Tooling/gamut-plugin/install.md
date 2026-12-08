@@ -14,7 +14,7 @@ Run commands from your app repository root (or wherever you want `DESIGN.md` cop
 gamut plugin install
 
 # Cursor + product DESIGN.md at repo root
-gamut plugin install cursor --theme core
+gamut plugin install cursor --theme codecademy
 
 # Claude Code + product DESIGN.md
 gamut plugin install claude --theme percipio
@@ -32,14 +32,12 @@ gamut plugin install claude --theme percipio
 
 ### DESIGN.md sources
 
-| `--theme`           | Copies from            | Product                   |
-| ------------------- | ---------------------- | ------------------------- |
-| `core`              | `DESIGN.Codecademy.md` | Codecademy public (Core)  |
-| `admin`, `platform` | `DESIGN.Codecademy.md` | Admin / learning platform |
-| `percipio`          | `DESIGN.Percipio.md`   | Percipio                  |
-| `lxstudio`          | `DESIGN.LXStudio.md`   | LX Studio                 |
+| `--theme` | Copies from | Product |
+| --- | --- | --- |
+| `codecademy` | `DESIGN.Codecademy.md` | Codecademy |
+| `percipio` | `DESIGN.Percipio.md` | Percipio |
 
-Aliases: `codecademy`, `cc`, `lx-studio`. Without `--theme`, `gamut plugin install` skips `DESIGN.md` — the `gamut-review` skill flags it as missing when auditing. As a manual fallback, copy the matching `DESIGN.*.md` to the repo root and rename it to `DESIGN.md`.
+Alias: `cc`. Without `--theme`, `gamut plugin install` skips `DESIGN.md` — the `gamut-review` skill flags it as missing when auditing. As a manual fallback, copy the matching `DESIGN.*.md` to the repo root and rename it to `DESIGN.md`.
 
 ## Update and remove
 
@@ -49,7 +47,7 @@ gamut plugin list
 
 # Refresh after @skillsoft/gamut updates
 gamut plugin update
-gamut plugin update cursor --theme core --force
+gamut plugin update cursor --theme codecademy --force
 
 # Remove plugin content from an editor
 gamut plugin remove

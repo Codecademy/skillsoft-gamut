@@ -4,38 +4,39 @@
  *
  *   yarn workspace @skillsoft/gamut-styles validate:tokens
  *
+ * For each of gamut's themes:
  * 1. The guarantees hold on the source system.
- * 2. The guarantees hold again on values parsed back out of tokens.css —
- *    so nothing Style Dictionary did (rounding, references) broke them.
- * 3. The generated files (values.ts, tokens.css) match the generator.
+ * 2. The guarantees hold again on values parsed back out of the theme's
+ *    tokens.css, so nothing Style Dictionary did (rounding, references) broke
+ *    them. gamut-system refuses to generate a theme that fails this; the
+ *    report shows the numbers.
+ * 3. The theme's generated files are up to date with the generator.
  * 4. The content-mode table picks what Background's runtime math picked.
- * 5. Sample tenants, run through the probe.
- *
- * Parity with design's sandbox is a test: `__tests__/sandboxParity.test.ts`.
+ * Then sample tenants, run through the probe.
  */
 import { readFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { join, relative } from 'node:path';
 
 import { getContrast } from 'polished';
 
-import { contentModes } from '../src/colorSystem/contentModes';
-import { generateTokensCss } from '../src/colorSystem/css';
-import { toTsModule } from '../src/colorSystem/emit';
-import { validateMigration } from '../src/colorSystem/migration';
-import { probeTenant } from '../src/colorSystem/probe';
-import type { Ramp } from '../src/colorSystem/ramp';
-import { GRADES } from '../src/colorSystem/ramp';
-import { MODES, ROLES } from '../src/colorSystem/roles';
-import type { ColorSystem, ResolvedValue } from '../src/colorSystem/system';
-import { createColorSystem } from '../src/colorSystem/system';
-import type { Slot, ThemeInput } from '../src/colorSystem/themeInput';
-import { SLOTS } from '../src/colorSystem/themeInput';
-import { DEFAULT_THEME_INPUT, THEME_INPUTS } from '../src/colorSystem/themes';
-import type { Check } from '../src/colorSystem/validate';
-import { validate } from '../src/colorSystem/validate';
+import type { Check, ThemeInput } from '../../gamut-system/src';
+import {
+  createColorSystem,
+  DEFAULT_THEME_INPUT,
+  probeTenant,
+  staleFiles,
+  THEME_INPUTS,
+  validate,
+  validateMigration,
+} from '../../gamut-system/src';
+import { contentModes } from '../../gamut-system/src/contentModes';
+import {
+  parseTokensCss,
+  roundTripMisses,
+} from '../../gamut-system/src/roundTrip';
+import type { ColorSystem } from '../../gamut-system/src/system';
 
-const ROOT = join(__dirname, '..');
-const GENERATED = join(ROOT, 'src/tokens/generated');
+const GENERATED = join(__dirname, '../src/tokens/generated');
 
 let failures = 0;
 const report = (ok: boolean, line: string) => {
@@ -48,108 +49,6 @@ const printChecks = (checks: Check[]) => {
     if (c.reported) console.log(`INFO  ${line}`);
     else report(c.pass, line);
   }
-};
-
-/*
- * Read tokens.css back into a ColorSystem-shaped object for one theme:
- * palette values from the :root block with the theme's `[data-gamut-theme]` block
- * over it, each role's var() resolved inside its mode block.
- */
-const parseCss = (css: string, source: ColorSystem): ColorSystem => {
-  const blocks = [...css.matchAll(/([^{};]+)\{([^{}]*)\}/g)].map((m) => ({
-    selector: m[1].trim().split('\n').pop()!.trim(),
-    decls: Object.fromEntries(
-      [...m[2].matchAll(/(--[\w-]+):\s*([^;]+);/g)].map((d) => [d[1], d[2]])
-    ),
-  }));
-  const brandBlock = (selector: string) =>
-    blocks.find((b) => b.selector.split(', ').includes(selector))?.decls;
-  const root = {
-    ...brandBlock(':root')!,
-    ...brandBlock(`[data-gamut-theme="${source.themeInput.name}"]`)!,
-  };
-  const oklch = (value: string) => {
-    const m = value.match(
-      /^oklch\(([\d.]+) ([\d.]+) ([\d.]+)(?: \/ ([\d.]+))?\)$/
-    );
-    if (!m) throw new Error(`not an oklch() value: ${value}`);
-    return {
-      l: Number(m[1]),
-      c: Number(m[2]),
-      h: Number(m[3]),
-      alpha: m[4] === undefined ? undefined : Number(m[4]),
-    };
-  };
-
-  const ramps = Object.fromEntries(
-    SLOTS.map((slot) => [
-      slot,
-      Object.fromEntries(
-        GRADES.map((grade) => {
-          const p = oklch(root[`--color-palette-${slot}-${grade}`]);
-          return [grade, { grade, l: p.l, c: p.c, h: p.h, hex: '' }];
-        })
-      ),
-    ])
-  ) as Record<Slot, Ramp>;
-
-  const roles = Object.fromEntries(
-    MODES.map((mode) => {
-      /* The shared mode block, with this theme's role overrides over it. */
-      const block = {
-        ...blocks.find((b) =>
-          b.selector.split(', ').includes(`[data-color-mode="${mode}"]`)
-        )!.decls,
-        ...blocks.find(
-          (b) =>
-            b.selector ===
-            `[data-gamut-theme="${source.themeInput.name}"][data-color-mode="${mode}"]`
-        )?.decls,
-      };
-      return [
-        mode,
-        Object.fromEntries(
-          ROLES.map((r) => {
-            const ref =
-              block[`--color-${r.token}`].match(/^var\((--[\w-]+)\)$/);
-            if (!ref) throw new Error(`${r.token} (${mode}) is not a var()`);
-            const p = oklch(root[ref[1]]);
-            const value: ResolvedValue = {
-              ...p,
-              hex: '',
-              key: ref[1].replace(/^--color-/, ''),
-            };
-            return [r.token, value];
-          })
-        ),
-      ];
-    })
-  ) as ColorSystem['roles'];
-
-  return { ...source, ramps, roles };
-};
-
-const emittedMatchesSource = (parsed: ColorSystem, source: ColorSystem) => {
-  const misses: string[] = [];
-  for (const mode of MODES) {
-    for (const r of ROLES) {
-      const a = parsed.roles[mode][r.token];
-      const b = source.roles[mode][r.token];
-      const same =
-        a.key === b.key &&
-        a.l === b.l &&
-        a.c === b.c &&
-        a.h === b.h &&
-        a.alpha === b.alpha;
-      if (!same) misses.push(`${r.token} (${mode})`);
-    }
-  }
-  report(
-    misses.length === 0,
-    `tokens.css round-trips every role to the source value and reference${
-      misses.length ? `: ${misses.join(', ')}` : ''
-    }`
-  );
 };
 
 const TENANTS: ThemeInput[] = [
@@ -175,18 +74,26 @@ const TENANTS: ThemeInput[] = [
  * Background picked a mode by running polished's getContrast on sRGB hex.
  * The table measures OKLCH floats instead, so it can only disagree on a color
  * sitting right at the crossover. Any disagreement is listed.
+ *
+ * polished rounds to two decimals, so on an exact tie its `>` falls back to
+ * light without having measured a difference. A tie isn't a disagreement;
+ * it's listed on its own, with the table's pick.
  */
 const backgroundParity = (system: ColorSystem) => {
   const table = contentModes(system);
   const text = (mode: 'light' | 'dark') =>
     system.roles[mode]['text-default'].hex;
+  const ties: string[] = [];
   const differ = Object.entries(system.palette).filter(([key, { hex }]) => {
-    const runtime =
-      getContrast(text('dark'), hex) > getContrast(text('light'), hex)
-        ? 'dark'
-        : 'light';
-    return runtime !== table[key];
+    const dark = getContrast(text('dark'), hex);
+    const light = getContrast(text('light'), hex);
+    if (dark === light) {
+      ties.push(`${key} (${dark}:1 both ways, table picks ${table[key]})`);
+      return false;
+    }
+    return (dark > light ? 'dark' : 'light') !== table[key];
   });
+  if (ties.length) console.log(`INFO  polished ties: ${ties.join(', ')}`);
   report(
     differ.length === 0,
     `${
@@ -198,14 +105,9 @@ const backgroundParity = (system: ColorSystem) => {
 };
 
 const main = async () => {
-  const css = await readFile(join(GENERATED, 'tokens.css'), 'utf8');
-  report(
-    css === (await generateTokensCss(THEME_INPUTS.map(createColorSystem))),
-    'tokens.css matches the CSS generator'
-  );
-
   for (const themeInput of THEME_INPUTS) {
     const system = createColorSystem(themeInput);
+    const dir = join(GENERATED, themeInput.name);
     const isDefault = themeInput.name === DEFAULT_THEME_INPUT.name;
     console.log(`\n══ ${themeInput.name}${isDefault ? ' (default)' : ''}`);
 
@@ -215,17 +117,28 @@ const main = async () => {
     console.log('\n— migration map');
     printChecks(validateMigration(system));
 
-    console.log('\n— guarantees, re-measured on tokens.css');
-    const parsed = parseCss(css, system);
-    emittedMatchesSource(parsed, system);
+    console.log(`\n— guarantees, re-measured on ${themeInput.name}/tokens.css`);
+    const css = await readFile(join(dir, 'tokens.css'), 'utf8');
+    const parsed = parseTokensCss(css, system);
+    const misses = roundTripMisses(parsed, system);
+    report(
+      misses.length === 0,
+      `tokens.css round-trips every role to the source value and reference${
+        misses.length ? `: ${misses.join(', ')}` : ''
+      }`
+    );
     printChecks([...validate(parsed), ...validateMigration(parsed)]);
 
     console.log('\n— generated files are current');
-    const file = isDefault
-      ? 'values.ts'
-      : `themes/${themeInput.name}.values.ts`;
-    const ts = await readFile(join(GENERATED, file), 'utf8');
-    report(ts === toTsModule(system), `${file} matches the generator`);
+    const stale = await staleFiles(themeInput, dir);
+    report(
+      stale.length === 0,
+      `${themeInput.name}/ matches the generator${
+        stale.length
+          ? `; stale: ${stale.map((p) => relative(GENERATED, p)).join(', ')}`
+          : ''
+      }`
+    );
 
     console.log('\n— content-mode table vs runtime Background');
     backgroundParity(system);
