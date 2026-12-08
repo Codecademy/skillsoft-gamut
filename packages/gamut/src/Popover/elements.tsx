@@ -7,6 +7,7 @@ import { BodyPortal } from '../BodyPortal';
 import { Box, FlexBox } from '../Box';
 import { popoverToolTipBodyAlignments } from '../Tips/shared/styles/styles';
 import type { WithChildrenProp } from '../utils';
+import { raisedShadow } from '../utils/elevation';
 import type { popoverStates } from './styles/base';
 import { raisedDivVariants, transformValues } from './styles/base';
 import { patternContainerBaseStyles } from './styles/pattern';
@@ -27,7 +28,7 @@ export const RaisedDiv = styled.div<
   StyleProps<typeof raisedDivVariants> &
     StyleProps<typeof popoverToolTipBodyAlignments> &
     StyleProps<typeof widthStates>
->(popoverToolTipBodyAlignments, raisedDivVariants, widthStates);
+>(popoverToolTipBodyAlignments, raisedDivVariants, raisedShadow, widthStates);
 
 export const Beak = styled(Box)<
   StyleProps<typeof popoverStates> &
@@ -54,8 +55,7 @@ export const PopoverPortal: React.FC<
   animation ? (
     <AnimatePresence>
       {isOpen && (
-        // TEMPORARY: zIndex override to stay above Overlay's default of 3 until GM-624 lands a shared z-index scale
-        <BodyPortal zIndex={5}>
+        <BodyPortal zIndex="popover">
           <motion.div
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -70,8 +70,7 @@ export const PopoverPortal: React.FC<
       )}
     </AnimatePresence>
   ) : (
-    // TEMPORARY: zIndex override to stay above Overlay's default of 3 until GM-624 lands a shared z-index scale
-    <BodyPortal zIndex={5} {...rest} />
+    <BodyPortal zIndex="popover" {...rest} />
   );
 
 export type PopoverContainerProps = Pick<PopoverProps, 'position'> & {

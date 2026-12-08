@@ -1,6 +1,6 @@
 import styled from '@emotion/styled';
 import { CheckerDense } from '@skillsoft/gamut-patterns';
-import { css, variant } from '@skillsoft/gamut-styles';
+import { css, variant, zIndexes } from '@skillsoft/gamut-styles';
 import { useMemo } from 'react';
 
 import { Anchor } from '../../Anchor';
@@ -9,6 +9,7 @@ import { InteractiveSelectors } from '../../ButtonBase/ButtonBase';
 import { Shimmer } from '../../Loading/Shimmer';
 import { patternContainerBaseStyles } from '../../Popover/styles/pattern';
 import { Text } from '../../Typography';
+import { checkerPatternColor, useCheckerPattern } from '../../utils/elevation';
 import type {
   PreviewTipContent,
   TipPlacementComponentProps,
@@ -35,7 +36,7 @@ export const PreviewTipAnchor = styled(Anchor)(
       avatar: {
         borderRadius: 'sm',
         [InteractiveSelectors.HOVER]: {
-          bg: 'background-hover',
+          bg: 'state-hover',
         },
       },
     },
@@ -90,7 +91,7 @@ export const PreviewTipContents: React.FC<PreviewTipContentsProps> = ({
     ) : (
       <>
         {overline && (
-          <Text fontFamily="accent" fontSize={14} textColor="text-secondary">
+          <Text fontFamily="accent" fontSize={14} textColor="text-subtle">
             {overline}
           </Text>
         )}
@@ -146,11 +147,24 @@ export const PreviewTipShadow: React.FC<PreviewTipShadowProps> = ({
   zIndex,
 }) => {
   const shadowAlignment = getShadowAlignment(alignment);
+  const showPattern = useCheckerPattern();
+
+  if (!showPattern) return null;
+
+  // The shadow sits two layers below the tip. Resolve a token name to its numeric value so
+  // we can offset it; a raw number is used directly; anything else (a CSS global) falls back.
+  const numericZIndex =
+    typeof zIndex === 'number'
+      ? zIndex
+      : typeof zIndex === 'string' && zIndex in zIndexes
+      ? zIndexes[zIndex as keyof typeof zIndexes]
+      : undefined;
 
   return (
     <PreviewTipPattern
       aria-hidden
-      zIndex={zIndex ? zIndex - 2 : -1}
+      color={checkerPatternColor}
+      zIndex={numericZIndex ? numericZIndex - 2 : 'underlay'}
       {...shadowAlignment}
     >
       <CheckerDense />

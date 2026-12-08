@@ -14,3 +14,4 @@ Facts you look up rather than read start to finish.
 - [Themes](/foundations/themes/)
 - [Tooling](/foundations/tooling/)
 - [Typography](/foundations/typography/)
+- [Z-index](/foundations/z-index/)

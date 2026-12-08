@@ -14,6 +14,7 @@ Every theme exposes the same token categories, each accessible on the Emotion th
 - [Layout](/foundations/design-tokens/layout/) — `breakpoints`.
 - [Border radius](/foundations/design-tokens/border-radius/) — `borderRadii`.
 - [Elevation](/foundations/design-tokens/elevation/) — `elevation`: shadow and lift for surfaces like Card.
+- [Z-index](/foundations/z-index/) — `zIndexes`: the semantic scale for coordinating stacking order, plus the `isolation` prop that scopes a stacking context.
 
 ## Accessing tokens directly
 

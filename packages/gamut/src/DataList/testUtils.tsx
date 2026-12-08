@@ -197,7 +197,7 @@ const CrewMgmtDropdown = ({ row }: { row: CrewMember }) => {
           {
             title: 'Error',
             children: (
-              <Text color="danger">
+              <Text color="action-danger">
                 Something went wrong while arresting {name}.
               </Text>
             ),
@@ -222,7 +222,7 @@ export const CustomEmptyState = () => (
       height="inherit"
       position="absolute"
       width="inherit"
-      zIndex={1}
+      zIndex="foreground"
     >
       <FlexBox
         as="th"

@@ -30,7 +30,7 @@ export const beakVariants = variant({
   base: {
     ...borderStyles,
     background: 'transparent',
-    zIndex: 1,
+    zIndex: 'foreground',
     position: 'fixed',
   },
   prop: 'beak',
@@ -46,7 +46,7 @@ export const beakSize = variant({
       width: tooltipArrowHeight,
     },
     lrg: {
-      bg: 'background',
+      bg: 'surface-raised',
       height: '20px',
       width: '20px',
     },
