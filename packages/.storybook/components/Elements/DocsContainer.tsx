@@ -4,7 +4,7 @@ import {
   createEmotionCache,
   GamutProvider,
   platformPalette,
-  type SkillsoftTheme,
+  type GamutTheme,
   codecademyTheme,
   ColorMode,
 } from '@skillsoft/gamut-styles';
@@ -77,8 +77,8 @@ export const DocsContainer: React.FC<{
     >
       <GamutProvider
         cache={createEmotionCache({ speedy: false })}
-        // This is typed to the SkillsoftTheme in theme.d.ts
-        theme={currentTheme as unknown as SkillsoftTheme}
+        // This is typed to the GamutTheme in theme.d.ts
+        theme={currentTheme as unknown as GamutTheme}
         useLogicalProperties={useLogicalProperties}
       >
         <ColorMode mode="light">
