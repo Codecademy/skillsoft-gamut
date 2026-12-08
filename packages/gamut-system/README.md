@@ -4,7 +4,7 @@ Builds a gamut color theme from a few hues. Give it a primary color, and optiona
 
 It runs at build time only. It is a workspace package and is not published to npm, so consume it from the repo; nothing in it reaches the browser. Apps on gamut's own themes don't need it.
 
-The package is also where gamut's color system lives: the generator, the roles, the checks, and gamut's own five themes, which `@skillsoft/gamut-styles` builds its themes from.
+The package is also where gamut's color system lives: the generator, the roles, the checks, and gamut's own two themes, which `@skillsoft/gamut-styles` builds its themes from.
 
 ## Build a theme
 
@@ -146,7 +146,7 @@ The CLI is a thin layer over these, for build scripts that generate several them
 | `createColorSystem(theme)`, `validate(system)`                                              | The generator and its checks, for tooling that wants the numbers            |
 | `gamutThemeInput`, `codecademyThemeInput` | gamut's own themes                                                          |
 
-`@skillsoft/gamut-styles`' `build:tokens` script uses `writeTheme` for gamut's five themes.
+`@skillsoft/gamut-styles`' `build:tokens` script uses `writeTheme` for gamut's two themes.
 
 ## How the generator works
 
@@ -190,7 +190,7 @@ The `--color-` prefix on primitives is there because variance's `addColors` alwa
 
 ## Gamut's own themes
 
-The generator lives in `src/`. Gamut's five themes are inputs in `src/themes/`, and `@skillsoft/gamut-styles` builds its themes from the output.
+The generator lives in `src/`. Gamut's two themes are inputs in `src/themes/`, and `@skillsoft/gamut-styles` builds its themes from the output.
 
 Each theme goes through the same steps:
 
@@ -219,7 +219,3 @@ npx nx test gamut-system                                  # the generator's test
 `build:tokens` refuses to write a theme that fails a check, and names the check. Re-run it after any change to a theme input or to the generator, and commit the output with the change.
 
 `validate:tokens` is run by hand. No CI job runs it on this branch; the drift check in the tests is what CI runs.
-
-### Known gaps
-
-- There is no design-sandbox parity check on this branch. There is no sandbox fixture, no `dump:sandbox` script and no test that holds the generator to a design sandbox commit. Themes and static had one. Restoring it needs a decision about where the fixture lives.
