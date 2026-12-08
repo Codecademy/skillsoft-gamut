@@ -1,4 +1,5 @@
 import { SparkleIcon } from '@skillsoft/gamut-icons';
+import { zIndexes } from '@skillsoft/gamut-styles';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Fragment, useState } from 'react';
 import type { Mock } from 'storybook/test';
@@ -599,18 +600,18 @@ export const InfoTipInsideModalFloating: Story = {
 export const ZIndex: Story = {
   args: {
     info: 'I am inline, cool',
-    zIndex: 5,
+    zIndex: zIndexes.foreground,
   },
   render: (args) => (
     <FlexBox center flexDirection="column" m={24} py={64}>
-      <Box bg="background-primary" zIndex={3}>
+      <Box bg="background-primary" zIndex={zIndexes.base}>
         I will not be behind the infotip, sad + unreadable
       </Box>
       <InfoTip
         ariaLabel="z-index example without override"
         info="I am inline, cool"
       />
-      <Box bg="background-primary" zIndex={3}>
+      <Box bg="background-primary" zIndex={zIndexes.base}>
         I will be behind the infotip, nice + great
       </Box>
       <InfoTip
