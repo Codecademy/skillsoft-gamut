@@ -1,7 +1,7 @@
-import type { BrandInput, BrandOverrides } from '../brand';
+import type { ThemeInput, ThemeOverrides } from '../themeInput';
 
 /*
- * What every brand rebuilt from old core shares (Codecademy, admin,
+ * What every theme rebuilt from old core shares (Codecademy, admin,
  * platform): the colors the generator wouldn't produce. Old core's yellow
  * exactly, and its yellow dark-mode primary. Navy and beige aren't pinned:
  * pinned, they carry much more chroma than the generated surfaces beside them
@@ -10,7 +10,7 @@ import type { BrandInput, BrandOverrides } from '../brand';
  * primary with accent-alt instead of the yellow accent, so it reads blue to
  * violet rather than blue to yellow (design, Stacey, 2026-10-28).
  */
-export const coreFamilyOverrides: BrandOverrides = {
+export const coreFamilyOverrides: ThemeOverrides = {
   /* Each at the grade whose fixed lightness is nearest. */
   palette: {
     'accent-300': '#FFD300', // yellow-500
@@ -45,7 +45,7 @@ export const coreFamilyOverrides: BrandOverrides = {
  * same at every depth (design's call). That's this theme only;
  * admin and platform get the soft shadow.
  */
-export const codecademyBrand: BrandInput = {
+export const codecademyThemeInput: ThemeInput = {
   name: 'codecademy',
   hues: {
     'neutral-light': '#FFF0E5', // beige, background-primary

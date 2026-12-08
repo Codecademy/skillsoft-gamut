@@ -4,13 +4,13 @@
  *
  *   yarn workspace @skillsoft/gamut-styles validate:tokens
  *
- * For each of gamut's brands:
+ * For each of gamut's themes:
  * 1. The guarantees hold on the source system.
- * 2. The guarantees hold again on values parsed back out of the brand's
+ * 2. The guarantees hold again on values parsed back out of the theme's
  *    tokens.css, so nothing Style Dictionary did (rounding, references) broke
- *    them. gamut-system refuses to generate a brand that fails this; the
+ *    them. gamut-system refuses to generate a theme that fails this; the
  *    report shows the numbers.
- * 3. The brand's generated files are up to date with the generator.
+ * 3. The theme's generated files are up to date with the generator.
  * 4. The content-mode table picks what Background's runtime math picked.
  * Then sample tenants, run through the probe.
  */
@@ -19,11 +19,11 @@ import { join, relative } from 'node:path';
 
 import { getContrast } from 'polished';
 
-import type { BrandInput, Check } from '../../gamut-system/src';
+import type { ThemeInput, Check } from '../../gamut-system/src';
 import {
-  BRANDS,
+  THEME_INPUTS,
   createColorSystem,
-  DEFAULT_BRAND,
+  DEFAULT_THEME_INPUT,
   probeTenant,
   staleFiles,
   validate,
@@ -51,7 +51,7 @@ const printChecks = (checks: Check[]) => {
   }
 };
 
-const TENANTS: BrandInput[] = [
+const TENANTS: ThemeInput[] = [
   { name: 'tier 1: warm primary (orange)', hues: { primary: 45 } },
   { name: 'tier 1: primary near our accent', hues: { primary: 290 } },
   { name: 'tier 1: from a hex (#E4002B)', hues: { primary: '#E4002B' } },
@@ -105,11 +105,11 @@ const backgroundParity = (system: ColorSystem) => {
 };
 
 const main = async () => {
-  for (const brand of BRANDS) {
-    const system = createColorSystem(brand);
-    const dir = join(GENERATED, brand.name);
-    const isDefault = brand.name === DEFAULT_BRAND.name;
-    console.log(`\n══ ${brand.name}${isDefault ? ' (default)' : ''}`);
+  for (const themeInput of THEME_INPUTS) {
+    const system = createColorSystem(themeInput);
+    const dir = join(GENERATED, themeInput.name);
+    const isDefault = themeInput.name === DEFAULT_THEME_INPUT.name;
+    console.log(`\n══ ${themeInput.name}${isDefault ? ' (default)' : ''}`);
 
     console.log('\n— guarantees, source system');
     printChecks(validate(system));
@@ -117,7 +117,7 @@ const main = async () => {
     console.log('\n— migration map');
     printChecks(validateMigration(system));
 
-    console.log(`\n— guarantees, re-measured on ${brand.name}/tokens.css`);
+    console.log(`\n— guarantees, re-measured on ${themeInput.name}/tokens.css`);
     const css = await readFile(join(dir, 'tokens.css'), 'utf8');
     const parsed = parseTokensCss(css, system);
     const misses = roundTripMisses(parsed, system);
@@ -130,10 +130,10 @@ const main = async () => {
     printChecks([...validate(parsed), ...validateMigration(parsed)]);
 
     console.log('\n— generated files are current');
-    const stale = await staleFiles(brand, dir);
+    const stale = await staleFiles(themeInput, dir);
     report(
       stale.length === 0,
-      `${brand.name}/ matches the generator${
+      `${themeInput.name}/ matches the generator${
         stale.length
           ? `; stale: ${stale.map((p) => relative(GENERATED, p)).join(', ')}`
           : ''
@@ -145,10 +145,10 @@ const main = async () => {
   }
 
   console.log('\n— tenant probes (reported, not asserted)');
-  for (const tenant of [...BRANDS, ...TENANTS]) {
+  for (const tenant of [...THEME_INPUTS, ...TENANTS]) {
     const p = probeTenant(tenant);
     console.log(
-      `INFO  ${p.brand}: tier ${p.tier}, contrast ${
+      `INFO  ${p.theme}: tier ${p.tier}, contrast ${
         p.contrastHolds ? 'holds' : `fails (${p.failedChecks.join('; ')})`
       }, status trio ${p.statusSeparation.toFixed(2)} ΔE (${p.statusWorst})${
         p.derived.length ? `, derived: ${p.derived.join(', ')}` : ''

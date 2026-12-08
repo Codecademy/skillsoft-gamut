@@ -1,6 +1,6 @@
 {
   "name": "@skillsoft/gamut-system",
-  "description": "Build a gamut color brand from a few hues: checked palette, roles, tokens.css and typed values for createBrandTheme",
+  "description": "Build a gamut color brand from a few hues: checked palette, roles, tokens.css and typed values for buildTheme",
   "version": "0.0.1",
   "private": true,
   "author": "Skillsoft Engineering <dev@codecademy.com>",

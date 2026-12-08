@@ -6,7 +6,7 @@ import {
   filterDeficiencyTrit,
 } from 'culori';
 
-import type { BrandInput, Tier } from './brand';
+import type { ThemeInput, Tier } from './themeInput';
 import { validateMigration } from './migration';
 import type { Grade } from './ramp';
 import { createColorSystem } from './system';
@@ -34,7 +34,7 @@ const VISION: [string, (c: CuloriColor) => CuloriColor][] = [
 const deltaE = differenceCiede2000();
 
 export interface TenantProbe {
-  brand: string;
+  theme: string;
   tier: Tier;
   derived: string[];
   contrastHolds: boolean;
@@ -46,7 +46,7 @@ export interface TenantProbe {
 
 /* Worst pairwise ΔE2000 of success / warning / danger at one grade. */
 export const statusTrioSeparation = (
-  input: BrandInput,
+  input: ThemeInput,
   grade: Grade = 200
 ): { min: number; at: string } => {
   const { ramps } = createColorSystem(input);
@@ -70,16 +70,16 @@ export const statusTrioSeparation = (
   return { min, at };
 };
 
-export const probeTenant = (input: BrandInput): TenantProbe => {
+export const probeTenant = (input: ThemeInput): TenantProbe => {
   const system = createColorSystem(input);
   const failed = [...validate(system), ...validateMigration(system)].filter(
     (c) => !c.pass
   );
   const status = statusTrioSeparation(input);
   return {
-    brand: input.name,
-    tier: system.brand.tier,
-    derived: Object.keys(system.brand.derived),
+    theme: input.name,
+    tier: system.themeInput.tier,
+    derived: Object.keys(system.themeInput.derived),
     contrastHolds: failed.length === 0,
     failedChecks: failed.map((c) => c.name),
     statusSeparation: status.min,

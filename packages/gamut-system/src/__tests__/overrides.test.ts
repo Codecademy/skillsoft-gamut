@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { codecademyBrand } from '../brands/codecademy';
-import { gamutBrand } from '../brands/gamut';
+import { codecademyThemeInput } from '../themes/codecademy';
+import { gamutThemeInput } from '../themes/gamut';
 import { toDtcgMode, toDtcgPalette } from '../emit';
 import { MODES } from '../roles';
 import { validate } from '../validate';
@@ -21,12 +21,12 @@ const resolveRef = (root: Record<string, unknown>, ref: string) =>
     );
 
 /*
- * Resolved roles are what the build emits, so a brand override has to show up
- * there, not just in the brand's input.
+ * Resolved roles are what the build emits, so a theme override has to show up
+ * there, not just in the theme's input.
  */
-describe('brand role overrides', () => {
+describe('theme role overrides', () => {
   it('resolve to the override reference in the mode it is set for', () => {
-    const system = createColorSystem(codecademyBrand);
+    const system = createColorSystem(codecademyThemeInput);
     expect(system.roles.dark['action-primary'].ref).toEqual({
       slot: 'accent',
       grade: 300,
@@ -35,7 +35,7 @@ describe('brand role overrides', () => {
 
   /* Every reference the emitted JSON makes has a palette entry to resolve to. */
   it('emits a palette entry for every role reference', () => {
-    const system = createColorSystem(codecademyBrand);
+    const system = createColorSystem(codecademyThemeInput);
     const palette = toDtcgPalette(system) as Record<string, unknown>;
     const dangling = MODES.flatMap((mode) =>
       Object.entries(toDtcgMode(system, mode))
@@ -54,8 +54,8 @@ describe('brand role overrides', () => {
   });
 
   it('keep the role alpha when the override is a bare reference', () => {
-    const system = createColorSystem(codecademyBrand);
-    const base = createColorSystem(gamutBrand).roles.light['shadow-key'];
+    const system = createColorSystem(codecademyThemeInput);
+    const base = createColorSystem(gamutThemeInput).roles.light['shadow-key'];
     expect(base.alpha).toBeDefined();
     expect(system.roles.light['shadow-key'].alpha).toBe(base.alpha);
   });
@@ -63,7 +63,7 @@ describe('brand role overrides', () => {
   /* An alpha override on a state veil is what the hover → pressed check reads. */
   it('measures hover → pressed at the overridden alpha', () => {
     const system = createColorSystem({
-      ...gamutBrand,
+      ...gamutThemeInput,
       overrides: {
         roles: {
           light: {
