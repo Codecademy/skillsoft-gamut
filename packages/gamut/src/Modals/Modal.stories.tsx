@@ -72,10 +72,10 @@ const GridContentPlaceholder = ({
 }) => (
   <FlexBox flexDirection="column">
     <FlexBox height="2rem" justifyContent="space-between" mb={12} width="100%">
-      <Box bg="beige" height="inherit" width="85%" />
-      <Box bg="beige" height="inherit" width="10%" />
+      <Box bg="surface-sunken" height="inherit" width="85%" />
+      <Box bg="surface-sunken" height="inherit" width="10%" />
     </FlexBox>
-    <Box bg="beige" height={height} width={width} />
+    <Box bg="surface-sunken" height={height} width={width} />
   </FlexBox>
 );
 
