@@ -24,16 +24,17 @@ describe('theme elevation', () => {
     }
   });
 
-  it.each([
-    ['gamut', gamutTheme],
-  ])('gives %s the soft raised shadow', (_, theme) => {
-    expect(theme.elevation).toMatchObject({
-      'rest-shadow':
-        '0 1px 4px 0 var(--color-shadow-key), 0 2px 7px 0 var(--color-shadow-ambient)',
-      'hover-shadow':
-        '0 2px 6px 0 var(--color-shadow-key), 0 6px 16px 0 var(--color-shadow-ambient)',
-    });
-  });
+  it.each([['gamut', gamutTheme]])(
+    'gives %s the soft raised shadow',
+    (_, theme) => {
+      expect(theme.elevation).toMatchObject({
+        'rest-shadow':
+          '0 1px 4px 0 var(--color-shadow-key), 0 2px 7px 0 var(--color-shadow-ambient)',
+        'hover-shadow':
+          '0 2px 6px 0 var(--color-shadow-key), 0 6px 16px 0 var(--color-shadow-ambient)',
+      });
+    }
+  );
 
   it("gives Codecademy old core's hard offset", () => {
     expect(codecademyTheme.elevation).toMatchObject({
