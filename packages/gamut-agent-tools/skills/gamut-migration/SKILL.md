@@ -144,13 +144,13 @@ Warnings start with `[color-roles]`, `[color-roles-themes]` or `[color-roles-sty
   - `yellow` is the second brand color. It is the warning feedback color (`surface-warning` and `text-warning`), the dark-mode primary (`action-primary` through the brand's override), and decoration: Gantt tracks, badges, card fills, callouts. Split it by use. Warning goes to the warning roles; decoration goes to `surface-brand` or a `viz-*` series.
   - `accent` and `accent-alt` are palette slots, not roles. No role is named `accent`. A brand sets them, and `surface-brand` and the dark-mode primary read them. Which brand color yellow becomes is a brand decision: Codecademy keeps yellow as its accent, and Skillsoft's accent is a different color. Don't pick the accent color for a brand yourself.
 - **`blue-500` and `blue` (partly defaulted).** `blue-500` is admin's light-mode primary (`#1557FF`), and bare `blue` is the same color. The codemod maps their text to `action-primary`, because link and focus text is interactive. Fills and borders stay warnings: they mix interactive uses (selection buttons) with decoration (the Skillsoft family block), and only a person can tell them apart. Map those to `action-primary` when they're interactive, and to `surface-brand` or a `viz-*` series when they're decoration.
-  Don't map the brand's blue to the Skillsoft primary by hex. Skillsoft's primary is Sapphire, `#1C50BB`, which is close to LX Studio's and Percipio's primary but not the same as admin's blue.
+  Don't map the theme's blue to the Skillsoft primary by hex. Skillsoft's primary is Sapphire, `#1C50BB`, which is close to LX Studio's and Percipio's primary but not the same as admin's blue.
 - **`color name built at runtime`.** The codemod can't see the value. Check every name the template can produce, like `${variant}-hover`.
 - **Card `variant="navy"` (`color-roles:card-navy`).** `navy` becomes `default`, which renders light. If the card should stay dark, wrap it in `<ColorMode mode="dark">` with a comment saying why, then delete the comment the codemod left. The card's `default` variant is `surface-raised`, which is dark in dark mode. See "Background or ColorMode" below.
-- **`percipioTheme`, `coreTheme`, `PercipioTheme`, `CoreTheme`.** Theme names move to their replacements: `gamutTheme` for both themes, and `GamutTheme` for both types. A leftover `CoreTheme` type gets a comment. Brand themes share one shape, typed by `GamutTheme`. That is a type, not a theme to switch to: keep the theme the app already uses.
+- **`percipioTheme`, `coreTheme`, `PercipioTheme`, `CoreTheme`.** Theme names move to their replacements: `gamutTheme` for both themes, and `GamutTheme` for both types. A leftover `CoreTheme` type gets a comment. Themes share one shape, typed by `GamutTheme`. That is a type, not a theme to switch to: keep the theme the app already uses.
 - **`--color-*` in `.css`, `.scss` or `.less`.** The type check can't see stylesheets, so the leftovers report is the only list of what's left. Indented-syntax `.sass` isn't rewritten. Search those by hand for `--color-`.
 
-**Keep each app's theme.** The codemod doesn't choose a brand theme. An app keeps the one it uses (`codecademyTheme`, `adminTheme`, `platformTheme`, or `gamutTheme`). Changing the theme changes the spacing scale: in one repo, numeric `padding` and `border` values failed the type check under `gamutTheme` and passed under `codecademyTheme`. Type-check after any theme change.
+**Keep each app's theme.** The codemod doesn't choose a theme. An app keeps the one it uses (`codecademyTheme`, `adminTheme`, `platformTheme`, or `gamutTheme`). Changing the theme changes the spacing scale: in one repo, numeric `padding` and `border` values failed the type check under `gamutTheme` and passed under `codecademyTheme`. Type-check after any theme change.
 
 Checks before you call it done:
 
@@ -178,15 +178,15 @@ The test is which one decides: the color or the mode. When the color decides (`s
 
 ## Working through open color decisions
 
-Some palette names have no default, because the right role depends on the brand or the screen. When the user asks you to work through them, do it with them, one decision at a time. Don't pick a role for them.
+Some palette names have no default, because the right role depends on the theme or the screen. When the user asks you to work through them, do it with them, one decision at a time. Don't pick a role for them.
 
 1. List the open names from the codemod's warnings (`is an old palette color`), grouped by name, with the kind of use (fill, text, border) and a count.
 2. For each name, show the uses the way a person can see them: the file, the component, and the prop. Name the candidate roles from the rules in this section, and say which one you'd pick and why.
 3. Ask one question per name with the candidate roles as options, and leave room for another role or "keep the warning". Use AskUserQuestion when it's available.
 4. Write the answer into `presets/color-roles/decisions.ts` in the codemod, with a comment naming the use it covers. Add a test for it, then run the suite, the type-check and the lint.
-5. Record a decision the user made about a brand (which color is the accent, which blue is the primary) in the brand's own file, not in this skill.
+5. Record a decision the user made about a theme (which color is the accent, which blue is the primary) in the theme's own file, not in this skill.
 
-Start with the names that have the most sites. Open today: `yellow` (its role depends on the brand), navy fills at 400 to 600 (translucent, so they look different on every surface), the `blue-500` and `blue` fills and borders, and the palette names the rules above don't cover.
+Start with the names that have the most sites. Open today: `yellow` (its role depends on the theme), navy fills at 400 to 600 (translucent, so they look different on every surface), the `blue-500` and `blue` fills and borders, and the palette names the rules above don't cover.
 
 ## Adding a preset
 
