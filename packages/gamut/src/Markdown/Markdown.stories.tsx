@@ -191,7 +191,7 @@ const elements = {
   CustomElement: {
     component: ({ title }: { title: string }) => {
       return (
-        <Text as="h3" color="primary" fontSize={26} m={24}>
+        <Text as="h3" color="action-primary" fontSize={26} m={24}>
           {title}
         </Text>
       );
@@ -318,7 +318,9 @@ export const LinkOverride: Story = {
     text: '[This was a link](https://codecademy.com), Now it is not.',
     overrides: {
       a: {
-        component: (props) => <Text {...props} as="span" color="blue-500" />,
+        component: (props) => (
+          <Text {...props} as="span" color="action-primary" />
+        ),
       },
     },
   },
@@ -729,7 +731,7 @@ export const ProcessNodeOverrides: Story = {
       highlight: {
         shouldProcessNode: (node) => node.name === 'strong',
         component: ({ children }: { children?: ReactNode }) => (
-          <Text as="span" color="primary" fontWeight="bold">
+          <Text as="span" color="action-primary" fontWeight="bold">
             {children}
           </Text>
         ),

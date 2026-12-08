@@ -34,12 +34,12 @@ const TableWrapper = styled.div`
       padding-left: 0.5rem;
       text-align: inherit;
       vertical-align: middle;
-      color: ${({ theme }) => theme.colors.black};
+      color: ${({ theme }) => theme.colors['text-default']};
     }
 
     tr:nth-of-type(even),
     th {
-      background-color: ${({ theme }) => theme.colors.white};
+      background-color: ${({ theme }) => theme.colors['surface-raised']};
     }
   }
 `;

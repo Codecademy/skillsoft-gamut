@@ -218,7 +218,7 @@ export const CustomEmptyState = () => (
   <Box as="tbody" height="100%" width="100%">
     <Box
       as="tr"
-      bg="paleBlue"
+      bg="surface-brand-subtle"
       height="inherit"
       position="absolute"
       width="inherit"
