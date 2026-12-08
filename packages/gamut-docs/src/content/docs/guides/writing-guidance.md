@@ -7,12 +7,15 @@ description: Naming, comment, formatting, and linking conventions for Gamut code
 
 We’ve established these conventions to help provide guidance on one of the most difficult exercises in programming — naming. These guidelines are not hard and fast rules, they won’t cover every single case, but generally, they will provide a frame of mind to write helpful names for anyone reading this code, including agents.
 
+The [Naming conventions rationale](/concepts/naming-conventions-rationale/) page explains the reasoning behind the conventions that aren't self-evident.
+
 ### Principles
 
 1. Be readable - ensure that the name can be understood by other people, not just your current self.
 
 - Names should serve as self-documentation
 - Abbreviations can trip up agents, and even people.
+  - The exception is t-shirt sizing: `size` values use `sm`, `md`, `lg`, and `xl` to match Gamut's tokens. See the [sizing rationale](/concepts/naming-conventions-rationale/#sizing-on-one-scale).
 
 2. Be consistent - there’s a good chance that a name or convention already exists, check for it, use it and continue to use it.
 
@@ -39,8 +42,9 @@ We’ve established these conventions to help provide guidance on one of the mos
 - Name the state for which the component is usually in, and default to that state
   - `visible` (defaulting to `true`) beats `hidden` (defaulting to `false`) when a component is visible most of the time.
 - Name what the prop controls, not how it's built. `size="sm"`, not `smallVariant` or `useSmallStyles`.
-- Opt for logical property names instead of physical or visual names to allow for RTL conversions
-  — `leading`/`trailing` over `left`/`right`, `start`/`end` over `top`/`bottom`
+- Opt for logical names instead of physical or visual names so props stay correct in right-to-left (RTL) layouts. This applies to prop values as well as prop names.
+  - e.g. `start`/`end` over `left`/`right`: `iconPosition="start"`, `alignment="top-end"`, `labelSide="end"`
+  - See the [reading-direction rationale](/concepts/naming-conventions-rationale/#staying-correct-in-both-reading-directions) for why values use `start`/`end` rather than `leading`/`trailing`.
 
 **Variables and constants**
 
@@ -92,10 +96,12 @@ Delete commented-out code instead of leaving it in place — git already tracks 
 
 ## File structure and naming
 
-The folder structure mirrors both Gamut's atomic-design tiers and the generated Storybook hierarchy. Find the right folder under `packages/styleguide/src/lib` (`Atoms`, `Molecules`, `Organisms`, and so on), then create a new folder containing `ComponentName.stories.tsx` and `ComponentName.mdx` — plus any example or utility files the stories need.
+A component's stories and its doc page live in different packages:
 
-- Non-component files with more than one word use a space and sentence case: `General principles.mdx`.
-- Component-related files use the component's own `PascalCase` name: `RadialProgress.mdx`.
+- **Stories** sit next to the component, in `packages/<package>/src/<ComponentName>/<ComponentName>.stories.tsx`, named with the component's `PascalCase` name.
+- **Doc pages** live on this site, in `packages/gamut-docs/src/content/docs/components/<category>/<component-name>.mdx`, named in kebab case: `radial-progress.mdx`.
+
+Guide and concept pages use kebab case too: `writing-guidance.md`.
 
 ## Formatting
 
@@ -129,12 +135,10 @@ The folder structure mirrors both Gamut's atomic-design tiers and the generated 
 
 **Internal links**
 
-In Storybook's own `.mdx` files, use the `LinkTo` component with an `id` matching the target story's id:
+Link to another page on this site with a root-relative Markdown link to its path:
 
-```tsx
-import { LinkTo } from '~styleguide/blocks';
-
-<LinkTo id="Atoms/Animations/About">Animation</LinkTo>;
+```markdown
+[Anchor](/components/navigation/anchor/)
 ```
 
 - Link text describes the destination, not the action — "See the Stories page," not "Click here."

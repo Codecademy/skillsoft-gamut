@@ -27,7 +27,7 @@ Values are spaced by 100 so in-between escape-hatch numbers are available.
 | `popover`    |   600 | Portal-mode `Popover` and the portaled `SelectDropdown` menu — above modal.                                                |
 | `topmost`    |   700 | Top-most transient overlays that must never be clipped: floating tooltips and toasts/notifications. Nothing sits above it. |
 
-See [Positioning](/foundations/system-props/#positioning) for the `zIndex`/`isolation` system props themselves.
+See [Positioning](/foundations/system-props/prop-groups/positioning/) for the `zIndex`/`isolation` system props themselves.
 
 ## Creating a stacking context with `isolation`
 

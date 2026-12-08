@@ -5,22 +5,22 @@ import type { HTMLAttributes } from 'react';
 import type * as React from 'react';
 
 import { FlexBox } from '../../Box';
-import { InfoTip } from '../../Tip/InfoTip';
-import type { InfoTipSubComponentProps } from '../../Tip/InfoTip/type-utils';
-import { useInfotipProps } from '../../Tip/InfoTip/type-utils';
+import { InfoTip } from '../../Tips/InfoTip';
+import type { InfoTipSubComponentProps } from '../../Tips/InfoTip/type-utils';
+import { useInfotipProps } from '../../Tips/InfoTip/type-utils';
 import { Text } from '../../Typography/Text';
 import { formBaseStyles, formFieldTextDisabledStyles } from '../styles';
 import type { BaseInputProps } from '../types';
 
 const labelSizeVariants = variant({
-  defaultVariant: 'small',
+  defaultVariant: 'sm',
   prop: 'size',
   base: { display: 'block', ...formBaseStyles },
   variants: {
-    small: {
+    sm: {
       lineHeight: 'base',
     },
-    large: {
+    lg: {
       fontSize: 22,
       lineHeight: 'base',
       fontWeight: 'title',
@@ -44,7 +44,7 @@ export type FormGroupLabelProps = HTMLAttributes<HTMLDivElement> &
      * [The for/id string of a label or labelable form-related element](https://developer.mozilla.org/en-US/docs/Web/API/HTMLLabelElement/htmlFor). The outer FormGroup or FormLabel should have an identical string as the inner FormElement for accessibility purposes.
      */
     infotip?: InfoTipSubComponentProps;
-    size?: 'small' | 'large';
+    size?: 'sm' | 'lg';
     /**
      * Solo fields should always be required and have no optional/required text
      */

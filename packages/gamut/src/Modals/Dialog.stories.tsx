@@ -23,6 +23,7 @@ const openDialog: NonNullable<Story['play']> = async ({
 const meta: TypeWithDeepControls<Meta<typeof Dialog>> = {
   title: 'Overlays/Dialog',
   component: Dialog,
+  parameters: { deepControls: { enabled: true } },
   args: {
     title: 'Depeche Modal',
     children: 'All I ever wanted, all I ever needed is here in my',
@@ -31,14 +32,11 @@ const meta: TypeWithDeepControls<Meta<typeof Dialog>> = {
     cancelCta: { children: 'Heart?', onClick: fn() },
   },
   argTypes: {
-    variant: {
-      control: 'radio',
-      options: ['primary', 'danger'],
-    },
     ...closeButtonPropsArgTypes({
       defaultTipText: 'Close dialog',
       defaultTipAlignment: 'top-center',
     }),
+    variant: { control: 'radio' },
   },
   render: function DialogWithTrigger(args) {
     const [isOpen, setIsOpen] = useState(false);
@@ -123,7 +121,7 @@ export const CustomClose: Story = {
 
 export const CloseButtonCustomization: Story = {
   args: {
-    size: 'medium',
+    size: 'md',
     title: 'Close Button Customization Demo',
   },
   render: function CloseButtonCustomizationDialog(args) {
@@ -190,7 +188,7 @@ export const CloseButtonCustomization: Story = {
 
 export const FocusManagement: Story = {
   args: {
-    size: 'medium',
+    size: 'md',
     title: 'Focus Management Demo',
   },
   render: function FocusManagementDialog(args) {

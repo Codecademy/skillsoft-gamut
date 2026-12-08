@@ -34,7 +34,7 @@ The table below shows the keys and value types for an option object:
 | `disabled`     | `boolean`                         | no       | Option cannot be selected                                            |
 | `subtitle`     | `string`                          | no       | Secondary text below the label                                       |
 | `rightLabel`   | `string`                          | no       | Text on the right side of the option                                 |
-| `icon`         | icon component from `gamut-icons` | no       | A `@skillsoft/gamut-icons` component                                |
+| `icon`         | icon component from `gamut-icons` | no       | A `@skillsoft/gamut-icons` component                                 |
 | `abbreviation` | `string`                          | no       | Short text shown in the input while the full label shows in the menu |
 
 Grouped options: `{ label, options: [...], divider? }` (extends react-select `GroupBase`; `divider` draws a rule above the group).
@@ -168,11 +168,11 @@ const lastInput = useRef('');
 
 | Prop                | Type                     | Default     | Notes                                                                    |
 | ------------------- | ------------------------ | ----------- | ------------------------------------------------------------------------ |
-| `size`              | `'small' \| 'medium'`    | `medium`    | Control height/density                                                   |
+| `size`              | `'sm' \| 'md'`           | `md`        | Control height/density                                                   |
 | `shownOptionsLimit` | `1`–`6`                  | `6`         | Visible options before the menu scrolls                                  |
 | `inputWidth`        | `string \| number`       | —           | Width of the input independent of the menu                               |
 | `dropdownWidth`     | `string \| number`       | —           | Width of the menu independent of the input                               |
-| `menuAlignment`     | `'left' \| 'right'`      | `left`      | Menu edge alignment                                                      |
+| `menuAlignment`     | `'start' \| 'end'`       | `start`     | Menu edge alignment                                                      |
 | `zIndex`            | `ZIndexType`             | `'popover'` | Menu z-index (the control's own border layer defaults to the same token) |
 | `inputProps`        | `{ hidden?, combobox? }` | —           | `data-*` / `aria-*` only, forwarded to the input elements                |
 

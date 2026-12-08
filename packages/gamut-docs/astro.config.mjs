@@ -149,7 +149,16 @@ export default defineConfig({
               link: '/foundations/',
               items: [
                 { slug: 'foundations' },
-                { slug: 'foundations/design-tokens' },
+                {
+                  // See the note above `Writing UX copy` for why this
+                  // needs an explicit label instead of a bare autogenerate.
+                  label: 'Design tokens',
+                  items: [
+                    {
+                      autogenerate: { directory: 'foundations/design-tokens' },
+                    },
+                  ],
+                },
                 { slug: 'foundations/eslint-rules' },
                 { slug: 'foundations/icon-and-asset-catalog' },
                 { slug: 'foundations/layout' },
@@ -159,7 +168,19 @@ export default defineConfig({
                   // needs an explicit label instead of a bare autogenerate.
                   label: 'System props',
                   items: [
-                    { autogenerate: { directory: 'foundations/system-props' } },
+                    { slug: 'foundations/system-props' },
+                    {
+                      label: 'Prop groups',
+                      items: [
+                        {
+                          autogenerate: {
+                            directory: 'foundations/system-props/prop-groups',
+                          },
+                        },
+                      ],
+                    },
+                    { slug: 'foundations/system-props/compose-and-variants' },
+                    { slug: 'foundations/system-props/responsive-properties' },
                   ],
                 },
                 { slug: 'foundations/themes' },
@@ -208,38 +229,6 @@ export default defineConfig({
                   ],
                 },
                 {
-                  label: 'Inputs & forms',
-                  items: [
-                    {
-                      autogenerate: {
-                        directory: 'components/inputs-and-forms',
-                      },
-                    },
-                  ],
-                },
-                {
-                  label: 'Navigation',
-                  items: [
-                    { autogenerate: { directory: 'components/navigation' } },
-                  ],
-                },
-                {
-                  label: 'Feedback',
-                  items: [
-                    { autogenerate: { directory: 'components/feedback' } },
-                  ],
-                },
-                {
-                  label: 'Status',
-                  items: [{ autogenerate: { directory: 'components/status' } }],
-                },
-                {
-                  label: 'Overlays',
-                  items: [
-                    { autogenerate: { directory: 'components/overlays' } },
-                  ],
-                },
-                {
                   label: 'Data display',
                   items: [
                     { slug: 'components/data-display' },
@@ -261,9 +250,19 @@ export default defineConfig({
                   ],
                 },
                 {
-                  label: 'Typography',
+                  label: 'Feedback',
                   items: [
-                    { autogenerate: { directory: 'components/typography' } },
+                    { autogenerate: { directory: 'components/feedback' } },
+                  ],
+                },
+                {
+                  label: 'Inputs & forms',
+                  items: [
+                    {
+                      autogenerate: {
+                        directory: 'components/inputs-and-forms',
+                      },
+                    },
                   ],
                 },
                 {
@@ -274,6 +273,28 @@ export default defineConfig({
                         directory: 'components/media-and-assets',
                       },
                     },
+                  ],
+                },
+                {
+                  label: 'Navigation',
+                  items: [
+                    { autogenerate: { directory: 'components/navigation' } },
+                  ],
+                },
+                {
+                  label: 'Overlays',
+                  items: [
+                    { autogenerate: { directory: 'components/overlays' } },
+                  ],
+                },
+                {
+                  label: 'Status',
+                  items: [{ autogenerate: { directory: 'components/status' } }],
+                },
+                {
+                  label: 'Typography',
+                  items: [
+                    { autogenerate: { directory: 'components/typography' } },
                   ],
                 },
                 {

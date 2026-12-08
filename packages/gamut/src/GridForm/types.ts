@@ -6,7 +6,7 @@ import type { MinimalCheckboxProps } from '../ConnectedForm';
 import type { CheckboxLabelUnion, TextAreaProps } from '../Form';
 import type { CheckboxPaddingProps } from '../Form/types';
 import type { ColumnProps } from '../Layout';
-import type { InfoTipSubComponentProps } from '../Tip/InfoTip/type-utils';
+import type { InfoTipSubComponentProps } from '../Tips/InfoTip/type-utils';
 import type { Text, TextProps } from '../Typography/Text';
 
 export interface BaseFormInputProps {
@@ -194,7 +194,7 @@ export type GridFormRequiredTextProps = {
 export type GridFormSectionTitleBaseProps = RestrictedTitleVariant & {
   title: string;
   as?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
-  layout?: 'center' | 'left';
+  layout?: 'center' | 'start';
   titleWrapperProps?: BoxProps;
 };
 

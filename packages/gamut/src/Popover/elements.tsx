@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 
 import { BodyPortal } from '../BodyPortal';
 import { Box, FlexBox } from '../Box';
-import { popoverToolTipBodyAlignments } from '../Tip/shared/styles/styles';
+import { popoverToolTipBodyAlignments } from '../Tips/shared/styles/styles';
 import type { WithChildrenProp } from '../utils';
 import type { popoverStates } from './styles/base';
 import { raisedDivVariants, transformValues } from './styles/base';
@@ -72,7 +72,10 @@ export const PopoverPortal: React.FC<
     <BodyPortal zIndex="popover" {...rest} />
   );
 
-export type PopoverContainerProps = Pick<PopoverProps, 'position' | 'align'>;
+export type PopoverContainerProps = Pick<PopoverProps, 'position'> & {
+  /** Physical side resolved from `PopoverProps['align']`. */
+  align?: 'left' | 'right' | 'center';
+};
 
 export const PopoverContainer = styled.div<PopoverContainerProps>`
   position: fixed;
