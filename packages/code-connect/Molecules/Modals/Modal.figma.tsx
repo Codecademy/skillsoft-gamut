@@ -22,9 +22,9 @@ figma.connect(
         false: undefined,
       }),
       size: figma.enum('size', {
-        small: 'small',
-        medium: 'medium',
-        large: 'large',
+        small: 'sm',
+        medium: 'md',
+        large: 'lg',
         fluid: 'fluid',
       }),
       views: figma.boolean('views', {

@@ -6,7 +6,7 @@ import type { InternalInputsProps } from './component-props';
 /**
  * Size variants for the SelectDropdown component.
  */
-export type SelectDropdownSizes = { size?: 'small' | 'medium' };
+export type SelectDropdownSizes = { size?: 'sm' | 'md' };
 
 /**
  * Shared properties available to all SelectDropdown variants.
@@ -22,7 +22,7 @@ export interface SharedProps extends InternalInputsProps, SelectDropdownSizes {
   /** Alignment of the dropdown menu relative to the input
    * This is only relevant when the dropdown width is set to be larger or smaller than the input width.
    */
-  menuAlignment?: 'left' | 'right';
+  menuAlignment?: 'start' | 'end';
   /** Z-index for the dropdown menu */
   zIndex?: number;
 }

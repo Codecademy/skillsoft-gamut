@@ -37,7 +37,7 @@ Two variants of `ModalProps`, distinguished by whether `views` is passed:
 | `title`              | `ReactNode`                                         | —         | Renders as `headingLevel` inside the dialog and feeds the accessible name (see caveat below).                                              |
 | `aria-label`         | `string`                                            | —         | Pass this when `title` is not a plain string, or there is no visible title.                                                                |
 | `headingLevel`       | `'h1' \| 'h2'`                                      | `'h2'`    | Use `h1` only when the Modal effectively takes over the page.                                                                              |
-| `size`               | `'small' \| 'medium' \| 'large' \| 'fluid'`         | `'fluid'` | `fluid` sizes to content; the others are fixed widths (400/540/680px).                                                                     |
+| `size`               | `'sm' \| 'md' \| 'lg' \| 'fluid'`                   | `'fluid'` | `fluid` sizes to content; the others are fixed widths (400/540/680px).                                                                     |
 | `scrollable`         | `boolean`                                           | `false`   | Enables `overflow-y: auto` on the content area instead of letting the dialog grow.                                                         |
 | `closeButtonProps`   | `{ hidden?, ref?, tip?, tipAlignment?, disabled? }` | —         | `tip` defaults to `"Close modal"`. Set `hidden: true` only if you supply your own close control in `children`.                             |
 | `containerFocusRef`  | `Ref<HTMLDivElement>`                               | —         | Ref to the dialog's outer container — see Focus management below. Does **not** change what receives initial focus.                         |
@@ -58,7 +58,7 @@ Same overlay/focus mechanics as `Modal`, with a fixed single-action layout:
 | `confirmCta` | `{ children, href?, onClick? }`                         | Required. Rendered as `FillButton`; `onRequestClose` fires before its `onClick`. |
 | `cancelCta`  | `{ children, href?, onClick? }`                         | Optional `TextButton`; same close-then-callback order as `confirmCta`.           |
 | `variant`    | `Extract<FillButton['variant'], 'primary' \| 'danger'>` | Styles `confirmCta`; use `'danger'` for destructive confirmations.               |
-| `size`       | `'small' \| 'medium' \| 'large'`                        | Default `'small'`. No `'fluid'` — `Dialog` is always a fixed size.               |
+| `size`       | `'sm' \| 'md' \| 'lg'`                                  | Default `'sm'`. No `'fluid'` — `Dialog` is always a fixed size.                  |
 
 ```tsx
 <Dialog
@@ -177,7 +177,7 @@ Full component-by-component z-index reference, the `AppWrapper`/`BodyPortal` sta
   isOpen={isOpen}
   onRequestClose={() => setIsOpen(false)}
   title="Notification settings"
-  size="medium"
+  size="md"
 >
   <FormGroup htmlFor="email-opt-in" label="Email me updates">
     <Toggle id="email-opt-in" />

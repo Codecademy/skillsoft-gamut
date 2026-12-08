@@ -12,9 +12,9 @@ interface ImageProps extends Pick<ModalBaseProps, 'image'> {
 }
 
 const imageHeights = {
-  small: 225,
-  medium: 303.75,
-  large: 382.5,
+  sm: 225,
+  md: 303.75,
+  lg: 382.5,
   fluid: 'max-content',
 };
 

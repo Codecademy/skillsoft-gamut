@@ -25,7 +25,7 @@ export const InlineIconButton = forwardRef<
       children,
       button: Button,
       icon,
-      iconPosition = 'left',
+      iconPosition = 'start',
       variant,
       ...props
     },
@@ -34,7 +34,7 @@ export const InlineIconButton = forwardRef<
     const content = appendIconToContent({
       iconPosition,
       icon,
-      iconSize: props.size === 'small' ? 12 : 16,
+      iconSize: props.size === 'sm' ? 12 : 16,
       children,
     });
     return (

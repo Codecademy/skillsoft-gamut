@@ -27,10 +27,10 @@ const meta: TypeWithDeepControls<Meta<typeof Coachmark>> = {
     },
     'popoverProps.beak': {
       control: 'radio',
-      options: ['left', 'right', 'center'],
+      options: ['start', 'end', 'center'],
       table: {
         type: {
-          summary: 'left | right | center',
+          summary: 'start | end | center',
         },
       },
       description:
@@ -62,10 +62,10 @@ const meta: TypeWithDeepControls<Meta<typeof Coachmark>> = {
     },
     'popoverProps.align': {
       control: 'radio',
-      options: ['left', 'right', 'center'],
+      options: ['start', 'end', 'center'],
       table: {
         type: {
-          summary: 'left | right | center',
+          summary: 'start | end | center',
         },
       },
       description:
@@ -113,7 +113,7 @@ const meta: TypeWithDeepControls<Meta<typeof Coachmark>> = {
           renderPopover={() => (
             <FlexBox alignItems="flex-start" flexDirection="column" p={16}>
               <Text mb={8}>{popoverText}</Text>
-              <FillButton size="small" onClick={() => setShouldShow(false)}>
+              <FillButton size="sm" onClick={() => setShouldShow(false)}>
                 Got it
               </FillButton>
             </FlexBox>
@@ -158,7 +158,7 @@ export const Delay: Story = {
 export const Customized: Story = {
   args: {
     popoverProps: {
-      beak: 'left',
+      beak: 'start',
       outline: true,
       pattern: patterns.CheckerDense,
       position: 'above',

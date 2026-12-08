@@ -11,7 +11,7 @@ const meta: Meta<typeof TextButton> = {
   args: {
     children: 'Click Me',
     disabled: false,
-    size: 'normal',
+    size: 'md',
     variant: 'primary',
     onClick: fn(),
   },
@@ -20,7 +20,7 @@ const meta: Meta<typeof TextButton> = {
       table: { defaultValue: { summary: 'primary' } },
     },
     size: {
-      table: { defaultValue: { summary: 'normal' } },
+      table: { defaultValue: { summary: 'md' } },
     },
     icon: {
       control: 'select',
