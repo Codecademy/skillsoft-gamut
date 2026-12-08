@@ -118,7 +118,7 @@ This file defines the visual design tokens for the Skillsoft Percipio platform, 
 
 **Storybook**: https://gamut.codecademy.com
 
-> **Other Gamut themes:** This document covers **Percipio** only. For Codecademy (Core/Admin/Platform) or LX Studio, install that product's `DESIGN.md` instead: `gamut plugin install cursor --theme core` or `--theme lxstudio`.
+> **Other Gamut themes:** This document covers **Percipio** only. For Codecademy, install that product's `DESIGN.md` instead: `gamut plugin install cursor --theme codecademy`.
 
 ---
 
