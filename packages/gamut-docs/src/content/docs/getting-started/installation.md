@@ -71,10 +71,10 @@ Gamut components read their allowed props from your Emotion theme shape, so decl
 import '@emotion/react';
 
 // Every Gamut theme shares this type, whichever one your app uses.
-import type { SkillsoftTheme } from '@skillsoft/gamut-styles';
+import type { GamutTheme } from '@skillsoft/gamut-styles';
 
 declare module '@emotion/react' {
-  export interface Theme extends SkillsoftTheme {}
+  export interface Theme extends GamutTheme {}
 }
 ```
 

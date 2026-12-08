@@ -24,7 +24,7 @@ import type { ElevationScaleFactory } from '../variables/elevation';
  * `values.ts` that @skillsoft/gamut-system writes for it: gamut's own brands
  * and any team's. Every brand has the same palette keys and the same roles,
  * so every brand theme has the same shape and type, and gamut's system props
- * and styling functions are typed against all of them (`SkillsoftTheme`).
+ * and styling functions are typed against all of them (`GamutTheme`).
  * Only `white` and `black` survive from the old themes, as the system's
  * boundary tokens.
  *

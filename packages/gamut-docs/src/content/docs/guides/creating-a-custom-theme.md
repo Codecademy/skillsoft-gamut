@@ -155,14 +155,14 @@ Pass the theme to `GamutProvider`. It puts the brand's CSS on the page, so the a
 </GamutProvider>
 ```
 
-Declare the Emotion theme type once, as for any Gamut app. Every brand theme shares the `SkillsoftTheme` type:
+Declare the Emotion theme type once, as for any Gamut app. Every brand theme shares the `GamutTheme` type:
 
 ```ts title="emotion.d.ts"
 import '@emotion/react';
-import type { SkillsoftTheme } from '@skillsoft/gamut-styles';
+import type { GamutTheme } from '@skillsoft/gamut-styles';
 
 declare module '@emotion/react' {
-  export interface Theme extends SkillsoftTheme {}
+  export interface Theme extends GamutTheme {}
 }
 ```
 

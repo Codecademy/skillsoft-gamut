@@ -83,10 +83,10 @@ Every brand has the same palette keys and the same 45 roles, so a theme from `cr
 ```ts
 // emotion.d.ts
 import '@emotion/react';
-import type { SkillsoftTheme } from '@skillsoft/gamut-styles';
+import type { GamutTheme } from '@skillsoft/gamut-styles';
 
 declare module '@emotion/react' {
-  export interface Theme extends SkillsoftTheme {}
+  export interface Theme extends GamutTheme {}
 }
 ```
 

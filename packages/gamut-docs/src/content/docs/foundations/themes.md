@@ -14,7 +14,7 @@ Each theme is one brand of the [color system](/concepts/color-system/), plus tha
 | `gamutTheme`          | `gamut`          | The default. Replaces `percipioTheme`                           |
 | `codecademyTheme` | `codecademy` | Codecademy's public-facing product, rebuilt from the Core theme |
 
-`GamutProvider` uses `gamutTheme` when you don't pass one. Every theme has the same palette keys and the same roles, so they all share one type, `SkillsoftTheme`, and a component that type-checks against one works on all of them.
+`GamutProvider` uses `gamutTheme` when you don't pass one. Every theme has the same palette keys and the same roles, so they all share one type, `GamutTheme`, and a component that type-checks against one works on all of them.
 
 `coreTheme` is still exported, on the old color names, until the move to roles is finished. Use `codecademyTheme` for new work.
 
