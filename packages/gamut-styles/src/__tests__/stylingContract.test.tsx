@@ -12,10 +12,7 @@ import {
 } from '../ColorMode';
 import { GamutProvider } from '../GamutProvider';
 import {
-  adminTheme,
-  lxStudioTheme,
   codecademyTheme,
-  platformTheme,
   gamutTheme,
 } from '../themes';
 import { themed } from '../utilities';
@@ -32,9 +29,6 @@ import { css, states, system, variant } from '../variance';
  */
 
 const THEMES = {
-  admin: adminTheme,
-  platform: platformTheme,
-  lxStudio: lxStudioTheme,
   gamut: gamutTheme,
   codecademy: codecademyTheme,
 } as unknown as Record<string, Theme>;

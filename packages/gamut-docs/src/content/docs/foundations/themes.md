@@ -1,6 +1,6 @@
 ---
 title: Themes
-description: The themes Gamut ships (Skillsoft, Codecademy, Admin, Platform and LX Studio) and how they relate to brands.
+description: The themes Gamut ships (Skillsoft and Codecademy) and how they relate to brands.
 ---
 
 Every Emotion component in Gamut has typed access to the current theme's tokens, without any extra imports, most commonly through [system props](/foundations/system-props/) or the `theme` prop.
@@ -13,9 +13,6 @@ Each theme is one brand of the [color system](/concepts/color-system/), plus tha
 | ------------------------- | -------------------- | --------------------------------------------------------------- |
 | `gamutTheme`          | `gamut`          | The default. Replaces `percipioTheme`                           |
 | `codecademyTheme` | `codecademy` | Codecademy's public-facing product, rebuilt from the Core theme |
-| `adminTheme`              | `admin`              | Internal admin and back-office tools                            |
-| `platformTheme`           | `platform`           | The learning environment. Starts in dark mode                   |
-| `lxStudioTheme`           | `lxStudio`           | LX Studio                                                       |
 
 `GamutProvider` uses `gamutTheme` when you don't pass one. Every theme has the same palette keys and the same roles, so they all share one type, `SkillsoftTheme`, and a component that type-checks against one works on all of them.
 

@@ -7,7 +7,7 @@ Every Emotion component in Gamut has typed access to the current theme's tokens,
 
 ## 1. Choose a theme
 
-See [Themes](/foundations/themes/) for the themes Gamut ships (Skillsoft, Codecademy, Admin, Platform, LX Studio) and what each one is for. Use Storybook's Theme Switcher (paintbrush icon in the toolbar) to preview your components in each theme before committing to one, and the Color Mode selector to check light and dark.
+See [Themes](/foundations/themes/) for the themes Gamut ships (Skillsoft and Codecademy) and what each one is for. Use Storybook's Theme Switcher (paintbrush icon in the toolbar) to preview your components in each theme before committing to one, and the Color Mode selector to check light and dark.
 
 ## 2. Wire up the theme
 
