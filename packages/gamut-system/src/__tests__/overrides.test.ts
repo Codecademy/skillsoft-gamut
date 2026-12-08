@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { codecademyThemeInput } from '../themes/codecademy';
-import { gamutThemeInput } from '../themes/gamut';
 import { toDtcgMode, toDtcgPalette } from '../emit';
 import { MODES } from '../roles';
-import { validate } from '../validate';
 import { createColorSystem } from '../system';
+import { codecademyThemeInput } from '../themes/codecademy';
+import { gamutThemeInput } from '../themes/gamut';
+import { validate } from '../validate';
 
 /* `{palette.neutral-dark.1100-a12}` → the value at that path, or undefined. */
 const resolveRef = (root: Record<string, unknown>, ref: string) =>

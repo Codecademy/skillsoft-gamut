@@ -1,6 +1,6 @@
 import {
-  gamutTheme,
   GamutProvider,
+  gamutTheme,
   percipioTheme,
   theme,
 } from '@skillsoft/gamut-styles';

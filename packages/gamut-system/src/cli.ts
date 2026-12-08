@@ -6,8 +6,8 @@ import { parseArgs } from 'node:util';
 
 import { createJiti } from 'jiti';
 
+import { staleFiles, ThemeCheckError, writeTheme } from './generate';
 import type { ThemeInput } from './themeInput';
-import { ThemeCheckError, staleFiles, writeTheme } from './generate';
 
 const USAGE = `Usage: gamut-system build <theme file> [--out <dir>] [--watch | --check]
 
