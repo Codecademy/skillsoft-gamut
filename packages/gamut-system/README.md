@@ -144,7 +144,7 @@ The CLI is a thin layer over these, for build scripts that generate several bran
 | `writeBrand(brand, dir)`                                                                    | Writes the files that changed; returns their paths                          |
 | `staleFiles(brand, dir)`                                                                    | The files in `dir` that are missing or out of date                          |
 | `createColorSystem(brand)`, `validate(system)`                                              | The generator and its checks, for tooling that wants the numbers            |
-| `gamutBrand`, `codecademyBrand`, `adminBrand`, `platformBrand`, `lxStudioBrand` | gamut's own brands                                                          |
+| `gamutBrand`, `codecademyBrand` | gamut's own brands                                                          |
 
 `@skillsoft/gamut-styles`' `build:tokens` script uses `writeBrand` for gamut's five brands.
 
