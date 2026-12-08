@@ -13,14 +13,15 @@ const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /*
   A quoted old name, one read off `theme.colors`, an old `--color-*`
-  variable, a Card (whose variants are renamed), or an old theme name.
+  variable, a Card (whose variants are renamed), an old theme name, or a
+  GamutProvider passing the default theme.
 */
 const OLD_NAMES = new RegExp(
   `['"\`](?:${[...Object.keys(manifest.aliases), ...manifest.oldPalette]
     .map(escape)
     .join(
       '|'
-    )})['"\`]|colors\\.[A-Za-z]|--color-[A-Za-z0-9]|<Card\\b|\\b(?:percipio|core|Percipio|Core)Theme\\b`
+    )})['"\`]|colors\\.[A-Za-z]|--color-[A-Za-z0-9]|<Card\\b|\\b(?:percipio|core|admin|platform|lxStudio|Percipio|Core|Admin|Platform|LxStudio)Theme(?:Shape)?\\b|theme=\\{\\s*gamutTheme\\s*\\}`
 );
 
 /* Source files, and the stylesheets color-roles-stylesheets rewrites. */
@@ -62,7 +63,7 @@ export const colorRolesPreset: Preset<ColorRolesManifest> = {
     'color-roles:stylesheets':
       'Stylesheets used old `--color-*` variables. Renames are done; the type check can’t see stylesheets, so the leftovers report below is the only list of what’s left. Indented-syntax .sass files aren’t rewritten: search them for `--color-` by hand.',
     'color-roles:themes':
-      "Old theme names moved: `coreTheme` → `codecademyTheme`, and `percipioTheme`, `adminTheme`, `platformTheme` and `lxStudioTheme` → `gamutTheme`. Old theme types became `GamutTheme`, which types every theme. Admin, platform and lxStudio apps now get the Gamut theme's fonts and shadows: check them.",
+      "Old theme names moved: `coreTheme` → `codecademyTheme`, and `percipioTheme`, `adminTheme`, `platformTheme` and `lxStudioTheme` → `gamutTheme`. Old theme types became `GamutTheme`, which types every theme, and `GamutProvider` no longer passes `theme={gamutTheme}`, the default. Admin, platform and lxStudio apps now get the Gamut theme's fonts and shadows: check them.",
     'color-roles:card-navy':
       'Some Cards used the `navy` variant. It becomes `default`, which renders light; wrap a card in `<ColorMode mode="dark">` where it should stay dark, then delete the comment.',
     'color-roles:palette-default':

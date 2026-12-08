@@ -16,6 +16,9 @@ import { staleMark } from '../color-roles/cssVars';
   changed. An unaliased one is renamed everywhere the file uses it. Two old
   names that land on one new name (`adminTheme` and `percipioTheme`) would
   import it twice, so the second import is dropped.
+
+  `<GamutProvider theme={gamutTheme}>` passes the default, so the prop goes,
+  and the import too when nothing else in the file uses it.
 */
 
 const OLD_THEMES: Record<string, 'gamut' | 'codecademy'> = {
@@ -67,14 +70,103 @@ export const colorRolesThemes: SpliceMigration<ColorRolesManifest> = {
       const decl = p.node as unknown as Node;
       if (GAMUT_STYLES.test(decl.source.value)) imports.push(decl);
     });
-    const specifiers = imports.flatMap((decl) =>
+    const specifiers: Node[] = imports.flatMap((decl) =>
       (decl.specifiers ?? []).filter((s: Node) => s.type === 'ImportSpecifier')
     );
+    const inImports = (n: Node) =>
+      imports.some((d) => n.start >= d.start && n.end <= d.end);
+    /* The name a specifier binds once this run is done. */
+    const finalName = (spec: Node): string => {
+      const name: string = spec.imported?.name;
+      return spec.local?.name !== name
+        ? spec.local.name
+        : RENAMES[name] ?? name;
+    };
+    /* The name a specifier imports once this run is done. */
+    const finalImport = (spec: Node): string =>
+      RENAMES[spec.imported?.name] ?? spec.imported?.name;
+
+    /*
+      `<GamutProvider theme={gamutTheme}>` passes the default, so the prop
+      goes, along with the import if nothing else uses it.
+    */
+    const providers = new Set(
+      specifiers
+        .filter((s) => s.imported?.name === 'GamutProvider')
+        .map((s) => s.local?.name)
+    );
+    const gamutLocals = new Map<string, string>(
+      specifiers
+        .filter((s) => finalImport(s) === 'gamutTheme')
+        .map((s) => [s.local?.name, finalName(s)])
+    );
+    const removed: { start: number; end: number }[] = [];
+    const emptied = new Set<string>();
+    if (providers.size > 0 && gamutLocals.size > 0) {
+      root.find(j.JSXAttribute).forEach((p) => {
+        const attr = p.node as unknown as Node;
+        const owner = p.parent?.node as Node | undefined;
+        const { value } = attr;
+        if (
+          attr.name?.name !== 'theme' ||
+          owner?.name?.type !== 'JSXIdentifier' ||
+          !providers.has(owner.name.name) ||
+          value?.type !== 'JSXExpressionContainer' ||
+          value.expression?.type !== 'Identifier' ||
+          !gamutLocals.has(value.expression.name)
+        ) {
+          return;
+        }
+        let { start } = attr;
+        while (start > 0 && /\s/.test(source[start - 1])) start -= 1;
+        removed.push({ start, end: attr.end });
+        push({ start, end: attr.end, text: '' });
+        emptied.add(gamutLocals.get(value.expression.name)!);
+        note('color-roles:themes');
+      });
+    }
+
+    /* `x.percipioTheme` and `{ percipioTheme: … }` name something else. */
+    const isReference = (p: any) => {
+      const parent = p.parent?.node as Node | undefined;
+      if (!parent || parent.computed) return true;
+      /* ast-types counts JSX names as identifiers: `theme=` isn't a use. */
+      if (parent.type === 'JSXAttribute' && parent.name === p.node) {
+        return false;
+      }
+      if (
+        (parent.type === 'MemberExpression' ||
+          parent.type === 'OptionalMemberExpression') &&
+        parent.property === p.node
+      ) {
+        return false;
+      }
+      return !(
+        (parent.type === 'ObjectProperty' || parent.type === 'Property') &&
+        parent.key === p.node &&
+        !parent.shorthand
+      );
+    };
+    const inRemoved = (n: Node) =>
+      removed.some((r) => n.start >= r.start && n.end <= r.end);
+
+    /* The emptied names nothing else uses: their imports go too. */
+    const unused = new Set(emptied);
+    if (unused.size > 0) {
+      root.find(j.Identifier).forEach((p) => {
+        const id = p.node as unknown as Node;
+        const to = gamutLocals.get(id.name);
+        if (!to || !unused.has(to)) return;
+        if (inImports(id) || inRemoved(id) || !isReference(p)) return;
+        unused.delete(to);
+      });
+    }
+
     /* Names the file already binds from gamut-styles and keeps. */
     const bound = new Set<string>(
       specifiers
-        .filter((s: Node) => !RENAMES[s.imported?.name])
-        .map((s: Node) => s.local?.name)
+        .filter((s) => !RENAMES[s.imported?.name] && !unused.has(finalName(s)))
+        .map((s) => s.local?.name)
     );
 
     for (const decl of imports) {
@@ -84,11 +176,15 @@ export const colorRolesThemes: SpliceMigration<ColorRolesManifest> = {
         if (spec.type !== 'ImportSpecifier') continue;
         const name: string = spec.imported?.name;
         const to = RENAMES[name];
+        if (unused.has(finalName(spec))) {
+          dropped.add(spec);
+          continue;
+        }
         if (!to) continue;
         note('color-roles:themes');
         const aliased = spec.local?.name !== name;
         if (!aliased) local.set(name, to);
-        const binds = aliased ? spec.local.name : to;
+        const binds = finalName(spec);
         if (bound.has(binds)) {
           dropped.add(spec);
           continue;
@@ -143,27 +239,17 @@ export const colorRolesThemes: SpliceMigration<ColorRolesManifest> = {
     root.find(j.Identifier).forEach((p) => {
       const id = p.node as unknown as Node;
       const to = local.get(id.name);
-      if (!to) return;
-      if (imports.some((d) => id.start >= d.start && id.end <= d.end)) return;
+      if (!to || inImports(id) || inRemoved(id)) return;
       const parent = p.parent?.node as Node | undefined;
-      /* `x.percipioTheme` and `{ percipioTheme: … }` name something else. */
-      if (
-        parent &&
-        (parent.type === 'MemberExpression' ||
-          parent.type === 'OptionalMemberExpression') &&
-        parent.property === p.node &&
-        !parent.computed
-      ) {
-        return;
-      }
+      /* A shorthand `{ percipioTheme }` was rewritten whole above. */
       if (
         parent &&
         (parent.type === 'ObjectProperty' || parent.type === 'Property') &&
-        parent.key === p.node &&
-        !parent.computed
+        parent.shorthand
       ) {
         return;
       }
+      if (!isReference(p)) return;
       push({ start: id.start, end: id.end, text: to });
     });
 
