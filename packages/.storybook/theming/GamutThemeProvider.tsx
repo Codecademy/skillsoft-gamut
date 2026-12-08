@@ -5,9 +5,6 @@ import {
   ColorModes,
   GamutProvider,
   gamutTheme,
-  adminTheme,
-  lxStudioTheme,
-  platformTheme,
   codecademyTheme,
 } from '@skillsoft/gamut-styles';
 import { Theme } from '@emotion/react';
@@ -25,9 +22,6 @@ const themeBackground: Record<ColorModes, 'white' | 'navy'> = {
 };
 
 const themeMap = {
-  admin: adminTheme,
-  lxStudio: lxStudioTheme,
-  platform: platformTheme,
   gamut: gamutTheme,
   codecademy: codecademyTheme,
 } as const;

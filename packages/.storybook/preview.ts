@@ -100,9 +100,6 @@ export const globalTypes = {
       items: [
         { value: 'gamut', title: 'Skillsoft' },
         { value: 'codecademy', title: 'Codecademy' },
-        { value: 'admin', title: 'Admin' },
-        { value: 'lxStudio', title: 'LX Studio' },
-        { value: 'platform', title: 'Learning Platform' },
       ],
       showName: true,
     },
