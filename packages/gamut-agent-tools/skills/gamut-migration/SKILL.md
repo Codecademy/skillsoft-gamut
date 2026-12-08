@@ -147,10 +147,10 @@ Warnings start with `[color-roles]`, `[color-roles-themes]` or `[color-roles-sty
   Don't map that blue to the Skillsoft primary by hex. Skillsoft's primary is Sapphire, `#1C50BB`, which is close to Percipio's primary but not the same blue.
 - **`color name built at runtime`.** The codemod can't see the value. Check every name the template can produce, like `${variant}-hover`.
 - **Card `variant="navy"` (`color-roles:card-navy`).** `navy` becomes `default`, which renders light. If the card should stay dark, wrap it in `<ColorMode mode="dark">` with a comment saying why, then delete the comment the codemod left. The card's `default` variant is `surface-raised`, which is dark in dark mode. See "Background or ColorMode" below.
-- **`percipioTheme`, `coreTheme`, `PercipioTheme`, `CoreTheme`.** Theme names move to their replacements: `gamutTheme`, `codecademyTheme`, and `GamutTheme`. A leftover `CoreTheme` type gets a comment. Themes share one shape, typed by `GamutTheme`. That is a type, not a theme to switch to: keep the theme the app already uses.
+- **Old theme names.** `coreTheme` becomes `codecademyTheme`, its rebuild. `percipioTheme`, `adminTheme`, `platformTheme` and `lxStudioTheme` become `gamutTheme`. Every old theme type (`CoreTheme`, `PercipioTheme`, …) becomes `GamutTheme`, which types every theme. That is a type, not a theme to switch to.
 - **`--color-*` in `.css`, `.scss` or `.less`.** The type check can't see stylesheets, so the leftovers report is the only list of what's left. Indented-syntax `.sass` isn't rewritten. Search those by hand for `--color-`.
 
-**Keep each app's theme.** The codemod doesn't choose a theme. An app keeps the one it uses (`codecademyTheme` or `gamutTheme`). Changing the theme changes the spacing scale: in one repo, numeric `padding` and `border` values failed the type check under `gamutTheme` and passed under `codecademyTheme`. Type-check after any theme change.
+**Check the theme the app lands on.** An app on `coreTheme` lands on `codecademyTheme`; an app on admin, platform, lxStudio or percipio lands on `gamutTheme`, with its fonts and shadows. Don't switch it to another theme to make the type check pass. Changing the theme changes the spacing scale: in one repo, numeric `padding` and `border` values failed the type check under `gamutTheme` and passed under `codecademyTheme`. Type-check after any theme change.
 
 Checks before you call it done:
 
