@@ -35,7 +35,7 @@ export const ReadOnly: Story = {
         <Tag {...args}>Read-only</Tag>
       </Box>
       <Box>
-        <Tag size="large" {...args}>
+        <Tag size="lg" {...args}>
           Large read-only
         </Tag>
       </Box>
@@ -61,7 +61,7 @@ export const Selection: Story = {
         <Tag {...args}>Selection</Tag>
       </Box>
       <Box>
-        <Tag size="large" {...args}>
+        <Tag size="lg" {...args}>
           Large selection
         </Tag>
       </Box>
@@ -71,7 +71,7 @@ export const Selection: Story = {
         </Tag>
       </Box>
       <Box>
-        <Tag disabled size="large" {...args}>
+        <Tag disabled size="lg" {...args}>
           Large selection disabled
         </Tag>
       </Box>
@@ -96,7 +96,7 @@ export const Navigation: Story = {
         <Tag {...args}>Navigation</Tag>
       </Box>
       <Box>
-        <Tag size="large" {...args}>
+        <Tag size="lg" {...args}>
           Large navigation
         </Tag>
       </Box>
@@ -106,7 +106,7 @@ export const Navigation: Story = {
         </Tag>
       </Box>
       <Box>
-        <Tag disabled size="large" {...args}>
+        <Tag disabled size="lg" {...args}>
           Large navigation disabled
         </Tag>
       </Box>
@@ -130,7 +130,7 @@ export const Suggestion: Story = {
         <Tag {...args}>Suggestion</Tag>
       </Box>
       <Box>
-        <Tag size="large" {...args}>
+        <Tag size="lg" {...args}>
           Large suggestion
         </Tag>
       </Box>
@@ -140,7 +140,7 @@ export const Suggestion: Story = {
         </Tag>
       </Box>
       <Box>
-        <Tag disabled size="large" {...args}>
+        <Tag disabled size="lg" {...args}>
           Large suggestion disabled
         </Tag>
       </Box>
@@ -190,14 +190,14 @@ export const WithIcon: Story = {
       </FlexBox>
       <FlexBox mt={12} row>
         <Box mx={4}>
-          <Tag icon={icons.MiniChevronDownIcon} size="large" variant="readOnly">
+          <Tag icon={icons.MiniChevronDownIcon} size="lg" variant="readOnly">
             Duck,
           </Tag>
         </Box>
         <Box mx={4}>
           <Tag
             icon={icons.MiniChevronDownIcon}
-            size="large"
+            size="lg"
             variant="selection"
             onDismiss={() => null}
           >
@@ -208,7 +208,7 @@ export const WithIcon: Story = {
           <Tag
             href=""
             icon={icons.MiniKebabMenuIcon}
-            size="large"
+            size="lg"
             variant="navigation"
           >
             Duck...
@@ -217,7 +217,7 @@ export const WithIcon: Story = {
         <Box mx={4}>
           <Tag
             icon={icons.MiniChevronUpIcon}
-            size="large"
+            size="lg"
             variant="suggestion"
             onClick={() => null}
           >

@@ -16,7 +16,7 @@ const PatternBackdropBody = styled('div', styledOptions)<
 >(
   system.css({
     position: 'relative',
-    zIndex: 1,
+    zIndex: 'foreground',
     bg: 'surface-raised',
     color: 'text-default',
     border: 1,
@@ -41,7 +41,7 @@ export const PatternBackdrop = forwardRef<HTMLDivElement, PatternBackdropProps>(
         display="inline-block"
         maxWidth="100%"
         position="relative"
-        zIndex={1}
+        zIndex="foreground"
       >
         {showPattern && (
           <CheckerDense

@@ -68,7 +68,7 @@ export const buttonStyles = system.css({
     border: 2,
     inset: -5,
     opacity: 0,
-    zIndex: 0,
+    zIndex: 'base',
   },
   [InteractiveSelectors.OUTLINE_FOCUS_VISIBLE]: {
     opacity: 1,
@@ -87,7 +87,7 @@ export const createButtonComponent = <P>(
   );
 
 export const iconSizeMapping = {
-  normal: 24,
-  small: 16,
-  large: 40,
+  md: 24,
+  sm: 16,
+  lg: 40,
 };

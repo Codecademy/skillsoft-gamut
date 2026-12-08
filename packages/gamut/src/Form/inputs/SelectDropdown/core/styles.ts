@@ -1,4 +1,4 @@
-import type { theme as GamutTheme } from '@skillsoft/gamut-styles';
+import type { theme as GamutTheme, ZIndexType } from '@skillsoft/gamut-styles';
 import {
   css,
   states,
@@ -27,7 +27,6 @@ import type { BaseSelectComponentProps } from '../types/styles';
 const selectDropdownStyles = css({
   ...formBaseFieldStylesObject,
   display: 'flex',
-  zIndex: 3,
 });
 
 const selectFocusStyles = {
@@ -55,11 +54,11 @@ export const conditionalBorderStates = states({
 
 const sizeVariants = variant({
   prop: 'size',
-  defaultVariant: 'medium',
+  defaultVariant: 'md',
   variants: {
-    medium: formFieldPaddingStyles,
-    mediumIsMultiSelected: { px: 8, py: 8 },
-    small: { minHeight: '2rem', px: 8, py: 0 },
+    md: formFieldPaddingStyles,
+    mdIsMultiSelected: { px: 8, py: 8 },
+    sm: { minHeight: '2rem', px: 8, py: 0 },
   },
 });
 
@@ -67,7 +66,7 @@ const dropdownBorderStates = states({
   error: { borderColorTop: 'text-error' },
 });
 
-const dropdownBorderStyles = (zIndex = 2) =>
+const dropdownBorderStyles = (zIndex: ZIndexType = 'popover') =>
   css({
     ...formBaseComponentStyles,
     border: 1,
@@ -77,6 +76,15 @@ const dropdownBorderStyles = (zIndex = 2) =>
     borderRadius: 'none',
     zIndex,
   });
+
+// react-select needs a raw z-index value, so we're resolving the value to ensure the CSS is correct.
+const resolveZIndex = (
+  value: ZIndexType,
+  theme: typeof GamutTheme
+): string | number => {
+  const tokens = theme.zIndexes as unknown as Record<string, string>;
+  return typeof value === 'string' && value in tokens ? tokens[value] : value;
+};
 
 /*
  * Options take veils. A focused selected option keeps its selected veil with
@@ -106,7 +114,7 @@ const placeholderColor = css({
 
 export const getMemoizedStyles = (
   theme: typeof GamutTheme,
-  zIndex?: number
+  zIndex?: ZIndexType
 ): StylesConfig<any, false> => {
   return {
     clearIndicator: (provided) => ({
@@ -124,10 +132,10 @@ export const getMemoizedStyles = (
     },
     control: (provided, state: ControlState) => {
       const { isMulti, size } = state.selectProps;
-      const getSize = size ?? 'medium';
+      const getSize = size ?? 'md';
       const getPadding =
-        isMulti && state.hasValue && size !== 'small'
-          ? `mediumIsMultiSelected`
+        isMulti && state.hasValue && size !== 'sm'
+          ? `mdIsMultiSelected`
           : getSize;
 
       return {
@@ -177,16 +185,22 @@ export const getMemoizedStyles = (
               width: dropdownWidth,
             }
           : {}),
-        ...(menuAlignment === 'right'
+        ...(menuAlignment === 'end'
           ? {
-              left: 'auto',
-              right: 0,
+              insetInlineStart: 'auto',
+              insetInlineEnd: 0,
             }
           : {}),
       };
     },
+    menuPortal: (provided) => ({
+      ...provided,
+      // The menu is portaled to the body, so it stacks at the page root as a popover —
+      // above sticky headers and modal content. A raw `zIndex` prop overrides as an escape hatch.
+      zIndex: resolveZIndex(zIndex ?? 'popover', theme),
+    }),
     menuList: (provided, state: BaseSelectComponentProps) => {
-      const sizeInteger = state.selectProps.size === 'small' ? 2 : 3;
+      const sizeInteger = state.selectProps.size === 'sm' ? 2 : 3;
       const maxHeight = `${
         (state.selectProps.shownOptionsLimit ?? 6) * sizeInteger
       }rem`;
@@ -238,7 +252,7 @@ export const getMemoizedStyles = (
     }),
     option: (provided, state: OptionState) => {
       const isNew = state.data?.__isNew__;
-      const isSmall = state.selectProps.size === 'small';
+      const isSmall = state.selectProps.size === 'sm';
       return {
         ...getOptionBackground(state.isSelected, state.isFocused)({ theme }),
         alignItems: 'center',

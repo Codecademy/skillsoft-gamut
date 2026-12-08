@@ -77,6 +77,7 @@ export const interactiveStates = states({
       content: '""',
       position: 'absolute',
       inset: 0,
+      // eslint-disable-next-line @skillsoft/gamut/no-raw-z-index -- local to the card's isolated stacking context
       zIndex: -1,
       borderRadius: 'inherit',
       pointerEvents: 'none',

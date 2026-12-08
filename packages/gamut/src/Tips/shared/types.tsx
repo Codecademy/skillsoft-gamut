@@ -1,18 +1,19 @@
+import type { ZIndexType } from '@skillsoft/gamut-styles';
 import type { ComponentProps, ReactNode } from 'react';
 
 import type { Text } from '../../Typography';
 
 export const tipBaseAlignmentArray = [
-  'bottom-left',
-  'bottom-right',
-  'top-left',
-  'top-right',
+  'bottom-start',
+  'bottom-end',
+  'top-start',
+  'top-end',
 ] as const;
 
 const tipCenterAlignmentArray = [
   'bottom-center',
-  'left-center',
-  'right-center',
+  'start-center',
+  'end-center',
   'top-center',
 ] as const;
 
@@ -54,7 +55,7 @@ export interface TipNewBaseProps {
 }
 export interface TipInlineProps extends TipNewBaseProps {
   placement?: 'inline';
-  zIndex?: number;
+  zIndex?: ZIndexType;
 }
 export interface TipFloatingProps extends TipNewBaseProps {
   placement: 'floating';
@@ -84,5 +85,5 @@ export type TipPlacementComponentProps = Omit<
   closeOnClick?: boolean;
   type: 'info' | 'tool' | 'preview';
   wrapperRef?: React.Ref<HTMLDivElement | null>;
-  zIndex?: number;
+  zIndex?: ZIndexType;
 } & React.PropsWithChildren;

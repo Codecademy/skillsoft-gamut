@@ -37,7 +37,7 @@ const IconOptionLabel: React.FC<
     <FlexBox flexDirection="row">
       {Icon && (
         <FlexBox center>
-          <Icon color="text-default" ml={4} size={size === 'small' ? 16 : 24} />
+          <Icon color="text-default" ml={4} size={size === 'sm' ? 16 : 24} />
         </FlexBox>
       )}
       <Box as="span" color="currentColor" pl={Icon ? 16 : 0}>
@@ -67,7 +67,7 @@ export const IconOptionComponent = ({
     >
       {children}
       {!isNew && rest?.isSelected && (
-        <CheckIcon size={selectedIconSize[size ?? 'medium']} />
+        <CheckIcon size={selectedIconSize[size ?? 'md']} />
       )}
     </SelectDropdownElements.Option>
   );
@@ -128,7 +128,7 @@ export const formatOptionLabel = ({
           fontSize={14}
           justifyContent="flex-end"
           pr={16}
-          textAlign="right"
+          textAlign="end"
         >
           {rightLabel}
         </FlexBox>

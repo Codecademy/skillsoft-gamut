@@ -4,8 +4,8 @@ import { originalCodecademyBrand } from '../brands/originalCodecademy';
 import { skillsoftBrand } from '../brands/skillsoft';
 import { toDtcgMode, toDtcgPalette } from '../emit';
 import { MODES } from '../roles';
-import { validate } from '../validate';
 import { createColorSystem } from '../system';
+import { validate } from '../validate';
 
 /* `{palette.neutral-dark.1100-a12}` → the value at that path, or undefined. */
 const resolveRef = (root: Record<string, unknown>, ref: string) =>

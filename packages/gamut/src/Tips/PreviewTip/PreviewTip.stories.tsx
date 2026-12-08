@@ -12,7 +12,7 @@ const meta: Meta<typeof PreviewTip> = {
   title: 'Feedback/Tips/PreviewTip',
   component: PreviewTip,
   args: {
-    alignment: 'bottom-right',
+    alignment: 'bottom-end',
     children: 'PreviewTip Anchor',
     linkDescription,
     href: 'https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExamp6NDVlZzNpam01NnlhaGRreWMwZGlzZ3Z6bWd2dmtneTJrN3pnZiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/X5Lta1bjuULTubmGzR/giphy.webp',
@@ -136,7 +136,7 @@ export const AvatarTip: Story = {
 export const FloatingPreviewTip: Story = {
   args: {
     placement: 'floating',
-    alignment: 'top-right',
+    alignment: 'top-end',
   },
   play: async ({ args, canvas, userEvent }) => {
     const link = canvas.getByRole('link', { name: 'PreviewTip Anchor' });

@@ -97,7 +97,7 @@ const interactiveVariants = system.variant({
     alignItems: 'center',
     cursor: 'pointer',
     width: 1,
-    zIndex: 1,
+    zIndex: 'foreground',
     px: 24,
     py: 12,
     position: 'relative',
@@ -117,7 +117,7 @@ const interactiveVariants = system.variant({
       border: 2,
       borderColor: 'action-primary',
       opacity: 0,
-      zIndex: -1,
+      zIndex: 'underlay',
     },
     [MenuItemSelectors.OUTLINE_FOCUS_VISIBLE]: {
       opacity: 1,
@@ -237,7 +237,7 @@ const StyledListLink = styled('a', styledOptions<'a'>())<MenuListLinkProps>(
 export const MenuListLink = forwardRef<
   HTMLAnchorElement,
   ComponentProps<typeof StyledListLink>
->(({ zIndex = 1, ...rest }, ref) => (
+>(({ zIndex = 'foreground', ...rest }, ref) => (
   <StyledListLink ref={ref} zIndex={zIndex} {...rest} />
 ));
 

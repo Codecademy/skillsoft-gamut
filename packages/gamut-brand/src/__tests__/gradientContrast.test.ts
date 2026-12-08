@@ -10,7 +10,7 @@ describe('text over gradient fills', () => {
   it.each(BRANDS.map((brand) => [createColorSystem(brand).brand.name, brand]))(
     '%s: text-default clears 4.5:1 at every sampled point',
     (_name, brand) => {
-      const system = createColorSystem(brand as (typeof BRANDS)[number]);
+      const system = createColorSystem(brand);
       for (const mode of MODES) {
         for (const token of Object.keys(system.gradients[mode])) {
           const ink = system.roles[mode]['text-default'].hex;

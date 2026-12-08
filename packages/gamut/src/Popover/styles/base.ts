@@ -34,7 +34,7 @@ export const popoverStates = states({
 
 export const raisedDivVariants = variant({
   base: {
-    zIndex: 1,
+    zIndex: 'foreground',
     ...borderStyles,
   },
   defaultVariant: 'primary',

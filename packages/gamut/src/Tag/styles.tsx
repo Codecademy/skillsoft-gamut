@@ -102,7 +102,7 @@ export const textSizeVariants = variant({
       pt: (textDefaultVerticalPadding + 1) as any,
       pb: (textDefaultVerticalPadding - 1) as any,
     },
-    large: {
+    lg: {
       pt: (textLargeVerticalPadding + 1) as any,
       pb: (textLargeVerticalPadding - 1) as any,
     },
@@ -116,7 +116,7 @@ export const anchorSizeVariants = variant({
     default: {
       py: anchorDefaultVerticalPadding as any,
     },
-    large: {
+    lg: {
       py: anchorLargeVerticalPadding as any,
     },
   },

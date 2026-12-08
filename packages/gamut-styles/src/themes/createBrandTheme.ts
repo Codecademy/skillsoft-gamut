@@ -16,6 +16,7 @@ import {
   lineHeight,
   mediaQueries,
   spacing,
+  zIndexes,
 } from '../variables';
 import type { ElevationScaleFactory } from '../variables/elevation';
 
@@ -103,6 +104,7 @@ export const createBrandTheme = (
     fontWeight,
     spacing,
     elements,
+    zIndexes,
   })
     .addColors(
       mapValues(values.palette, (v) => v.srgb) as Record<PaletteKey, string>
@@ -114,6 +116,7 @@ export const createBrandTheme = (
     }))
     .addScale('elevation', elevation)
     .createScaleVariables('elements')
+    .createScaleVariables('zIndexes')
     .addName(name)
     .build();
 

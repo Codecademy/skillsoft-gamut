@@ -21,7 +21,7 @@ export const CalendarWrapper: React.FC<WithChildrenProp> = ({ children }) => {
         borderRadius="sm"
         color="text-default"
         position="relative"
-        zIndex={1}
+        zIndex="foreground"
       >
         {children}
       </Box>

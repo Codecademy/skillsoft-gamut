@@ -33,7 +33,7 @@ const PopoverContent = styled.div(
 );
 
 export const PopoverContainer: React.FC<PopoverContainerProps> = ({
-  alignment = 'bottom-left',
+  alignment = 'bottom-start',
   offset = 20,
   y = 0,
   x = 0,
@@ -292,6 +292,5 @@ export const PopoverContainer: React.FC<PopoverContainerProps> = ({
 
   if (inline) return content;
 
-  // TEMPORARY: zIndex override to stay above Overlay's default of 3 until GM-624 lands a shared z-index scale
-  return <BodyPortal zIndex={5}>{content}</BodyPortal>;
+  return <BodyPortal zIndex="popover">{content}</BodyPortal>;
 };
