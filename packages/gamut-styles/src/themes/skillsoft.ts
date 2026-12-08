@@ -2,6 +2,7 @@ import * as values from '../tokens/generated/skillsoft/values';
 import {
   fontWeightMediumTitle,
   percipioFontFamily,
+  softDepth,
   softElevation,
 } from '../variables';
 import { createBrandTheme } from './createBrandTheme';
@@ -16,6 +17,7 @@ export const skillsoftTheme = createBrandTheme(values, {
   fontFamily: percipioFontFamily,
   fontWeight: fontWeightMediumTitle,
   elevation: softElevation,
+  depth: softDepth,
 });
 
 export type SkillsoftThemeShape = typeof skillsoftTheme;

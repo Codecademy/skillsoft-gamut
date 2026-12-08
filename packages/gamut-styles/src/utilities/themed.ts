@@ -11,9 +11,13 @@ import get from 'lodash/get';
  *  value at supplied path parameter
  */
 
+/*
+ * `depth` is left out because `Path` over the whole theme is already near
+ * TypeScript's instantiation limit; read it from `theme.depth` instead.
+ */
 export type SafeThemeValues = Omit<
   Theme,
-  '_variables' | '_tokens' | '_getColorValue' | 'modes'
+  '_variables' | '_tokens' | '_getColorValue' | 'modes' | 'depth'
 >;
 
 export function themed<P extends Path<SafeThemeValues>>(

@@ -75,6 +75,41 @@ export const softElevation: ElevationScaleFactory = ({ colors }) => {
 };
 
 /*
+ * The depth scale: one shadow per depth, plus the low depth's interaction
+ * states. Components ask for a depth, not a shadow; each brand decides what
+ * a depth looks like. `flat` has no entry, since it has no shadow.
+ *
+ * - `low`: interactive elements at rest, and sticky bars while content
+ *   scrolls under them. `low-hover` spreads rather than darkens;
+ *   `low-pressed` tightens.
+ * - `medium`: floats over the page (popovers, menus, tips, toasts).
+ * - `high`: blocks the page (modals, dialogs, flyouts), over `shadow-scrim`.
+ */
+export type DepthScale = {
+  low: string;
+  'low-hover': string;
+  'low-pressed': string;
+  medium: string;
+  high: string;
+};
+
+export type DepthToken = keyof DepthScale;
+
+export type DepthScaleFactory = (theme: { colors: ThemeColors }) => DepthScale;
+
+/*
+ * The soft depth scale, falling straight down. `low` is the soft raised
+ * shadow's rest geometry and `low-hover` its hover, so Card matches.
+ */
+export const softDepth: DepthScaleFactory = ({ colors }) => ({
+  low: layers(colors, '0 1px 4px 0', '0 2px 7px 0'),
+  'low-hover': layers(colors, '0 2px 6px 0', '0 6px 16px 0'),
+  'low-pressed': layers(colors, '0 1px 2px 0', '0 1px 3px 0'),
+  medium: layers(colors, '0 4px 8px 0', '0 8px 24px 0'),
+  high: layers(colors, '0 8px 16px 0', '0 16px 48px 0'),
+});
+
+/*
  * The hard offset, for the Codecademy theme only, drawn in `shadow-key`. The
  * brand makes `shadow-ambient` transparent, and the ambient layer stays at
  * zero size. Design gives this theme "the hard offset" at raised depth

@@ -18,7 +18,11 @@ import {
   spacing,
   zIndexes,
 } from '../variables';
-import type { ElevationScaleFactory } from '../variables/elevation';
+import type {
+  DepthScaleFactory,
+  ElevationScaleFactory,
+} from '../variables/elevation';
+import { softDepth } from '../variables/elevation';
 
 /*
  * An Emotion theme for one brand of the generated color system, from the
@@ -70,6 +74,11 @@ export interface BrandBase {
   fontWeight: Record<FontWeightKey, number | string> &
     Partial<Record<OptionalFontWeightKey, number | string>>;
   elevation: ElevationScaleFactory;
+  /*
+   * The shadow per depth (`low`, `medium`, `high`). Defaults to the soft
+   * depth scale, since every brand theme has to carry one to share a type.
+   */
+  depth?: DepthScaleFactory;
   /* Defaults to gamut's shared radii. */
   borderRadii?: Record<keyof typeof borderRadii, string>;
 }
@@ -81,6 +90,7 @@ export const createBrandTheme = (
     fontFamily,
     fontWeight,
     elevation,
+    depth = softDepth,
     borderRadii: radii = borderRadii,
   }: BrandBase
 ) => {
@@ -115,6 +125,7 @@ export const createBrandTheme = (
       2: `2px solid ${colors['border-strong']}`,
     }))
     .addScale('elevation', elevation)
+    .addScale('depth', depth)
     .createScaleVariables('elements')
     .createScaleVariables('zIndexes')
     .addName(name)
