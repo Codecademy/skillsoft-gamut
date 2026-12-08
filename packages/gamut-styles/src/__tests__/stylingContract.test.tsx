@@ -11,10 +11,7 @@ import {
   useCurrentMode,
 } from '../ColorMode';
 import { GamutProvider } from '../GamutProvider';
-import {
-  codecademyTheme,
-  gamutTheme,
-} from '../themes';
+import { codecademyTheme, gamutTheme } from '../themes';
 import { themed } from '../utilities';
 import { css, states, system, variant } from '../variance';
 
@@ -97,9 +94,7 @@ const isColor = (value: unknown, vars: Vars) => {
 
 /* Every color name a theme's modes define, with a palette color for each. */
 const namesOf = (theme: Theme) =>
-  Object.keys(theme.modes.light).filter(
-    (name) => name !== 'surface-current'
-  );
+  Object.keys(theme.modes.light).filter((name) => name !== 'surface-current');
 
 /* Runs `write` for every name and returns the ones whose CSS doesn't resolve. */
 const failures = (
@@ -288,9 +283,7 @@ it('resolves each theme’s roles against its own palette', () => {
   const primary = (theme: Theme) =>
     resolveVars('var(--color-action-primary)', varsFor(theme, 'light'));
   /* Same lightness and grade, hyper's hue (274.1°) in place of Sapphire's. */
-  expect(primary(THEMES.codecademy)).toBe(
-    'oklch(0.4115 0.2344 274.10)'
-  );
+  expect(primary(THEMES.codecademy)).toBe('oklch(0.4115 0.2344 274.10)');
   expect(primary(THEMES.gamut)).toBe('oklch(0.4115 0.1767 262.40)');
 });
 

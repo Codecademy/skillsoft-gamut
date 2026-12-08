@@ -19,9 +19,7 @@ const { SingleValue } = SelectDropdownElements;
 const OptionWrapper: React.FC<
   Pick<ExtendedOption, 'disabled'> & React.PropsWithChildren
 > = ({ children, disabled }) => {
-  const textColor = disabled
-    ? 'action-disabled'
-    : 'inherit';
+  const textColor = disabled ? 'action-disabled' : 'inherit';
 
   return (
     <FlexBox color={textColor} justifyContent="space-between" width="100%">

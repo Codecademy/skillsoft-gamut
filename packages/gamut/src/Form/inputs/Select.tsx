@@ -98,11 +98,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectWrapperProps>(
           aria-hidden
           bottom="0"
           color={
-            disabled
-              ? 'action-disabled'
-              : error
-              ? 'text-error'
-              : 'text-default'
+            disabled ? 'action-disabled' : error ? 'text-error' : 'text-default'
           }
           position="absolute"
           pr={12}

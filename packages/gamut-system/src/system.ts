@@ -7,7 +7,12 @@ import type {
   RoleOverride,
   Slot,
 } from './themeInput';
-import { NEUTRAL_SLOTS, resolveThemeInput, SLOTS, sourceHexes } from './themeInput';
+import {
+  NEUTRAL_SLOTS,
+  resolveThemeInput,
+  SLOTS,
+  sourceHexes,
+} from './themeInput';
 import type { Grade, Ramp } from './ramp';
 import { generateRamp, GRADES, oklchToHex } from './ramp';
 import type { Gradient, Mode, Ref, Role, RoleValue } from './roles';
@@ -186,7 +191,9 @@ export const createColorSystem = (input: ThemeInput): ColorSystem => {
   > = input.overrides?.gradients ?? {};
   for (const [token, slots] of Object.entries(gradientOverrides)) {
     if (!ROLES.some((r) => r.token === token && r.gradient)) {
-      throw new Error(`${themeInput.name}: no gradient role ${token} to override`);
+      throw new Error(
+        `${themeInput.name}: no gradient role ${token} to override`
+      );
     }
     for (const [from, to] of Object.entries(slots ?? {})) {
       if (!SLOTS.includes(from as Slot) || !SLOTS.includes(to)) {
