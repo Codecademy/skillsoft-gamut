@@ -7413,19 +7413,6 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@skillsoft/gamut-system@workspace:*, @skillsoft/gamut-system@workspace:packages/gamut-system":
-  version: 0.0.0-use.local
-  resolution: "@skillsoft/gamut-system@workspace:packages/gamut-system"
-  dependencies:
-    "@types/culori": "npm:^4"
-    culori: "npm:^4.0.2"
-    jiti: "npm:2.4.2"
-    style-dictionary: "npm:5.7.0"
-  bin:
-    gamut-system: ./dist/cli.mjs
-  languageName: unknown
-  linkType: soft
-
 "@skillsoft/gamut-codemods@workspace:packages/gamut-codemods":
   version: 0.0.0-use.local
   resolution: "@skillsoft/gamut-codemods@workspace:packages/gamut-codemods"
@@ -7523,6 +7510,19 @@ __metadata:
     "@emotion/styled": ^11.3.0
     react: ^17.0.2 || ^18.3.0 || ^19.0.0
     stylis: ^4.0.7
+  languageName: unknown
+  linkType: soft
+
+"@skillsoft/gamut-system@workspace:*, @skillsoft/gamut-system@workspace:packages/gamut-system":
+  version: 0.0.0-use.local
+  resolution: "@skillsoft/gamut-system@workspace:packages/gamut-system"
+  dependencies:
+    "@types/culori": "npm:^4"
+    culori: "npm:^4.0.2"
+    jiti: "npm:2.4.2"
+    style-dictionary: "npm:5.7.0"
+  bin:
+    gamut-system: ./dist/cli.mjs
   languageName: unknown
   linkType: soft
 
