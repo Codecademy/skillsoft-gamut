@@ -60,7 +60,9 @@ const loadThemeInput = async (): Promise<ThemeInput> => {
     moduleCache: false,
     fsCache: false,
   });
-  const themeInput = await jiti.import<ThemeInput>(themeFile, { default: true });
+  const themeInput = await jiti.import<ThemeInput>(themeFile, {
+    default: true,
+  });
   if (!themeInput?.name || !themeInput.hues?.primary) {
     throw new Error(
       `${file}: the default export has to be a theme with a name and hues.primary`

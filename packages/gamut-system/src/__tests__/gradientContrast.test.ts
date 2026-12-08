@@ -7,10 +7,17 @@ import { createColorSystem } from '../system';
 
 /* Alert's message is text-default over the gradient fills (variants.tsx). */
 describe('text over gradient fills', () => {
-  it.each(THEME_INPUTS.map((themeInput) => [createColorSystem(themeInput).themeInput.name, themeInput]))(
+  it.each(
+    THEME_INPUTS.map((themeInput) => [
+      createColorSystem(themeInput).themeInput.name,
+      themeInput,
+    ])
+  )(
     '%s: text-default clears 4.5:1 at every sampled point',
     (_name, themeInput) => {
-      const system = createColorSystem(themeInput as (typeof THEME_INPUTS)[number]);
+      const system = createColorSystem(
+        themeInput as (typeof THEME_INPUTS)[number]
+      );
       for (const mode of MODES) {
         for (const token of Object.keys(system.gradients[mode])) {
           const ink = system.roles[mode]['text-default'].hex;
