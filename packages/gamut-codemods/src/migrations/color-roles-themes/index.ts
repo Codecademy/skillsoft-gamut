@@ -1,34 +1,40 @@
 import type { Edit, SpliceMigration } from '../../lib/types';
 import type { ColorRolesManifest } from '../../presets/color-roles/manifest';
-import { MARK, markedBefore } from '../color-roles/cssVars';
+import { staleMark } from '../color-roles/cssVars';
 
 /*
-  The old themes' names → the brand themes that replace them, wherever
-  they're imported from gamut-styles:
+  The old themes' names → the themes that replace them, wherever they're
+  imported from gamut-styles:
 
-  - `percipioTheme` → `gamutTheme`, its replacement (`percipioTheme` is
-    removed), and the `PercipioTheme` type → `GamutTheme`.
-  - `coreTheme` → `gamutTheme`, its replacement. `coreTheme` still
-    exists but defines no roles, so components lose their colors on it.
+  - `coreTheme` → `codecademyTheme`, its rebuild on the color roles.
+  - `percipioTheme`, `adminTheme`, `platformTheme` and `lxStudioTheme` →
+    `gamutTheme`. They're removed, and `gamutTheme` is the default theme.
+  - Every old theme type (`CoreTheme`, `PercipioTheme`, …) → `GamutTheme`,
+    which types every theme, and each `*ThemeShape` → `GamutThemeShape`.
 
   An aliased import (`percipioTheme as theme`) only has its imported name
-  changed. An unaliased one is renamed everywhere the file uses it.
-
-  The `CoreTheme` type has no same-named successor: brand themes share one
-  shape, typed by `GamutTheme`. It gets a `color-roles:` comment for a
-  person, since it's usually a Theme augmentation the app owns.
+  changed. An unaliased one is renamed everywhere the file uses it. Two old
+  names that land on one new name (`adminTheme` and `percipioTheme`) would
+  import it twice, so the second import is dropped.
 */
 
-const RENAMES: Record<string, string> = {
-  percipioTheme: 'gamutTheme',
-  coreTheme: 'gamutTheme',
-  PercipioTheme: 'GamutTheme',
-  PercipioThemeShape: 'GamutThemeShape',
+const OLD_THEMES: Record<string, 'gamut' | 'codecademy'> = {
+  core: 'codecademy',
+  percipio: 'gamut',
+  admin: 'gamut',
+  platform: 'gamut',
+  lxStudio: 'gamut',
 };
 
-const MANUAL: Record<string, string> = {
-  CoreTheme: `/* ${MARK} 'CoreTheme' typed the old core theme, which has no color roles. Brand themes share one shape, typed by 'GamutTheme': use that type, and keep the theme the app already uses. The brand is a per-app choice, and changing it changes the spacing scale. */ `,
-};
+const capitalize = (s: string) => s[0].toUpperCase() + s.slice(1);
+
+const RENAMES: Record<string, string> = Object.fromEntries(
+  Object.entries(OLD_THEMES).flatMap(([old, to]) => [
+    [`${old}Theme`, `${to}Theme`],
+    [`${capitalize(old)}Theme`, 'GamutTheme'],
+    [`${capitalize(old)}ThemeShape`, 'GamutThemeShape'],
+  ])
+);
 
 const GAMUT_STYLES = /(^|\/)gamut-styles$/;
 
@@ -43,8 +49,8 @@ export const colorRolesThemes: SpliceMigration<ColorRolesManifest> = {
   name: 'color-roles-themes',
   kind: 'splice',
   description:
-    'Rename percipioTheme and coreTheme to the brand themes that replace them.',
-  edits({ j, root, source, warn, note }) {
+    'Rename the old themes to the themes that replace them: coreTheme to codecademyTheme, the rest to gamutTheme.',
+  edits({ j, root, source, note }) {
     const edits: Edit[] = [];
     const seen = new Set<number>();
     const push = (e: Edit) => {
@@ -55,33 +61,65 @@ export const colorRolesThemes: SpliceMigration<ColorRolesManifest> = {
     /* Unaliased imports, renamed across the file. */
     const local = new Map<string, string>();
 
+    /* gamut-styles imports, whose names the import pass handles itself. */
+    const imports: Node[] = [];
     root.find(j.ImportDeclaration).forEach((p) => {
       const decl = p.node as unknown as Node;
-      if (!GAMUT_STYLES.test(decl.source.value)) return;
-      for (const spec of decl.specifiers ?? []) {
+      if (GAMUT_STYLES.test(decl.source.value)) imports.push(decl);
+    });
+    const specifiers = imports.flatMap((decl) =>
+      (decl.specifiers ?? []).filter((s: Node) => s.type === 'ImportSpecifier')
+    );
+    /* Names the file already binds from gamut-styles and keeps. */
+    const bound = new Set<string>(
+      specifiers
+        .filter((s: Node) => !RENAMES[s.imported?.name])
+        .map((s: Node) => s.local?.name)
+    );
+
+    for (const decl of imports) {
+      const specs: Node[] = decl.specifiers ?? [];
+      const dropped = new Set<Node>();
+      for (const spec of specs) {
         if (spec.type !== 'ImportSpecifier') continue;
         const name: string = spec.imported?.name;
         const to = RENAMES[name];
-        if (to) {
-          push({
-            start: spec.imported.start,
-            end: spec.imported.end,
-            text: to,
-          });
-          if (spec.local?.name === name) local.set(name, to);
-          note('color-roles:themes');
-        } else if (MANUAL[name]) {
-          if (!markedBefore(source, spec.start)) {
-            push({ start: spec.start, end: spec.start, text: MANUAL[name] });
-          }
-          warn(
-            spec,
-            `'${name}' typed the old core theme, which has no color roles. Type brand themes with 'GamutTheme', and keep the theme the app already uses: the brand is a per-app choice.`
-          );
-          note('color-roles:themes');
+        if (!to) continue;
+        note('color-roles:themes');
+        const aliased = spec.local?.name !== name;
+        if (!aliased) local.set(name, to);
+        const binds = aliased ? spec.local.name : to;
+        if (bound.has(binds)) {
+          dropped.add(spec);
+          continue;
         }
+        bound.add(binds);
+        /* An earlier run's comment on `CoreTheme`, which this run resolves. */
+        const stale = staleMark(source, spec.start, name);
+        if (stale) push({ ...stale, text: '' });
+        push({ start: spec.imported.start, end: spec.imported.end, text: to });
       }
-    });
+      if (dropped.size === 0) continue;
+      const kept = specs.filter((s) => !dropped.has(s));
+      if (kept.length === 0) {
+        const after = source[decl.end] === '\n' ? 1 : 0;
+        push({ start: decl.start, end: decl.end + after, text: '' });
+        continue;
+      }
+      /*
+        Drop each duplicate with the separator before it, or, ahead of the
+        first kept import, the one after it, so the ranges never overlap.
+      */
+      const firstKept = specs.indexOf(kept[0]);
+      for (const spec of dropped) {
+        const i = specs.indexOf(spec);
+        const range =
+          i < firstKept
+            ? { start: spec.start, end: specs[i + 1].start }
+            : { start: specs[i - 1].end, end: spec.end };
+        push({ ...range, text: '' });
+      }
+    }
 
     if (local.size === 0) return edits;
 
@@ -106,6 +144,7 @@ export const colorRolesThemes: SpliceMigration<ColorRolesManifest> = {
       const id = p.node as unknown as Node;
       const to = local.get(id.name);
       if (!to) return;
+      if (imports.some((d) => id.start >= d.start && id.end <= d.end)) return;
       const parent = p.parent?.node as Node | undefined;
       /* `x.percipioTheme` and `{ percipioTheme: … }` name something else. */
       if (
