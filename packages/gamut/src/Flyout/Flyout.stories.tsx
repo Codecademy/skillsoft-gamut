@@ -32,7 +32,7 @@ const meta: Meta<typeof Flyout> = {
             args.onClose();
           }}
         >
-          <Box m={16} textColor="text">
+          <Box m={16} textColor="text-default">
             Baharroth, &quot;the Cry of the Wind,&quot; is the Winged Phoenix,
             the oldest of the Swooping Hawks and the first Exarch of those
             winged Aspect Warriors. Baharroth is the founder of the Eldar
