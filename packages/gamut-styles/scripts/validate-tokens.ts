@@ -17,9 +17,9 @@ import { join } from 'node:path';
 
 import { getContrast } from 'polished';
 
-import type { BrandInput, Slot } from '../src/colorSystem/brand';
-import { SLOTS } from '../src/colorSystem/brand';
-import { gamutBrand } from '../src/colorSystem/brands/gamut';
+import type { ThemeInput, Slot } from '../src/colorSystem/theme';
+import { SLOTS } from '../src/colorSystem/theme';
+import { gamutThemeInput } from '../src/colorSystem/themes/gamut';
 import { contentModes } from '../src/colorSystem/contentModes';
 import { generateTokensCss } from '../src/colorSystem/css';
 import { toTsModule } from '../src/colorSystem/emit';
@@ -199,7 +199,7 @@ const emittedMatchesSource = (parsed: ColorSystem, source: ColorSystem) => {
   );
 };
 
-const TENANTS: BrandInput[] = [
+const TENANTS: ThemeInput[] = [
   { name: 'tier 1: warm primary (orange)', hues: { primary: 45 } },
   { name: 'tier 1: primary near our accent', hues: { primary: 290 } },
   { name: 'tier 1: from a hex (#E4002B)', hues: { primary: '#E4002B' } },
@@ -245,7 +245,7 @@ const backgroundParity = (system: ColorSystem) => {
 };
 
 const main = async () => {
-  const system = createColorSystem(gamutBrand);
+  const system = createColorSystem(gamutThemeInput);
 
   console.log('\n— sandbox parity (dffd84b)');
   await sandboxParity(system);
@@ -274,10 +274,10 @@ const main = async () => {
   backgroundParity(system);
 
   console.log('\n— tenant probes (reported, not asserted)');
-  for (const tenant of [gamutBrand, ...TENANTS]) {
+  for (const tenant of [gamutThemeInput, ...TENANTS]) {
     const p = probeTenant(tenant);
     console.log(
-      `INFO  ${p.brand}: tier ${p.tier}, contrast ${
+      `INFO  ${p.theme}: tier ${p.tier}, contrast ${
         p.contrastHolds ? 'holds' : `fails (${p.failedChecks.join('; ')})`
       }, status trio ${p.statusSeparation.toFixed(2)} ΔE (${p.statusWorst})${
         p.derived.length ? `, derived: ${p.derived.join(', ')}` : ''

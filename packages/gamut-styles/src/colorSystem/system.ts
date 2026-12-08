@@ -1,12 +1,12 @@
-import type { BrandInput, ResolvedBrand, Slot } from './brand';
-import { NEUTRAL_SLOTS, resolveBrand, SLOTS } from './brand';
+import type { ThemeInput, ResolvedThemeInput, Slot } from './themeInput';
+import { NEUTRAL_SLOTS, resolveThemeInput, SLOTS } from './themeInput';
 import type { Ramp } from './ramp';
 import { generateRamp, GRADES } from './ramp';
 import type { Mode, Ref, Role, RoleValue } from './roles';
 import { MODES, ROLES } from './roles';
 
 /*
- * A brand in, a fully resolved color system out. Pure: no React, no Emotion,
+ * A theme in, a fully resolved color system out. Pure: no React, no Emotion,
  * no DOM. The build script calls it today; a server or runtime can call it
  * later for tenant themes without a rewrite.
  */
@@ -25,7 +25,7 @@ export interface ResolvedValue extends Color {
 }
 
 export interface ColorSystem {
-  brand: ResolvedBrand;
+  themeInput: ResolvedThemeInput;
   ramps: Record<Slot, Ramp>;
   /* Every opaque primitive, keyed as the theme and CSS name it. */
   palette: Record<string, Color>;
@@ -46,13 +46,13 @@ export const valueKey = ({ ref, alpha }: RoleValue): string =>
     ? paletteKey(ref)
     : `${paletteKey(ref)}-a${Math.round(alpha * 100)}`;
 
-export const createColorSystem = (input: BrandInput): ColorSystem => {
-  const brand = resolveBrand(input);
+export const createColorSystem = (input: ThemeInput): ColorSystem => {
+  const themeInput = resolveThemeInput(input);
 
   const ramps = Object.fromEntries(
     SLOTS.map((slot) => [
       slot,
-      generateRamp(brand.hues[slot], NEUTRAL_SLOTS.includes(slot)),
+      generateRamp(themeInput.hues[slot], NEUTRAL_SLOTS.includes(slot)),
     ])
   ) as Record<Slot, Ramp>;
 
@@ -78,5 +78,5 @@ export const createColorSystem = (input: BrandInput): ColorSystem => {
     ])
   ) as ColorSystem['roles'];
 
-  return { brand, ramps, palette, roles };
+  return { themeInput, ramps, palette, roles };
 };

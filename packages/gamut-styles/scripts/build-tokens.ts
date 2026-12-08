@@ -1,6 +1,6 @@
 /* eslint-disable no-console -- CLI script; the console is its output. */
 /*
- * Brand → DTCG token files → tokens.css (via Style Dictionary) + TS constants.
+ * Theme → DTCG token files → tokens.css (via Style Dictionary) + TS constants.
  *
  *   yarn workspace @skillsoft/gamut-styles build:tokens
  *
@@ -11,7 +11,7 @@
  */
 import { join } from 'node:path';
 
-import { gamutBrand } from '../src/colorSystem/brands/gamut';
+import { gamutThemeInput } from '../src/colorSystem/themes/gamut';
 import { buildTokens } from '../src/colorSystem/build';
 import { validateMigration } from '../src/colorSystem/migration';
 import { createColorSystem } from '../src/colorSystem/system';
@@ -20,7 +20,7 @@ import { validate } from '../src/colorSystem/validate';
 const OUT = join(__dirname, '../src/tokens/generated');
 
 const main = async () => {
-  const system = createColorSystem(gamutBrand);
+  const system = createColorSystem(gamutThemeInput);
 
   const failed = [...validate(system), ...validateMigration(system)].filter(
     (c) => !c.pass

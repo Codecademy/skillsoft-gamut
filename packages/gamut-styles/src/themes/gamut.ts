@@ -18,7 +18,7 @@ import {
 } from '../variables';
 
 /*
- * The first brand on the generated color system (spike, see
+ * The first theme on the generated color system (spike, see
  * colorSystem/README.md), and the theme gamut is typed against. It replaces
  * core and the other themes rather than extending them, so none of core's
  * primitives (navy-*, hyper-*, gray-*, …) or semantic names (text,

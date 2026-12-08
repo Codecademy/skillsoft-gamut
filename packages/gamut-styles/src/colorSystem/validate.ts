@@ -1,7 +1,7 @@
 import type { Color as CuloriColor } from 'culori';
 import { converter, differenceCiede2000, wcagContrast } from 'culori';
 
-import { SLOTS } from './brand';
+import { SLOTS } from './themeInput';
 import { contentModeFor } from './contentModes';
 import { contrast, GRADES, SEPARATION_GUARANTEE } from './ramp';
 import type { Mode } from './roles';

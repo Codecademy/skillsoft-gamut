@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { tokensCss } from '../../tokens/generated/tokensCss';
-import { gamutBrand } from '../brands/gamut';
+import { gamutThemeInput } from '../themes/gamut';
 import { buildTokens, GENERATED_FILES } from '../build';
 import { generateTokensCss } from '../css';
 import { toTsModule } from '../emit';
@@ -16,7 +16,7 @@ import { validate } from '../validate';
 
 /* The full report, including the tokens.css round-trip, is `yarn validate:tokens`. */
 describe('color system', () => {
-  const system = createColorSystem(gamutBrand);
+  const system = createColorSystem(gamutThemeInput);
   const readGenerated = (file: string) =>
     readFileSync(join(__dirname, '../../tokens/generated', file), 'utf8');
 
@@ -55,10 +55,10 @@ describe('color system', () => {
     }
   });
 
-  it('derives a tier 1 brand from one hue', () => {
+  it('derives a tier 1 theme from one hue', () => {
     const tenant = createColorSystem({ name: 'tenant', hues: { primary: 45 } });
-    expect(tenant.brand.tier).toBe(1);
-    expect(tenant.brand.hues['neutral-dark']).toBe(53.3);
+    expect(tenant.themeInput.tier).toBe(1);
+    expect(tenant.themeInput.hues['neutral-dark']).toBe(53.3);
     expect(
       [...validate(tenant), ...validateMigration(tenant)].every((c) => c.pass)
     ).toBe(true);

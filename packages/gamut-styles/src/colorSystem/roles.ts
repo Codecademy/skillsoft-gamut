@@ -1,4 +1,4 @@
-import type { Slot } from './brand';
+import type { Slot } from './themeInput';
 import type { Grade } from './ramp';
 
 /*

@@ -3,7 +3,7 @@
  * land on the role layer. Ported from gamut-sandbox PR #34
  * (`src/colorSystem/migration.ts` at 4b73c2a), design's source of truth, shown
  * at #/migration. The data below is verbatim apart from `Slot` → `ComponentSlot`
- * (`Slot` here means a brand slot) and comment style. Re-syncing is a
+ * (`Slot` here means a theme slot) and comment style. Re-syncing is a
  * deliberate step, like the rest of the port.
  *
  * Every target is a role token, never a primitive or a hex. `validateMigration`
@@ -728,7 +728,7 @@ export const COMPONENTS: ComponentMapping[] = [
       }),
     ],
     open: [
-      'The offset shadow is a Codecademy brand treatment. Keep it on `action-neutral`, or drop it for Skillsoft themes?',
+      'The offset shadow is a Codecademy theme treatment. Keep it on `action-neutral`, or drop it for Skillsoft themes?',
     ],
   },
   {
