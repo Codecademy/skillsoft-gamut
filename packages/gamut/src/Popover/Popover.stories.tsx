@@ -40,7 +40,7 @@ const meta: Meta<typeof Popover> = {
           >
             <FlexBox alignItems="flex-start" flexDirection="column" p={16}>
               <Box mb={8}>Hooray!</Box>
-              <FillButton size="small" onClick={() => setOpen(false)}>
+              <FillButton size="sm" onClick={() => setOpen(false)}>
                 Close Popover
               </FillButton>
             </FlexBox>
@@ -115,7 +115,7 @@ export const Default: Story = {
 };
 
 export const Beak: Story = {
-  args: { beak: 'left', position: 'below' },
+  args: { beak: 'start', position: 'below' },
   play: async (context) => {
     await openPopover(context);
     screen.getByTestId('popover-beak');
@@ -134,12 +134,12 @@ export const Below: Story = {
   args: { beak: 'center', position: 'below' },
 };
 
-export const CenterLeft: Story = {
-  args: { align: 'left', beak: 'center', position: 'center' },
+export const CenterStart: Story = {
+  args: { align: 'start', beak: 'center', position: 'center' },
 };
 
-export const CenterRight: Story = {
-  args: { align: 'right', beak: 'center', position: 'center' },
+export const CenterEnd: Story = {
+  args: { align: 'end', beak: 'center', position: 'center' },
 };
 
 export const PopoverCheckerDense: Story = {
@@ -211,13 +211,13 @@ export const Animation: Story = {
 export const Variant: Story = {
   args: {
     align: 'center',
-    beak: 'left',
+    beak: 'start',
     position: 'above',
     variant: 'secondary',
   },
 };
 
-export const PositionBelowLeft: Story = {
+export const PositionBelowStart: Story = {
   decorators: [centered],
   play: async (context) => {
     await openPopover(context);
@@ -234,8 +234,8 @@ export const PositionBelowLeft: Story = {
   },
 };
 
-export const PositionAboveRight: Story = {
-  args: { position: 'above', align: 'right' },
+export const PositionAboveEnd: Story = {
+  args: { position: 'above', align: 'end' },
   decorators: [centered],
   play: async (context) => {
     await openPopover(context);
@@ -290,10 +290,10 @@ export const ScrolledOutOfView: Story = {
   },
 };
 
-export const RtlAlignLeft: Story = {
+export const RtlAlignStart: Story = {
   tags: ['!autodocs'],
   globals: { direction: 'rtl' },
-  args: { align: 'left' },
+  args: { align: 'start' },
   decorators: [centered],
   play: async (context) => {
     await expect(document.documentElement).toHaveAttribute('dir', 'rtl');
@@ -305,10 +305,10 @@ export const RtlAlignLeft: Story = {
   },
 };
 
-export const RtlAlignRight: Story = {
+export const RtlAlignEnd: Story = {
   tags: ['!autodocs'],
   globals: { direction: 'rtl' },
-  args: { align: 'right' },
+  args: { align: 'end' },
   decorators: [centered],
   play: async (context) => {
     await openPopover(context);
@@ -319,11 +319,11 @@ export const RtlAlignRight: Story = {
   },
 };
 
-export const RtlCenterAlignLeft: Story = {
+export const RtlCenterAlignStart: Story = {
   tags: ['!autodocs'],
   globals: { direction: 'rtl' },
   args: {
-    align: 'left',
+    align: 'start',
     beak: 'center',
     position: 'center',
     variant: 'secondary',
@@ -340,11 +340,11 @@ export const RtlCenterAlignLeft: Story = {
   },
 };
 
-export const RtlCenterAlignRight: Story = {
+export const RtlCenterAlignEnd: Story = {
   tags: ['!autodocs'],
   globals: { direction: 'rtl' },
   args: {
-    align: 'right',
+    align: 'end',
     beak: 'center',
     position: 'center',
     variant: 'secondary',

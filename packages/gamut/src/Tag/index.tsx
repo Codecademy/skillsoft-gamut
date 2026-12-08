@@ -28,13 +28,13 @@ export const Tag: React.FC<TagProps> = ({
   const isNavigation = variant === 'navigation';
   const isSuggestion = variant === 'suggestion';
   const isInteractive = isNavigation || isSuggestion;
-  const isLarge = size === 'large';
+  const isLarge = size === 'lg';
 
   const content = appendIconToContent({
     children,
     icon,
     iconAndTextGap: 8,
-    iconPosition: 'left',
+    iconPosition: 'start',
     iconSize: 16,
   });
 

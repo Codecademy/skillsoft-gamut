@@ -16,7 +16,7 @@ export interface ButtonBaseProps extends StyleProps<typeof buttonProps> {
   /** If defined, component will use an anchor tag */
   href?: HTMLProps<HTMLAnchorElement>['href'];
   variant?: (typeof buttonVariants)[number];
-  size?: 'normal' | 'small' | 'large';
+  size?: 'sm' | 'md' | 'lg';
   as?: never;
   mode?: ColorModes;
 }
@@ -29,7 +29,7 @@ export type InlineIconButtonProps<
     | React.JSXElementConstructor<any>
 > = ComponentProps<BaseButtonType> &
   Partial<IconComponentType> & {
-    iconPosition?: 'right' | 'left';
+    iconPosition?: 'start' | 'end';
   };
 
 /* eslint-disable @typescript-eslint/no-duplicate-type-constituents -- createButtonComponent yields structurally identical typeofs; union documents distinct components */
