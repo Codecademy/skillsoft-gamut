@@ -110,4 +110,18 @@ describe('brand elevation', () => {
       skillsoftTheme.elevation['hover-shadow']
     );
   });
+
+  /* No resting shadow: the hard offset appears on hover, and medium and high draw a pattern instead. */
+  it('gives Original Codecademy the hard-offset depth scale', () => {
+    const none =
+      '0 0 0 0 var(--color-shadow-key), 0 0 0 0 var(--color-shadow-ambient)';
+    expect(originalCodecademyTheme.depth).toEqual({
+      low: none,
+      'low-hover':
+        '-8px 8px 0 0 var(--color-shadow-key), 0 0 0 0 var(--color-shadow-ambient)',
+      'low-pressed': none,
+      medium: none,
+      high: none,
+    });
+  });
 });

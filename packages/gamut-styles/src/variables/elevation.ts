@@ -17,40 +17,6 @@ export type ElevationScaleFactory = (theme: {
   colors: ThemeColors;
 }) => ElevationScale;
 
-export const coreElevation: ElevationScaleFactory = ({ colors }) => {
-  const shadowPrimary = colors['shadow-primary'];
-  const offset = 8;
-  const lift = 4;
-  const shadow = (x: number) => `${x}px ${offset}px 0 0 ${shadowPrimary}`;
-
-  return {
-    rest: { shadow: `0 0 0 0 ${shadowPrimary}`, transform: 'none' },
-    hover: {
-      shadow: shadow(-offset),
-      transform: `translate(${lift}px, -${lift}px)`,
-    },
-    hoverMirrored: {
-      shadow: shadow(offset),
-      transform: `translate(-${lift}px, -${lift}px)`,
-    },
-  };
-};
-
-export const percipioElevation: ElevationScaleFactory = ({ colors }) => {
-  const shadowPrimary = colors['shadow-primary'];
-  const shadowSecondary = colors['shadow-secondary'];
-  const hover = `0 1px 4px 0 ${shadowPrimary}, 0 2px 11px 0 ${shadowSecondary}`;
-
-  return {
-    rest: {
-      shadow: `0 1px 4px 0 ${shadowPrimary}, 0 2px 7px 0 ${shadowPrimary}`,
-      transform: 'none',
-    },
-    hover: { shadow: hover, transform: 'none' },
-    hoverMirrored: { shadow: hover, transform: 'none' },
-  };
-};
-
 /*
  * Brand elevations, drawn in the shadow roles. Every depth
  * composes `shadow-key` (the tight contact layer) and `shadow-ambient` (the
@@ -135,5 +101,26 @@ export const offsetElevation: ElevationScaleFactory = ({ colors }) => {
       shadow: layers(colors, `${hover}px ${hover}px 0 0`, none),
       transform: `translate(-${lift}px, -${lift}px)`,
     },
+  };
+};
+
+/*
+ * The hard-offset depth scale, for the Codecademy theme only. The lift
+ * comes from the hover shadow, not a resting one: `low` has no shadow at
+ * rest, `low-hover` is the elevation's hover offset, and `low-pressed` drops
+ * back to rest. `medium` and `high` have no shadow; components that sit
+ * there draw the checker pattern instead (`useCheckerPattern`). Every depth
+ * keeps both layers at zero size, so the layer count matches for animation.
+ * Revisit these when components move onto the depth scale.
+ */
+export const offsetDepth: DepthScaleFactory = ({ colors }) => {
+  const none = '0 0 0 0';
+  const rest = layers(colors, none, none);
+  return {
+    low: rest,
+    'low-hover': layers(colors, '-8px 8px 0 0', none),
+    'low-pressed': rest,
+    medium: rest,
+    high: rest,
   };
 };
