@@ -18,7 +18,7 @@ export const infotipNestedArgTypes = {
     control: 'radio',
     options: tipBaseAlignmentOptions,
     table: {
-      defaultValue: { summary: 'top-right' },
+      defaultValue: { summary: 'top-end' },
       type: { summary: tipBaseAlignmentOptions.join(' | ') },
     },
   },

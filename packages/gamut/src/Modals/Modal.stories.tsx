@@ -18,14 +18,14 @@ const meta: TypeWithDeepControls<Meta<typeof Modal>> = {
   parameters: { deepControls: { enabled: true } },
   args: {
     title: 'Modal Modality',
-    size: 'small',
+    size: 'sm',
     children: 'Close the Modal!',
     onRequestClose: fn(),
   },
   argTypes: {
     size: {
       control: 'radio',
-      options: ['small', 'medium', 'large', 'fluid'],
+      options: ['sm', 'md', 'lg', 'fluid'],
     },
     ...closeButtonPropsArgTypes({
       defaultTipText: 'Close modal',
@@ -63,7 +63,13 @@ const openModal: NonNullable<Story['play']> = async ({ canvas, userEvent }) => {
 const expectModalClosed = () =>
   waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
 
-const gridContentPlaceholder = (height: string, width = 'auto') => (
+const GridContentPlaceholder = ({
+  height,
+  width = 'auto',
+}: {
+  height: string;
+  width?: string;
+}) => (
   <FlexBox flexDirection="column">
     <FlexBox height="2rem" justifyContent="space-between" mb={12} width="100%">
       <Box bg="beige" height="inherit" width="85%" />
@@ -73,7 +79,7 @@ const gridContentPlaceholder = (height: string, width = 'auto') => (
   </FlexBox>
 );
 
-const codeCelebrationImage = (
+const CodeCelebrationImage = () => (
   <FlexBox
     aria-label="Code celebration"
     bg="background-primary"
@@ -133,28 +139,28 @@ export const Dismissal: Story = {
 export const Fluid: Story = {
   args: {
     size: 'fluid',
-    children: gridContentPlaceholder('350px', '540px'),
+    children: <GridContentPlaceholder height="350px" width="540px" />,
   },
 };
 
 export const Large: Story = {
   args: {
-    size: 'large',
-    children: gridContentPlaceholder('300px'),
+    size: 'lg',
+    children: <GridContentPlaceholder height="300px" />,
   },
 };
 
 export const Medium: Story = {
   args: {
-    size: 'medium',
-    children: gridContentPlaceholder('240px'),
+    size: 'md',
+    children: <GridContentPlaceholder height="240px" />,
   },
 };
 
 export const Small: Story = {
   args: {
-    size: 'small',
-    children: gridContentPlaceholder('240px'),
+    size: 'sm',
+    children: <GridContentPlaceholder height="240px" />,
   },
 };
 
@@ -174,7 +180,7 @@ export const CloseButtonCustomization: Story = {
             disabled: isDisabled,
           }}
           isOpen={isOpen}
-          size="medium"
+          size="md"
           title="Close Button Customization Demo"
           onRequestClose={() => setIsOpen(false)}
         >
@@ -233,7 +239,7 @@ export const CustomClose: Story = {
         <Modal
           closeButtonProps={{ hidden: true }}
           isOpen={isOpen}
-          size="small"
+          size="sm"
           title="Modal Modality"
           onRequestClose={() => setIsOpen(false)}
         >
@@ -267,11 +273,7 @@ export const CustomClose: Story = {
 export const ClickOutside: Story = {
   args: {
     closeButtonProps: { hidden: true },
-    children: (
-      <FlexBox center fit>
-        You can close this modal by clicking outside of it
-      </FlexBox>
-    ),
+    children: 'You can close this modal by clicking outside of it',
   },
   play: async (context) => {
     await openModal(context);
@@ -282,22 +284,24 @@ export const ClickOutside: Story = {
   },
 };
 
+const ScrollableContent = () => (
+  <FlexBox flexDirection="column">
+    <Box height="600px">
+      Hello, I&apos;m a very large box... Try zooming in and you&apos;ll be able
+      to scroll down to the button!
+    </Box>
+    <FillButton>Better remember to put me in!</FillButton>
+  </FlexBox>
+);
+
 export const Scrollable: Story = {
   args: {
     closeButtonProps: { hidden: true },
     scrollable: true,
-    size: 'medium',
+    size: 'md',
     title: undefined,
     'aria-label': 'Scrollable modal',
-    children: (
-      <FlexBox flexDirection="column">
-        <Box height="600px">
-          Hello, I&apos;m a very large box... Try zooming in and you&apos;ll be
-          able to scroll down to the button!
-        </Box>
-        <FillButton>Better remember to put me in!</FillButton>
-      </FlexBox>
-    ),
+    children: <ScrollableContent />,
   },
   play: async (context) => {
     await openModal(context);
@@ -316,7 +320,7 @@ export const FocusManagement: Story = {
         <Modal
           containerFocusRef={containerFocusRef}
           isOpen={isOpen}
-          size="medium"
+          size="md"
           title="Focus Management Demo"
           onRequestClose={() => setIsOpen(false)}
         >
@@ -350,7 +354,7 @@ export const FocusManagement: Story = {
 
 export const WithImage: Story = {
   args: {
-    image: codeCelebrationImage,
+    image: <CodeCelebrationImage />,
     children: (
       <Text fontSize={14} my={12} smooth>
         Optional 1-2 lines of explanation that provides relevant details. Lorem
@@ -367,7 +371,7 @@ export const WithImage: Story = {
 export const MultipleViews: Story = {
   args: {
     title: undefined,
-    size: 'medium',
+    size: 'md',
     children: undefined,
     views: [
       {
@@ -433,12 +437,12 @@ export const MultipleViews: Story = {
 export const SingleViewNavigation: Story = {
   args: {
     title: 'Modal title wins',
-    size: 'medium',
+    size: 'md',
     children: undefined,
     views: [
       {
         title: 'Hidden view title',
-        image: codeCelebrationImage,
+        image: <CodeCelebrationImage />,
         primaryCta: { actionType: 'next', children: 'Next' },
         secondaryCta: { actionType: 'back', children: 'Back' },
         children: <>Only one view</>,
@@ -460,7 +464,7 @@ export const SingleViewNavigation: Story = {
 export const DisabledCtas: Story = {
   args: {
     title: undefined,
-    size: 'medium',
+    size: 'md',
     children: undefined,
     views: [
       {
@@ -493,7 +497,7 @@ export const MultipleViewsDisabled: Story = {
         <FillButton onClick={() => setIsOpen(true)}>Open modal</FillButton>
         <Modal
           isOpen={isOpen}
-          size="medium"
+          size="md"
           views={[
             {
               title: 'First view',
@@ -560,7 +564,7 @@ export const MultipleViewsDanger: Story = {
         <FillButton onClick={() => setIsOpen(true)}>Open modal</FillButton>
         <Modal
           isOpen={isOpen}
-          size="medium"
+          size="md"
           title="Danger!!"
           views={[
             {
@@ -634,7 +638,7 @@ export const ConfirmationOnClose: Story = {
         </FlexBox>
         <Modal
           isOpen={isOpen}
-          size="medium"
+          size="md"
           title="Confirmation on Close Demo"
           onRequestClose={handleClose}
         >
@@ -651,7 +655,7 @@ export const ConfirmationOnClose: Story = {
         </Modal>
         <Modal
           isOpen={showConfirmClose}
-          size="small"
+          size="sm"
           title="Unsaved Changes"
           onRequestClose={handleCancelClose}
         >

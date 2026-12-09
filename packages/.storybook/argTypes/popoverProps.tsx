@@ -3,10 +3,10 @@ import * as patterns from '@skillsoft/gamut-patterns';
 export const popoverPropsArgTypes = {
   'popoverProps.beak': {
     control: 'radio',
-    options: ['left', 'right', 'center'],
+    options: ['start', 'end', 'center'],
     table: {
       type: {
-        summary: 'left | right | center',
+        summary: 'start | end | center',
       },
     },
     description:
@@ -38,10 +38,10 @@ export const popoverPropsArgTypes = {
   },
   'popoverProps.align': {
     control: 'radio',
-    options: ['left', 'right', 'center'],
+    options: ['start', 'end', 'center'],
     table: {
       type: {
-        summary: 'left | right | center',
+        summary: 'start | end | center',
       },
     },
     description:

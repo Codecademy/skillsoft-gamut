@@ -1,6 +1,6 @@
 const submitTypeOptions = ['fill', 'cta'] as const;
 
-const submitPositionOptions = ['left', 'center', 'right', 'stretch'] as const;
+const submitPositionOptions = ['start', 'center', 'end', 'stretch'] as const;
 
 export const gridFormArgTypes = {
   validation: { control: 'radio' },
@@ -17,7 +17,7 @@ export const gridFormArgTypes = {
     control: 'radio',
     options: submitPositionOptions,
     table: {
-      defaultValue: { summary: 'left' },
+      defaultValue: { summary: 'start' },
       type: { summary: submitPositionOptions.join(' | ') },
     },
     description: 'The position of the submit button.',

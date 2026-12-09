@@ -359,7 +359,7 @@ export const FloatingPlacement: Story = {
 };
 
 export const RangeSmall: Story = {
-  args: { mode: 'range', inputSize: 'small', placement: 'floating' },
+  args: { mode: 'range', inputSize: 'sm', placement: 'floating' },
   argTypes: fixedMode,
 };
 
@@ -667,7 +667,7 @@ const ComposedDatePickerLayout: React.FC = () => {
         <DatePickerInput ref={inputRef} />
       </Box>
       <PopoverContainer
-        alignment="bottom-left"
+        alignment="bottom-start"
         allowPageInteraction
         focusOnProps={{ autoFocus: false, focusLock: false }}
         invertAxis="x"

@@ -1,15 +1,15 @@
 export const tipPlacementOptions = ['floating', 'inline'] as const;
 
 export const tipBaseAlignmentOptions = [
-  'bottom-left',
-  'bottom-right',
-  'top-left',
-  'top-right',
+  'bottom-start',
+  'bottom-end',
+  'top-start',
+  'top-end',
 ] as const;
 
 export const tipCenterAlignmentOptions = [
   'bottom-center',
-  'left-center',
-  'right-center',
+  'start-center',
+  'end-center',
   'top-center',
 ] as const;

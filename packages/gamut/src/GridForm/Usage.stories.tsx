@@ -156,7 +156,7 @@ const meta: TypeWithDeepControls<Meta<typeof GridForm>> = {
     submit: {
       contents: 'Submit Me!?',
       size: 4,
-      position: 'left',
+      position: 'start',
       disabled: false,
       loading: false,
       type: 'fill',
