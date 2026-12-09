@@ -32,7 +32,7 @@ const Page = ({ children }) => <Background bg="hyper">{children}</Background>;
 
 `<Background>` establishes a new color context for everything inside it, so you can safely nest one background inside another — a dark section can contain its own lighter card, for example, and each still resolves its own aliases correctly.
 
-The color a `<Background>` resolves to is exposed as the `background-current` theme variable — reach for it when a descendant needs to reference its ancestor's background directly, for example to simulate transparency against it.
+The color a `<Background>` resolves to is exposed as the `surface-current` theme variable — reach for it when a descendant needs to reference its ancestor's background directly, for example to simulate transparency against it.
 
 ## Reading the current mode in JS
 

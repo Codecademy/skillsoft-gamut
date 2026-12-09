@@ -73,7 +73,7 @@ export const tagUsageVariants = variant({
       color: 'background',
     },
     navigation: {
-      bg: 'background-current',
+      bg: 'surface-current',
       border: 1,
       borderColor: 'border-secondary',
       [InteractiveSelectors.ACTIVE]: {
@@ -81,7 +81,7 @@ export const tagUsageVariants = variant({
       },
     },
     suggestion: {
-      bg: 'background-current',
+      bg: 'surface-current',
       border: 1,
       borderColor: 'primary',
       color: 'text',
@@ -160,7 +160,7 @@ export const anchorVariants = variant({
     },
     [InteractiveSelectors.DISABLED]: {
       borderColor: 'border-disabled',
-      bg: 'background-current',
+      bg: 'surface-current',
     },
   },
   variants: {

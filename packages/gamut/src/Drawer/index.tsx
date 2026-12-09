@@ -41,7 +41,7 @@ export const Drawer: React.FC<DrawerProps> = ({
       {expanded ? (
         <DrawerBase
           animate={{ width: fullWidth }}
-          bg="background-current"
+          bg="surface-current"
           exit={{ width: 0 }}
           initial={{ width: 0 }}
           overflow="clip"
