@@ -6,6 +6,7 @@ import type { TypeWithDeepControls } from 'storybook-addon-deep-controls';
 import { buttonArgTypes, gridFormArgTypes } from '~storybook/argTypes';
 
 import { StrokeButton } from '../Button';
+import { Column } from '../Layout';
 import { GridForm } from '.';
 
 const onSubmit = fn();
@@ -230,9 +231,11 @@ export const LoadingWhileSubmitting: Story = {
           })
         }
       >
-        <StrokeButton onClick={() => finishSubmit.current?.()}>
-          Finish submitting
-        </StrokeButton>
+        <Column size={12}>
+          <StrokeButton onClick={() => finishSubmit.current?.()}>
+            Finish submitting
+          </StrokeButton>
+        </Column>
       </GridForm>
     );
   },
