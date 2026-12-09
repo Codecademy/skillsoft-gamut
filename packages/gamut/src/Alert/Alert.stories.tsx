@@ -3,7 +3,7 @@ import { useRef, useState } from 'react';
 import { expect, fn } from 'storybook/test';
 import type { TypeWithDeepControls } from 'storybook-addon-deep-controls';
 
-import { closeButtonPropsArgTypes } from '~storybook/argTypes';
+import { buttonArgTypes, closeButtonPropsArgTypes } from '~storybook/argTypes';
 
 import { Box, FlexBox } from '../Box';
 import { FillButton } from '../Button';
@@ -20,11 +20,8 @@ const meta: TypeWithDeepControls<Meta<typeof Alert>> = {
       defaultTipText: 'Close alert',
       defaultTipAlignment: 'bottom-center',
     }),
-    'closeButtonProps.hidden': {
-      table: {
-        disable: true,
-      },
-    },
+    'closeButtonProps.hidden': { table: { disable: true } },
+    ...buttonArgTypes({ prop: 'cta', name: 'CTA button', disabled: true }),
     type: { control: 'select' },
     placement: { control: 'radio' },
   },
