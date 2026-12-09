@@ -24,11 +24,11 @@ const mockRun = vi.fn();
 
 const SOURCE_EXT = /\.(m?[jt]sx?|c[jt]s)$/;
 
+/* The CLI hands the runner files; the runner keeps the source extensions. */
 const listSources = (target: string): string[] =>
   fs.statSync(target).isDirectory()
     ? fs
         .readdirSync(target)
-        .filter((name) => name !== 'node_modules')
         .flatMap((name) => listSources(path.join(target, name)))
     : SOURCE_EXT.test(target)
     ? [target]
@@ -253,6 +253,60 @@ describe('main: full run', () => {
     });
     expect(await main(['scope-swap', dir, '--force'])).toBe(0);
     expect(output()).toMatch(/\[eslint-comments\] skipped: found flat ESLint/);
+  });
+
+  it('keeps build output and caches out of the source runner', async () => {
+    const dir = project({
+      'src/Post.tsx': POST,
+      /* Minified bundles don't parse, so the runner must never be given them. */
+      '.next/static/chunks/app.js': "const x = 'gray-900' {{ not js\n",
+      'dist/index.js': "const y = 'gray-900' {{ not js\n",
+      'coverage/lcov-report/x.js': "const z = 'gray-900' {{ not js\n",
+    });
+    expect(await main(['color-roles', dir, '--force'])).toBe(0);
+    expect(output()).not.toMatch(/\.next|\/dist\/|coverage/);
+
+    const files: string[] = mockRun.mock.calls[0][1];
+    expect(files.map((f) => path.relative(dir, f))).toEqual(['src/Post.tsx']);
+  });
+
+  it('skips generated files, which the runner never reads', async () => {
+    const dir = project({
+      'src/Post.tsx': POST,
+      /* wrangler types: Babel rejects this block, and it matches the pre-filter on 'text'. */
+      'worker-configuration.d.ts':
+        "declare module 'x' {\n  let _E: number;\n  export { _E as E };\n}\nget(type: 'text'): void;\n",
+    });
+    expect(await main(['color-roles', dir, '--force'])).toBe(0);
+    expect(output()).not.toMatch(/worker-configuration/);
+    const files: string[] = mockRun.mock.calls[0][1];
+    expect(files.map((f) => path.relative(dir, f))).toEqual(['src/Post.tsx']);
+  });
+
+  it('skips build folders only below the target, so a checkout under /tmp still runs', async () => {
+    /* `tmp` and `build` are on the skip list, and here they're above the target. */
+    const parent = project({});
+    const dir = path.join(parent, 'tmp', 'build', 'app');
+    fs.mkdirSync(path.join(dir, 'src'), { recursive: true });
+    fs.writeFileSync(path.join(dir, 'src/Post.tsx'), POST);
+
+    expect(await main(['color-roles', dir, '--force'])).toBe(0);
+    const files: string[] = mockRun.mock.calls[0][1];
+    expect(files.map((f) => path.relative(dir, f))).toEqual(['src/Post.tsx']);
+  });
+
+  it('warns about tsconfig lib only where gamut is imported', async () => {
+    const dir = project({
+      'src/Post.tsx': POST,
+      'tsconfig.json': JSON.stringify({ compilerOptions: { lib: ['es2020'] } }),
+      'worker/src/index.ts': 'export const n = 1;\n',
+      'worker/tsconfig.json': JSON.stringify({
+        compilerOptions: { lib: ['esnext'] },
+      }),
+    });
+    expect(await main(['scope-swap', dir, '--force'])).toBe(0);
+    expect(output()).toMatch(/\[tsconfig-dom\] .*\/tsconfig\.json "lib"/);
+    expect(output()).not.toMatch(/\[tsconfig-dom\] .*worker\/tsconfig\.json/);
   });
 
   it('returns 1 when the source runner reports errors', async () => {

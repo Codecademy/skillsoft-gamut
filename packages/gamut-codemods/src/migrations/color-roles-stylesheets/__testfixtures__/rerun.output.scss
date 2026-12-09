@@ -1,0 +1,4 @@
+.panel {
+  color: var(--color-text-default);
+  fill: /* color-roles: 'navy-800' is an old palette color with no role of its own, used as a CSS variable. Pick the role from design's component map (@skillsoft/gamut-system src/migration.ts, COMPONENTS). */ var(--color-navy-800);
+}

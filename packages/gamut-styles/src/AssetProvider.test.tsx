@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { AssetProvider, createFontLinks } from './AssetProvider';
 import { setupRtl } from './testUtils';
-import { coreTheme, percipioTheme } from './themes';
+import { gamutTheme } from './themes';
 
 const renderView = setupRtl(AssetProvider, {});
 
@@ -48,7 +48,6 @@ vi.mock('./remoteAssets/fonts', () => {
         },
       ],
       percipio,
-      lxStudio: percipio,
     },
   };
 });
@@ -111,6 +110,32 @@ describe('AssetProvider', () => {
       expect(links[0]).toHaveAttribute('type', 'font/woff2');
       expect(links[0]).toHaveAttribute('as', 'font');
       expect(links[0]).toHaveAttribute('crossOrigin', 'anonymous');
+    });
+
+    it('should preload a file shared by several font faces once', () => {
+      const fonts = [
+        {
+          filePath: 'https://www.codecademy.com/gamut/roboto-bold',
+          extensions: ['woff2', 'woff'],
+          name: 'Roboto',
+          weight: 'bold',
+        },
+        {
+          filePath: 'https://www.codecademy.com/gamut/roboto-bold',
+          extensions: ['woff2', 'woff'],
+          name: 'Roboto',
+          weight: 500,
+        },
+      ];
+
+      const { container } = render(<>{createFontLinks(fonts)}</>);
+      const links = getPreloadLinks(container);
+
+      expect(links).toHaveLength(1);
+      expect(links[0]).toHaveAttribute(
+        'href',
+        'https://www.codecademy.com/gamut/roboto-bold.woff2'
+      );
     });
 
     it('should handle empty fonts array', () => {
@@ -180,7 +205,7 @@ describe('AssetProvider', () => {
   });
 
   describe('AssetProvider component', () => {
-    it('should render font links for core theme by default', () => {
+    it('should render font links for gamut theme by default', () => {
       mockGetFonts.mockReturnValue([
         {
           filePath: 'https://www.codecademy.com/gamut/apercu-regular-pro',
@@ -192,7 +217,7 @@ describe('AssetProvider', () => {
       const { view } = renderView();
       const links = getPreloadLinks(view.container);
 
-      expect(mockGetFonts).toHaveBeenCalledWith('core');
+      expect(mockGetFonts).toHaveBeenCalledWith('gamut');
       expect(links).toHaveLength(1);
       expect(links[0]).toHaveAttribute(
         'href',
@@ -209,7 +234,7 @@ describe('AssetProvider', () => {
         },
       ]);
 
-      const { view } = renderView({ theme: percipioTheme as any });
+      const { view } = renderView({ theme: gamutTheme as any });
       const links = getPreloadLinks(view.container);
 
       expect(links).toHaveLength(1);
@@ -217,19 +242,19 @@ describe('AssetProvider', () => {
         'href',
         'https://www.codecademy.com/gamut/roboto-regular.woff2'
       );
-      expect(mockGetFonts).toHaveBeenCalledWith('percipio');
+      expect(mockGetFonts).toHaveBeenCalledWith('gamut');
     });
 
     it('should handle theme without name property', () => {
-      const themeWithoutName = { ...coreTheme, name: undefined };
+      const themeWithoutName = { ...gamutTheme, name: undefined };
       mockGetFonts.mockReturnValue([]);
 
       renderView({ theme: themeWithoutName });
-      expect(mockGetFonts).toHaveBeenCalledWith('core');
+      expect(mockGetFonts).toHaveBeenCalledWith('gamut');
     });
 
     it('should handle theme with invalid name', () => {
-      const themeWithInvalidName = { ...coreTheme, name: 'invalid-theme' };
+      const themeWithInvalidName = { ...gamutTheme, name: 'invalid-theme' };
       mockGetFonts.mockReturnValue([]);
 
       renderView({ theme: themeWithInvalidName });

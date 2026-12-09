@@ -180,7 +180,7 @@ This file defines the visual design tokens for codecademy.com, implemented using
 **Figma file**: https://www.figma.com/design/ReGfRNillGABAj5SlITalN/📐-Gamut
 **Storybook**: https://gamut.codecademy.com
 
-> **Other Gamut themes:** This document covers **Codecademy** (Core, Admin, Platform) only. For Percipio or LX Studio, install that product's `DESIGN.md` instead: `gamut plugin install cursor --theme percipio` or `--theme lxstudio` (see `DESIGN.Percipio.md` / `DESIGN.LXStudio.md` in agent-tools).
+> **Other Gamut themes:** This document covers **Codecademy** only. For Percipio, install that product's `DESIGN.md` instead: `gamut plugin install cursor --theme percipio` (see `DESIGN.Percipio.md` in agent-tools).
 
 ---
 
@@ -193,7 +193,7 @@ Codecademy communicates **logic with personality** — structured and trustworth
 **Design philosophy**:
 
 - Components are color mode–aware by default — never hardcode hex values for adaptive UI
-- Every component works across Core, Admin, and Platform without modification
+- Every component works in light and dark mode without modification
 - Mobile-first responsive design built on a 12-column grid
 - Accessibility is guaranteed by design: semantic color tokens meet contrast requirements per mode automatically
 
@@ -201,15 +201,13 @@ Codecademy communicates **logic with personality** — structured and trustworth
 
 ## Themes
 
-Codecademy products use **Core**, **Admin**, or **Platform** — the same visual identity with theme-specific palette additions on Platform. Token aliases resolve per theme automatically; components require no modification.
+Codecademy products use the **Codecademy** theme (`codecademyTheme`). Token aliases resolve per color mode automatically; components require no modification.
 
-| Theme        | Use case                        | Base font | Dark mode      |
-| ------------ | ------------------------------- | --------- | -------------- |
-| **Core**     | Codecademy (default)            | Apercu    | ✓ light + dark |
-| **Admin**    | Codecademy admin tools          | Apercu    | ✓ light + dark |
-| **Platform** | Codecademy learning environment | Apercu    | ✓ light + dark |
+| Theme | Use case | Base font | Dark mode |
+| --- | --- | --- | --- |
+| **Codecademy** | Codecademy products | Apercu | ✓ light + dark |
 
-Set the active theme at the app root via `<GamutProvider theme={coreTheme | adminTheme | platformTheme}>`.
+Set the active theme at the app root via `<GamutProvider theme={codecademyTheme}>`.
 
 **Font licensing:** Apercu is licensed for codecademy.com only.
 
@@ -284,7 +282,7 @@ Use these token names when specifying colors in designs. They resolve to the cor
 
 All colors available as static tokens regardless of color mode. Use these only when a color should be **fixed** and not adapt to dark mode.
 
-### Core Palette
+### Palette
 
 | Name            | Weights available            | Notes                                                                      |
 | --------------- | ---------------------------- | -------------------------------------------------------------------------- |
@@ -304,10 +302,6 @@ All colors available as static tokens regardless of color mode. Use these only w
 
 **Named aliases** (shorthand for common weights):
 `beige`, `blue`, `green`, `hyper`, `lightBlue`, `lightGreen`, `navy`, `orange`, `paleBlue`, `paleGreen`, `palePink`, `paleRed`, `paleYellow`, `pink`, `red`, `yellow`, `black`, `white`
-
-### Platform-only additions
-
-`lightBeige`, `gold`, `teal`, `purple` (Platform theme palette)
 
 ---
 

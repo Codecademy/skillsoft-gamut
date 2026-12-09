@@ -5,14 +5,10 @@ import path from 'node:path';
 
 import jscodeshift from 'jscodeshift';
 
-import { findFlatEslintConfig } from './lib/eslint';
+import { gamutUsage, videoUsage } from './lib/gamut-imports';
 import { dirtyTreeReason } from './lib/git';
-import { findLeftovers, walk } from './lib/leftovers';
-import {
-  activeSourceMigrations,
-  mentionsOldNames,
-  runSourceMigrations,
-} from './lib/run-source';
+import { walk } from './lib/leftovers';
+import { activeSourceMigrations, runSourceMigrations } from './lib/run-source';
 import type { FileMigration, Preset } from './lib/types';
 import { getPreset, presets } from './presets';
 import type { RecordedWarning } from './transform';
@@ -73,17 +69,19 @@ export const parseArgs = (argv: string[]): Options | 'help' | 'list' => {
 const heading = (text: string) => console.log(`\n— ${text} —`);
 
 const runFileMigrations = (
-  preset: Preset,
+  preset: Preset<any>,
   opts: Options,
   note: (key: string) => void
 ) => {
   const only = opts.only ? new Set(opts.only.split(',')) : null;
   const skip = new Set(opts.skip ? opts.skip.split(',') : []);
   const active = preset.migrations.filter(
-    (m): m is FileMigration =>
+    (m): m is FileMigration<any> =>
       m.kind === 'file' && (!only || only.has(m.name)) && !skip.has(m.name)
   );
   let changed = 0;
+  const usesGamut = gamutUsage();
+  const usesVideo = videoUsage();
 
   for (const root of opts.paths) {
     const files = fs.statSync(root).isDirectory() ? walk(root) : [root];
@@ -94,7 +92,7 @@ const runFileMigrations = (
         const warn = (msg: string) =>
           console.log(`[${migration.name}] ${file} ${msg}`);
         const transformSource = (code: string) =>
-          mentionsOldNames(preset.manifest, code)
+          preset.mentions(code)
             ? runSourceMigrations({
                 j: jscodeshift.withParser('tsx'),
                 source: code,
@@ -114,6 +112,8 @@ const runFileMigrations = (
           manifest: preset.manifest,
           warn,
           note,
+          usesGamut: () => usesGamut(file),
+          usesVideo: () => usesVideo(file),
           transformSource,
         });
         if (next === null) continue;
@@ -152,7 +152,21 @@ const printWarnings = (dir: string) => {
     });
 };
 
-const printChecklist = (preset: Preset, notes: Set<string>) => {
+/*
+  The files the source runner gets, from the same walk as the leftovers
+  report: it leaves out build output and caches (minified bundles that won't
+  parse) and generated files, but only below each root. jscodeshift's
+  ignorePattern matches the absolute path, so a `tmp` pattern skips a whole
+  project checked out under /tmp.
+*/
+const sourceFiles = (roots: string[]) =>
+  roots.flatMap((root) =>
+    fs.existsSync(root) && fs.statSync(root).isDirectory()
+      ? [...walk(root)]
+      : [root]
+  );
+
+const printChecklist = (preset: Preset<any>, notes: Set<string>) => {
   heading('next steps');
   const items = [
     ...Object.entries(preset.conditionalChecklist)
@@ -215,7 +229,7 @@ export const main = async (argv: string[]) => {
     heading('source files');
     const result = await Runner.run(
       path.join(__dirname, 'transform.js'),
-      opts.paths,
+      sourceFiles(opts.paths),
       {
         preset: preset.name,
         only: opts.only,
@@ -225,7 +239,6 @@ export const main = async (argv: string[]) => {
         dry: opts.dry,
         extensions: 'ts,tsx,js,jsx,mjs,cjs,mts,cts',
         /* .d.ts stays in: Emotion theme augmentations import gamut-styles. */
-        ignorePattern: ['**/node_modules/**', '**/dist/**', '**/build/**'],
         parser: 'tsx',
         babel: false,
         verbose: 0,
@@ -246,10 +259,8 @@ export const main = async (argv: string[]) => {
       heading(
         'leftovers skipped in --dry (nothing was written, so everything would show up)'
       );
-    } else if (opts.report) {
-      const hits = findLeftovers(opts.paths, preset.manifest, {
-        eslintRuleKeys: !findFlatEslintConfig(opts.paths),
-      });
+    } else if (opts.report && preset.leftovers) {
+      const hits = preset.leftovers(opts.paths);
       heading(`leftovers (${hits.length})`);
       hits.forEach((hit) =>
         console.log(
