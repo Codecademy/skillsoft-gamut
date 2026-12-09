@@ -1,5 +1,4 @@
 import styled from '@emotion/styled';
-import { CheckerDense } from '@skillsoft/gamut-patterns';
 import { css, variant, zIndexes } from '@skillsoft/gamut-styles';
 import { useMemo } from 'react';
 
@@ -9,7 +8,7 @@ import { InteractiveSelectors } from '../../ButtonBase/ButtonBase';
 import { Shimmer } from '../../Loading/Shimmer';
 import { patternContainerBaseStyles } from '../../Popover/styles/pattern';
 import { Text } from '../../Typography';
-import { checkerPatternColor, useCheckerPattern } from '../../utils/elevation';
+import { checkerPatternColor, usePatternUnderlay } from '../../utils/elevation';
 import type {
   PreviewTipContent,
   TipPlacementComponentProps,
@@ -147,9 +146,9 @@ export const PreviewTipShadow: React.FC<PreviewTipShadowProps> = ({
   zIndex,
 }) => {
   const shadowAlignment = getShadowAlignment(alignment);
-  const showPattern = useCheckerPattern();
+  const Pattern = usePatternUnderlay();
 
-  if (!showPattern) return null;
+  if (!Pattern) return null;
 
   // The shadow sits two layers below the tip. Resolve a token name to its numeric value so
   // we can offset it; a raw number is used directly; anything else (a CSS global) falls back.
@@ -167,7 +166,7 @@ export const PreviewTipShadow: React.FC<PreviewTipShadowProps> = ({
       zIndex={numericZIndex ? numericZIndex - 2 : 'underlay'}
       {...shadowAlignment}
     >
-      <CheckerDense />
+      <Pattern />
     </PreviewTipPattern>
   );
 };

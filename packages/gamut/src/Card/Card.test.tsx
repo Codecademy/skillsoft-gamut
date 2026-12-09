@@ -1,6 +1,12 @@
-import { theme } from '@skillsoft/gamut-styles';
+import { DotDense } from '@skillsoft/gamut-patterns';
+import {
+  GamutProvider,
+  originalCodecademyTheme,
+  skillsoftTheme,
+  theme,
+} from '@skillsoft/gamut-styles';
 import { MockGamutProvider, setupRtl } from '@skillsoft/gamut-tests';
-import { renderHook } from '@testing-library/react';
+import { render, renderHook } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import { Card } from '.';
@@ -98,4 +104,38 @@ describe('Card', () => {
       { target: /:hover>.+::after$/ }
     );
   });
+});
+
+describe('Card pattern underlay', () => {
+  const renderIn = (
+    brandTheme: typeof skillsoftTheme,
+    props: Partial<React.ComponentProps<typeof Card>> = {}
+  ) =>
+    render(
+      <GamutProvider theme={brandTheme} useCache={false} useGlobals={false}>
+        <Card shadow="patternLeft" {...props}>
+          Card content
+        </Card>
+      </GamutProvider>
+    );
+
+  it('draws the checker pattern in Original Codecademy', () => {
+    const view = renderIn(originalCodecademyTheme);
+    view.getByTitle('Checker Dense');
+  });
+
+  it('draws a passed pattern in Original Codecademy', () => {
+    const view = renderIn(originalCodecademyTheme, { pattern: DotDense });
+    view.getByTitle('Dot Dense');
+    expect(view.queryByTitle('Checker Dense')).toBeNull();
+  });
+
+  it.each([undefined, DotDense])(
+    'leaves the pattern out in Skillsoft (pattern: %s)',
+    (pattern) => {
+      const view = renderIn(skillsoftTheme, { pattern });
+      view.getByText('Card content');
+      expect(view.container.querySelector('svg')).toBeNull();
+    }
+  );
 });

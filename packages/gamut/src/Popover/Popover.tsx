@@ -8,6 +8,7 @@ import {
   useResizingParentEffect,
   useScrollingParentsEffect,
 } from '../PopoverContainer/hooks';
+import { usePatternUnderlay } from '../utils/elevation';
 import {
   Beak,
   BeakBox,
@@ -29,7 +30,7 @@ export const Popover: React.FC<PopoverProps> = ({
   isOpen,
   onRequestClose,
   skipFocusTrap,
-  pattern: Pattern,
+  pattern,
   popoverContainerRef,
   position = 'below',
   role,
@@ -51,6 +52,9 @@ export const Popover: React.FC<PopoverProps> = ({
   const { width, height } = useWindowSize();
   const { x, y } = useWindowScroll();
   const popoverRef = useRef<HTMLDivElement>(null);
+
+  /* Only themes with a pattern underlay draw one; elsewhere the popover keeps its shadow. */
+  const Pattern = usePatternUnderlay() ? pattern : undefined;
 
   const logicalPropsEnabled = useLogicalProperties();
   const isRtl = useElementDir(targetRef) === 'rtl';

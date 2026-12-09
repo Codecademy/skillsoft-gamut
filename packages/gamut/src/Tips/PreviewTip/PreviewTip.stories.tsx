@@ -158,6 +158,32 @@ export const FloatingPreviewTip: Story = {
   },
 };
 
+/* Only Original Codecademy draws the checker pattern under a floating tip. */
+const openFloatingTip = async ({
+  canvas,
+}: Parameters<NonNullable<Story['play']>>[0]) => {
+  canvas.getByRole('link', { name: 'PreviewTip Anchor' }).focus();
+  await screen.findByText(linkDescription);
+};
+
+export const FloatingPatternOriginalCodecademy: Story = {
+  args: { placement: 'floating', alignment: 'top-end' },
+  globals: { theme: 'originalCodecademy' },
+  play: async (context) => {
+    await openFloatingTip(context);
+    screen.getByTestId('popover-pattern');
+  },
+};
+
+export const FloatingPatternSkillsoft: Story = {
+  args: { placement: 'floating', alignment: 'top-end' },
+  globals: { theme: 'skillsoft' },
+  play: async (context) => {
+    await openFloatingTip(context);
+    await expect(screen.queryByTestId('popover-pattern')).toBeNull();
+  },
+};
+
 export const LoadingTip: Story = {
   render: () => <LoadingExample />,
   play: async ({ canvas }) => {

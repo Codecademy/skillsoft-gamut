@@ -17,8 +17,10 @@ export interface CardWrapperProps
    * (e.g. a shadow hover effect and 'md' border radius).
    */
   isInteractive?: boolean;
-  /** *
-   * Optional prop to assign a Pattern other than CheckerDense
+  /**
+   * The pattern a `patternLeft` or `patternRight` card draws, `CheckerDense`
+   * by default. Only Original Codecademy draws it; other themes keep the
+   * card's shadow.
    */
   pattern?: React.ComponentType<PatternProps>;
 }

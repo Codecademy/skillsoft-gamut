@@ -109,7 +109,7 @@ export const offsetElevation: ElevationScaleFactory = ({ colors }) => {
  * comes from the hover shadow, not a resting one: `low` has no shadow at
  * rest, `low-hover` is the elevation's hover offset, and `low-pressed` drops
  * back to rest. `medium` and `high` have no shadow; components that sit
- * there draw the checker pattern instead (`useCheckerPattern`). Every depth
+ * there draw the checker pattern instead (`usePatternUnderlay`). Every depth
  * keeps both layers at zero size, so the layer count matches for animation.
  * Revisit these when components move onto the depth scale.
  */

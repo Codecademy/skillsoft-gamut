@@ -155,7 +155,7 @@ Coloring UI text or backgrounds?
 ### Cards
 
 - Background variants: `default` (ColorMode-responsive), `white`, `yellow`, `beige`, `navy`, `hyper`
-- Shadow variants: `none` (default), `outline`, `patternLeft`, `patternRight`
+- Shadow variants: `none` (default), `outline`, `patternLeft`, `patternRight`. Only Original Codecademy draws the pattern; other themes show the card without it.
 - Add `isInteractive` when wrapping in `<Anchor>` — enables hover shadow + `borderRadius: md`
 - Default `borderRadius` is `none`; override with `borderRadius` prop
 

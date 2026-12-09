@@ -45,7 +45,8 @@ export type PopoverYPositionType = {
    */
   beak?: 'start' | 'end' | 'center';
   /**
-   * Pattern component to use as a background.
+   * Pattern component to use as a background. Only Original Codecademy
+   * draws it; other themes keep the popover's shadow.
    */
   pattern?: React.ComponentType<PatternProps>;
 };

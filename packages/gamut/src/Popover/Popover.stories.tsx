@@ -144,30 +144,47 @@ export const CenterEnd: Story = {
 
 export const PopoverCheckerDense: Story = {
   args: { pattern: patterns.CheckerDense, position: 'below' },
+  globals: { theme: 'originalCodecademy' },
   play: async (context) => {
     await openPopover(context);
     screen.getByTestId('popover-pattern');
   },
 };
 
+/* Only Original Codecademy draws a pattern underlay; Skillsoft leaves it out. */
+export const PopoverPatternSkillsoft: Story = {
+  args: { pattern: patterns.CheckerDense, position: 'below' },
+  globals: { theme: 'skillsoft' },
+  play: async (context) => {
+    await openPopover(context);
+    screen.getByText('Hooray!');
+    await expect(screen.queryByTestId('popover-pattern')).toBeNull();
+  },
+};
+
 export const PopoverCheckerLoose: Story = {
   args: { pattern: patterns.CheckerLoose, position: 'below' },
+  globals: { theme: 'originalCodecademy' },
 };
 
 export const PopoverCheckerRegular: Story = {
   args: { pattern: patterns.CheckerRegular, position: 'below' },
+  globals: { theme: 'originalCodecademy' },
 };
 
 export const PopoverDiagonalADense: Story = {
   args: { pattern: patterns.DiagonalADense, position: 'below' },
+  globals: { theme: 'originalCodecademy' },
 };
 
 export const PopoverDiagonalALoose: Story = {
   args: { pattern: patterns.DiagonalALoose, position: 'below' },
+  globals: { theme: 'originalCodecademy' },
 };
 
 export const PopoverDiagonalARegular: Story = {
   args: { pattern: patterns.DiagonalARegular, position: 'below' },
+  globals: { theme: 'originalCodecademy' },
 };
 
 export const WithoutFocus: Story = {

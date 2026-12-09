@@ -1,9 +1,9 @@
 import { useTheme } from '@emotion/react';
-import { CheckerDense } from '@skillsoft/gamut-patterns';
 import type { Colors } from '@skillsoft/gamut-styles';
 import type { borderRadii } from '@skillsoft/gamut-styles';
 import type * as React from 'react';
 
+import { usePatternUnderlay } from '../utils/elevation';
 import { DynamicCardWrapper, MotionBox, StaticCardWrapper } from './elements';
 import { cardSurfaces, patternFadeInOut, useCardElevation } from './styles';
 import type { CardProps } from './types';
@@ -15,7 +15,7 @@ export const Card: React.FC<CardProps> = ({
   variant = 'default',
   shadow = 'none',
   isInteractive = false,
-  pattern: Pattern = CheckerDense,
+  pattern,
   borderRadius,
   width = '100%',
   height = '100%',
@@ -33,6 +33,8 @@ export const Card: React.FC<CardProps> = ({
   const SelectedWrapper =
     variant === 'default' ? DynamicCardWrapper : StaticCardWrapper;
 
+  /* Only themes with a pattern underlay draw one; elsewhere the card keeps its shadow. */
+  const Pattern = usePatternUnderlay(pattern);
   const hasPattern = shadow === 'patternLeft' || shadow === 'patternRight';
   const isOutline = shadow === 'outline';
 
@@ -59,7 +61,7 @@ export const Card: React.FC<CardProps> = ({
       whileHover={isInteractive ? animateVariant : ''}
       width={width}
     >
-      {hasPattern && (
+      {hasPattern && Pattern && (
         <MotionBox
           borderRadius={trueBorderRadius}
           color="text-default"
