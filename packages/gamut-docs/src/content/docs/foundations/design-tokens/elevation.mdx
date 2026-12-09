@@ -16,3 +16,32 @@ Elevation describes how a surface like `Card` renders shadow and lift. The scale
 Shadow colors reference the `shadow-primary` color mode alias, so they follow light and dark mode automatically. A theme can supply its own scale with `addScale('elevation', ...)` — Skillsoft, for example, replaces the hard offset shadow with a soft, blurred one and no lift.
 
 <DesignTokenTable token="elevation" />
+
+## Sticky bars lift on scroll
+
+A sticky bar, such as an app bar or a sticky table header, is flat at the top of its scroll area and takes the `low` depth while content scrolls under it. `TableHeader` does this on its own. For an app bar, use `useScrolledUnder`, which returns `true` while the window, or the scroll container whose ref you pass, is scrolled away from its top:
+
+```tsx
+import { Box, useScrolledUnder } from '@skillsoft/gamut';
+
+const AppBar = ({ children }) => {
+  const scrolledUnder = useScrolledUnder();
+
+  return (
+    <Box
+      as="header"
+      bg="surface-raised"
+      borderBottom={1}
+      borderColor="border-subtle"
+      boxShadow={scrolledUnder ? 'low' : 'none'}
+      position="sticky"
+      top={0}
+      zIndex="appBar"
+    >
+      {children}
+    </Box>
+  );
+};
+```
+
+For a bar inside its own scroll container, pass that container's ref: `useScrolledUnder(scrollRef)`. In Original Codecademy, `low` has no resting shadow, so sticky bars stay flat.

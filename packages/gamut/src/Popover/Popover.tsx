@@ -53,7 +53,7 @@ export const Popover: React.FC<PopoverProps> = ({
   const { x, y } = useWindowScroll();
   const popoverRef = useRef<HTMLDivElement>(null);
 
-  /* Only themes with a pattern underlay draw one; elsewhere the popover keeps its shadow. */
+  // Only themes with a pattern underlay draw one; elsewhere the popover keeps its shadow.
   const Pattern = usePatternUnderlay() ? pattern : undefined;
 
   const logicalPropsEnabled = useLogicalProperties();

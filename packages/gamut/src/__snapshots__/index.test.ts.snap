@@ -140,6 +140,7 @@ exports[`Gamut Exported Keys 1`] = `
   "useGetInitialFormValue",
   "useIsMounted",
   "useLocalQuery",
+  "useScrolledUnder",
   "useSubmitState",
 ]
 `;

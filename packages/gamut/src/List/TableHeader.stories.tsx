@@ -169,11 +169,53 @@ export const StickyOnVerticalScroll: ListCompositionStory = {
       .parentElement!;
     const headerGroup = canvas.getAllByRole('rowgroup')[0];
     await expect(wrapper.scrollHeight).toBeGreaterThan(wrapper.clientHeight);
+    // Flat at the top of the list.
+    await expect(getComputedStyle(headerGroup).boxShadow).toBe('none');
 
     wrapper.scrollTop = 100;
     await waitFor(() => expect(wrapper.scrollTop).toBe(100));
     await expect(headerGroup.getBoundingClientRect().top).toBe(
       wrapper.getBoundingClientRect().top
+    );
+    // The sticky first column's body cells scroll under the header's first cell.
+    const nameHeader = canvas.getByRole('columnheader', { name: 'Name' });
+    const { left, top, height } = nameHeader.getBoundingClientRect();
+    await expect(
+      headerGroup.contains(
+        document.elementFromPoint(left + 8, top + height / 2)
+      )
+    ).toBe(true);
+    // Lifts to `low` while rows scroll under it.
+    await waitFor(() =>
+      expect(getComputedStyle(headerGroup).boxShadow).not.toBe('none')
+    );
+
+    wrapper.scrollTop = 0;
+    await waitFor(() =>
+      expect(getComputedStyle(headerGroup).boxShadow).toBe('none')
+    );
+  },
+};
+
+// Original Codecademy's `low` has no resting shadow, so the header doesn't lift.
+export const StickyOnVerticalScrollOriginalCodecademy: ListCompositionStory = {
+  ...StickyOnVerticalScroll,
+  args: { ...StickyOnVerticalScroll.args, id: 'sticky-header-list-occ' },
+  globals: { theme: 'originalCodecademy' },
+  play: async ({ canvas }) => {
+    const wrapper = canvas.getByTestId('scrollable-sticky-header-list-occ')
+      .parentElement!;
+    const headerGroup = canvas.getAllByRole('rowgroup')[0];
+
+    wrapper.scrollTop = 100;
+    await waitFor(() =>
+      expect(getComputedStyle(headerGroup).boxShadow).not.toBe('none')
+    );
+    // Every layer of the lifted shadow is zero-size.
+    const lengths =
+      getComputedStyle(headerGroup).boxShadow.match(/-?[\d.]+px/g);
+    await expect(lengths?.every((length) => parseFloat(length) === 0)).toBe(
+      true
     );
   },
 };

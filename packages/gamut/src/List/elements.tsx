@@ -5,7 +5,9 @@ import {
   styledOptions,
   system,
   theme,
+  transitionConcat,
   variant,
+  zIndexes,
 } from '@skillsoft/gamut-styles';
 import type { StyleProps } from '@skillsoft/variance';
 import { variance } from '@skillsoft/variance';
@@ -230,6 +232,26 @@ export interface HeaderProps
     StyleProps<typeof rowStates>,
     StyleProps<typeof listVariants> {}
 
+/*
+ * The sticky header: flat at the top of the list, lifting to the `low` depth
+ * while rows scroll under it. Original Codecademy's `low` has no resting
+ * shadow, so it doesn't lift there.
+ */
+export const StickyHeadEl = styled('thead', styledOptions(['scrolledUnder']))<{
+  scrolledUnder?: boolean;
+}>(
+  css({
+    display: 'block',
+    position: 'sticky',
+    top: 0,
+    // Above the sticky first column (`foreground`), so its cells scroll under the header.
+    zIndex: zIndexes.foreground + 1,
+    boxShadow: 'none',
+    transition: transitionConcat(['box-shadow'], 'fast', 'ease-in-out'),
+  }),
+  states({ scrolledUnder: { boxShadow: 'low' } })
+);
+
 export const HeaderRowEl = styled('tr', styledOptions)<HeaderProps>(
   css({
     display: 'flex',
@@ -237,7 +259,7 @@ export const HeaderRowEl = styled('tr', styledOptions)<HeaderProps>(
     flexDirection: { _: 'row', c_base: 'column', c_sm: 'row' },
     top: 0,
     bg: 'background-current',
-    zIndex: 'foreground',
+    zIndex: zIndexes.foreground + 1,
     fontFamily: 'accent',
     pb: { _: 0, c_base: 8, c_sm: 0 },
   }),

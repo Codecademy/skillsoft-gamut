@@ -3,10 +3,11 @@ import { timingValues } from '@skillsoft/gamut-styles';
 import isArray from 'lodash/isArray';
 import type { ComponentProps } from 'react';
 import type * as React from 'react';
-import { forwardRef, useEffect } from 'react';
+import { forwardRef, useEffect, useMemo } from 'react';
 
 import type { BoxProps } from '../Box';
 import { Box, FlexBox } from '../Box';
+import { useScrolledUnder } from '../utils/useScrolledUnder';
 import {
   AnimatedListWrapper,
   hiddenVariant,
@@ -83,8 +84,15 @@ export const List = forwardRef<HTMLUListElement, ListProps>(
       variant,
     });
 
-    const { isEnd, tableRef, setWrapperRef, handleScroll } =
+    const { isEnd, tableRef, wrapperRef, setWrapperRef, handleScroll } =
       useScrollabilityCheck({ shadow, scrollable, children, loading, isEmpty });
+
+    // The sticky header lifts while rows scroll under it.
+    const scrolledUnder = useScrolledUnder(wrapperRef);
+    const contextValue = useMemo(
+      () => ({ ...value, scrolledUnder }),
+      [value, scrolledUnder]
+    );
 
     const ListWrapper = shadow ? AnimatedListWrapper : StaticListWrapper;
     const showShadow = shadow && scrollable && !isEnd && !isEmpty;
@@ -134,7 +142,7 @@ export const List = forwardRef<HTMLUListElement, ListProps>(
       );
 
     return (
-      <ListProvider value={value}>
+      <ListProvider value={contextValue}>
         <ListWrapper
           animate={animationVar}
           disableContainerQuery={disableContainerQuery}

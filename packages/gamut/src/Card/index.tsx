@@ -33,7 +33,7 @@ export const Card: React.FC<CardProps> = ({
   const SelectedWrapper =
     variant === 'default' ? DynamicCardWrapper : StaticCardWrapper;
 
-  /* Only themes with a pattern underlay draw one; elsewhere the card keeps its shadow. */
+  // Only themes with a pattern underlay draw one; elsewhere the card keeps its shadow.
   const Pattern = usePatternUnderlay(pattern);
   const hasPattern = shadow === 'patternLeft' || shadow === 'patternRight';
   const isOutline = shadow === 'outline';

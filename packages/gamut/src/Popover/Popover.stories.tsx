@@ -151,7 +151,7 @@ export const PopoverCheckerDense: Story = {
   },
 };
 
-/* Only Original Codecademy draws a pattern underlay; Skillsoft leaves it out. */
+// Only Original Codecademy draws a pattern underlay; Skillsoft leaves it out.
 export const PopoverPatternSkillsoft: Story = {
   args: { pattern: patterns.CheckerDense, position: 'below' },
   globals: { theme: 'skillsoft' },

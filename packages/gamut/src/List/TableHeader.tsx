@@ -1,8 +1,7 @@
 import type { ComponentProps } from 'react';
 import { forwardRef } from 'react';
 
-import { Box } from '../Box';
-import { HeaderRowEl } from './elements';
+import { HeaderRowEl, StickyHeadEl } from './elements';
 import { useListContext } from './ListProvider';
 import type { PublicListProps } from './types';
 
@@ -11,15 +10,9 @@ export interface TableHeaderProps
 
 export const TableHeader = forwardRef<HTMLTableRowElement, TableHeaderProps>(
   ({ children, ...rest }, ref) => {
-    const { spacing, scrollable, variant } = useListContext();
+    const { spacing, scrollable, scrolledUnder, variant } = useListContext();
     return (
-      <Box
-        as="thead"
-        display="block"
-        position="sticky"
-        top={0}
-        zIndex="foreground"
-      >
+      <StickyHeadEl scrolledUnder={scrolledUnder}>
         <HeaderRowEl
           {...rest}
           ref={ref}
@@ -29,7 +22,7 @@ export const TableHeader = forwardRef<HTMLTableRowElement, TableHeaderProps>(
         >
           {children}
         </HeaderRowEl>
-      </Box>
+      </StickyHeadEl>
     );
   }
 );
