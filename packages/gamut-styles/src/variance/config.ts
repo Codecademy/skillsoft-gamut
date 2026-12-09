@@ -340,7 +340,9 @@ export const positioning = {
 } as const;
 
 export const shadows = {
-  boxShadow: { property: 'boxShadow' },
+  // `scale: 'depth'` resolves a depth name (e.g. `boxShadow="medium"`) to the theme's shadow for
+  // that depth. `allowRawValue` keeps raw CSS shadows (e.g. `boxShadow="none"`) as the escape hatch.
+  boxShadow: { property: 'boxShadow', scale: 'depth', allowRawValue: true },
   textShadow: { property: 'textShadow' },
 } as const;
 

@@ -150,7 +150,7 @@ Key props: `position`, `inset`, `top`, `right`, `bottom`, `left`, `zIndex`, `opa
 
 Box and text shadow.
 
-Key props: `boxShadow`, `textShadow`
+Key props: `boxShadow`, `textShadow`. `boxShadow` takes a depth from the theme's `depth` scale (`low`, `low-hover`, `low-pressed`, `medium`, `high`), such as `boxShadow="medium"`; a raw CSS shadow is the escape hatch.
 
 ### `system.list`
 
