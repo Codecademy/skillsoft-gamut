@@ -2,18 +2,27 @@ import type { Theme } from '@emotion/react';
 import { useTheme } from '@emotion/react';
 import type { PatternProps } from '@skillsoft/gamut-patterns';
 import { CheckerDense } from '@skillsoft/gamut-patterns';
+import type { DepthToken } from '@skillsoft/gamut-styles';
 import type * as React from 'react';
 
 /*
- * The theme's raised shadow, for floating surfaces (menus, popovers, tips,
- * toasts, the SelectDropdown menu). Design's map gives them a `border-subtle`
- * hairline and lets the shadow separate them from what's underneath.
- * Design hasn't defined an overlay depth yet, so they use the raised depth
- * for now.
+ * A depth's shadow, for styles the `boxShadow` prop can't reach: styled
+ * functions and react-select's style objects. Surfaces that float over the
+ * page (Popover, Menu, the SelectDropdown menu, Tips and Toast) take `medium`;
+ * surfaces that block it (Modal and Dialog) take `high`. Original
+ * Codecademy's `medium` and `high` have no shadow, so its pattern underlay
+ * separates them instead.
+ *
+ * Each of these surfaces has a 1px `border-subtle` edge. The elevation
+ * proposal gives Original Codecademy `border-default` (its ink outline) at
+ * `medium` and `high`, through a `border-overlay` alias that doesn't exist
+ * yet. Until it does, every theme draws `border-subtle`.
  */
-export const raisedShadow = ({ theme }: { theme: Theme }) => ({
-  boxShadow: theme?.elevation?.['rest-shadow'],
-});
+export const depthShadow =
+  (depth: DepthToken) =>
+  ({ theme }: { theme: Theme }) => ({
+    boxShadow: theme?.depth?.[depth],
+  });
 
 /*
  * The pattern underlay behind Card, Popover (and Coachmark), Modal, Toast,

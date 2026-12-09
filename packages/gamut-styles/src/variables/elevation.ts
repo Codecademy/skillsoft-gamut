@@ -27,7 +27,7 @@ export type ElevationScaleFactory = (theme: {
 const layers = (colors: ThemeColors, key: string, ambient: string): string =>
   `${key} ${colors['shadow-key']}, ${ambient} ${colors['shadow-ambient']}`;
 
-/* The soft raised shadow: design's Card geometry at rest and on hover. */
+// The soft raised shadow: design's Card geometry at rest and on hover.
 export const softElevation: ElevationScaleFactory = ({ colors }) => {
   const hover = layers(colors, '0 2px 6px 0', '0 6px 16px 0');
   return {

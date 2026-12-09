@@ -158,7 +158,6 @@ export const FloatingPreviewTip: Story = {
   },
 };
 
-// Only Original Codecademy draws the checker pattern under a floating tip.
 const openFloatingTip = async ({
   canvas,
 }: Parameters<NonNullable<Story['play']>>[0]) => {

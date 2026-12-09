@@ -92,7 +92,7 @@ export const textButtonVariants = templateVariants(
   }
 );
 
-/* Stroke and label take the action color; hover and press are veils. */
+// Stroke and label take the action color; hover and press are veils.
 export const strokeButtonVariants = templateVariants(
   buttonVariants,
   (variant) => ({
@@ -122,7 +122,8 @@ export const strokeButtonVariants = templateVariants(
  * and the shadow comes from the theme's elevation, raised at rest and
  * raised-hover on hover. That's the soft shadow on most brands and the hard
  * offset in the Codecademy theme. `ctaButtonElevation` runs before the
- * variants, so pressed and disabled still clear it.
+ * variants, so pressed tightens it to the `low-pressed` depth and disabled
+ * clears it.
  */
 export const ctaButtonElevation = <T extends ThemeProps>({
   theme,
@@ -151,7 +152,7 @@ export const ctaButtonVariants = templateVariants(['primary'], (variant) => ({
     transition: hoverBackgroundTransition,
   },
   [InteractiveSelectors.ACTIVE]: {
-    boxShadow: 'none',
+    boxShadow: 'low-pressed',
     bg: pressed[variant],
   },
   [InteractiveSelectors.DISABLED]: {

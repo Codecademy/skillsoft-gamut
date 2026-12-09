@@ -169,7 +169,6 @@ export const StickyOnVerticalScroll: ListCompositionStory = {
       .parentElement!;
     const headerGroup = canvas.getAllByRole('rowgroup')[0];
     await expect(wrapper.scrollHeight).toBeGreaterThan(wrapper.clientHeight);
-    // Flat at the top of the list.
     await expect(getComputedStyle(headerGroup).boxShadow).toBe('none');
 
     wrapper.scrollTop = 100;
@@ -211,7 +210,7 @@ export const StickyOnVerticalScrollOriginalCodecademy: ListCompositionStory = {
     await waitFor(() =>
       expect(getComputedStyle(headerGroup).boxShadow).not.toBe('none')
     );
-    // Every layer of the lifted shadow is zero-size.
+    /* Every layer of the lifted shadow is zero-size. */
     const lengths =
       getComputedStyle(headerGroup).boxShadow.match(/-?[\d.]+px/g);
     await expect(lengths?.every((length) => parseFloat(length) === 0)).toBe(

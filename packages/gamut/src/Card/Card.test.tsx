@@ -59,7 +59,7 @@ describe('useCardElevation', () => {
     });
   });
 
-  /* Design's card map: only an interactive card has a shadow. */
+  // Design's card map: only an interactive card has a shadow.
   it('gives a card that is not interactive no shadow at rest', () => {
     const { initial } = renderElevation('none', undefined, false);
 

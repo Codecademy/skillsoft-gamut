@@ -26,7 +26,7 @@ export const Card: React.FC<CardProps> = ({
   };
   const defaultBorderRadius: BorderRadiusToken = isInteractive ? 'md' : 'none';
   const trueBorderRadius = borderRadius ?? defaultBorderRadius;
-  /* The active theme's scale, not the shared export: LX Studio's md differs. */
+  // The active theme's scale, not the shared export: LX Studio's md differs.
   const resolvedBorderRadius =
     themeBorderRadii[trueBorderRadius as BorderRadiusToken];
 
@@ -44,7 +44,7 @@ export const Card: React.FC<CardProps> = ({
     isInteractive
   );
 
-  /* A brand card goes through Background, which picks its content mode. */
+  // A brand card goes through Background, which picks its content mode.
   const surface = cardSurfaces[variant as keyof typeof cardSurfaces];
   const gradient =
     variant === 'brand' ? 'var(--gradient-surface-brand)' : undefined;

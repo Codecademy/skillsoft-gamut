@@ -7,7 +7,7 @@ import {
   usePatternUnderlay,
 } from '../../../utils/elevation';
 
-/* A floating surface: `surface-raised` with a `border-subtle` edge. */
+// A floating surface: `surface-raised` with a `border-subtle` edge, at the `medium` depth.
 export const CalendarWrapper: React.FC<WithChildrenProp> = ({ children }) => {
   const Pattern = usePatternUnderlay();
   return (
@@ -18,6 +18,7 @@ export const CalendarWrapper: React.FC<WithChildrenProp> = ({ children }) => {
         border={1}
         borderColor="border-subtle"
         borderRadius="sm"
+        boxShadow="medium"
         color="text-default"
         position="relative"
         zIndex="foreground"

@@ -43,13 +43,13 @@ import { softDepth } from '../variables/elevation';
 type PaletteKey = keyof typeof defaults.palette;
 type RoleName = keyof typeof defaults.roles.light;
 
-/* A brand's generated `values.ts`, imported as a module: `import * as values from './acme/values'`. */
+// A brand's generated `values.ts`, imported as a module: `import * as values from './acme/values'`.
 export interface BrandValues {
   brand: { name: string; initialMode: 'light' | 'dark' };
   palette: Record<PaletteKey, { srgb: string }>;
   roles: Record<'light' | 'dark', Record<RoleName, { ref: string }>>;
   contentModes: Record<string, 'light' | 'dark'>;
-  /* The brand's tokens.css, which GamutProvider injects. */
+  // The brand's tokens.css, which GamutProvider injects.
   tokensCss: string;
 }
 
@@ -79,7 +79,7 @@ export interface BrandBase {
    * depth scale, since every brand theme has to carry one to share a type.
    */
   depth?: DepthScaleFactory;
-  /* Defaults to gamut's shared radii. */
+  // Defaults to gamut's shared radii.
   borderRadii?: Record<keyof typeof borderRadii, string>;
 }
 
@@ -94,7 +94,7 @@ export const createBrandTheme = (
     borderRadii: radii = borderRadii,
   }: BrandBase
 ) => {
-  /* The brand's tokens.css puts this mode on :root, so the theme starts there too. */
+  // The brand's tokens.css puts this mode on :root, so the theme starts there too.
   const { initialMode } = values.brand;
   const refs = (mode: 'light' | 'dark') => ({
     ...(mapValues(values.roles[mode], (v) => v.ref) as Record<
@@ -148,7 +148,7 @@ export const createBrandTheme = (
     tokensCss: values.tokensCss,
     _variables: {
       ...built._variables,
-      /* The light-mode aliases on these would override a dark root's roles. */
+      // The light-mode aliases on these would override a dark root's roles.
       mode: pickBy(
         built._variables.mode,
         (_, key) => !key.startsWith('--color-')

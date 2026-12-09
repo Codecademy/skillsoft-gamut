@@ -13,7 +13,7 @@ import {
   tagLabelFontSize,
   tagLabelPadding,
 } from '../../../../Tag/styles';
-import { raisedShadow } from '../../../../utils/elevation';
+import { depthShadow } from '../../../../utils/elevation';
 import {
   formBaseComponentStyles,
   formBaseFieldStylesObject,
@@ -35,12 +35,12 @@ const selectFocusStyles = {
   boxShadow: `inset 0 0 0 1px currentColor`,
 } as const;
 
-/* Later states win, so `activated` comes before focus and error. */
+// Later states win, so `activated` comes before focus and error.
 export const conditionalBorderStates = states({
-  /* An edited field keeps its `border-default` outline. */
+  // An edited field keeps its `border-default` outline.
   activated: { borderColor: 'border-default' },
   isFocused: selectFocusStyles,
-  /* Error is a 2px `text-error` outline at rest, like the field. */
+  // Error is a 2px `text-error` outline at rest, like the field.
   error: {
     color: 'text-error',
     borderColor: 'currentColor',
@@ -173,12 +173,9 @@ export const getMemoizedStyles = (
         ...provided,
         ...dropdownBorderStyles(zIndex)({ theme }),
         ...dropdownBorderStates({ error: state.selectProps.error, theme }),
-        /*
-         * A floating menu: a `border-subtle` hairline backed by the raised
-         * shadow.
-         */
+        // A floating menu: a `border-subtle` hairline backed by the `medium` depth.
         borderColor: theme.colors['border-subtle'],
-        ...raisedShadow({ theme }),
+        ...depthShadow('medium')({ theme }),
         ...(dropdownWidth
           ? {
               minWidth: dropdownWidth,

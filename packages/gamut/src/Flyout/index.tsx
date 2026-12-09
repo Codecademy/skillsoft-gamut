@@ -60,13 +60,15 @@ export const Flyout: React.FC<FlyoutProps> = ({
         <Drawer
           alignContentContainer={openFrom === 'start' ? 'end' : 'start'}
           bottom={0}
+          // A flyout blocks the page, so it takes the `high` depth over the scrim.
+          boxShadow="high"
           display="flex"
           expanded={expanded}
           flexDirection={openFrom === 'start' ? 'row' : 'row-reverse'}
           position="fixed"
           top={0}
           {...{ [openFrom === 'start' ? 'left' : 'right']: 0 }}
-          /* Design's map: a `border-subtle` inner edge. */
+          // Design's map: a `border-subtle` inner edge.
           {...{
             [openFrom === 'start'
               ? 'borderRight'

@@ -15,7 +15,7 @@ import { sharedStates } from '../Box/props';
 import { resetStyles, Selectors } from '../ButtonBase/ButtonBase';
 import type { ToolTipProps } from '../Tips/ToolTip';
 import { ToolTip } from '../Tips/ToolTip';
-import { raisedShadow } from '../utils/elevation';
+import { depthShadow } from '../utils/elevation';
 import type { MenuItem } from './MenuItem';
 
 enum MenuItemSelectors {
@@ -69,9 +69,9 @@ const StyledList = styled('ul', styledOptions<'ul'>())<MenuListProps>(
       borderRadius: 'sm',
     },
   }),
-  /* A floating menu's hairline is backed by the raised shadow. */
+  // A floating menu's hairline is backed by the `medium` depth.
   ({ showBorder, theme }: { showBorder?: boolean; theme: Theme }) =>
-    showBorder ? raisedShadow({ theme }) : {},
+    showBorder ? depthShadow('medium')({ theme }) : {},
   sharedStates,
   listProps
 );
@@ -132,7 +132,7 @@ const interactiveVariants = system.variant({
         bg: 'state-hover',
       },
     },
-    /* Items hover with a veil instead of turning blue. */
+    // Items hover with a veil instead of turning blue.
     link: {
       [Selectors.BEFORE]: {
         bg: 'inherit',

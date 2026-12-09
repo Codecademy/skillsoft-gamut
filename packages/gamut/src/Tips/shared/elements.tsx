@@ -5,7 +5,7 @@ import type { StyleProps } from '@skillsoft/variance';
 import { Box, FlexBox } from '../../Box';
 import { Selectors } from '../../ButtonBase/ButtonBase';
 import { Popover } from '../../Popover';
-import { raisedShadow } from '../../utils/elevation';
+import { depthShadow } from '../../utils/elevation';
 import {
   inlineToolTipBodyAlignments,
   narrowWidth,
@@ -116,7 +116,7 @@ export const TipBody = styled(Box)<
     StyleProps<typeof inlineTipBodyStates>
 >(
   css({ ...toolTipBodyCss }),
-  raisedShadow,
+  depthShadow('medium'),
   inlineToolTipBodyAlignments,
   inlineTipBodyStates
 );

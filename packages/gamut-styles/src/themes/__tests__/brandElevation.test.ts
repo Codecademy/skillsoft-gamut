@@ -55,7 +55,7 @@ describe('brand elevation', () => {
     });
   });
 
-  /* Admin and platform share old core's pins, not its hard-offset shadow. */
+  // Admin and platform share old core's pins, not its hard-offset shadow.
   it('makes shadow-ambient transparent for Original Codecademy only', () => {
     const transparent = Object.entries({
       skillsoft: skillsoftTheme,
@@ -101,7 +101,7 @@ describe('brand elevation', () => {
     });
   });
 
-  /* Card's soft shadow is the low depth, so the two stay in step. */
+  // Card's soft shadow is the low depth, so the two stay in step.
   it("matches skillsoft's low depth to its Card elevation", () => {
     expect(skillsoftTheme.depth.low).toBe(
       skillsoftTheme.elevation['rest-shadow']
@@ -111,7 +111,7 @@ describe('brand elevation', () => {
     );
   });
 
-  /* No resting shadow: the hard offset appears on hover, and medium and high draw a pattern instead. */
+  // No resting shadow: the hard offset appears on hover, and medium and high draw a pattern instead.
   it('gives Original Codecademy the hard-offset depth scale', () => {
     const none =
       '0 0 0 0 var(--color-shadow-key), 0 0 0 0 var(--color-shadow-ambient)';

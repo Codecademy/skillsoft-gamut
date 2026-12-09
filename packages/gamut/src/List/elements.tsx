@@ -258,7 +258,7 @@ export const HeaderRowEl = styled('tr', styledOptions)<HeaderProps>(
     position: { _: 'sticky', c_base: 'initial', c_sm: 'sticky' },
     flexDirection: { _: 'row', c_base: 'column', c_sm: 'row' },
     top: 0,
-    bg: 'background-current',
+    bg: 'surface-raised',
     zIndex: zIndexes.foreground + 1,
     fontFamily: 'accent',
     pb: { _: 0, c_base: 8, c_sm: 0 },
