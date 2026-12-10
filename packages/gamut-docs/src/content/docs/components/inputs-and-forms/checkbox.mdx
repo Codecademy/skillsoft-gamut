@@ -29,7 +29,16 @@ Use `Checkbox` to handle boolean values within forms.
 
 Drive `checked` from your own state and update it in `onChange`.
 
-<StoryEmbed id="atoms-forminputs-checkbox--default" height="6rem" />
+#### Custom checkbox
+
+<StoryEmbed id="atoms-forminputs-checkbox--custom-checkbox" height="6rem" />
+
+#### Controlled checkbox
+
+<StoryEmbed
+  id="atoms-forminputs-checkbox--controlled-checkbox"
+  height="12rem"
+/>
 
 ### Building a parent/child indeterminate group
 
@@ -54,13 +63,21 @@ Pass `infotip` to render an `InfoTip` next to the label — it's auto-labeled by
 
 ### Wrapping a multiline label
 
-Set `multiline` for a long label, such as a terms-and-conditions disclaimer. The label wraps onto additional lines at a smaller text size. Try it with the `multiline` control in the Storybook playground.
+A long label wraps onto additional lines rather than truncating or overflowing its container:
+
+<StoryEmbed id="atoms-forminputs-checkbox--multiline" height="8rem" />
 
 ## Prop Reference
 
 ### State
 
-The [controlled checkbox](#building-a-controlled-checkbox) above toggles between checked and unchecked.
+#### Unchecked
+
+<StoryEmbed id="atoms-forminputs-checkbox--unchecked" height="4rem" />
+
+#### Checked
+
+<StoryEmbed id="atoms-forminputs-checkbox--checked" height="4rem" />
 
 #### Indeterminate
 

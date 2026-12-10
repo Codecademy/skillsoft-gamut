@@ -25,11 +25,22 @@ Use `ProgressBar` to indicate a known amount of progress along a fixed course �
 
 ### Setting a minimum visible fill
 
-Pass `minimumPercent` so a bar reads as "started" even when the real percentage is at or near zero — the bar fills to whichever is larger, `percent` or `minimumPercent`. Try it with the `minimumPercent` control in Storybook.
+Pass `minimumPercent` so a bar reads as "started" even when the real percentage is at or near zero — the bar fills to whichever is larger, `percent` or `minimumPercent`:
+
+<StoryEmbed id="atoms-progressbar--minimum-percent" height="6rem" />
 
 ### Adding a pattern background
 
 Pass a component from `@skillsoft/gamut-patterns` to `pattern` for a textured background instead of a flat fill.
+
+#### Regular
+
+<StoryEmbed
+  id="atoms-progressbar--pattern-background-stripes-regular"
+  height="8rem"
+/>
+
+#### Dense
 
 <StoryEmbed
   id="atoms-progressbar--pattern-background-stripes-dense"
@@ -38,7 +49,15 @@ Pass a component from `@skillsoft/gamut-patterns` to `pattern` for a textured ba
 
 ### Sitting flush against a Card
 
-Pass `flat="flat-top"` or `"flat-bottom"` to square off the matching edge, so the bar sits flush against a Card's corner instead of showing its own rounded one. Try it with the `flat` control in Storybook.
+Pass `flat="flat-top"` or `"flat-bottom"` to square off the matching edge, so the bar sits flush against a Card's corner instead of showing its own rounded one.
+
+#### Flat top
+
+<StoryEmbed id="atoms-progressbar--flat-top" height="8rem" />
+
+#### Flat bottom
+
+<StoryEmbed id="atoms-progressbar--flat-bottom" height="8rem" />
 
 ## Prop Reference
 

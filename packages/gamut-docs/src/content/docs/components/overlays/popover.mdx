@@ -30,6 +30,12 @@ Use `Popover` for interactive floating content anchored to a target element — 
 
 ## Usage examples
 
+### Animating on open
+
+Pass `animation="fade"`:
+
+<StoryEmbed id="molecules-popover--animation" height="10rem" />
+
 ### Handling content with no focusable element
 
 When a popover's content has nothing to focus, the popover itself becomes the fallback focus target — so opening it never throws a focus-trap error:
@@ -40,13 +46,33 @@ When a popover's content has nothing to focus, the popover itself becomes the fa
 
 ### Position
 
-`position` (`'above'`, `'below'`, or `'center'`) and `align` (`'left'`, `'right'`, or `'center'`) together place the popover relative to `targetRef`. Try each combination with the `position` and `align` controls in the [playground](#playground).
+`position` (`'above'`, `'below'`, or `'center'`) and `align` (`'left'`, `'right'`, or `'center'`) together place the popover relative to `targetRef`.
+
+#### Above
+
+<StoryEmbed id="molecules-popover--above" height="10rem" />
+
+#### Below
+
+<StoryEmbed id="molecules-popover--below" height="10rem" />
+
+#### Center, aligned left
+
+<StoryEmbed id="molecules-popover--center-left" height="10rem" />
+
+#### Center, aligned right
+
+<StoryEmbed id="molecules-popover--center-right" height="10rem" />
 
 ### Beak
 
-Pass `left` or `right` to `beak` to pin the beak to a corner, or `center` for a centered beak:
+#### Pinned to a corner
 
 <StoryEmbed id="molecules-popover--beak" height="10rem" />
+
+#### Centered
+
+<StoryEmbed id="molecules-popover--beak-centered" height="8rem" />
 
 ### Outline
 
@@ -54,20 +80,38 @@ Pass `left` or `right` to `beak` to pin the beak to a corner, or `center` for a 
 
 ### Pattern background
 
-Pass a pattern from `@skillsoft/gamut-patterns` to `pattern`. The playground's `pattern` control lists every option:
+#### Checker, dense
 
 <StoryEmbed id="molecules-popover--popover-checker-dense" height="10rem" />
 
-### Animation
+#### Checker, loose
 
-Pass `animation="fade"` to fade the popover in on open. The default is no animation.
+<StoryEmbed id="molecules-popover--popover-checker-loose" height="10rem" />
+
+#### Checker, regular
+
+<StoryEmbed id="molecules-popover--popover-checker-regular" height="10rem" />
+
+#### Diagonal, dense
+
+<StoryEmbed id="molecules-popover--popover-diagonal-a-dense" height="10rem" />
+
+#### Diagonal, loose
+
+<StoryEmbed id="molecules-popover--popover-diagonal-a-loose" height="10rem" />
+
+#### Diagonal, regular
+
+<StoryEmbed id="molecules-popover--popover-diagonal-a-regular" height="10rem" />
 
 ### Variant
 
-`variant` accepts `primary` (default) or `secondary`. `secondary` is a smaller, tooltip-like style: a smaller beak and padding, with different colors in each ColorMode:
-
-<StoryEmbed id="molecules-popover--variant" height="10rem" />
-
-## Playground
+#### Primary (default)
 
 <StoryEmbed id="molecules-popover--default" height="10rem" />
+
+#### Secondary
+
+A smaller, tooltip-like style: a smaller beak and padding, with different colors in each ColorMode.
+
+<StoryEmbed id="molecules-popover--variant" height="10rem" />

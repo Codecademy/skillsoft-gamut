@@ -20,12 +20,34 @@ import StoryEmbed from '~/components/StoryEmbed.astro';
 
 ## Usage examples
 
-`FormGroupLabel` follows the group's shared `htmlFor`-wiring pattern — see [Form scaffolding: Usage examples](/components/inputs-and-forms/form/#usage-examples). Passing `htmlFor` renders a real `<label>`; omitting it renders a `<div>` instead, for cases where the "label" doesn't correspond to a single labelable element. Clear the `htmlFor` control in the Storybook playground to see the `<div>` version.
+`FormGroupLabel` follows the group's shared `htmlFor`-wiring pattern — see [Form scaffolding: Usage examples](/components/inputs-and-forms/form/#usage-examples). Passing `htmlFor` renders a real `<label>`; omitting it renders a `<div>` instead, for cases where the "label" doesn't correspond to a single labelable element.
+
+### With htmlFor
+
+<StoryEmbed
+  id="atoms-formelements-formgrouplabel--with-html-for"
+  height="4rem"
+/>
+
+### Without htmlFor
+
+<StoryEmbed
+  id="atoms-formelements-formgrouplabel--without-html-for"
+  height="4rem"
+/>
 
 ## Prop Reference
 
 ### Variant
 
-The playground starts as a small label. Set its `size` control to `large`, or turn on `disabled`, to see the other variants.
+#### Default
 
 <StoryEmbed id="atoms-formelements-formgrouplabel--default" height="4rem" />
+
+#### Large
+
+<StoryEmbed id="atoms-formelements-formgrouplabel--large-size" height="4rem" />
+
+#### Disabled
+
+<StoryEmbed id="atoms-formelements-formgrouplabel--disabled" height="4rem" />

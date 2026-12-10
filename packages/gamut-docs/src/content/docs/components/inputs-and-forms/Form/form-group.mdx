@@ -26,7 +26,21 @@ Use `FormGroup` to pair a form field with a label, an optional description, and 
 
 ### Adding an InfoTip
 
-Pass `infotip` to render an `InfoTip` next to the label. It's auto-labeled by the field's `label` unless you pass `infotip.ariaLabel`/`ariaLabelledby`. The `InfoTip` is low emphasis by default. Set the `infotip.emphasis` control in the Storybook playground to `high` to compare.
+Pass `infotip` to render an `InfoTip` next to the label. It's auto-labeled by the field's `label` unless you pass `infotip.ariaLabel`/`ariaLabelledby`.
+
+#### Low emphasis
+
+<StoryEmbed
+  id="atoms-formelements-formgroup--low-emphasis-info-tip"
+  height="8rem"
+/>
+
+#### High emphasis
+
+<StoryEmbed
+  id="atoms-formelements-formgroup--high-emphasis-info-tip"
+  height="8rem"
+/>
 
 ## Prop Reference
 
@@ -39,3 +53,7 @@ Pass `infotip` to render an `InfoTip` next to the label. It's auto-labeled by th
 #### Error
 
 <StoryEmbed id="atoms-formelements-formgroup--error" height="10rem" />
+
+#### Valid
+
+<StoryEmbed id="atoms-formelements-formgroup--valid" height="10rem" />
