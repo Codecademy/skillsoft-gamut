@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
+import { MediaPlayerInstance } from '@vidstack/react';
 import { expect, fn, waitFor } from 'storybook/test';
 
 import { Video } from '.';
@@ -24,6 +25,14 @@ yarn add @vidstack/react@~1.12.12 react-player@^3.4.0
 
 export default meta;
 type Story = StoryObj<typeof Video>;
+
+/*
+ * TODO(GMT-1890): The HLS story's stream fails to load when some other Video stories run first.
+ * vidstack then logs a state proxy that throws `PrettyFormatPluginError` when Vitest formats it,
+ * failing coverage runs even though every test passes. Silencing the logger stops that crash but
+ * not the HLS failure; remove this once GMT-1890 is fixed.
+ */
+MediaPlayerInstance.props.logLevel = 'silent';
 
 const mp4Url =
   'https://static-assets.codecademy.com/skillshorts/introduction-to-quantum-computing/01-Introduction-to-Quantum-Computing.mp4';
