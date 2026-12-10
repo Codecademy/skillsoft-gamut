@@ -40,26 +40,34 @@ const loadFromDevServer = async () => {
 const loadFromBuild = async () =>
   parse(await readFile(BUILT_INDEX_PATH, 'utf8'));
 
-const loadIndex = () => {
-  cached ??= (async () => {
-    // In dev, prefer the live server so a story added locally resolves before
-    // any build; fall back to the built index if it isn't running.
-    if (import.meta.env.DEV) {
-      try {
-        return await loadFromDevServer();
-      } catch {
-        /* fall through to the built index */
-      }
-    }
+const fetchIndex = async () => {
+  // In dev, prefer the live server so a story added locally resolves before
+  // any build; fall back to the built index if it isn't running.
+  if (import.meta.env.DEV) {
     try {
-      return await loadFromBuild();
+      return await loadFromDevServer();
     } catch {
-      throw new Error(
-        `StoryEmbed couldn't load a Storybook index. Run \`yarn nx run storybook:dev\` ` +
-          `or \`yarn nx run storybook:build-storybook\` (expected ${BUILT_INDEX_PATH}).`
-      );
+      // Fall through to the built index.
     }
-  })();
+  }
+  try {
+    return await loadFromBuild();
+  } catch {
+    throw new Error(
+      `StoryEmbed couldn't load a Storybook index. Run \`yarn nx run storybook:dev\` ` +
+        `or \`yarn nx run storybook:build-storybook\` (expected ${BUILT_INDEX_PATH}).`
+    );
+  }
+};
+
+/*
+ * A build reads the index once. Dev reloads it on every lookup: the module
+ * outlives requests, so a memoized index would go stale after story edits
+ * and would keep a startup failure or built-index fallback until restart.
+ */
+const loadIndex = () => {
+  if (import.meta.env.DEV) return fetchIndex();
+  cached ??= fetchIndex();
   return cached;
 };
 

@@ -18,6 +18,12 @@
     "build": {
       "executor": "nx:run-commands",
       "dependsOn": ["storybook:build-storybook"],
+      "inputs": [
+        "production",
+        "^production",
+        { "dependentTasksOutputFiles": "**/index.json" },
+        { "env": "CI" }
+      ],
       "outputs": ["{projectRoot}/dist"],
       "options": {
         "cwd": "packages/gamut-docs",
