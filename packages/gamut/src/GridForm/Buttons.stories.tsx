@@ -1,17 +1,32 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { useRef } from 'react';
 import { expect, fn, waitFor } from 'storybook/test';
+import type { TypeWithDeepControls } from 'storybook-addon-deep-controls';
+
+import { buttonArgTypes, gridFormArgTypes } from '~storybook/argTypes';
 
 import { StrokeButton } from '../Button';
+import { Column } from '../Layout';
 import { GridForm } from '.';
 
 const onSubmit = fn();
 const onCancel = fn();
 
-const meta: Meta<typeof GridForm> = {
+const meta: TypeWithDeepControls<Meta<typeof GridForm>> = {
   title: 'Inputs & forms/GridForm/Buttons',
   component: GridForm,
-  parameters: { docs: { propsTable: false } },
+  parameters: {
+    docs: { propsTable: false },
+    deepControls: { enabled: true },
+  },
+  argTypes: {
+    ...gridFormArgTypes,
+    ...buttonArgTypes({
+      prop: 'cancel',
+      name: 'cancel button',
+      disabled: true,
+    }),
+  },
   args: {
     onSubmit,
     fields: [
@@ -28,18 +43,18 @@ const meta: Meta<typeof GridForm> = {
 export default meta;
 type Story = StoryObj<typeof GridForm>;
 
-export const SubmitButtonRight: Story = {
+export const SubmitButtonEnd: Story = {
   args: {
     submit: {
-      contents: 'Right Submit!?',
-      position: 'right',
+      contents: 'End-aligned Submit!?',
+      position: 'end',
       size: 12,
     },
   },
   play: async ({ canvas, userEvent }) => {
     const [button] = canvas.getAllByRole('button');
     await expect(canvas.getAllByRole('button')).toHaveLength(1);
-    await expect(button).toHaveTextContent('Right Submit!?');
+    await expect(button).toHaveTextContent('End-aligned Submit!?');
     await expect(button).toHaveAttribute('type', 'submit');
 
     await userEvent.click(button);
@@ -47,11 +62,11 @@ export const SubmitButtonRight: Story = {
   },
 };
 
-export const SubmitButtonLeft: Story = {
+export const SubmitButtonStart: Story = {
   args: {
     submit: {
-      contents: 'Left Submit!?',
-      position: 'left',
+      contents: 'Start-aligned Submit!?',
+      position: 'start',
       size: 12,
     },
   },
@@ -115,7 +130,7 @@ export const SubmitButtonInline: Story = {
     submit: {
       contents: 'Inline Submit!?',
       size: 4,
-      position: 'right',
+      position: 'end',
     },
   },
 };
@@ -128,7 +143,7 @@ export const CancelButton: Story = {
     },
     submit: {
       contents: 'Submit!?',
-      position: 'right',
+      position: 'end',
       size: 12,
     },
   },
@@ -185,7 +200,7 @@ export const CancelLink: Story = {
     },
     submit: {
       contents: 'Save',
-      position: 'right',
+      position: 'end',
       size: 12,
     },
   },
@@ -216,9 +231,11 @@ export const LoadingWhileSubmitting: Story = {
           })
         }
       >
-        <StrokeButton onClick={() => finishSubmit.current?.()}>
-          Finish submitting
-        </StrokeButton>
+        <Column size={12}>
+          <StrokeButton onClick={() => finishSubmit.current?.()}>
+            Finish submitting
+          </StrokeButton>
+        </Column>
       </GridForm>
     );
   },
