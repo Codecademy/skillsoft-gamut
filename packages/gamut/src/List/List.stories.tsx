@@ -387,18 +387,18 @@ export const CondensedSpacingGuide: Story = {
               </Text>
             </ListCol>
             <ListCol>
-              <FillButton size="small">Engage</FillButton>
+              <FillButton size="sm">Engage</FillButton>
             </ListCol>
             <ListCol type="control">
               <IconButton
                 icon={MiniKebabMenuIcon}
-                size="small"
+                size="sm"
                 tip="Options"
                 tipProps={{ alignment: 'bottom-center', placement: 'floating' }}
               />
               <IconButton
                 icon={MiniDeleteIcon}
-                size="small"
+                size="sm"
                 tip="Delete"
                 tipProps={{ alignment: 'bottom-center', placement: 'floating' }}
               />
@@ -620,7 +620,7 @@ export const DisableContainerQuery: Story = {
                   {name}
                 </ListCol>
                 <ListCol fill>{ship}</ListCol>
-                <ListCol justify="right" type="control">
+                <ListCol justify="end" type="control">
                   {ship}
                 </ListCol>
               </ListRow>
@@ -644,7 +644,7 @@ export const DisableContainerQuery: Story = {
                   {name}
                 </ListCol>
                 <ListCol fill>{ship}</ListCol>
-                <ListCol justify="right" type="control">
+                <ListCol justify="end" type="control">
                   {ship}
                 </ListCol>
               </ListRow>

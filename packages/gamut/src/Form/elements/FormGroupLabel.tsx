@@ -13,14 +13,14 @@ import { formBaseStyles, formFieldTextDisabledStyles } from '../styles';
 import type { BaseInputProps } from '../types';
 
 const labelSizeVariants = variant({
-  defaultVariant: 'small',
+  defaultVariant: 'sm',
   prop: 'size',
   base: { display: 'block', ...formBaseStyles },
   variants: {
-    small: {
+    sm: {
       lineHeight: 'base',
     },
-    large: {
+    lg: {
       fontSize: 22,
       lineHeight: 'base',
       fontWeight: 'title',
@@ -46,7 +46,7 @@ export type FormGroupLabelProps = HTMLAttributes<HTMLDivElement> &
      * provide `ariaLabel` or `ariaLabelledby`.
      */
     infotip?: InfoTipSubComponentProps;
-    size?: 'small' | 'large';
+    size?: 'sm' | 'lg';
     /**
      * Solo fields should always be required and have no optional/required text
      */
