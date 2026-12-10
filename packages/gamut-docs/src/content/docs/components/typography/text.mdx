@@ -32,19 +32,19 @@ import StoryEmbed from '~/components/StoryEmbed.astro';
 
 Pass `truncate` (`'ellipsis'` or `'fade'`) together with `truncateLines` (1–5) — Gamut's types require both together, or neither:
 
-<StoryEmbed id="typography-text--truncation" height="20rem" />
+<StoryEmbed story="Text.stories.tsx" name="Truncation" height="20rem" />
 
 ### Adding a highlight
 
 Pass `highlight` for a bolded, marker-style background bar behind the text:
 
-<StoryEmbed id="typography-text--highlight" height="6rem" />
+<StoryEmbed story="Text.stories.tsx" name="Highlight" height="6rem" />
 
 ### Hiding text visually while keeping it for screen readers
 
 Pass `screenreader` to visually hide text while keeping it in the accessibility tree. Wrap the parent in a `Box` with `aria-labelledby` pointing at the `Text`'s `id`, and add `aria-hidden` on the `Text` itself if the wrapping element already conveys the same information, to avoid it being announced twice:
 
-<StoryEmbed id="typography-text--screenreader" height="10rem" />
+<StoryEmbed story="Text.stories.tsx" name="Screenreader" height="10rem" />
 
 ## Prop Reference
 
@@ -52,18 +52,18 @@ Pass `screenreader` to visually hide text while keeping it in the accessibility 
 
 `as` accepts any tag from `typographyElementVariants` (`h1`–`h6`, `p`, `small`, `strong`, `code`, `span`, `div`, `figcaption`, `label`), each with its own default style:
 
-<StoryEmbed id="typography-text--elements" height="30rem" />
+<StoryEmbed story="Text.stories.tsx" name="Elements" height="30rem" />
 
 ### Style variants
 
 `variant` accepts a semantic type scale (`title-xxl` through `title-xs`, `p-large`, `p-base`, `p-small`), independent of `as`:
 
-<StoryEmbed id="typography-text--variants" height="20rem" />
+<StoryEmbed story="Text.stories.tsx" name="Variants" height="20rem" />
 
 ### Font smoothing
 
-<StoryEmbed id="typography-text--font-smoothing" height="8rem" />
+<StoryEmbed story="Text.stories.tsx" name="FontSmoothing" height="8rem" />
 
 ### Playground
 
-<StoryEmbed id="typography-text--default" height="6rem" />
+<StoryEmbed story="Text.stories.tsx" name="Default" height="6rem" />

@@ -29,13 +29,13 @@ Use `Pagination` to navigate between content split across multiple pages.
 
 Set `isNavigation` when each page is its own URL, and perform the actual navigation inside `onChange` — this renders `Pagination` as a `<nav>` with real links instead of a plain button group:
 
-<StoryEmbed id="molecules-pagination--navigation" height="8rem" />
+<StoryEmbed story="Pagination.stories.tsx" name="Navigation" height="8rem" />
 
 ### Building controlled pagination
 
 Pass `pageNumber` to drive the current page from your own state, for example to keep it in sync with a query string. `Pagination` calls `onChange` whenever `pageNumber` changes, the same as it would for a click:
 
-<StoryEmbed id="molecules-pagination--controlled" height="12rem" />
+<StoryEmbed story="Pagination.stories.tsx" name="Controlled" height="12rem" />
 
 ## Prop Reference
 
@@ -47,20 +47,24 @@ Pass `pageNumber` to drive the current page from your own state, for example to 
 
 Page-number buttons plus previous/next.
 
-<StoryEmbed id="molecules-pagination--default" height="6rem" />
+<StoryEmbed story="Pagination.stories.tsx" name="Default" height="6rem" />
 
 #### Include skip to buttons
 
 Adds first/last-page jump buttons and ellipsis buttons that skip ahead by `chapterSize`.
 
-<StoryEmbed id="molecules-pagination--include-skip-to-buttons" height="6rem" />
+<StoryEmbed
+  story="Pagination.stories.tsx"
+  name="IncludeSkipToButtons"
+  height="6rem"
+/>
 
 ### Variant
 
 #### Stroke
 
-<StoryEmbed id="molecules-pagination--stroke" height="6rem" />
+<StoryEmbed story="Pagination.stories.tsx" name="Stroke" height="6rem" />
 
 #### Text
 
-<StoryEmbed id="molecules-pagination--text" height="6rem" />
+<StoryEmbed story="Pagination.stories.tsx" name="Text" height="6rem" />

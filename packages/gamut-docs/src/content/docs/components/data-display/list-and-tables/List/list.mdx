@@ -35,7 +35,8 @@ Use `List` to lay out repeated rows of content. It can look and behave like a ta
 A row combining icons, stat columns, and row-level controls (`TextButton`, `FillButton`, `IconButton`), at condensed spacing:
 
 <StoryEmbed
-  id="organisms-lists-tables-list-list--condensed-spacing-guide"
+  story="List.stories.tsx"
+  name="CondensedSpacingGuide"
   height="20rem"
 />
 
@@ -43,17 +44,15 @@ A row combining icons, stat columns, and row-level controls (`TextButton`, `Fill
 
 Pass `as="ol"`:
 
-<StoryEmbed
-  id="organisms-lists-tables-list-list--ordered-list"
-  height="16rem"
-/>
+<StoryEmbed story="List.stories.tsx" name="OrderedList" height="16rem" />
 
 ### Opting out of container-query stacking
 
 Pass `disableContainerQuery` when `List` sits in a container whose width doesn't reflect the space actually available:
 
 <StoryEmbed
-  id="organisms-lists-tables-list-list--disable-container-query"
+  story="List.stories.tsx"
+  name="DisableContainerQuery"
   height="20rem"
 />
 
@@ -62,7 +61,8 @@ Pass `disableContainerQuery` when `List` sits in a container whose width doesn't
 `variant` and `spacing` are independent — pick any combination, like `table` variant with `condensed` spacing:
 
 <StoryEmbed
-  id="organisms-lists-tables-list-list--condensed-table-guide"
+  story="List.stories.tsx"
+  name="CondensedTableGuide"
   height="16rem"
 />
 
@@ -70,10 +70,7 @@ Pass `disableContainerQuery` when `List` sits in a container whose width doesn't
 
 `List` accepts the same [space system props](/foundations/system-props/) as any other Gamut component, for the space around the `List` itself:
 
-<StoryEmbed
-  id="organisms-lists-tables-list-list--space-system-props"
-  height="16rem"
-/>
+<StoryEmbed story="List.stories.tsx" name="SpaceSystemProps" height="16rem" />
 
 ## Prop Reference
 
@@ -81,43 +78,34 @@ Pass `disableContainerQuery` when `List` sits in a container whose width doesn't
 
 #### Default
 
-<StoryEmbed id="organisms-lists-tables-list-list--default" height="12rem" />
+<StoryEmbed story="List.stories.tsx" name="Default" height="12rem" />
 
 #### Table
 
-<StoryEmbed id="organisms-lists-tables-list-list--table" height="12rem" />
+<StoryEmbed story="List.stories.tsx" name="Table" height="12rem" />
 
 #### Card
 
-<StoryEmbed id="organisms-lists-tables-list-list--card" height="16rem" />
+<StoryEmbed story="List.stories.tsx" name="Card" height="16rem" />
 
 #### Block
 
-<StoryEmbed id="organisms-lists-tables-list-list--block" height="12rem" />
+<StoryEmbed story="List.stories.tsx" name="Block" height="12rem" />
 
 #### Plain
 
-<StoryEmbed id="organisms-lists-tables-list-list--plain" height="12rem" />
+<StoryEmbed story="List.stories.tsx" name="Plain" height="12rem" />
 
 ### Spacing
 
 #### Normal (default)
 
-<StoryEmbed
-  id="organisms-lists-tables-list-list--normal-spacing"
-  height="12rem"
-/>
+<StoryEmbed story="List.stories.tsx" name="NormalSpacing" height="12rem" />
 
 #### Condensed
 
-<StoryEmbed
-  id="organisms-lists-tables-list-list--condensed-spacing"
-  height="12rem"
-/>
+<StoryEmbed story="List.stories.tsx" name="CondensedSpacing" height="12rem" />
 
 #### Compact
 
-<StoryEmbed
-  id="organisms-lists-tables-list-list--compact-spacing"
-  height="12rem"
-/>
+<StoryEmbed story="List.stories.tsx" name="CompactSpacing" height="12rem" />

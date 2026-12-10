@@ -27,7 +27,11 @@ Use `ProgressBar` to indicate a known amount of progress along a fixed course â€
 
 Pass `minimumPercent` so a bar reads as "started" even when the real percentage is at or near zero â€” the bar fills to whichever is larger, `percent` or `minimumPercent`:
 
-<StoryEmbed id="atoms-progressbar--minimum-percent" height="6rem" />
+<StoryEmbed
+  story="ProgressBar.stories.tsx"
+  name="MinimumPercent"
+  height="6rem"
+/>
 
 ### Adding a pattern background
 
@@ -36,14 +40,16 @@ Pass a component from `@skillsoft/gamut-patterns` to `pattern` for a textured ba
 #### Regular
 
 <StoryEmbed
-  id="atoms-progressbar--pattern-background-stripes-regular"
+  story="ProgressBar.stories.tsx"
+  name="PatternBackgroundStripesRegular"
   height="8rem"
 />
 
 #### Dense
 
 <StoryEmbed
-  id="atoms-progressbar--pattern-background-stripes-dense"
+  story="ProgressBar.stories.tsx"
+  name="PatternBackgroundStripesDense"
   height="6rem"
 />
 
@@ -53,11 +59,11 @@ Pass `flat="flat-top"` or `"flat-bottom"` to square off the matching edge, so th
 
 #### Flat top
 
-<StoryEmbed id="atoms-progressbar--flat-top" height="8rem" />
+<StoryEmbed story="ProgressBar.stories.tsx" name="FlatTop" height="8rem" />
 
 #### Flat bottom
 
-<StoryEmbed id="atoms-progressbar--flat-bottom" height="8rem" />
+<StoryEmbed story="ProgressBar.stories.tsx" name="FlatBottom" height="8rem" />
 
 ## Prop Reference
 
@@ -65,15 +71,15 @@ Pass `flat="flat-top"` or `"flat-bottom"` to square off the matching edge, so th
 
 #### Default
 
-<StoryEmbed id="atoms-progressbar--default" height="4rem" />
+<StoryEmbed story="ProgressBar.stories.tsx" name="Default" height="4rem" />
 
 #### Blue
 
-<StoryEmbed id="atoms-progressbar--blue" height="4rem" />
+<StoryEmbed story="ProgressBar.stories.tsx" name="Blue" height="4rem" />
 
 #### Yellow
 
-<StoryEmbed id="atoms-progressbar--yellow" height="4rem" />
+<StoryEmbed story="ProgressBar.stories.tsx" name="Yellow" height="4rem" />
 
 ### Size
 
@@ -81,16 +87,16 @@ Only `lg` and `xl` show the percentage as text.
 
 #### Small
 
-<StoryEmbed id="atoms-progressbar--small" height="4rem" />
+<StoryEmbed story="ProgressBar.stories.tsx" name="Small" height="4rem" />
 
 #### Medium
 
-<StoryEmbed id="atoms-progressbar--medium" height="4rem" />
+<StoryEmbed story="ProgressBar.stories.tsx" name="Medium" height="4rem" />
 
 #### Large
 
-<StoryEmbed id="atoms-progressbar--large" height="6rem" />
+<StoryEmbed story="ProgressBar.stories.tsx" name="Large" height="6rem" />
 
 #### XL
 
-<StoryEmbed id="atoms-progressbar--xl" height="8rem" />
+<StoryEmbed story="ProgressBar.stories.tsx" name="XL" height="8rem" />
