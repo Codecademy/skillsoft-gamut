@@ -61,6 +61,10 @@ export default meta;
 
 export const Default: Story = {};
 
+export const Danger: Story = {
+  args: { variant: 'danger' },
+};
+
 export const CustomClose: Story = {
   args: {
     title: 'Custom Close',
