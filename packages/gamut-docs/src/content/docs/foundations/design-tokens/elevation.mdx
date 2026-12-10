@@ -1,6 +1,6 @@
 ---
 title: Elevation
-description: The depth tokens that give floating and interactive surfaces their shadow.
+description: Elevation combines a surface's layer (z-index) and its depth (shadow), and the depth tokens behind the shadow.
 sidebar:
   order: 6
 ---
@@ -9,7 +9,27 @@ import DesignTokenTable from '~/components/DesignTokenTable.astro';
 
 {/* Starting work on GMT-1831, delete this comment when elevation token work is finished */}
 
-Elevation is a surface's layer plus its depth. The layer is its z-index, which decides what covers what (see [Z-index](/foundations/z-index/)). The depth is its shadow, which shows how far off the page it looks.
+Elevation is a surface's layer and its depth together:
+
+- **Layer** is the surface's z-index, from the [`zIndexes` scale](/foundations/z-index/). It decides what covers what.
+- **Depth** is the surface's shadow, from the `depth` scale and the `shadow-key` and `shadow-ambient` color roles. It shows how far off the page the surface looks.
+
+In Gamut, "depth" always means the shadow, and "elevation" means the layer and the depth together.
+
+## Layer and depth together
+
+The layer and the depth are set separately, so a surface can be on a high layer with a modest shadow, as a toast is.
+
+| Surface                                       | Layer        | Depth                           |
+| :-------------------------------------------- | :----------- | :------------------------------ |
+| Part of the page, such as a static `Card`     | None         | None                            |
+| Interactive `Card`, `CTAButton`               | None         | `low`                           |
+| Sticky `TableHeader`                          | `foreground` | `low` while rows are under it   |
+| App bar                                       | `appBar`     | `low` while content is under it |
+| `Flyout`                                      | `flyout`     | `high`                          |
+| `Modal`, `Dialog`                             | `modal`      | `high`                          |
+| `Popover`, the portaled `SelectDropdown` menu | `popover`    | `medium`                        |
+| `Toast`                                       | `topmost`    | `medium`                        |
 
 ## Depth
 
@@ -23,7 +43,7 @@ A depth names a height, and each theme decides what that height looks like. Ask 
 
 A surface that's part of the page has no depth and no shadow.
 
-Shadows are drawn in the `shadow-key` and `shadow-ambient` color roles, so they follow light and dark mode. A brand theme passes its own scale to `createBrandTheme` as `depth`. Skillsoft and the other brands use soft shadows that fall straight down. Original Codecademy uses a hard offset at `low` and `low-hover`, and no shadow at `medium` and `high`, where components draw a checker pattern instead. An interactive `Card` in Original Codecademy also moves up and right on hover.
+Shadows are drawn in the `shadow-key` and `shadow-ambient` color roles, so they follow light and dark mode. A brand theme passes its own scale to `createBrandTheme` as `depth`. Skillsoft and the other brands use soft shadows that fall straight down. Original Codecademy uses a hard offset at `low` and `low-hover`, and no shadow at `medium` and `high`. There, `Popover`, `PreviewTip`, `Toast`, `Modal`, `Dialog` and the `DatePicker` calendar draw a checker pattern instead. An interactive `Card` in Original Codecademy also moves up and right on hover.
 
 <DesignTokenTable token="depth" />
 

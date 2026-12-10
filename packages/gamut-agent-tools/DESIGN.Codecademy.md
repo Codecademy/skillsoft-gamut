@@ -390,16 +390,21 @@ All spacing is multiples of 4px, placed on an 8px grid.
 
 ## Depth & Elevation
 
-Gamut uses border-based and shadow-based depth cues rather than a rigid z-elevation tier system.
+Elevation is a surface's layer and its depth together. The layer is its z-index, from the `zIndexes` scale; the depth is its shadow, from the `depth` scale. "Depth" always means the shadow.
 
-### Shadow tokens
+### Depth
 
-Shadow props accept standard CSS `box-shadow` syntax. Always use `shadow-primary` / `shadow-secondary` color tokens so shadows remain visible in both light and dark modes.
+Ask for a depth with the `boxShadow` prop (`boxShadow="medium"`), not a raw `box-shadow`; the `gamut/no-raw-box-shadow` lint rule warns on raw values. Depths are drawn in the `shadow-key` and `shadow-ambient` color roles.
 
-```
-box-shadow: 0 4px 0 <shadow-primary>   → Card "outline" shadow
-box-shadow: 0 0 4px rgba(0,0,0,.15)    → Subtle ambient shadow
-```
+| Depth         | Use for                                             | This theme                                                                                       |
+| ------------- | --------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `low`         | Interactive `Card` and `CTAButton` at rest          | Hard offset, `-4px 4px`                                                                          |
+| `low-hover`   | The same surfaces on hover                          | Hard offset, `-8px 8px`                                                                          |
+| `low-pressed` | `CTAButton` while pressed                           | No shadow                                                                                        |
+| `medium`      | Floating surfaces: `Popover`, `Menu`, tips, `Toast` | No shadow; `Popover`, `PreviewTip`, `Toast` and the `DatePicker` calendar draw a checker pattern |
+| `high`        | Blocking surfaces: `Modal`, `Dialog`, `Flyout`      | No shadow; `Modal` and `Dialog` draw a checker pattern                                           |
+
+Sticky bars, such as a sticky `TableHeader`, take `low` while content scrolls under them in other themes, but stay flat in this one (`useStickyLift`). An interactive `Card` also moves up and right on hover.
 
 ### Card outline
 
@@ -408,13 +413,11 @@ box-shadow: 0 0 4px rgba(0,0,0,.15)    → Subtle ambient shadow
 | none (default) | No outline                                       | Static / non-interactive cards |
 | `outline`      | Solid offset on bottom + left using border color | Standard clickable cards       |
 
-Interactive cards (`isInteractive` prop) gain a shadow on hover and `borderRadius: md`.
+Interactive cards (`isInteractive` prop) take `low` at rest, `low-hover` and the `state-hover` veil on hover, and `borderRadius: md`.
 
-### Z-index
+### Layer
 
-| Token     | Value | Use                |
-| --------- | ----- | ------------------ |
-| `headerZ` | 15    | Global page header |
+Use a `zIndexes` token name with the `zIndex` prop, such as `zIndex="modal"`. The scale runs `underlay`, `base`, `foreground`, `floating`, `appBar`, `flyout`, `modal`, `popover`, `topmost`; see Foundations / Z-index.
 
 ---
 

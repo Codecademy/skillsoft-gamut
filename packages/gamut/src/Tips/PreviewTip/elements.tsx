@@ -8,7 +8,7 @@ import { InteractiveSelectors } from '../../ButtonBase/ButtonBase';
 import { Shimmer } from '../../Loading/Shimmer';
 import { patternContainerBaseStyles } from '../../Popover/styles/pattern';
 import { Text } from '../../Typography';
-import { checkerPatternColor, usePatternUnderlay } from '../../utils/elevation';
+import { checkerPatternColor, useCheckerPattern } from '../../utils/elevation';
 import type {
   PreviewTipContent,
   TipPlacementComponentProps,
@@ -146,7 +146,7 @@ export const PreviewTipShadow: React.FC<PreviewTipShadowProps> = ({
   zIndex,
 }) => {
   const shadowAlignment = getShadowAlignment(alignment);
-  const Pattern = usePatternUnderlay();
+  const Pattern = useCheckerPattern();
 
   if (!Pattern) return null;
 

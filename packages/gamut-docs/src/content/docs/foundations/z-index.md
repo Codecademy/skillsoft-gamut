@@ -29,6 +29,8 @@ Values are spaced by 100 so in-between escape-hatch numbers are available.
 
 See [Positioning](/foundations/system-props/prop-groups/positioning/) for the `zIndex`/`isolation` system props themselves.
 
+A surface's z-index is its layer. Together with its depth, its shadow, the layer makes up the surface's elevation. See [Elevation](/foundations/design-tokens/elevation/) for the depth scale and which layer and depth each surface takes.
+
 ## Creating a stacking context with `isolation`
 
 A `zIndex` token places an element within its **stacking context** — the scope that z-index competition happens inside. To create that scope, use the `isolation` prop:

@@ -8,7 +8,7 @@ import {
   useResizingParentEffect,
   useScrollingParentsEffect,
 } from '../PopoverContainer/hooks';
-import { usePatternUnderlay } from '../utils/elevation';
+import { useCheckerPattern } from '../utils/elevation';
 import {
   Beak,
   BeakBox,
@@ -54,7 +54,7 @@ export const Popover: React.FC<PopoverProps> = ({
   const popoverRef = useRef<HTMLDivElement>(null);
 
   // Only themes with a pattern underlay draw one; elsewhere the popover keeps its shadow.
-  const Pattern = usePatternUnderlay() ? pattern : undefined;
+  const Pattern = useCheckerPattern() ? pattern : undefined;
 
   const logicalPropsEnabled = useLogicalProperties();
   const isRtl = useElementDir(targetRef) === 'rtl';

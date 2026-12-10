@@ -49,7 +49,7 @@ export const softDepth: DepthScaleFactory = ({ colors }) => ({
  * (-4px) and `low-hover` its hover offset (-8px); `low-pressed` drops the
  * shadow. Sticky bars don't take `low` in this theme (`useStickyLift`), so
  * they stay flat. `medium` and `high` have no shadow; components that sit
- * there draw the checker pattern instead (`usePatternUnderlay`).
+ * there draw the checker pattern instead (`useCheckerPattern`).
  */
 export const offsetDepth: DepthScaleFactory = ({ colors }) => {
   const none = '0 0 0 0';

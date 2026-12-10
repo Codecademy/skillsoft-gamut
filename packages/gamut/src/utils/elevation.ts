@@ -25,16 +25,16 @@ export const depthShadow =
   });
 
 /*
- * The pattern underlay behind Card, Popover (and Coachmark), Modal, Toast,
- * PreviewTip and the DatePicker calendar is Original Codecademy's alone (design's map), drawn
- * in `border-subtle`. Skillsoft and the other brands separate those surfaces
+ * The pattern underlay behind Popover (and Coachmark), Modal and Dialog,
+ * Toast, PreviewTip and the DatePicker calendar is Original Codecademy's
+ * alone (design's map), drawn in `border-subtle`. Skillsoft and the other brands separate those surfaces
  * with their edge and shadow instead (design's elevation proposal). Themes
  * from before the color system keep the pattern.
  *
  * Returns the pattern to draw, `CheckerDense` unless one is passed, or
  * `null` when the theme has no underlay.
  */
-export const usePatternUnderlay = (
+export const useCheckerPattern = (
   Pattern: React.ComponentType<PatternProps> = CheckerDense
 ): React.ComponentType<PatternProps> | null =>
   useIsOriginalCodecademy() ? Pattern : null;

@@ -6,7 +6,7 @@ import type { ComponentProps } from 'react';
 import { forwardRef } from 'react';
 
 import { Box } from '../Box';
-import { checkerPatternColor, usePatternUnderlay } from '../utils/elevation';
+import { checkerPatternColor, useCheckerPattern } from '../utils/elevation';
 
 const backdropBodyProps = variance.compose(system.layout, system.padding);
 
@@ -33,7 +33,7 @@ type PatternBackdropProps = ComponentProps<typeof PatternBackdropBody>;
  */
 export const PatternBackdrop = forwardRef<HTMLDivElement, PatternBackdropProps>(
   ({ children, ...rest }, ref) => {
-    const Pattern = usePatternUnderlay();
+    const Pattern = useCheckerPattern();
     return (
       <Box
         color={checkerPatternColor}
