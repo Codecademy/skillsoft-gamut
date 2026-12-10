@@ -48,6 +48,7 @@ export const RadioGroupComponent: Story = {
     return (
       <RadioGroup
         data-testid="radio-group"
+        disabled={args.disabled}
         htmlForPrefix="example-radio"
         name="example-radio"
         onChange={changeHandler}
@@ -76,6 +77,25 @@ export const RadioGroupComponent: Story = {
     await userEvent.click(canvas.getByRole('radio', { name: 'Option 2' }));
     await expect(args.onChange).toHaveBeenCalled();
     await expect(canvas.getByRole('radio', { name: 'Option 2' })).toBeChecked();
+  },
+};
+
+export const RadioGroupDisabled: Story = {
+  args: {
+    disabled: true,
+    onChange: fn(),
+  },
+  render: RadioGroupComponent.render,
+  play: async ({ args, canvas, userEvent }) => {
+    const option1 = canvas.getByRole('radio', { name: 'Option 1' });
+    const option2 = canvas.getByRole('radio', { name: 'Option 2' });
+    await expect(option1).toBeDisabled();
+    await expect(option2).toBeDisabled();
+
+    await userEvent.click(option2);
+    await expect(args.onChange).not.toHaveBeenCalled();
+    await expect(option1).toBeChecked();
+    await expect(option2).not.toBeChecked();
   },
 };
 
