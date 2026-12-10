@@ -81,15 +81,20 @@ export const resolveStoryId = async (story: string, name: string) => {
     (entry) =>
       entry.importPath === story || entry.importPath.endsWith(`/${story}`)
   );
-  const matches = inFile.filter((entry) => entry.exportName === name);
+  const files = [...new Set(inFile.map((entry) => entry.importPath))];
+  // Check the file before the export, so an ambiguous path fails even when
+  // only one of the matching files has an export with that name.
+  const matches =
+    files.length === 1
+      ? inFile.filter((entry) => entry.exportName === name)
+      : [];
 
   if (matches.length === 1) return matches[0].id;
 
-  const files = [...new Set(inFile.map((entry) => entry.importPath))];
   const errorMessage =
     files.length === 0
       ? `No stories file ends with "${story}".`
-      : matches.length > 1
+      : files.length > 1
       ? `"${story}" is ambiguous; it matches ${files.join(
           ', '
         )}. Use a longer path.`
