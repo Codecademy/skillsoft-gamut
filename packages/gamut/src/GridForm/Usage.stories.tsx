@@ -2,6 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { expect, fn, waitFor } from 'storybook/test';
 import type { TypeWithDeepControls } from 'storybook-addon-deep-controls';
 
+import { buttonArgTypes, gridFormArgTypes } from '~storybook/argTypes';
+
 import { GridForm } from '.';
 
 const onSubmit = fn();
@@ -154,7 +156,7 @@ const meta: TypeWithDeepControls<Meta<typeof GridForm>> = {
     submit: {
       contents: 'Submit Me!?',
       size: 4,
-      position: 'left',
+      position: 'start',
       disabled: false,
       loading: false,
       type: 'fill',
@@ -164,64 +166,12 @@ const meta: TypeWithDeepControls<Meta<typeof GridForm>> = {
     resetOnSubmit: true,
   },
   argTypes: {
-    validation: { control: 'radio' },
-    'submit.type': {
-      control: 'radio',
-      options: ['fill', 'cta'],
-      table: {
-        defaultValue: { summary: 'fill' },
-        type: { summary: 'fill | cta' },
-      },
-      description: 'The type of the submit button.',
-    },
-    'submit.position': {
-      control: 'radio',
-      options: ['left', 'center', 'right', 'stretch'],
-      table: {
-        defaultValue: { summary: 'left' },
-        type: { summary: 'left | center | right | stretch' },
-      },
-      description: 'The position of the submit button.',
-    },
-    'submit.size': {
-      control: {
-        type: 'number',
-        min: 1,
-        max: 12,
-        step: 1,
-      },
-      description: 'The column size of the submit button.',
-    },
-    'submit.contents': {
-      control: 'text',
-      table: {
-        type: { summary: 'string' },
-      },
-      description: 'The text of the submit button.',
-    },
-    cancel: {
-      table: {
-        disable: true,
-      },
-    },
-    'cancel.children': {
-      control: 'text',
-      table: {
-        type: { summary: 'string' },
-      },
-      description: 'The text of the cancel button.',
-    },
-    'cancel.onClick': {
-      table: {
-        type: { summary: 'function' },
-      },
-    },
-    'cancel.href': {
-      control: 'text',
-      table: {
-        type: { summary: 'string' },
-      },
-    },
+    ...gridFormArgTypes,
+    ...buttonArgTypes({
+      prop: 'cancel',
+      name: 'cancel button',
+      disabled: true,
+    }),
   },
 };
 

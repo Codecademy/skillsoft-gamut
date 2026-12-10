@@ -1,16 +1,11 @@
-const tipAlignmentOptions = [
-  'top-center',
-  'bottom-center',
-  'left-center',
-  'right-center',
-] as const;
+import { tipCenterAlignmentOptions } from './tipOptions';
 
 export const closeButtonPropsArgTypes = ({
   defaultTipText,
   defaultTipAlignment,
 }: {
   defaultTipText: string;
-  defaultTipAlignment: (typeof tipAlignmentOptions)[number];
+  defaultTipAlignment: (typeof tipCenterAlignmentOptions)[number];
 }) =>
   ({
     closeButtonProps: {
@@ -24,9 +19,10 @@ export const closeButtonPropsArgTypes = ({
         type: { summary: 'boolean' },
       },
       description:
-        'Whether to hide the default close button and pass your own through children to close the modal',
+        'Whether to hide the default close button and pass your own through children to close the overlay',
     },
     'closeButtonProps.ref': {
+      control: false,
       table: {
         type: { summary: 'React.Ref<HTMLButtonElement>' },
       },
@@ -43,11 +39,11 @@ export const closeButtonPropsArgTypes = ({
     },
     'closeButtonProps.tipAlignment': {
       control: 'radio',
-      options: tipAlignmentOptions,
+      options: tipCenterAlignmentOptions,
       description: 'The alignment of the tooltip',
       table: {
         type: {
-          summary: tipAlignmentOptions.join(' | '),
+          summary: tipCenterAlignmentOptions.join(' | '),
         },
         defaultValue: { summary: defaultTipAlignment },
       },

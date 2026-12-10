@@ -12,7 +12,7 @@ const meta: Meta<typeof Input> = {
     id: 'example-input',
     placeholder: 'Placeholder',
     type: 'text',
-    size: 'base',
+    size: 'md',
   },
   argTypes: {
     icon: {

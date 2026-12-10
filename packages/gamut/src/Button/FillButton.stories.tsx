@@ -8,7 +8,7 @@ const meta: Meta<typeof FillButton> = {
   component: FillButton,
   args: {
     children: 'Click Me',
-    size: 'normal',
+    size: 'md',
     variant: 'primary',
   },
   argTypes: {
@@ -16,7 +16,7 @@ const meta: Meta<typeof FillButton> = {
       table: { defaultValue: { summary: 'primary' } },
     },
     size: {
-      table: { defaultValue: { summary: 'normal' } },
+      table: { defaultValue: { summary: 'md' } },
     },
     icon: {
       control: 'select',

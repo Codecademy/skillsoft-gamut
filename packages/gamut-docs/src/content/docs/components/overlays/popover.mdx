@@ -15,7 +15,7 @@ Use `Popover` for interactive floating content anchored to a target element — 
 
 - `Popover` is controlled: pass `isOpen` and a `targetRef` pointing at the element it's anchored to.
 - It closes itself automatically if its target scrolls fully out of the viewport — that's always on, not configurable, unlike [PopoverContainer](/components/overlays/popover-container/)'s opt-in `closeOnViewportExit`.
-- `align`, `position`, and `beak` are RTL-aware — under `GamutProvider`'s logical properties, `left`/`right` follow reading direction rather than fixed physical sides.
+- `align`, `position`, and `beak` are RTL-aware — under `GamutProvider`'s logical properties, `start`/`end` follow reading direction rather than fixed physical sides.
 
 **When NOT to use:**
 
@@ -24,7 +24,7 @@ Use `Popover` for interactive floating content anchored to a target element — 
 
 ### Anatomy
 
-1. **Beak** (optional, `beak`) — a pointed triangle connecting the popover to its target; pass `left`/`right` to pin a corner, or `center` for a centered triangle.
+1. **Beak** (optional, `beak`) — a pointed triangle connecting the popover to its target; pass `start`/`end` to pin a corner, or `center` for a centered triangle.
 2. **Pattern background** (optional, `pattern`) — a decorative pattern layer; unavailable when `position="center"`.
 3. **Content** — `children`.
 
