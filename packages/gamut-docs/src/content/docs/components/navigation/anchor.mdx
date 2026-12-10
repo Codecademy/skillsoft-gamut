@@ -32,6 +32,15 @@ Use `Anchor` to navigate to another page, a resource, or a location on the same 
 
 ## Usage examples
 
+### Variants
+
+- `inline` (default) — for use within paragraphs; styled with color and an underline so it stays visible in text-heavy content.
+- `interface` — for menus, or anywhere the surrounding context already makes it clear that the text is clickable.
+- `standard` — for links outside a paragraph or menu.
+- `standard-secondary` — like `standard`, at a lower level of visual prominence, for secondary links where `standard` would feel too bold.
+
+<StoryEmbed id="typography-anchor--modes" height="20rem" />
+
 ### Adding icons
 
 Pass `icon` and `iconPosition` (`'left' | 'right'`) to place an icon relative to the label:
@@ -50,21 +59,6 @@ Omit `href` and pass `onClick` to render `Anchor` as a real `<button>` — usefu
 
 <StoryEmbed id="typography-anchor--polymorphic-anchor" height="6rem" />
 
-## Prop Reference
+## Playground
 
-### Variant
-
-- `inline` (default) — for use within paragraphs; styled with color and an underline so it stays visible in text-heavy content.
-- `interface` — for menus, or anywhere the surrounding context already makes it clear that the text is clickable.
-- `standard` — for links outside a paragraph or menu.
-- `standard-secondary` — like `standard`, at a lower level of visual prominence, for secondary links where `standard` would feel too bold.
-
-#### Without an icon
-
-<StoryEmbed id="typography-anchor--modes" height="20rem" />
-
-#### With an icon
-
-Every variant also renders with an icon, responsive to color mode:
-
-<StoryEmbed id="typography-anchor--icon-modes" height="20rem" />
+<StoryEmbed id="typography-anchor--default" height="6rem" />

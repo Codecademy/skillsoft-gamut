@@ -82,11 +82,7 @@ Every component page follows the same order, described for readers in `getting-s
 ## Usage examples       (skipped when there is no state or wiring to show)
 ### <Goal-first recipe>
 
-## Playground           (when no prop changes the look)
-  or
-## Prop Reference       (when a prop like variant or size does)
-### <Prop name>
-#### <Value>
+## Playground           (always; embeds the Default story)
 ```
 
 Some existing pages nest Anatomy as `### Anatomy` under Usage. Match the neighboring pages in the same category.
@@ -127,7 +123,7 @@ The Figma URL must include a `node-id` for the frame. If there is no frame yet, 
 
 **`## Usage examples`** holds goal-first recipes, each an `###` heading named for what the reader is trying to do ("Handling dismissal", "Removing a tag from a list"). Give each one a sentence on when and why, then its embed. A heading followed only by an embed makes the reader guess.
 
-**`## Prop Reference`** gives each visual prop an `###` heading and each value a `####` heading with its embed. Mark the default value in the heading: `#### Primary (default)`. Use a single `## Playground` embed instead when no prop changes the look.
+**`## Playground`** is a single embed of the component's Default story, with no prose around it. Don't add per-prop or per-value sections, and don't describe what a control does or what a prop defaults to: readers try each value with the story's controls, and the props table lists the defaults. A case that controls can't show (a gallery, composition, or wiring) belongs in Usage examples.
 
 ## Embeds and asides
 
