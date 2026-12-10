@@ -49,7 +49,9 @@ export const ItemTypes: Story = {
     <Menu>
       <MenuItem>Plain item</MenuItem>
       <MenuItem href="#link">Link item</MenuItem>
-      <MenuItem onClick={() => null}>Button item</MenuItem>
+      <MenuItem icon={MultipleUsersIcon} onClick={() => null}>
+        Button item
+      </MenuItem>
     </Menu>
   ),
   play: async ({ canvas }) => {
@@ -57,8 +59,11 @@ export const ItemTypes: Story = {
     await expect(
       canvas.getByRole('link', { name: 'Link item' }).closest('li')
     ).not.toBeNull();
+    const button = canvas.getByRole('button', { name: 'Button item' });
+    await expect(button.closest('li')).not.toBeNull();
+    await expect(canvas.getAllByTestId('menuitem-icon')).toHaveLength(1);
     await expect(
-      canvas.getByRole('button', { name: 'Button item' }).closest('li')
+      button.querySelector('[data-testid="menuitem-icon"]')
     ).not.toBeNull();
     await expect(canvas.queryByRole('menuitem')).toBeNull();
   },
@@ -80,23 +85,6 @@ export const Active: Story = {
     canvas.getByText('current item,');
     canvas.getByText('current page,');
     canvas.getByText('current action,');
-  },
-};
-
-export const WithIcon: Story = {
-  render: () => (
-    <Menu>
-      <MenuItem>No icon</MenuItem>
-      <MenuItem icon={MultipleUsersIcon}>With icon</MenuItem>
-    </Menu>
-  ),
-  play: async ({ canvas }) => {
-    await expect(canvas.getAllByTestId('menuitem-icon')).toHaveLength(1);
-    await expect(
-      canvas
-        .getByText('With icon')
-        .querySelector('[data-testid="menuitem-icon"]')
-    ).not.toBeNull();
   },
 };
 

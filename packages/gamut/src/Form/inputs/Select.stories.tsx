@@ -52,22 +52,6 @@ export const ObjectOptions: Story = {
   },
 };
 
-export const Disabled: Story = {
-  args: {
-    options: ['Disabled'],
-    defaultValue: 'Disabled',
-    disabled: true,
-  },
-};
-
-export const Error: Story = {
-  args: {
-    options: ['Error'],
-    defaultValue: 'Error',
-    error: true,
-  },
-};
-
 export const FormGroupBase: Story = {
   args: {
     options: ['Error', 'oh no', ':('],

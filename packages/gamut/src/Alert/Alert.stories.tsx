@@ -90,12 +90,6 @@ export const Default: Story = {
   },
 };
 
-export const General: Story = {
-  args: {
-    ...ALERTS.general,
-  },
-};
-
 export const Success: Story = {
   args: {
     ...ALERTS.success,
@@ -111,18 +105,24 @@ export const Feature: Story = {
 export const Notice: Story = {
   args: {
     ...ALERTS.notice,
+    cta: {
+      ...ALERTS.notice.cta,
+      href: '#alert-cta',
+      onClick: fn((event: React.MouseEvent) => event.preventDefault()),
+    },
+  },
+  play: async ({ args, canvas, userEvent }) => {
+    const cta = canvas.getByRole('link', { name: 'Learn more' });
+    await expect(cta).toHaveAttribute('href', '#alert-cta');
+
+    await userEvent.click(cta);
+    await expect(args.cta?.onClick).toHaveBeenCalledTimes(1);
   },
 };
 
 export const Error: Story = {
   args: {
     ...ALERTS.error,
-  },
-};
-
-export const Subtle: Story = {
-  args: {
-    ...ALERTS.subtle,
   },
 };
 
@@ -168,24 +168,6 @@ export const SubtleInline: Story = {
   },
 };
 
-export const CtaLink: Story = {
-  args: {
-    children: 'This alert links somewhere',
-    cta: {
-      children: 'Read the docs',
-      href: '#alert-cta',
-      onClick: fn((event: React.MouseEvent) => event.preventDefault()),
-    },
-  },
-  play: async ({ args, canvas, userEvent }) => {
-    const cta = canvas.getByRole('link', { name: 'Read the docs' });
-    await expect(cta).toHaveAttribute('href', '#alert-cta');
-
-    await userEvent.click(cta);
-    await expect(args.cta?.onClick).toHaveBeenCalledTimes(1);
-  },
-};
-
 export const Truncated: Story = {
   render: () => (
     <Box width="640px">
@@ -214,19 +196,6 @@ export const SmallWidth: Story = {
   play: async ({ canvas }) => {
     canvas.getByText(longMessage);
     await expect(canvas.queryByRole('button', { name: 'Expand' })).toBeNull();
-  },
-};
-
-export const CloseButtonDisabled: Story = {
-  args: {
-    children: 'This alert cannot be closed yet',
-    closeButtonProps: { disabled: true },
-    onClose: fn(),
-  },
-  play: async ({ canvas }) => {
-    await expect(
-      canvas.getByRole('button', { name: 'Close alert' })
-    ).toBeDisabled();
   },
 };
 
@@ -281,6 +250,7 @@ export const CloseButtonCustomization: Story = {
               tip: 'Wow, a left-aligned tooltip!',
               ref: closeButtonRef,
               tipAlignment: 'start-center',
+              disabled: isDisabled,
             }}
             type="feature"
             onClose={() => setIsVisible(false)}
@@ -295,7 +265,7 @@ export const CloseButtonCustomization: Story = {
                   Focus Close Button
                 </FillButton>
                 <FillButton onClick={() => setIsDisabled(!isDisabled)}>
-                  {isDisabled ? 'Enable' : 'Disable'} Focus Button
+                  {isDisabled ? 'Enable' : 'Disable'} Focus Close Button
                 </FillButton>
               </FlexBox>
             </FlexBox>
@@ -319,12 +289,19 @@ export const CloseButtonCustomization: Story = {
     );
     await expect(closeButton).toHaveFocus();
 
+    await expect(closeButton).toBeEnabled();
     await userEvent.click(
-      canvas.getByRole('button', { name: 'Disable Focus Button' })
+      canvas.getByRole('button', { name: 'Disable Focus Close Button' })
     );
+    await expect(closeButton).toBeDisabled();
     await expect(
       canvas.getByRole('button', { name: 'Focus Close Button' })
     ).toBeDisabled();
+
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Enable Focus Close Button' })
+    );
+    await expect(closeButton).toBeEnabled();
 
     await userEvent.click(closeButton);
     await userEvent.click(

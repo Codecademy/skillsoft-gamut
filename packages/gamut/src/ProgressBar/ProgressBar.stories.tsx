@@ -36,33 +36,6 @@ export const Default: Story = {
   },
 };
 
-export const Blue: Story = {
-  args: {
-    variant: 'blue',
-  },
-};
-
-export const Yellow: Story = {
-  args: {
-    variant: 'yellow',
-  },
-};
-
-export const Small: Story = {
-  args: {
-    size: 'sm',
-    percent: 25,
-  },
-};
-
-export const Medium: Story = {
-  args: {
-    size: 'md',
-    percent: 50,
-    variant: 'yellow',
-  },
-};
-
 export const Large: Story = {
   args: {
     size: 'lg',
@@ -83,15 +56,7 @@ export const XL: Story = {
     size: 'xl',
     percent: 100,
     variant: 'yellow',
-  },
-};
-
-export const PatternBackgroundStripesDense: Story = {
-  args: {
-    size: 'md',
-    variant: 'blue',
     pattern: patterns.DiagonalADense,
-    percent: 33,
   },
   play: ({ canvas }) => {
     canvas.getByRole('img', { hidden: true });

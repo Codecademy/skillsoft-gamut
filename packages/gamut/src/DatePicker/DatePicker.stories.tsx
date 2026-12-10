@@ -346,18 +346,6 @@ export const WithInitialDateRange: Story = {
   },
 };
 
-export const FloatingPlacement: Story = {
-  args: { mode: 'range', placement: 'floating' },
-  argTypes: fixedMode,
-  play: async ({ canvas, canvasElement, userEvent }) => {
-    await userEvent.click(canvas.getAllByRole('group')[0]);
-    const dialog = await screen.findByRole('dialog');
-    await expect(canvasElement.contains(dialog)).toBe(false);
-
-    await clickOutside(canvasElement, userEvent);
-  },
-};
-
 export const SingleDefaultQuickActions: Story = {
   args: { mode: 'single', placement: 'floating' },
   argTypes: fixedMode,
@@ -397,6 +385,7 @@ export const RangeDefaultQuickActions: Story = {
   play: async ({ canvas, canvasElement, userEvent }) => {
     await userEvent.click(canvas.getAllByRole('group')[0]);
     const dialog = await screen.findByRole('dialog');
+    await expect(canvasElement.contains(dialog)).toBe(false);
     within(dialog).getByRole('button', { name: 'Last 30 days' });
     within(dialog).getByRole('button', { name: 'Last 90 days' });
 

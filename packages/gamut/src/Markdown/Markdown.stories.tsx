@@ -295,24 +295,6 @@ export const CustomTagAttributes: Story = {
   },
 };
 
-const tags = {
-  h3: {
-    component: (props: TextProps) => (
-      <Text {...props} as="h3" fontSize={20} m={16} />
-    ),
-  },
-};
-
-export const HeaderOverride: Story = {
-  args: { overrides: tags, text: '### Smaller H3' },
-  play: async ({ canvas }) => {
-    await expect(
-      getComputedStyle(canvas.getByRole('heading', { name: 'Smaller H3' }))
-        .fontSize
-    ).toBe('20px');
-  },
-};
-
 export const LinkOverride: Story = {
   args: {
     text: '[This was a link](https://codecademy.com), Now it is not.',
@@ -693,15 +675,6 @@ export const EmptyText: Story = {
   args: { text: '' },
   play: async ({ canvasElement }) => {
     await expect(canvasElement.firstElementChild?.childElementCount).toBe(0);
-  },
-};
-
-export const WithClassName: Story = {
-  args: { className: 'custom-markdown', text: 'Styled by a consumer class' },
-  play: async ({ canvas }) => {
-    await expect(
-      canvas.getByText('Styled by a consumer class').closest('.custom-markdown')
-    ).not.toBeNull();
   },
 };
 

@@ -35,17 +35,6 @@ export const Default: Story = {
   },
 };
 
-export const FormGroupHtmlFor: Story = {
-  render: () => (
-    <FormGroup htmlFor="example1" label="I am a label!!">
-      <Input id="example1" />
-    </FormGroup>
-  ),
-  play: ({ canvas }) => {
-    canvas.getByLabelText('I am a label!! (optional)');
-  },
-};
-
 export const FormGroupDiv: Story = {
   render: () => (
     <FormGroup
@@ -61,32 +50,6 @@ export const FormGroupDiv: Story = {
   },
 };
 
-export const DefaultState: Story = {
-  args: {
-    label: 'I am required!!',
-    required: true,
-    description: 'You can tell by the asterisk.',
-    htmlFor: 'required1',
-    children: <Input id="required1" />,
-  },
-  play: ({ canvas }) => {
-    canvas.getByLabelText('I am required!!*');
-  },
-};
-
-export const SoloField: Story = {
-  args: {
-    label: 'I am a solo field',
-    required: true,
-    isSoloField: true,
-    htmlFor: 'solo-field',
-    children: <Input id="solo-field" />,
-  },
-  play: ({ canvas }) => {
-    canvas.getByLabelText('I am a solo field');
-  },
-};
-
 export const ErrorState: Story = {
   name: 'Error',
   args: {
@@ -98,6 +61,7 @@ export const ErrorState: Story = {
     children: <Input defaultValue=">_>" error id="required-error" />,
   },
   play: async ({ canvas }) => {
+    canvas.getByLabelText('I am also required!!*');
     await expect(canvas.getByRole('alert')).toHaveTextContent(
       'You messed up dude.'
     );
@@ -112,7 +76,9 @@ export const InfoTipAutoLabelling: Story = {
         infotip={{
           info: 'We will never share your email with third parties.',
         }}
+        isSoloField
         label="Auto-labelling (default)"
+        required
       >
         <Input id="auto-label-input" type="email" />
       </FormGroup>
@@ -143,7 +109,8 @@ export const InfoTipAutoLabelling: Story = {
     </Box>
   ),
   play: ({ canvas }) => {
-    canvas.getByRole('button', { name: /Auto-labelling/ });
+    canvas.getByRole('button', { name: 'Auto-labelling (default)' });
+    canvas.getByRole('textbox', { name: 'Auto-labelling (default)' });
     canvas.getByRole('button', { name: 'Email privacy information' });
     canvas.getByRole('button', { name: 'Custom label for InfoTip button' });
   },

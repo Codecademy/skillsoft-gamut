@@ -62,6 +62,17 @@ export const RadioGroupComponent: Story = {
           label="Option 2"
           value="option-2"
         />
+        <Radio
+          checked={selected === 'option-3'}
+          data-testid="radio-passthrough"
+          disabled
+          label={
+            <Text as="span">
+              Option with <Text as="strong">bold</Text> text
+            </Text>
+          }
+          value="option-3"
+        />
       </RadioGroup>
     );
   },
@@ -76,12 +87,19 @@ export const RadioGroupComponent: Story = {
     await userEvent.click(canvas.getByRole('radio', { name: 'Option 2' }));
     await expect(args.onChange).toHaveBeenCalled();
     await expect(canvas.getByRole('radio', { name: 'Option 2' })).toBeChecked();
+
+    const jsxOption = canvas.getByRole('radio', {
+      name: 'Option with bold text',
+    });
+    await expect(jsxOption).toHaveAttribute('data-testid', 'radio-passthrough');
+    await expect(jsxOption).toBeDisabled();
   },
 };
 
 export const RadioGroupWithInfoTips: Story = {
   render: () => (
     <FormGroup
+      error="Please choose an option"
       htmlFor="example-radio-infotip"
       infotip={{
         info: 'This InfoTip is linked to the RadioGroup label. Individual options can also have their own InfoTips.',
@@ -95,6 +113,7 @@ export const RadioGroupWithInfoTips: Story = {
         name="example-radio-infotip"
       >
         <Radio
+          error
           infotip={{
             info: 'This option includes additional information about the choice.',
             placement: 'floating',
@@ -102,60 +121,22 @@ export const RadioGroupWithInfoTips: Story = {
           label="Option with InfoTip"
         />
         <Radio
+          error
           infotip={{
             info: 'Each radio option can have its own InfoTip for context.',
           }}
           label="Another option"
         />
-        <Radio label="Option without InfoTip" />
+        <Radio error label="Option without InfoTip" />
       </RadioGroup>
     </FormGroup>
   ),
-  play: ({ canvas }) => {
+  play: async ({ canvas }) => {
     canvas.getByRole('button', { name: /Select an option/ });
     canvas.getByRole('button', { name: 'Option with InfoTip' });
-  },
-};
-
-export const Checked: Story = {
-  args: {
-    htmlFor: 'example-checked',
-    name: 'example-checked',
-    label: 'Checked',
-    checked: true,
-    onChange: fn(),
-  },
-  play: ({ canvas }) => {
-    canvas.getByRole('radio', { checked: true });
-  },
-};
-
-export const Disabled: Story = {
-  args: {
-    htmlFor: 'example-disabled',
-    name: 'example-disabled',
-    label: 'Disabled',
-    disabled: true,
-  },
-};
-
-export const DisabledChecked: Story = {
-  args: {
-    htmlFor: 'example-disabled-checked',
-    name: 'example-disabled-checked',
-    label: 'Disabled and Checked',
-    disabled: true,
-    checked: true,
-  },
-};
-
-export const ErrorState: Story = {
-  name: 'Error',
-  args: {
-    htmlFor: 'example-error',
-    label: 'Error',
-    name: 'example-error',
-    error: true,
+    await expect(canvas.getByRole('alert')).toHaveTextContent(
+      'Please choose an option'
+    );
   },
 };
 
@@ -178,27 +159,6 @@ export const CustomLabel: Story = {
     await waitFor(() =>
       expect(screen.getByText('This is an infotip')).toBeVisible()
     );
-  },
-};
-
-export const JsxLabel: Story = {
-  render: () => (
-    <Radio
-      data-testid="radio-passthrough"
-      htmlFor="example-jsx"
-      label={
-        <Text as="span">
-          Option with <Text as="strong">bold</Text> text
-        </Text>
-      }
-      name="example-jsx"
-      value="jsx"
-    />
-  ),
-  play: async ({ canvas }) => {
-    await expect(
-      canvas.getByRole('radio', { name: 'Option with bold text' })
-    ).toHaveAttribute('data-testid', 'radio-passthrough');
   },
 };
 

@@ -114,22 +114,6 @@ export const Default: Story = {
   },
 };
 
-export const Beak: Story = {
-  args: { beak: 'start', position: 'below' },
-  play: async (context) => {
-    await openPopover(context);
-    screen.getByTestId('popover-beak');
-  },
-};
-
-export const PopoverCheckerDense: Story = {
-  args: { pattern: patterns.CheckerDense, position: 'below' },
-  play: async (context) => {
-    await openPopover(context);
-    screen.getByTestId('popover-pattern');
-  },
-};
-
 export const WithoutFocus: Story = {
   render: function PopoverWithoutFocus(args) {
     const [open, setOpen] = useState(false);
@@ -163,19 +147,12 @@ export const WithoutFocus: Story = {
   },
 };
 
-export const Variant: Story = {
-  args: {
-    align: 'center',
-    beak: 'start',
-    position: 'above',
-    variant: 'secondary',
-  },
-};
-
 export const PositionBelowStart: Story = {
+  args: { beak: 'start' },
   decorators: [centered],
   play: async (context) => {
     await openPopover(context);
+    screen.getByTestId('popover-beak');
     await waitFor(async () => {
       const target = getTargetRect(context.canvas);
       const popover = getPopoverRect();
@@ -190,10 +167,11 @@ export const PositionBelowStart: Story = {
 };
 
 export const PositionAboveEnd: Story = {
-  args: { position: 'above', align: 'end' },
+  args: { position: 'above', align: 'end', pattern: patterns.CheckerDense },
   decorators: [centered],
   play: async (context) => {
     await openPopover(context);
+    screen.getByTestId('popover-pattern');
     await waitFor(async () => {
       const target = getTargetRect(context.canvas);
       const popover = getPopoverRect();

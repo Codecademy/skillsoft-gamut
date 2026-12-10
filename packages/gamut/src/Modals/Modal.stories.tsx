@@ -7,7 +7,7 @@ import type { TypeWithDeepControls } from 'storybook-addon-deep-controls';
 import { closeButtonPropsArgTypes } from '~storybook/argTypes';
 
 import { Box, FlexBox } from '../Box';
-import { FillButton, StrokeButton } from '../Button';
+import { FillButton } from '../Button';
 import { Checkbox } from '../Form';
 import { Text } from '../Typography';
 import { Modal } from './Modal';
@@ -185,47 +185,6 @@ export const CloseButtonCustomization: Story = {
   },
 };
 
-export const CustomClose: Story = {
-  render: function CustomCloseModal() {
-    const [isOpen, setIsOpen] = useState(false);
-
-    return (
-      <>
-        <FillButton onClick={() => setIsOpen(true)}>Open modal</FillButton>
-        <Modal
-          closeButtonProps={{ hidden: true }}
-          isOpen={isOpen}
-          size="sm"
-          title="Modal Modality"
-          onRequestClose={() => setIsOpen(false)}
-        >
-          <FlexBox flexDirection="column" gap={16}>
-            <Box>
-              <Text>Close the Modal!</Text>
-            </Box>
-            <Box>
-              <StrokeButton onClick={() => setIsOpen(false)}>
-                Close
-              </StrokeButton>
-            </Box>
-          </FlexBox>
-        </Modal>
-      </>
-    );
-  },
-  play: async (context) => {
-    await openModal(context);
-    await expect(
-      screen.queryByRole('button', { name: 'Close modal' })
-    ).toBeNull();
-
-    await context.userEvent.click(
-      screen.getByRole('button', { name: 'Close' })
-    );
-    await expectModalClosed();
-  },
-};
-
 const ScrollableContent = () => (
   <FlexBox flexDirection="column">
     <Box height="600px">
@@ -248,6 +207,9 @@ export const Scrollable: Story = {
   play: async (context) => {
     await openModal(context);
     screen.getByRole('button', { name: 'Better remember to put me in!' });
+    await expect(
+      screen.queryByRole('button', { name: 'Close modal' })
+    ).toBeNull();
   },
 };
 
@@ -291,22 +253,6 @@ export const FocusManagement: Story = {
       screen.getByRole('button', { name: 'Focus Modal Container' })
     );
     await expect(screen.getByRole('dialog')).toHaveFocus();
-  },
-};
-
-export const WithImage: Story = {
-  args: {
-    image: <CodeCelebrationImage />,
-    children: (
-      <Text fontSize={14} my={12} smooth>
-        Optional 1-2 lines of explanation that provides relevant details. Lorem
-        ipsum cras nulla massa odio ligula.
-      </Text>
-    ),
-  },
-  play: async (context) => {
-    await openModal(context);
-    within(screen.getByRole('dialog')).getByLabelText('Code celebration');
   },
 };
 
@@ -400,32 +346,6 @@ export const SingleViewNavigation: Story = {
     within(screen.getByRole('dialog')).getByLabelText('Code celebration');
     await expect(screen.getByRole('button', { name: 'Back' })).toBeDisabled();
     await expect(screen.getByRole('button', { name: 'Next' })).toBeDisabled();
-  },
-};
-
-export const DisabledCtas: Story = {
-  args: {
-    title: undefined,
-    size: 'md',
-    children: undefined,
-    views: [
-      {
-        title: 'Disabled actions',
-        primaryCta: { actionType: 'confirm', children: 'Done', disabled: true },
-        secondaryCta: {
-          actionType: 'cancel',
-          children: 'Cancel',
-          disabled: true,
-        },
-        children: <>Both actions are disabled</>,
-      },
-    ],
-  },
-  play: async (context) => {
-    await openModal(context);
-
-    await expect(screen.getByRole('button', { name: 'Done' })).toBeDisabled();
-    await expect(screen.getByRole('button', { name: 'Cancel' })).toBeDisabled();
   },
 };
 

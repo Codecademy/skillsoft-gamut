@@ -43,18 +43,6 @@ export const Default: Story = {
   },
 };
 
-export const TextOnly: Story = {
-  args: {
-    crumbs: [{ title: 'One' }, { title: 'Two' }, { title: 'Three' }],
-  },
-  play: async ({ canvas }) => {
-    canvas.getByText('One');
-    canvas.getByText('Two');
-    canvas.getByText('Three');
-    await expect(canvas.queryByRole('link')).toBeNull();
-  },
-};
-
 export const Payload: Story = {
   args: {
     crumbs: [

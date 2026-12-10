@@ -36,44 +36,6 @@ export const Default: Story = {
   },
 };
 
-export const StaticLight: Story = {
-  render: () => (
-    <Background bg="white">
-      <FlexBox border={1} gap={16} p={16} row>
-        <Box flexGrow={1}>
-          <Card variant="white">White variant</Card>
-        </Box>
-        <Box flexGrow={1}>
-          <Card variant="yellow">Yellow variant</Card>
-        </Box>
-        <Box flexGrow={1}>
-          <Card variant="beige">Beige variant</Card>
-        </Box>
-      </FlexBox>
-    </Background>
-  ),
-  play: ({ canvas }) => {
-    canvas.getByText('White variant');
-    canvas.getByText('Yellow variant');
-    canvas.getByText('Beige variant');
-  },
-};
-
-export const StaticDark: Story = {
-  render: () => (
-    <Background bg="navy">
-      <FlexBox border={1} gap={16} p={16} row>
-        <Box flexGrow={1}>
-          <Card variant="navy">Navy variant</Card>
-        </Box>
-        <Box flexGrow={1}>
-          <Card variant="hyper">Hyper variant</Card>
-        </Box>
-      </FlexBox>
-    </Background>
-  ),
-};
-
 export const ShadowNone: Story = {
   render: () => (
     <FlexBox column>
@@ -107,6 +69,11 @@ export const ShadowNone: Story = {
       </Background>
     </FlexBox>
   ),
+  play: ({ canvas }) => {
+    canvas.getByText('White variant');
+    canvas.getByText('Yellow variant');
+    canvas.getByText('Beige variant');
+  },
 };
 
 export const ShadowOutline: Story = {

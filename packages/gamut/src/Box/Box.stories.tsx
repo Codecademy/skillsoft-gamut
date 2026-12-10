@@ -18,14 +18,6 @@ export const Default: Story = {
   },
 };
 
-export const Bordered: Story = {
-  args: {
-    border: 1,
-    p: 8,
-    children: 'I am a bordered box',
-  },
-};
-
 export const Positioning: Story = {
   render: () => (
     <Box height="500px" position="relative">

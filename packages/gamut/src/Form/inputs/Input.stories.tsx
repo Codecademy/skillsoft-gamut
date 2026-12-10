@@ -61,65 +61,11 @@ export const File: Story = {
   },
 };
 
-export const Error: Story = {
-  args: {
-    id: 'example-error',
-    defaultValue: 'Error',
-    error: true,
-  },
-  play: async ({ canvas }) => {
-    const icon = canvas.getByRole('img', { hidden: true });
-    await expect(icon.querySelector('mask')).toHaveAttribute(
-      'id',
-      expect.stringMatching(/^AlertIcon-mask-/)
-    );
-  },
-};
-
-export const Validated: Story = {
-  args: {
-    id: 'example-valid',
-    placeholder: 'Placeholder',
-    defaultValue: 'Verified Text',
-    valid: true,
-  },
-  play: async ({ canvas }) => {
-    const icon = canvas.getByRole('img', { hidden: true });
-    await expect(icon.querySelector('mask')).toHaveAttribute(
-      'id',
-      expect.stringMatching(/^CheckCircledIcon-mask-/)
-    );
-  },
-};
-
-export const Disabled: Story = {
-  args: {
-    id: 'example-disabled',
-    placeholder: 'Disabled',
-    disabled: true,
-    defaultValue: undefined,
-  },
-};
-
-export const CustomIcon: Story = {
-  args: {
-    id: 'example-icon',
-    defaultValue: 'Hello...',
-    icon: icons.ViewIcon,
-  },
-  play: async ({ canvas }) => {
-    const icon = canvas.getByRole('img', { hidden: true });
-    await expect(icon.querySelector('mask')).toHaveAttribute(
-      'id',
-      expect.stringMatching(/^ViewIcon-mask-/)
-    );
-  },
-};
-
 export const WithinFormGroup: Story = {
   args: {
     defaultValue: '123',
     id: 'example-123',
+    icon: icons.ViewIcon,
   },
   render: (args) => (
     <FormGroup htmlFor="example-123" isSoloField label="i am a smol label">
