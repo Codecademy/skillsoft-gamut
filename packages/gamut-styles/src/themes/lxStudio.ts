@@ -4,14 +4,13 @@ import {
   fontSystem,
   fontWeightMediumTitle,
   percipioFontFamily,
-  softElevation,
 } from '../variables';
 import { createBrandTheme } from './createBrandTheme';
 
 /*
  * LX Studio: old lxStudio rebuilt as a brand of the generated color system
  * (@skillsoft/gamut-brand brands/lxStudio.ts). Fonts, weights and radii are old
- * lxStudio's, unchanged. Elevation is the soft shadow every brand but the
+ * lxStudio's, unchanged. Depth is the soft scale every brand but the
  * Codecademy theme uses.
  */
 
@@ -35,7 +34,6 @@ export const lxStudioTheme = createBrandTheme(values, {
   name: 'lxStudio',
   fontFamily: lxStudioFontFamily,
   fontWeight: fontWeightMediumTitle,
-  elevation: softElevation,
   borderRadii: lxStudioBorderRadii,
 });
 

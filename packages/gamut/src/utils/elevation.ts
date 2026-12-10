@@ -36,9 +36,21 @@ export const depthShadow =
  */
 export const usePatternUnderlay = (
   Pattern: React.ComponentType<PatternProps> = CheckerDense
-): React.ComponentType<PatternProps> | null => {
+): React.ComponentType<PatternProps> | null =>
+  useIsOriginalCodecademy() ? Pattern : null;
+
+/*
+ * How an interactive surface moves on hover, as a CSS transform. Original
+ * Codecademy's card moves up and right, toward its hard-offset shadow; other
+ * themes don't move it, since their shadow alone shows the hover.
+ */
+export const useHoverLift = (): string =>
+  useIsOriginalCodecademy() ? 'translate(4px, -4px)' : 'none';
+
+// Original Codecademy, or a theme from before the color system.
+export const useIsOriginalCodecademy = () => {
   const { brand } = useTheme() as { brand?: string };
-  return brand === undefined || brand === 'originalCodecademy' ? Pattern : null;
+  return brand === undefined || brand === 'originalCodecademy';
 };
 
 export const checkerPatternColor = 'border-subtle' as const;

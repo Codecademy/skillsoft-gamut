@@ -196,7 +196,7 @@ export const StickyOnVerticalScroll: ListCompositionStory = {
   },
 };
 
-// Original Codecademy's `low` has no resting shadow, so the header doesn't lift.
+// Original Codecademy doesn't lift sticky bars, so the header stays flat.
 export const StickyOnVerticalScrollOriginalCodecademy: ListCompositionStory = {
   ...StickyOnVerticalScroll,
   args: { ...StickyOnVerticalScroll.args, id: 'sticky-header-list-occ' },
@@ -207,14 +207,7 @@ export const StickyOnVerticalScrollOriginalCodecademy: ListCompositionStory = {
     const headerGroup = canvas.getAllByRole('rowgroup')[0];
 
     wrapper.scrollTop = 100;
-    await waitFor(() =>
-      expect(getComputedStyle(headerGroup).boxShadow).not.toBe('none')
-    );
-    /* Every layer of the lifted shadow is zero-size. */
-    const lengths =
-      getComputedStyle(headerGroup).boxShadow.match(/-?[\d.]+px/g);
-    await expect(lengths?.every((length) => parseFloat(length) === 0)).toBe(
-      true
-    );
+    await waitFor(() => expect(wrapper.scrollTop).toBe(100));
+    await expect(getComputedStyle(headerGroup).boxShadow).toBe('none');
   },
 };

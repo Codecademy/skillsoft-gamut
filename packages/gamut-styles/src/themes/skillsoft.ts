@@ -3,7 +3,6 @@ import {
   fontWeightMediumTitle,
   percipioFontFamily,
   softDepth,
-  softElevation,
 } from '../variables';
 import { createBrandTheme } from './createBrandTheme';
 
@@ -16,7 +15,6 @@ export const skillsoftTheme = createBrandTheme(values, {
   name: 'skillsoft',
   fontFamily: percipioFontFamily,
   fontWeight: fontWeightMediumTitle,
-  elevation: softElevation,
   depth: softDepth,
 });
 

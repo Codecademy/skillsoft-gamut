@@ -6,15 +6,14 @@ import {
   fontFamily,
   fontWeight,
   platformPalette,
-  softElevation,
 } from '../variables';
 import { createBrandTheme } from './createBrandTheme';
 
 /*
  * Platform (the learning environment): old platform rebuilt as a brand of
  * the generated color system (@skillsoft/gamut-brand brands/platform.ts). Fonts and
- * weights are old core's, which old platform used, unchanged. Elevation is
- * the soft shadow every brand but the Codecademy theme uses. It starts in
+ * weights are old core's, which old platform used, unchanged. Depth is the
+ * soft scale every brand but the Codecademy theme uses. It starts in
  * dark mode, as old platform did (the brand's `initialMode`).
  *
  * The code editor's syntax and chrome colors aren't part of the color
@@ -92,7 +91,6 @@ const base = createBrandTheme(values, {
   name: 'platform',
   fontFamily,
   fontWeight,
-  elevation: softElevation,
 });
 
 type EditorAlias = keyof typeof editor.light;

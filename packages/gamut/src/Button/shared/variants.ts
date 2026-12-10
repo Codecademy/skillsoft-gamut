@@ -1,5 +1,4 @@
 import { transitionConcat, variant } from '@skillsoft/gamut-styles';
-import type { CSSObject, ThemeProps } from '@skillsoft/variance';
 
 import { InteractiveSelectors } from '../../ButtonBase/ButtonBase';
 import { buttonVariants, templateVariants } from './styles';
@@ -118,22 +117,11 @@ export const strokeButtonVariants = templateVariants(
 );
 
 /*
- * Design's CTAButton map: fills follow primary FillButton,
- * and the shadow comes from the theme's elevation, raised at rest and
- * raised-hover on hover. That's the soft shadow on most brands and the hard
- * offset in the Codecademy theme. `ctaButtonElevation` runs before the
- * variants, so pressed tightens it to the `low-pressed` depth and disabled
- * clears it.
+ * Design's CTAButton map: fills follow primary FillButton. The button rests
+ * at the `low` depth, spreads to `low-hover` on hover, tightens to
+ * `low-pressed` when pressed, and has no shadow when disabled. That's the
+ * soft shadow on most brands and the hard offset in the Codecademy theme.
  */
-export const ctaButtonElevation = <T extends ThemeProps>({
-  theme,
-}: T): CSSObject => ({
-  boxShadow: theme?.elevation?.['rest-shadow'],
-  [InteractiveSelectors.HOVER]: {
-    boxShadow: theme?.elevation?.['hover-shadow'],
-  },
-});
-
 export const ctaButtonVariants = templateVariants(['primary'], (variant) => ({
   borderRadius: 'md',
   fontFamily: 'accent',
@@ -142,6 +130,7 @@ export const ctaButtonVariants = templateVariants(['primary'], (variant) => ({
   py: 12,
   px: 24,
   bg: actionFamily[variant],
+  boxShadow: 'low',
   [InteractiveSelectors.OUTLINE]: {
     borderColor: 'action-primary',
     bottom: -9,
@@ -149,6 +138,7 @@ export const ctaButtonVariants = templateVariants(['primary'], (variant) => ({
   },
   [InteractiveSelectors.HOVER]: {
     bg: hover[variant],
+    boxShadow: 'low-hover',
     transition: hoverBackgroundTransition,
   },
   [InteractiveSelectors.ACTIVE]: {

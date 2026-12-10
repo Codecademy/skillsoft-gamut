@@ -25,7 +25,6 @@ type Story = StoryObj<typeof Card>;
 
 export const Default: Story = {
   args: {
-    shadow: 'patternRight',
     variant: 'default',
     isInteractive: true,
     borderRadius: 'md',
@@ -66,18 +65,18 @@ export const Variants: Story = {
   },
 };
 
-export const ShadowOutline: Story = {
+export const Outline: Story = {
   render: () => (
     <FlexBox column>
       <ColorMode bg="surface-default" mode="light">
         <FlexBox border={1} gap={16} p={24} row>
           <Box flexGrow={1}>
-            <Card shadow="outline" variant="default">
+            <Card outline variant="default">
               Default with outline, light mode
             </Card>
           </Box>
           <Box flexGrow={1}>
-            <Card shadow="outline" variant="brand">
+            <Card outline variant="brand">
               Brand with outline, light mode
             </Card>
           </Box>
@@ -86,83 +85,13 @@ export const ShadowOutline: Story = {
       <ColorMode bg="surface-default" mode="dark">
         <FlexBox border={1} gap={16} p={24} row>
           <Box flexGrow={1}>
-            <Card shadow="outline" variant="default">
+            <Card outline variant="default">
               Default with outline, dark mode
             </Card>
           </Box>
           <Box flexGrow={1}>
-            <Card shadow="outline" variant="brand">
+            <Card outline variant="brand">
               Brand with outline, dark mode
-            </Card>
-          </Box>
-        </FlexBox>
-      </ColorMode>
-    </FlexBox>
-  ),
-};
-
-export const ShadowPatternLeft: Story = {
-  render: () => (
-    <FlexBox column>
-      <ColorMode bg="surface-default" mode="light">
-        <FlexBox border={1} gap={16} p={24} row>
-          <Box flexGrow={1}>
-            <Card shadow="patternLeft" variant="default">
-              Default with patternLeft, light mode
-            </Card>
-          </Box>
-          <Box flexGrow={1}>
-            <Card shadow="patternLeft" variant="brand">
-              Brand with patternLeft, light mode
-            </Card>
-          </Box>
-        </FlexBox>
-      </ColorMode>
-      <ColorMode bg="surface-default" mode="dark">
-        <FlexBox border={1} gap={16} p={24} row>
-          <Box flexGrow={1}>
-            <Card shadow="patternLeft" variant="default">
-              Default with patternLeft, dark mode
-            </Card>
-          </Box>
-          <Box flexGrow={1}>
-            <Card shadow="patternLeft" variant="brand">
-              Brand with patternLeft, dark mode
-            </Card>
-          </Box>
-        </FlexBox>
-      </ColorMode>
-    </FlexBox>
-  ),
-};
-
-export const ShadowPatternRight: Story = {
-  render: () => (
-    <FlexBox column>
-      <ColorMode bg="surface-default" mode="light">
-        <FlexBox border={1} gap={16} p={24} row>
-          <Box flexGrow={1}>
-            <Card shadow="patternRight" variant="default">
-              Default with patternRight, light mode
-            </Card>
-          </Box>
-          <Box flexGrow={1}>
-            <Card shadow="patternRight" variant="brand">
-              Brand with patternRight, light mode
-            </Card>
-          </Box>
-        </FlexBox>
-      </ColorMode>
-      <ColorMode bg="surface-default" mode="dark">
-        <FlexBox border={1} gap={16} p={24} row>
-          <Box flexGrow={1}>
-            <Card shadow="patternRight" variant="default">
-              Default with patternRight, dark mode
-            </Card>
-          </Box>
-          <Box flexGrow={1}>
-            <Card shadow="patternRight" variant="brand">
-              Brand with patternRight, dark mode
             </Card>
           </Box>
         </FlexBox>
@@ -178,15 +107,15 @@ export const IsInteractive: Story = {
         <FlexBox border={1} gap={16} p={24} row>
           <Box flexGrow={1}>
             <Anchor dimensions={1} href="" variant="interface">
-              <Card isInteractive shadow="patternRight" variant="default">
-                Default, patternRight and isInteractive, light mode
+              <Card isInteractive variant="default">
+                Default and isInteractive, light mode
               </Card>
             </Anchor>
           </Box>
           <Box flexGrow={1}>
             <Anchor dimensions={1} href="" variant="interface">
-              <Card isInteractive shadow="patternRight" variant="brand">
-                Brand, patternRight and isInteractive, light mode
+              <Card isInteractive variant="brand">
+                Brand and isInteractive, light mode
               </Card>
             </Anchor>
           </Box>
@@ -196,15 +125,15 @@ export const IsInteractive: Story = {
         <FlexBox border={1} gap={16} p={24} row>
           <Box flexGrow={1}>
             <Anchor dimensions={1} href="" variant="interface">
-              <Card isInteractive shadow="patternRight" variant="default">
-                Default, patternRight and isInteractive, dark mode
+              <Card isInteractive variant="default">
+                Default and isInteractive, dark mode
               </Card>
             </Anchor>
           </Box>
           <Box flexGrow={1}>
             <Anchor dimensions={1} href="" variant="interface">
-              <Card isInteractive shadow="patternRight" variant="brand">
-                Brand, patternRight and isInteractive, dark mode
+              <Card isInteractive variant="brand">
+                Brand and isInteractive, dark mode
               </Card>
             </Anchor>
           </Box>
@@ -213,8 +142,8 @@ export const IsInteractive: Story = {
     </FlexBox>
   ),
   play: ({ canvas }) => {
-    canvas.getByText('Default, patternRight and isInteractive, light mode');
-    canvas.getByText('Brand, patternRight and isInteractive, dark mode');
+    canvas.getByText('Default and isInteractive, light mode');
+    canvas.getByText('Brand and isInteractive, dark mode');
   },
 };
 
@@ -241,13 +170,13 @@ export const BorderRadius: Story = {
   render: () => (
     <FlexBox border={1} gap={16} p={24}>
       <Box flexGrow={1}>
-        <Card borderRadius="sm" isInteractive shadow="outline" variant="brand">
+        <Card borderRadius="sm" isInteractive outline variant="brand">
           Brand, isInteractive, outline, and borderRadius is &apos;sm&apos;
         </Card>
       </Box>
       <Box flexGrow={1}>
-        <Card borderRadius="xl" shadow="patternLeft">
-          Default, patternLeft, and borderRadius is &apos;xl&apos;
+        <Card borderRadius="xl" outline>
+          Default, outline, and borderRadius is &apos;xl&apos;
         </Card>
       </Box>
     </FlexBox>

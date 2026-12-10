@@ -6,7 +6,8 @@ export interface ListContextProps extends PrivateListProps {
   depth: number;
   /**
    * Whether the List is scrolled away from its top, so rows sit under its
-   * sticky `TableHeader`. The header takes the `low` depth while this is `true`.
+   * sticky `TableHeader`. The header takes the `low` depth while this is
+   * `true`, in themes that lift sticky bars (`useStickyLift`).
    */
   scrolledUnder?: boolean;
 }

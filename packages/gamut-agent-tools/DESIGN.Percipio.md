@@ -373,7 +373,7 @@ Key patterns:
 
 - `FillButton` — `bg: primary`, `hover: primary-hover`
 - `Checkbox` / `Toggle` — `primary`, `hover: primary-hover`
-- `Card` — `shadow-primary` (`navy-200`); `patternLeft` / `patternRight` are available but rarely used
+- `Card` — `shadow-primary` (`navy-200`)
 
 ---
 

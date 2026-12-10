@@ -28,7 +28,7 @@ type Token =
   | 'spacing'
   | 'breakpoints'
   | 'borderRadii'
-  | 'elevation';
+  | 'depth';
 
 type Cell =
   | { kind: 'code'; values: string[] }
@@ -222,28 +222,26 @@ const tables: Record<Token, () => Table> = {
       ],
     })),
   }),
-  // Elevation shadows reference `--color-shadow-primary`, which flips with
-  // color mode. Pointing it at the page's text color reproduces that flip.
-  elevation: () => ({
+  // Depth shadows reference `--color-shadow-key` and `--color-shadow-ambient`,
+  // which flip with color mode. Tints of the page's text color reproduce that.
+  depth: () => ({
     columns: ['Token', 'Path', 'Value', 'Example'],
-    rows: (['rest', 'hover', 'hoverMirrored'] as const).map((id) => {
-      const shadow = theme.elevation[`${id}-shadow`];
-      const transform = theme.elevation[`${id}-transform`];
-      return {
-        id,
-        cells: [
-          code(
-            path('elevation', `${id}-shadow`),
-            path('elevation', `${id}-transform`)
-          ),
-          code(shadow, transform),
-          {
-            kind: 'shape',
-            style: `--color-shadow-primary: currentColor; width: 5rem; height: 3rem; background: var(--sl-color-bg); border: 1px solid currentColor; box-shadow: ${shadow}; transform: ${transform}`,
-          },
-        ],
-      };
-    }),
+    rows: (['low', 'low-hover', 'low-pressed', 'medium', 'high'] as const).map(
+      (id) => {
+        const shadow = theme.depth[id];
+        return {
+          id,
+          cells: [
+            code(path('depth', id)),
+            code(shadow),
+            {
+              kind: 'shape',
+              style: `--color-shadow-key: color-mix(in srgb, currentColor 24%, transparent); --color-shadow-ambient: color-mix(in srgb, currentColor 16%, transparent); width: 5rem; height: 3rem; background: var(--sl-color-bg); border: 1px solid var(--sl-color-gray-5); box-shadow: ${shadow}`,
+            },
+          ],
+        };
+      }
+    ),
   }),
 };
 
@@ -326,8 +324,8 @@ const { columns, rows } = tables[token]();
   /* Starlight's layered table styles render tables as `display: block` with
      their own scrolling, which shrinks them to their content. These tables
      span the content width instead and wrap their values to fit, so they
-     don't scroll — a scroll container would also turn the elevation
-     examples' transform offsets into scrollbars. */
+     don't scroll — a scroll container would also clip the depth
+     examples' shadows. */
   .design-token-table {
     container-type: inline-size;
   }

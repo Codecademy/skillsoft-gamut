@@ -46,7 +46,6 @@ import {
   createBrandTheme,
   fontWeightMediumTitle,
   percipioFontFamily,
-  softElevation,
 } from '@skillsoft/gamut-styles';
 
 import * as values from './acme/values';
@@ -55,7 +54,6 @@ export const acmeTheme = createBrandTheme(values, {
   name: 'acme',
   fontFamily: percipioFontFamily,
   fontWeight: fontWeightMediumTitle,
-  elevation: softElevation,
 });
 ```
 

@@ -401,16 +401,14 @@ box-shadow: 0 4px 0 <shadow-primary>   → Card "outline" shadow
 box-shadow: 0 0 4px rgba(0,0,0,.15)    → Subtle ambient shadow
 ```
 
-### Card shadow variants
+### Card outline
 
-| Variant          | Effect                                                 | Use for                        |
-| ---------------- | ------------------------------------------------------ | ------------------------------ |
-| `none` (default) | No shadow                                              | Static / non-interactive cards |
-| `outline`        | Solid shadow on bottom + left/right using border color | Standard clickable cards       |
-| `patternLeft`    | Decorative checker pattern on bottom + left            | Stylized content cards         |
-| `patternRight`   | Decorative checker pattern on bottom + right           | Stylized content cards         |
+| Prop           | Effect                                           | Use for                        |
+| -------------- | ------------------------------------------------ | ------------------------------ |
+| none (default) | No outline                                       | Static / non-interactive cards |
+| `outline`      | Solid offset on bottom + left using border color | Standard clickable cards       |
 
-Interactive cards (`isInteractive` prop) gain a shadow on hover and `borderRadius: md`. Cards with a pattern drop the pattern on hover.
+Interactive cards (`isInteractive` prop) gain a shadow on hover and `borderRadius: md`.
 
 ### Z-index
 
@@ -512,7 +510,7 @@ All button variants support sizes: `small`, `normal` (default), `large`. They ac
 Cards support:
 
 - **Background variants**: `default` (ColorMode-responsive), `white`, `yellow`, `beige` (light contexts), `navy`, `hyper` (dark contexts)
-- **Shadow variants**: `none` (default), `outline`, `patternLeft`, `patternRight`
+- **Outline**: the boolean `outline` prop adds a solid offset along the bottom and left edges
 - **Interaction**: wrap in `<Anchor>` and add `isInteractive` for hover shadow + `borderRadius: md`
 - **Border radius**: defaults to `none` (non-interactive); override with the `borderRadius` prop as needed
 

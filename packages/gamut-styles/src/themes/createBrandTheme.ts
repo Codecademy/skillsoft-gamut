@@ -18,10 +18,7 @@ import {
   spacing,
   zIndexes,
 } from '../variables';
-import type {
-  DepthScaleFactory,
-  ElevationScaleFactory,
-} from '../variables/elevation';
+import type { DepthScaleFactory } from '../variables/elevation';
 import { softDepth } from '../variables/elevation';
 
 /*
@@ -73,7 +70,6 @@ export interface BrandBase {
    */
   fontWeight: Record<FontWeightKey, number | string> &
     Partial<Record<OptionalFontWeightKey, number | string>>;
-  elevation: ElevationScaleFactory;
   /*
    * The shadow per depth (`low`, `medium`, `high`). Defaults to the soft
    * depth scale, since every brand theme has to carry one to share a type.
@@ -89,7 +85,6 @@ export const createBrandTheme = (
     name,
     fontFamily,
     fontWeight,
-    elevation,
     depth = softDepth,
     borderRadii: radii = borderRadii,
   }: BrandBase
@@ -124,7 +119,6 @@ export const createBrandTheme = (
       1: `1px solid ${colors['border-strong']}`,
       2: `2px solid ${colors['border-strong']}`,
     }))
-    .addScale('elevation', elevation)
     .addScale('depth', depth)
     .createScaleVariables('elements')
     .createScaleVariables('zIndexes')

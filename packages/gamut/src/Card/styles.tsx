@@ -1,6 +1,4 @@
-import type { Theme } from '@emotion/react';
 import { useTheme } from '@emotion/react';
-import type { ElevationState } from '@skillsoft/gamut-styles';
 import {
   states,
   theme,
@@ -8,22 +6,8 @@ import {
   transitionConcat,
   variant,
 } from '@skillsoft/gamut-styles';
-import type { StyleProps } from '@skillsoft/variance';
 
-/**
- * The theme's elevation scale is flattened to dashcase tokens (`rest-shadow`,
- * `hoverMirrored-transform`, ...), so per-state groups don't exist on the
- * theme at runtime. This regroups one state's tokens into a spreadable style
- * object, mapping the `shadow` token onto the `boxShadow` property
- * framer-motion animates.
- */
-const getElevationStyles = (
-  elevation: Theme['elevation'],
-  state: ElevationState
-) => ({
-  boxShadow: elevation[`${state}-shadow`],
-  transform: elevation[`${state}-transform`],
-});
+import { useHoverLift } from '../utils/elevation';
 
 const SHADOW_OFFSET = 8;
 const SHADOW_OFFSET_INITIAL = 6;
@@ -64,7 +48,7 @@ export const cardVariants = variant({
 
 /*
  * Design's card map, Interactive: on hover, the `state-hover` veil over the
- * card's own fill, with the raised-hover shadow (useCardElevation). The shadow
+ * card's own fill, with the hover depth (useCardDepth). The shadow
  * and veil show the card is interactive, so the border doesn't change. The
  * veil is a layer behind the content, so it tints the fill (and a brand
  * gradient, which sits on the layer below it) but not the text. It keys off
@@ -89,52 +73,28 @@ export const interactiveStates = states({
   },
 });
 
-export const shadowVariants = variant({
-  defaultVariant: 'none',
-  prop: 'shadow',
-  variants: {
-    none: {},
-    patternLeft: {},
-    patternRight: {},
-    outline: {
-      boxShadow: `-${SHADOW_OFFSET}px ${SHADOW_OFFSET}px ${theme.colors['background-current']}, -${SHADOW_OFFSET}px ${SHADOW_OFFSET}px 0 1px ${theme.colors['border-subtle']}`,
-    },
+export const outlineStates = states({
+  outline: {
+    boxShadow: `-${SHADOW_OFFSET}px ${SHADOW_OFFSET}px ${theme.colors['background-current']}, -${SHADOW_OFFSET}px ${SHADOW_OFFSET}px 0 1px ${theme.colors['border-subtle']}`,
   },
 });
 
-export const patternFadeInOut = {
-  initial: {
-    opacity: 1,
-    transition: {
-      duration: timingValues.medium / 1000,
-      ease: 'easeOut' as const,
-    },
-  },
-  animate: {
-    opacity: 0,
-    transition: {
-      duration: timingValues.medium / 1000,
-      ease: 'easeIn' as const,
-    },
-  },
-};
-
 /*
- * An interactive card sits at the theme's raised shadow and moves to its
- * raised-hover shadow on hover. A card that isn't interactive has no shadow
- * (design's card map).
+ * An interactive card sits at the `low` depth and moves to `low-hover` on
+ * hover, where it also takes the theme's hover lift (`useHoverLift`). A card
+ * that isn't interactive has no shadow (design's card map).
  */
-export const useCardElevation = (
-  shadow: StyleProps<typeof shadowVariants>['shadow'],
-  borderRadius?: string,
-  isInteractive = true
-) => {
-  const { elevation } = useTheme();
-  const hoverState: ElevationState =
-    shadow === 'patternRight' ? 'hoverMirrored' : 'hover';
-  const rest = isInteractive
-    ? getElevationStyles(elevation, 'rest')
-    : { boxShadow: 'none', transform: elevation['rest-transform'] };
+export const useCardDepth = (borderRadius?: string, isInteractive = true) => {
+  const { depth } = useTheme();
+  const hoverLift = useHoverLift();
+  const rest = {
+    boxShadow: isInteractive ? depth.low : 'none',
+    transform: 'none',
+  };
+  const hover = {
+    boxShadow: depth['low-hover'],
+    transform: hoverLift,
+  };
 
   return {
     initial: {
@@ -143,7 +103,7 @@ export const useCardElevation = (
       transition: REST_TRANSITION,
     },
     animate: {
-      ...getElevationStyles(elevation, hoverState),
+      ...hover,
       borderRadius,
       transition: HOVER_TRANSITION,
     },
@@ -154,9 +114,9 @@ export const useCardElevation = (
       borderRadius,
       transition: REST_TRANSITION,
     },
-    /* The hard offset, drawn in `shadow-key` like the elevation's. */
+    // The hard offset, drawn in `shadow-key` like the hover depth's.
     animateOutline: {
-      ...getElevationStyles(elevation, 'hover'),
+      ...hover,
       boxShadow: `-${SHADOW_OFFSET}px ${SHADOW_OFFSET}px 0 0px ${theme.colors['shadow-key']}, -${SHADOW_OFFSET}px ${SHADOW_OFFSET}px 0 1px ${theme.colors['shadow-key']}`,
       borderRadius,
       transition: HOVER_TRANSITION,

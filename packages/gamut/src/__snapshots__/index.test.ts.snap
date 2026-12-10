@@ -141,6 +141,7 @@ exports[`Gamut Exported Keys 1`] = `
   "useIsMounted",
   "useLocalQuery",
   "useScrolledUnder",
+  "useStickyLift",
   "useSubmitState",
 ]
 `;

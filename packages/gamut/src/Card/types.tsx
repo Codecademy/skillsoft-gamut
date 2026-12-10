@@ -1,15 +1,13 @@
-import type { PatternProps } from '@skillsoft/gamut-patterns';
 import type { StyleProps } from '@skillsoft/variance';
 import type { ComponentProps } from 'react';
 
 import type { Box } from '../Box';
 import type { WithChildrenProp } from '../utils';
 import type { DynamicCardWrapper } from './elements';
-import type { cardVariants, shadowVariants } from './styles';
+import type { cardVariants } from './styles';
 
 export interface CardWrapperProps
   extends StyleProps<typeof cardVariants>,
-    StyleProps<typeof shadowVariants>,
     WithChildrenProp {
   borderRadius?: ComponentProps<typeof Box>['borderRadius'];
   /** *
@@ -18,11 +16,9 @@ export interface CardWrapperProps
    */
   isInteractive?: boolean;
   /**
-   * The pattern a `patternLeft` or `patternRight` card draws, `CheckerDense`
-   * by default. Only Original Codecademy draws it; other themes keep the
-   * card's shadow.
+   * Draws a hard offset outline along the card's bottom and left edges.
    */
-  pattern?: React.ComponentType<PatternProps>;
+  outline?: boolean;
 }
 
 export type CardProps = Omit<

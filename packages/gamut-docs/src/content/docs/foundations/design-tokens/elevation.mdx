@@ -1,6 +1,6 @@
 ---
 title: Elevation
-description: The shadow and transform tokens that give surfaces like Card their lift.
+description: The depth tokens that give floating and interactive surfaces their shadow.
 sidebar:
   order: 6
 ---
@@ -9,23 +9,34 @@ import DesignTokenTable from '~/components/DesignTokenTable.astro';
 
 {/* Starting work on GMT-1831, delete this comment when elevation token work is finished */}
 
-**Key**: `elevation`
+Elevation is a surface's layer plus its depth. The layer is its z-index, which decides what covers what (see [Z-index](/foundations/z-index/)). The depth is its shadow, which shows how far off the page it looks.
 
-Elevation describes how a surface like `Card` renders shadow and lift. The scale has three states — `rest`, `hover`, and `hoverMirrored` — each with a `shadow` and a `transform` token, accessed with a dash-case key, `elevation['<state>-<property>']`. `hoverMirrored` is for a surface that casts its shadow to the right instead of the left, such as `Card`'s `patternRight` shadow.
+## Depth
 
-Shadow colors reference the `shadow-primary` color mode alias, so they follow light and dark mode automatically. A theme can supply its own scale with `addScale('elevation', ...)` — Skillsoft, for example, replaces the hard offset shadow with a soft, blurred one and no lift.
+**Key**: `depth`
 
-<DesignTokenTable token="elevation" />
+A depth names a height, and each theme decides what that height looks like. Ask for a depth with the `boxShadow` prop, such as `boxShadow="medium"`.
+
+- `low`: interactive elements at rest, such as an interactive `Card` and `CTAButton`, and sticky bars while content scrolls under them. `low-hover` spreads the shadow on hover; `low-pressed` tightens it.
+- `medium`: surfaces that float over the page, such as `Popover`, `Menu`, tips and `Toast`.
+- `high`: surfaces that block the page, such as `Modal`, `Dialog` and `Flyout`, over the scrim.
+
+A surface that's part of the page has no depth and no shadow.
+
+Shadows are drawn in the `shadow-key` and `shadow-ambient` color roles, so they follow light and dark mode. A brand theme passes its own scale to `createBrandTheme` as `depth`. Skillsoft and the other brands use soft shadows that fall straight down. Original Codecademy uses a hard offset at `low` and `low-hover`, and no shadow at `medium` and `high`, where components draw a checker pattern instead. An interactive `Card` in Original Codecademy also moves up and right on hover.
+
+<DesignTokenTable token="depth" />
 
 ## Sticky bars lift on scroll
 
 A sticky bar, such as an app bar or a sticky table header, is flat at the top of its scroll area and takes the `low` depth while content scrolls under it. `TableHeader` does this on its own. For an app bar, use `useScrolledUnder`, which returns `true` while the window, or the scroll container whose ref you pass, is scrolled away from its top:
 
 ```tsx
-import { Box, useScrolledUnder } from '@skillsoft/gamut';
+import { Box, useScrolledUnder, useStickyLift } from '@skillsoft/gamut';
 
 const AppBar = ({ children }) => {
   const scrolledUnder = useScrolledUnder();
+  const stickyLift = useStickyLift();
 
   return (
     <Box
@@ -33,7 +44,7 @@ const AppBar = ({ children }) => {
       bg="surface-raised"
       borderBottom={1}
       borderColor="border-subtle"
-      boxShadow={scrolledUnder ? 'low' : 'none'}
+      boxShadow={scrolledUnder && stickyLift ? 'low' : 'none'}
       position="sticky"
       top={0}
       zIndex="appBar"
@@ -44,4 +55,4 @@ const AppBar = ({ children }) => {
 };
 ```
 
-For a bar inside its own scroll container, pass that container's ref: `useScrolledUnder(scrollRef)`. In Original Codecademy, `low` has no resting shadow, so sticky bars stay flat.
+For a bar inside its own scroll container, pass that container's ref: `useScrolledUnder(scrollRef)`. `useStickyLift` returns `false` in Original Codecademy, whose `low` is a hard offset that doesn't suit a full-width bar, so sticky bars stay flat there.

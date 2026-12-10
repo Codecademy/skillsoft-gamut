@@ -1,44 +1,14 @@
 type ThemeColors = Record<string, string>;
 
-export type ElevationStateStyles = {
-  shadow: string;
-  transform: string;
-};
-
-export type ElevationScale = {
-  rest: ElevationStateStyles;
-  hover: ElevationStateStyles;
-  hoverMirrored: ElevationStateStyles;
-};
-
-export type ElevationState = keyof ElevationScale;
-
-export type ElevationScaleFactory = (theme: {
-  colors: ThemeColors;
-}) => ElevationScale;
-
 /*
- * Brand elevations, drawn in the shadow roles. Every depth
- * composes `shadow-key` (the tight contact layer) and `shadow-ambient` (the
- * soft falloff), so the layer count is the same at every level and shadows
- * animate cleanly between them. Geometry lives here until elevation becomes
+ * Brand shadows, drawn in the shadow roles. Every depth composes
+ * `shadow-key` (the tight contact layer) and `shadow-ambient` (the soft
+ * falloff), so the layer count is the same at every level and shadows
+ * animate cleanly between them. Geometry lives here until depth becomes
  * CSS variables; the colors are already role names.
  */
 const layers = (colors: ThemeColors, key: string, ambient: string): string =>
   `${key} ${colors['shadow-key']}, ${ambient} ${colors['shadow-ambient']}`;
-
-// The soft raised shadow: design's Card geometry at rest and on hover.
-export const softElevation: ElevationScaleFactory = ({ colors }) => {
-  const hover = layers(colors, '0 2px 6px 0', '0 6px 16px 0');
-  return {
-    rest: {
-      shadow: layers(colors, '0 1px 4px 0', '0 2px 7px 0'),
-      transform: 'none',
-    },
-    hover: { shadow: hover, transform: 'none' },
-    hoverMirrored: { shadow: hover, transform: 'none' },
-  };
-};
 
 /*
  * The depth scale: one shadow per depth, plus the low depth's interaction
@@ -63,10 +33,7 @@ export type DepthToken = keyof DepthScale;
 
 export type DepthScaleFactory = (theme: { colors: ThemeColors }) => DepthScale;
 
-/*
- * The soft depth scale, falling straight down. `low` is the soft raised
- * shadow's rest geometry and `low-hover` its hover, so Card matches.
- */
+// The soft depth scale, falling straight down.
 export const softDepth: DepthScaleFactory = ({ colors }) => ({
   low: layers(colors, '0 1px 4px 0', '0 2px 7px 0'),
   'low-hover': layers(colors, '0 2px 6px 0', '0 6px 16px 0'),
@@ -76,51 +43,22 @@ export const softDepth: DepthScaleFactory = ({ colors }) => ({
 });
 
 /*
- * The hard offset, for the Codecademy theme only, drawn in `shadow-key`. The
- * brand makes `shadow-ambient` transparent, and the ambient layer stays at
- * zero size. Design gives this theme "the hard offset" at raised depth
- * (on CTAButton) without its geometry, so raised is old core's
- * CTAButton offset at rest (-4px) and raised-hover its hover offset (-8px,
- * with old core's Card lift).
- */
-export const offsetElevation: ElevationScaleFactory = ({ colors }) => {
-  const raised = 4;
-  const hover = 8;
-  const lift = 4;
-  const none = '0 0 0 0';
-  return {
-    rest: {
-      shadow: layers(colors, `-${raised}px ${raised}px 0 0`, none),
-      transform: 'none',
-    },
-    hover: {
-      shadow: layers(colors, `-${hover}px ${hover}px 0 0`, none),
-      transform: `translate(${lift}px, -${lift}px)`,
-    },
-    hoverMirrored: {
-      shadow: layers(colors, `${hover}px ${hover}px 0 0`, none),
-      transform: `translate(-${lift}px, -${lift}px)`,
-    },
-  };
-};
-
-/*
- * The hard-offset depth scale, for the Codecademy theme only. The lift
- * comes from the hover shadow, not a resting one: `low` has no shadow at
- * rest, `low-hover` is the elevation's hover offset, and `low-pressed` drops
- * back to rest. `medium` and `high` have no shadow; components that sit
- * there draw the checker pattern instead (`usePatternUnderlay`). Every depth
- * keeps both layers at zero size, so the layer count matches for animation.
- * Revisit these when components move onto the depth scale.
+ * The hard-offset depth scale, for the Codecademy theme only, drawn in
+ * `shadow-key`. The brand makes `shadow-ambient` transparent, and the ambient
+ * layer stays at zero size. `low` is old core's CTAButton offset at rest
+ * (-4px) and `low-hover` its hover offset (-8px); `low-pressed` drops the
+ * shadow. Sticky bars don't take `low` in this theme (`useStickyLift`), so
+ * they stay flat. `medium` and `high` have no shadow; components that sit
+ * there draw the checker pattern instead (`usePatternUnderlay`).
  */
 export const offsetDepth: DepthScaleFactory = ({ colors }) => {
   const none = '0 0 0 0';
-  const rest = layers(colors, none, none);
+  const flat = layers(colors, none, none);
   return {
-    low: rest,
+    low: layers(colors, '-4px 4px 0 0', none),
     'low-hover': layers(colors, '-8px 8px 0 0', none),
-    'low-pressed': rest,
-    medium: rest,
-    high: rest,
+    'low-pressed': flat,
+    medium: flat,
+    high: flat,
   };
 };
