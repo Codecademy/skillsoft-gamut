@@ -15,7 +15,7 @@ Elevation is a surface's layer plus its depth. The layer is its z-index, which d
 
 **Key**: `depth`
 
-A depth names a height, and each theme decides what that height looks like. Ask for a depth with the `boxShadow` prop, such as `boxShadow="medium"`.
+A depth names a height, and each theme decides what that height looks like. Ask for a depth with the `boxShadow` prop, such as `boxShadow="medium"`. The [`gamut/no-raw-box-shadow`](/foundations/eslint-rules/#gamutno-raw-box-shadow) lint rule warns on a raw shadow.
 
 - `low`: interactive elements at rest, such as an interactive `Card` and `CTAButton`, and sticky bars while content scrolls under them. `low-hover` spreads the shadow on hover; `low-pressed` tightens it.
 - `medium`: surfaces that float over the page, such as `Popover`, `Menu`, tips and `Toast`.

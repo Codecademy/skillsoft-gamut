@@ -69,6 +69,29 @@ Disable it inline, with a comment justifying the choice, for a deliberate in-bet
 <Box zIndex={11} />
 ```
 
+## `gamut/no-raw-box-shadow`
+
+**Level:** `warn`
+
+Discourages raw `boxShadow` values in JSX props (`<Box boxShadow="0 2px 4px black" />`) and style objects (`boxShadow`/`'box-shadow'` in `css()` or styled-component style objects) in favor of depth names from the [`depth` scale](/foundations/design-tokens/elevation/#depth): `low`, `low-hover`, `low-pressed`, `medium` and `high`.
+
+```tsx
+// Instead of:
+<Box boxShadow="0 4px 8px rgba(0, 0, 0, 0.2)" />;
+
+// Use a depth name:
+<Box boxShadow="medium" />;
+```
+
+The rule allows `none` and the other CSS keywords, expressions like `theme.depth.low`, and rings: shadows with no offset or blur, only spread, like a focus ring or a border drawn as `0 0 0 1px currentColor`.
+
+Disable it inline, with a comment justifying the choice, for a deliberate one-off shadow:
+
+```tsx
+// eslint-disable-next-line gamut/no-raw-box-shadow -- the outline is Codecademy's offset look, not a depth
+boxShadow: `-8px 8px ${theme.colors['background-current']}`,
+```
+
 ## `gamut/prefer-themed`
 
 **Level:** `off` by default · Auto-fixable
@@ -96,6 +119,7 @@ module.exports = {
     'gamut/no-css-standalone': 'error',
     'gamut/import-paths': 'error',
     'gamut/no-raw-z-index': 'error',
+    'gamut/no-raw-box-shadow': 'warn',
     'gamut/prefer-themed': 'off',
   },
 };

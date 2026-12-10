@@ -17,7 +17,7 @@ module.exports = {
 ```
 
 `plugin:@skillsoft/gamut/recommended` enables `prefer-themed`, `no-css-standalone`,
-`no-inline-style`, and `import-paths` as errors. Override or add individual rules under
+`no-inline-style`, and `import-paths` as errors, and `no-raw-box-shadow` as a warning. Override or add individual rules under
 `rules` as needed, e.g. to enable `no-kbd-element` (off by default, since it only applies
 to MDX content):
 

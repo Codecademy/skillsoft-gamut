@@ -75,6 +75,7 @@ export const interactiveStates = states({
 
 export const outlineStates = states({
   outline: {
+    // eslint-disable-next-line @skillsoft/gamut/no-raw-box-shadow -- the outline is Codecademy's offset look, not a depth
     boxShadow: `-${SHADOW_OFFSET}px ${SHADOW_OFFSET}px ${theme.colors['background-current']}, -${SHADOW_OFFSET}px ${SHADOW_OFFSET}px 0 1px ${theme.colors['border-subtle']}`,
   },
 });
@@ -110,6 +111,7 @@ export const useCardDepth = (borderRadius?: string, isInteractive = true) => {
     // Outline styles are specific to Codecademy and will not be included in a theme
     initialOutline: {
       ...rest,
+      // eslint-disable-next-line @skillsoft/gamut/no-raw-box-shadow -- the outline is Codecademy's offset look, not a depth
       boxShadow: `-${SHADOW_OFFSET_INITIAL}px ${SHADOW_OFFSET_INITIAL}px 0 0px ${theme.colors['background-current']}, -${SHADOW_OFFSET_INITIAL}px ${SHADOW_OFFSET_INITIAL}px 0 1px ${theme.colors['border-subtle']}`,
       borderRadius,
       transition: REST_TRANSITION,
@@ -117,6 +119,7 @@ export const useCardDepth = (borderRadius?: string, isInteractive = true) => {
     // The hard offset, drawn in `shadow-key` like the hover depth's.
     animateOutline: {
       ...hover,
+      // eslint-disable-next-line @skillsoft/gamut/no-raw-box-shadow -- the outline is Codecademy's offset look, not a depth
       boxShadow: `-${SHADOW_OFFSET}px ${SHADOW_OFFSET}px 0 0px ${theme.colors['shadow-key']}, -${SHADOW_OFFSET}px ${SHADOW_OFFSET}px 0 1px ${theme.colors['shadow-key']}`,
       borderRadius,
       transition: HOVER_TRANSITION,
