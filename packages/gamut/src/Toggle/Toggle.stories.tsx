@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { expect, fn } from 'storybook/test';
 
 import { Text } from '../Typography';
@@ -10,6 +10,37 @@ const meta: Meta<typeof Toggle> = {
   component: Toggle,
   args: {
     label: 'Toggle me',
+    checked: false,
+    onChange: fn(),
+  },
+  render: function ControlledToggle(args) {
+    const [checked, setChecked] = useState(args.checked);
+
+    useEffect(() => setChecked(args.checked), [args.checked]);
+
+    if (args.as === 'button') {
+      return (
+        <Toggle
+          {...args}
+          checked={checked}
+          onClick={(event) => {
+            setChecked((value) => !value);
+            args.onClick?.(event);
+          }}
+        />
+      );
+    }
+
+    return (
+      <Toggle
+        {...args}
+        checked={checked}
+        onChange={(event) => {
+          setChecked((value) => !value);
+          args.onChange?.(event);
+        }}
+      />
+    );
   },
 };
 
@@ -17,15 +48,22 @@ export default meta;
 type Story = StoryObj<typeof Toggle>;
 
 export const Default: Story = {
-  args: {},
-  play: ({ canvas }) => {
-    canvas.getByRole('checkbox', { name: 'Toggle me' });
+  play: async ({ args, canvas, userEvent }) => {
+    const toggle = canvas.getByRole('checkbox', { name: 'Toggle me' });
+    await expect(toggle).not.toBeChecked();
+
+    await userEvent.click(toggle);
+    await expect(toggle).toBeChecked();
+    await expect(args.onChange).toHaveBeenCalledTimes(1);
+
+    await userEvent.click(toggle);
+    await expect(toggle).not.toBeChecked();
+    await expect(args.onChange).toHaveBeenCalledTimes(2);
   },
 };
 
-export const Medium: Story = {
+export const AriaLabelOnly: Story = {
   args: {
-    size: 'md',
     label: undefined,
     ariaLabel: 'Accessible toggle',
   },
@@ -34,67 +72,28 @@ export const Medium: Story = {
   },
 };
 
-export const Small: Story = {
-  args: {
-    size: 'sm',
-  },
-};
-
 export const Disabled: Story = {
   args: {
     disabled: true,
-    onChange: fn(),
   },
   play: async ({ args, canvas, userEvent }) => {
     const toggle = canvas.getByRole('checkbox');
     await expect(toggle).toBeDisabled();
 
     await userEvent.click(canvas.getByText('Toggle me'));
+    await expect(toggle).not.toBeChecked();
     await expect(args.onChange).not.toHaveBeenCalled();
-  },
-};
-
-export const DisabledChecked: Story = {
-  args: {
-    disabled: true,
-    checked: true,
-  },
-};
-
-export const LabelStart: Story = {
-  args: {
-    label: 'My label placed on `start`',
-    labelSide: 'start',
-  },
-};
-
-export const LabelEnd: Story = {
-  args: {
-    label: 'My label placed on `end`',
-    labelSide: 'end',
   },
 };
 
 export const ReactComponentLabel: Story = {
   args: {
-    checked: false,
     label: <Text>I am a Text component</Text>,
     ariaLabel: 'Hello there',
-    onChange: fn(),
   },
   play: ({ canvas }) => {
     canvas.getByText('I am a Text component');
     canvas.getByLabelText('Hello there');
-  },
-};
-
-export const InputElement: Story = {
-  args: {
-    label: 'input toggle',
-    onChange: () => null,
-  },
-  play: ({ canvas }) => {
-    canvas.getByRole('checkbox', { name: 'input toggle' });
   },
 };
 
@@ -108,16 +107,21 @@ export const ButtonElement: Story = {
   },
   play: async ({ args, canvas, userEvent }) => {
     const toggle = canvas.getByRole('switch', { name: 'button toggle' });
+    await expect(toggle).toBeChecked();
 
     await userEvent.click(toggle);
+    await expect(toggle).not.toBeChecked();
     await expect(args.onClick).toHaveBeenCalledTimes(1);
+
+    await userEvent.click(toggle);
+    await expect(toggle).toBeChecked();
+    await expect(args.onClick).toHaveBeenCalledTimes(2);
   },
 };
 
 export const DisabledButton: Story = {
   args: {
     as: 'button',
-    checked: false,
     disabled: true,
     label: 'disabled button toggle',
     onChange: undefined,
@@ -128,53 +132,7 @@ export const DisabledButton: Story = {
     await expect(toggle).toBeDisabled();
 
     await userEvent.click(canvas.getByText('disabled button toggle'));
+    await expect(toggle).not.toBeChecked();
     await expect(args.onClick).not.toHaveBeenCalled();
-  },
-};
-
-export const InteractiveInputToggle: Story = {
-  render: function InteractiveInputToggleStory() {
-    const [checked, setChecked] = useState(false);
-    return (
-      <Toggle
-        checked={checked}
-        label="interactive input toggle"
-        onChange={() => setChecked((value) => !value)}
-      />
-    );
-  },
-  play: async ({ canvas, userEvent }) => {
-    const toggle = canvas.getByRole('checkbox');
-    await expect(toggle).not.toBeChecked();
-
-    await userEvent.click(toggle);
-    await expect(toggle).toBeChecked();
-
-    await userEvent.click(toggle);
-    await expect(toggle).not.toBeChecked();
-  },
-};
-
-export const InteractiveButtonToggle: Story = {
-  render: function InteractiveButtonToggleStory() {
-    const [checked, setChecked] = useState(false);
-    return (
-      <Toggle
-        as="button"
-        checked={checked}
-        label="interactive button toggle"
-        onClick={() => setChecked((value) => !value)}
-      />
-    );
-  },
-  play: async ({ canvas, userEvent }) => {
-    const toggle = canvas.getByRole('switch');
-    await expect(toggle).not.toBeChecked();
-
-    await userEvent.click(toggle);
-    await expect(toggle).toBeChecked();
-
-    await userEvent.click(toggle);
-    await expect(toggle).not.toBeChecked();
   },
 };

@@ -31,24 +31,3 @@ export const Default: Story = {
     await expect(textarea).toHaveValue('Some text');
   },
 };
-
-export const Disabled: Story = {
-  args: {
-    defaultValue: 'Disabled',
-    disabled: true,
-  },
-};
-
-export const Error: Story = {
-  args: {
-    defaultValue: 'Error',
-    error: true,
-  },
-};
-
-export const Placeholder: Story = {
-  args: {
-    placeholder: 'Placeholder',
-    defaultValue: undefined,
-  },
-};

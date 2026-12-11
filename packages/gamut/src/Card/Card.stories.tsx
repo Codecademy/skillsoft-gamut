@@ -36,44 +36,6 @@ export const Default: Story = {
   },
 };
 
-export const StaticLight: Story = {
-  render: () => (
-    <Background bg="white">
-      <FlexBox border={1} gap={16} p={16} row>
-        <Box flexGrow={1}>
-          <Card variant="white">White variant</Card>
-        </Box>
-        <Box flexGrow={1}>
-          <Card variant="yellow">Yellow variant</Card>
-        </Box>
-        <Box flexGrow={1}>
-          <Card variant="beige">Beige variant</Card>
-        </Box>
-      </FlexBox>
-    </Background>
-  ),
-  play: ({ canvas }) => {
-    canvas.getByText('White variant');
-    canvas.getByText('Yellow variant');
-    canvas.getByText('Beige variant');
-  },
-};
-
-export const StaticDark: Story = {
-  render: () => (
-    <Background bg="navy">
-      <FlexBox border={1} gap={16} p={16} row>
-        <Box flexGrow={1}>
-          <Card variant="navy">Navy variant</Card>
-        </Box>
-        <Box flexGrow={1}>
-          <Card variant="hyper">Hyper variant</Card>
-        </Box>
-      </FlexBox>
-    </Background>
-  ),
-};
-
 export const ShadowNone: Story = {
   render: () => (
     <FlexBox column>
@@ -107,6 +69,11 @@ export const ShadowNone: Story = {
       </Background>
     </FlexBox>
   ),
+  play: ({ canvas }) => {
+    canvas.getByText('White variant');
+    canvas.getByText('Yellow variant');
+    canvas.getByText('Beige variant');
+  },
 };
 
 export const ShadowOutline: Story = {
@@ -330,23 +297,6 @@ export const Dynamic: Story = {
       <Background bg="navy" flexGrow={1} p={32}>
         <Card>Lookie here, a default variant in dark mode!</Card>
       </Background>
-    </FlexBox>
-  ),
-};
-
-export const BorderRadius: Story = {
-  render: () => (
-    <FlexBox border={1} gap={16} p={24}>
-      <Box flexGrow={1}>
-        <Card borderRadius="sm" isInteractive shadow="outline" variant="yellow">
-          Yellow, isInteractive, outline, and borderRadius is &apos;sm&apos;
-        </Card>
-      </Box>
-      <Box flexGrow={1}>
-        <Card borderRadius="xl" shadow="patternLeft" variant="beige">
-          Beige, patternLeft, and borderRadius is &apos;xl&apos;
-        </Card>
-      </Box>
     </FlexBox>
   ),
 };

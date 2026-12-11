@@ -43,8 +43,18 @@ const stackedBarData: BarProps[] = [
     seriesOneValue: 1800,
     seriesTwoValue: 2000,
   },
-  { categoryLabel: 'HTML/CSS', seriesOneValue: 600, seriesTwoValue: 800 },
-  { categoryLabel: 'SQL', seriesOneValue: 550, seriesTwoValue: 600 },
+  {
+    categoryLabel: 'HTML/CSS',
+    icon: BookFlipPageIcon,
+    seriesOneValue: 600,
+    seriesTwoValue: 800,
+  },
+  {
+    categoryLabel: 'SQL',
+    icon: DataScienceIcon,
+    seriesOneValue: 550,
+    seriesTwoValue: 600,
+  },
   { categoryLabel: 'React', seriesOneValue: 300, seriesTwoValue: 450 },
 ];
 
@@ -71,39 +81,6 @@ const accessibilityTranslations: PartialBarChartTranslations = {
   },
   locale: 'en',
 };
-
-const barDataWithIcons: BarProps[] = [
-  {
-    categoryLabel: 'Python',
-    seriesOneValue: 200,
-    seriesTwoValue: 1500,
-    icon: TerminalIcon,
-  },
-  {
-    categoryLabel: 'JavaScript',
-    seriesOneValue: 150,
-    seriesTwoValue: 2000,
-    icon: TerminalIcon,
-  },
-  {
-    categoryLabel: 'Data Science',
-    seriesOneValue: 100,
-    seriesTwoValue: 800,
-    icon: DataScienceIcon,
-  },
-  {
-    categoryLabel: 'Backend',
-    seriesOneValue: 50,
-    seriesTwoValue: 600,
-    icon: TerminalIcon,
-  },
-  {
-    categoryLabel: 'Reading',
-    seriesOneValue: 75,
-    seriesTwoValue: 450,
-    icon: BookFlipPageIcon,
-  },
-];
 
 const customSortingBarValues = [
   {
@@ -296,14 +273,6 @@ export const Stacked: Story = {
   },
 };
 
-export const WithIcons: Story = {
-  args: {
-    barValues: barDataWithIcons,
-    title: 'Skills progress with icons',
-    description: 'Skills progress with visual icons for each category',
-  },
-};
-
 export const Animated: Story = {
   args: {
     barValues: stackedBarData,
@@ -400,28 +369,12 @@ export const WithLinksAndClickHandlers: Story = {
   },
 };
 
-export const WithVisualTitleAndDescription: Story = {
+export const WithHiddenTitleAndDescription: Story = {
   args: {
     barValues: simpleBarData,
-    title: 'Programming Skills Overview',
     description:
       'Experience points earned across different programming languages',
-  },
-  play: async ({ canvas }) => {
-    await expect(
-      canvas.getByRole('heading', { name: 'Programming Skills Overview' })
-    ).toBeVisible();
-    await expect(
-      canvas.getByText(
-        'Experience points earned across different programming languages'
-      )
-    ).toBeVisible();
-  },
-};
-
-export const WithHiddenTitleAndSorting: Story = {
-  args: {
-    barValues: simpleBarData,
+    hideDescription: true,
     hideTitle: true,
     sortFns: ['numerically', 'none'],
     title: 'Programming Skills Overview',
@@ -429,6 +382,11 @@ export const WithHiddenTitleAndSorting: Story = {
   play: async ({ canvas, canvasElement, userEvent }) => {
     await expect(
       canvas.getByText('Programming Skills Overview')
+    ).toHaveAttribute('hidden');
+    await expect(
+      canvas.getByText(
+        'Experience points earned across different programming languages'
+      )
     ).toHaveAttribute('hidden');
     canvas.getByRole('list', { name: 'Programming Skills Overview' });
 
@@ -442,28 +400,6 @@ export const WithHiddenTitleAndSorting: Story = {
       'Python',
       'JavaScript',
     ]);
-  },
-};
-
-export const WithHiddenTitleAndDescription: Story = {
-  args: {
-    barValues: simpleBarData,
-    description:
-      'Experience points earned across different programming languages',
-    hideDescription: true,
-    hideTitle: true,
-    title: 'Programming Skills Overview',
-  },
-  play: async ({ canvas }) => {
-    await expect(
-      canvas.getByText('Programming Skills Overview')
-    ).toHaveAttribute('hidden');
-    await expect(
-      canvas.getByText(
-        'Experience points earned across different programming languages'
-      )
-    ).toHaveAttribute('hidden');
-    canvas.getByRole('list', { name: 'Programming Skills Overview' });
   },
 };
 

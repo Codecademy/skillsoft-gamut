@@ -2,9 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { useRef, useState } from 'react';
 import { expect, fn, waitFor } from 'storybook/test';
 
-import { FlexBox } from '../Box';
 import { CTAButton, StrokeButton } from '../Button';
-import { Text } from '../Typography';
 import {
   ConnectedForm,
   ConnectedFormGroup,
@@ -48,47 +46,6 @@ export const Default: Story = {
       canvas.getByRole('button', { name: 'submit the form, please' })
     );
     await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));
-  },
-};
-
-export const States: Story = {
-  render: () => (
-    <ConnectedForm display="flex" my={24} onSubmit={onSubmit}>
-      <FlexBox alignItems="center" flexDirection="column" p={16}>
-        <Text variant="title-xs">default</Text>
-        <SubmitButton m={8}>submit the form, please</SubmitButton>
-      </FlexBox>
-      <FlexBox
-        alignItems="center"
-        borderLeft={1}
-        borderRight={1}
-        flexDirection="column"
-        p={16}
-      >
-        <Text variant="title-xs">loading</Text>
-        <SubmitButton loading m={8}>
-          submit the form, please
-        </SubmitButton>
-      </FlexBox>
-      <FlexBox alignItems="center" flexDirection="column" p={16}>
-        <Text variant="title-xs">disabled</Text>
-        <SubmitButton disabled m={8}>
-          you cannot submit this form
-        </SubmitButton>
-      </FlexBox>
-    </ConnectedForm>
-  ),
-  play: async ({ canvas }) => {
-    await expect(
-      canvas.getByRole('button', { name: 'submit the form, please' })
-    ).toBeEnabled();
-    await expect(
-      canvas.getByRole('button', { name: 'Loading' })
-    ).toBeDisabled();
-    canvas.getByTitle('Spinner');
-    await expect(
-      canvas.getByRole('button', { name: 'you cannot submit this form' })
-    ).toBeDisabled();
   },
 };
 
@@ -154,6 +111,7 @@ export const FormStateCallbacks: Story = {
     await expect(
       await canvas.findByRole('button', { name: 'Loading' })
     ).toBeDisabled();
+    canvas.getByTitle('Spinner');
     await expect(onSubmit).toHaveBeenCalledWith({ name: 'Ada' });
 
     await userEvent.click(

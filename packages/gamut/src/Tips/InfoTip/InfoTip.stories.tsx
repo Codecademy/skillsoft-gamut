@@ -173,21 +173,10 @@ export const Default: Story = {
   },
 };
 
-export const Emphasis: Story = {
+export const Alignments: Story = {
   args: {
     emphasis: 'high',
   },
-  render: (args) => (
-    <FlexBox center m={24} py={64}>
-      <Text id="emphasis-text" mr={4}>
-        Some text that needs info
-      </Text>
-      <InfoTip {...args} ariaLabel={undefined} ariaLabelledby="emphasis-text" />
-    </FlexBox>
-  ),
-};
-
-export const Alignments: Story = {
   render: (args) => (
     <GridBox gap={24} gridTemplateColumns="1fr 1fr" ml={8} py={64}>
       {(['top-end', 'top-start', 'bottom-end', 'bottom-start'] as const).map(
@@ -224,6 +213,7 @@ export const Alignments: Story = {
 
 export const Placement: Story = {
   args: {
+    ariaRoleDescription: 'Botón de más información',
     placement: 'floating',
   },
   render: (args) => (
@@ -241,6 +231,10 @@ export const Placement: Story = {
   play: async (context) => {
     const buttonName =
       'This text is in a small space and needs floating placement';
+    await expect(
+      context.canvas.getByRole('button', { name: buttonName })
+    ).toHaveAttribute('aria-roledescription', 'Botón de más información');
+
     await exerciseInfoTip(context, {
       buttonName,
       outsideText: buttonName,
@@ -304,32 +298,10 @@ export const AriaLabel: Story = {
   },
 };
 
-export const FloatingAriaLabel: Story = {
-  args: {
-    ariaLabel: 'Help text',
-    placement: 'floating',
-  },
-  play: ({ canvas }) => {
-    canvas.getByRole('button', { name: 'Help text' });
-  },
-};
-
-export const CustomRoleDescription: Story = {
-  args: {
-    ariaRoleDescription: 'Botón de más información',
-    alignment: 'top-end',
-    placement: 'floating',
-  },
-  play: async ({ canvas }) => {
-    await expect(
-      canvas.getByRole('button', { name: 'More information' })
-    ).toHaveAttribute('aria-roledescription', 'Botón de más información');
-  },
-};
-
 export const WithLinksOrButtons: Story = {
   args: {
     placement: 'floating',
+    zIndex: 5,
   },
   render: function WithLinksOrButtons(args) {
     return (
@@ -592,30 +564,4 @@ export const InfoTipInsideModalFloating: Story = {
     placement: 'floating',
     info: insideModalInfo,
   },
-};
-
-export const ZIndex: Story = {
-  args: {
-    info: 'I am inline, cool',
-    zIndex: 5,
-  },
-  render: (args) => (
-    <FlexBox center flexDirection="column" m={24} py={64}>
-      <Box bg="background-primary" zIndex={3}>
-        I will not be behind the infotip, sad + unreadable
-      </Box>
-      <InfoTip
-        ariaLabel="z-index example without override"
-        info="I am inline, cool"
-      />
-      <Box bg="background-primary" zIndex={3}>
-        I will be behind the infotip, nice + great
-      </Box>
-      <InfoTip
-        {...args}
-        ariaLabel="z-index example with override"
-        ariaLabelledby={undefined}
-      />
-    </FlexBox>
-  ),
 };

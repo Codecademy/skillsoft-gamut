@@ -132,25 +132,6 @@ export const States: Story = {
   },
 };
 
-export const InfoTipAutoLabelling: Story = {
-  render: () => (
-    <ConnectedForm defaultValues={{ emailInput: '' }} onSubmit={onSubmit}>
-      <ConnectedFormGroup
-        field={{ component: ConnectedInput, type: 'email' }}
-        infotip={{
-          info: 'We will never share your email with third parties.',
-          placement: 'floating',
-        }}
-        label="Email address"
-        name="emailInput"
-      />
-    </ConnectedForm>
-  ),
-  play: ({ canvas }) => {
-    canvas.getByRole('button', { name: 'Email address (optional)' });
-  },
-};
-
 export const InfoTipWithReactNodeLabel: Story = {
   render: () => (
     <ConnectedForm

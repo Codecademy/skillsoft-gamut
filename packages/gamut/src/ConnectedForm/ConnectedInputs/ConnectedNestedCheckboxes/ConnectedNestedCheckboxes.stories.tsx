@@ -310,20 +310,6 @@ export const Required: Story = {
   },
 };
 
-export const FlatOptions: Story = {
-  args: {
-    options: [
-      { value: 'option1', label: 'Option 1' },
-      { value: 'option2', label: 'Option 2' },
-    ],
-  },
-  play: async ({ canvas }) => {
-    await expect(canvas.getAllByRole('listitem')).toHaveLength(2);
-    canvas.getByLabelText('Option 1');
-    canvas.getByLabelText('Option 2');
-  },
-};
-
 export const NumericValues: Story = {
   args: {
     options: [

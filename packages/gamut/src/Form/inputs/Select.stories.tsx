@@ -52,38 +52,6 @@ export const ObjectOptions: Story = {
   },
 };
 
-export const Base: Story = {
-  args: {
-    options: ['Base', 'Regular Size', 'Normal'],
-    defaultValue: 'Regular Size',
-  },
-};
-
-export const Small: Story = {
-  args: {
-    options: ['Small', 'Quite little'],
-    defaultValue: 'Small',
-    size: 'sm',
-    id: 'small-variant',
-  },
-};
-
-export const Disabled: Story = {
-  args: {
-    options: ['Disabled'],
-    defaultValue: 'Disabled',
-    disabled: true,
-  },
-};
-
-export const Error: Story = {
-  args: {
-    options: ['Error'],
-    defaultValue: 'Error',
-    error: true,
-  },
-};
-
 export const FormGroupBase: Story = {
   args: {
     options: ['Error', 'oh no', ':('],

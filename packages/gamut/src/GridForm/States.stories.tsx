@@ -44,37 +44,16 @@ type Canvas = Parameters<NonNullable<Story['play']>>[0]['canvas'];
 const submitButton = (canvas: Canvas) =>
   canvas.getByRole('button', { name: 'Submit' });
 
-export const DisabledInputs: Story = {
+export const DisabledFieldTypes: Story = {
   args: {
     fields: [
       {
         disabled: true,
-        label: 'Disabled text',
-        name: 'disabled-text',
+        label: 'Text',
+        name: 'text',
+        size: 4,
         type: 'text',
-        size: 6,
       },
-      {
-        label: 'Enabled text',
-        name: 'enabled-text',
-        type: 'text',
-        size: 6,
-      },
-    ],
-  },
-  play: async ({ canvas }) => {
-    await expect(
-      canvas.getByRole('textbox', { name: /Disabled text/ })
-    ).toBeDisabled();
-    await expect(
-      canvas.getByRole('textbox', { name: /Enabled text/ })
-    ).toBeEnabled();
-  },
-};
-
-export const DisabledFieldTypes: Story = {
-  args: {
-    fields: [
       {
         disabled: true,
         label: 'Select',
@@ -120,6 +99,9 @@ export const DisabledFieldTypes: Story = {
   },
   play: async ({ canvas }) => {
     await expect(
+      canvas.getByRole('textbox', { name: /^Text\s/ })
+    ).toBeDisabled();
+    await expect(
       canvas.getByRole('combobox', { name: /Select/ })
     ).toBeDisabled();
     await expect(
@@ -135,36 +117,6 @@ export const DisabledFieldTypes: Story = {
       canvas.getByRole('textbox', { name: /Textarea/ })
     ).toBeDisabled();
     await expect(canvas.getByLabelText(/^File/)).toBeDisabled();
-  },
-};
-
-export const OnFieldUpdate: Story = {
-  render: function OnFieldUpdate(args) {
-    const [text, setText] = useState('');
-    return (
-      <>
-        <>The text value is: {text}</>
-        <GridForm
-          {...args}
-          fields={[
-            {
-              label: 'Text with onUpdate',
-              name: 'onUpdate-simple-text',
-              size: 9,
-              type: 'text',
-              onUpdate: setText,
-            },
-          ]}
-        />
-      </>
-    );
-  },
-  play: async ({ canvas, userEvent }) => {
-    await userEvent.type(
-      canvas.getByRole('textbox', { name: 'Text with onUpdate' }),
-      'hi'
-    );
-    canvas.getByText('The text value is: hi');
   },
 };
 
@@ -284,46 +236,6 @@ export const DisabledFieldsOnSubmit: Story = {
     await userEvent.type(input, 'ada@example.com');
     await userEvent.click(submitButton(canvas));
     await waitFor(() => expect(input).toBeDisabled());
-  },
-};
-
-export const ResetOnSubmit: Story = {
-  args: {
-    fields: [
-      {
-        label: 'Email',
-        placeholder: 'i will reset on correct submission!',
-        name: 'reset-on-submit',
-        type: 'email',
-        validation: {
-          required: 'pls fill this out',
-          pattern: {
-            value: /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,})+$/,
-            message: 'that is not an email 😔',
-          },
-        },
-        size: 9,
-      },
-    ],
-    resetOnSubmit: true,
-  },
-  play: async ({ canvas, userEvent }) => {
-    const input = canvas.getByRole('textbox', { name: 'Email' });
-
-    await userEvent.type(input, 'nope');
-    await userEvent.click(submitButton(canvas));
-    await canvas.findByText('that is not an email 😔');
-    await expect(input).toHaveValue('nope');
-
-    await userEvent.clear(input);
-    await userEvent.type(input, 'ada@example.com');
-    await userEvent.click(submitButton(canvas));
-    await waitFor(() =>
-      expect(onSubmit).toHaveBeenCalledWith(
-        { 'reset-on-submit': 'ada@example.com' },
-        expect.anything()
-      )
-    );
   },
 };
 

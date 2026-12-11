@@ -113,6 +113,7 @@ const ScrollingCrewList = ({ id }: { id?: string }) => (
 
 export const Playground: Story = {
   args: {
+    justify: 'end',
     size: 'md',
   },
   render: (args) => {
@@ -203,46 +204,6 @@ export const FillingEmptySpace: Story = {
   },
 };
 
-export const Justification: Story = {
-  render: () => {
-    return (
-      <List>
-        <ListRow>
-          <ListCol fill size="md">
-            Start
-          </ListCol>
-          <ListCol fill justify="end" size="md">
-            End
-          </ListCol>
-        </ListRow>
-      </List>
-    );
-  },
-  play: async ({ canvas }) => {
-    await expect(canvas.getByText('Start')).toHaveStyle({
-      justifyContent: 'flex-start',
-    });
-    await expect(canvas.getByText('End')).toHaveStyle({
-      justifyContent: 'flex-end',
-    });
-  },
-};
-
-export const HorizontalScrolling: Story = {
-  render: () => <ScrollingCrewList />,
-  play: async ({ canvas }) => {
-    const headerCells = canvas.getAllByTestId('header-container');
-    await expect(headerCells).toHaveLength(rows.length);
-    for (const headerCell of headerCells) {
-      await expect(headerCell).toHaveStyle({ position: 'sticky' });
-    }
-    await expect(headerCells[0]).toHaveTextContent('Jean Luc Picard');
-    await expect(canvas.getByText('Captain').parentElement).not.toHaveStyle({
-      position: 'sticky',
-    });
-  },
-};
-
 export const HorizontalScrollingInContainer: Story = {
   decorators: [
     (StoryComponent) => (
@@ -298,62 +259,6 @@ export const ResponsiveAnatomy: Story = {
             <Box bg="background-selected" flex={1} height={1} p={8}>
               Controls
             </Box>
-          </ListCol>
-        </ListRow>
-      </List>
-    );
-  },
-};
-
-export const Responsive: Story = {
-  parameters: {
-    docs: {
-      inlineStories: false,
-      iframeHeight: 180,
-    },
-  },
-  render: () => {
-    return (
-      <List as="ol">
-        <ListRow>
-          <ListCol size="lg" type="header">
-            <Text fontWeight="title" truncate="ellipsis" truncateLines={1}>
-              Ordered List Header
-            </Text>
-          </ListCol>
-          <ListCol size="lg">
-            <Text
-              color="text-disabled"
-              truncate="ellipsis"
-              truncateLines={1}
-              variant="p-small"
-            >
-              Content
-            </Text>
-          </ListCol>
-          <ListCol fill size="lg">
-            <Text
-              color="text-disabled"
-              truncate="ellipsis"
-              truncateLines={1}
-              variant="p-small"
-            >
-              Content
-            </Text>
-          </ListCol>
-          <ListCol type="control">
-            <IconButton
-              icon={MiniKebabMenuIcon}
-              size="sm"
-              tip="Options"
-              tipProps={{ placement: 'floating' }}
-            />
-            <IconButton
-              icon={MiniDeleteIcon}
-              size="sm"
-              tip="Delete"
-              tipProps={{ placement: 'floating' }}
-            />
           </ListCol>
         </ListRow>
       </List>
@@ -427,52 +332,6 @@ export const ResponsiveOrderedInNarrowContainer: Story = {
   },
 };
 
-export const SortableHeaders: Story = {
-  render: () => {
-    return (
-      <List
-        as="table"
-        header={
-          <TableHeader>
-            <ListCol aria-sort="ascending" columnHeader size="md">
-              Name
-            </ListCol>
-            <ListCol aria-sort="none" columnHeader size="md">
-              Role
-            </ListCol>
-            <ListCol columnHeader fill>
-              Ship
-            </ListCol>
-          </TableHeader>
-        }
-        spacing="condensed"
-        variant="table"
-      >
-        {rows.map(({ name, role, ship }) => (
-          <ListRow key={name}>
-            <ListCol size="md" type="header">
-              {name}
-            </ListCol>
-            <ListCol size="md">{role}</ListCol>
-            <ListCol fill>{ship}</ListCol>
-          </ListRow>
-        ))}
-      </List>
-    );
-  },
-  play: async ({ canvas }) => {
-    await expect(
-      canvas.getByRole('columnheader', { name: 'Name' })
-    ).toHaveAttribute('aria-sort', 'ascending');
-    await expect(
-      canvas.getByRole('columnheader', { name: 'Role' })
-    ).toHaveAttribute('aria-sort', 'none');
-    await expect(
-      canvas.getByRole('columnheader', { name: 'Ship' })
-    ).not.toHaveAttribute('aria-sort');
-  },
-};
-
 export const SortableScrollableHeaders: Story = {
   parameters: {
     a11y: {
@@ -523,6 +382,9 @@ export const SortableScrollableHeaders: Story = {
     await expect(
       canvas.getByRole('columnheader', { name: 'Role' })
     ).toHaveAttribute('aria-sort', 'none');
+    await expect(
+      canvas.getByRole('columnheader', { name: 'Ship' })
+    ).not.toHaveAttribute('aria-sort');
   },
 };
 

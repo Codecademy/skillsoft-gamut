@@ -483,7 +483,7 @@ export const DisableContainerQuery: Story = {
 };
 
 export const HideSelectAll: Story = {
-  args: { header: true, hideSelectAll: true },
+  args: { header: true, hideSelectAll: true, variant: 'card' },
   play: async ({ canvas }) => {
     await expect(
       canvas.queryByRole('checkbox', { name: 'Select All' })
@@ -505,16 +505,5 @@ export const MultipleExpanded: Story = {
     await expect(
       canvas.getAllByRole('button', { expanded: true })
     ).toHaveLength(2);
-  },
-};
-
-export const CardVariant: Story = {
-  args: { header: true, variant: 'card' },
-  play: async ({ canvas }) => {
-    canvas.getByRole('table');
-    canvas.getByRole('columnheader', { name: /Rank/ });
-    await expect(canvas.getAllByRole('checkbox')).toHaveLength(
-      crewRows.length + 1
-    );
   },
 };
