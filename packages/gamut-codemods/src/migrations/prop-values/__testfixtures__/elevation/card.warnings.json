@@ -1,0 +1,6 @@
+[
+  "Card shadow 'patternLeft': Card no longer draws a pattern underlay",
+  "Card shadow 'patternRight'",
+  "Card pattern was removed, so it was dropped",
+  "Card shadow is not a literal, so it was not converted. Check its value by hand. Card's shadow prop is now a boolean outline prop"
+]

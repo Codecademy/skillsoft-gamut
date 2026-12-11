@@ -1,0 +1,6 @@
+[
+  "Box zIndex={2} was left as a number. Gamut's layers moved from single digits to the zIndexes scale",
+  "Box zIndex is not a literal, so it was not converted. Check its value by hand. If it holds a number",
+  "layer is declared at line",
+  "Dialog zIndex={10} was left as a number"
+]

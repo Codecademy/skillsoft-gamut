@@ -1,0 +1,7 @@
+[
+  "theme.elevation['hover-transform'] was removed, and nothing replaces it. Depth only holds shadows",
+  "theme.elevation['hoverMirrored-shadow'] is now theme.depth['low-hover']. Depth has no mirrored shadow",
+  "theme.elevation['rest-shadow'] is now theme.depth.low. In Original Codecademy",
+  "theme.elevation was removed. Shadows moved to theme.depth",
+  "themed('elevation.rest-shadow') reads a removed scale"
+]

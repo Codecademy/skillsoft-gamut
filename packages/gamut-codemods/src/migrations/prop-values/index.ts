@@ -7,11 +7,7 @@ import type {
 } from 'jscodeshift';
 
 import type { ComponentPropChanges, PropChange } from '../../lib/manifest';
-import {
-  isStringLiteral,
-  nameOf,
-  type StringNode,
-} from '../../lib/module-strings';
+import { isStringLiteral, nameOf } from '../../lib/module-strings';
 import type { Edit, SpliceMigration, Warn } from '../../lib/types';
 
 /*
@@ -25,22 +21,29 @@ import type { Edit, SpliceMigration, Warn } from '../../lib/types';
   table, so aliases work (`import { FillButton as Btn }`) and a local
   component with the same name is left alone.
 
-  Only string literals are rewritten: as `prop="old"` or `prop={'old'}`, in
-  either branch of a ternary (`prop={cond ? 'old' : 'other'}`), and in the
-  type of a prop that a Gamut attribute passes through (`size?: 'small' |
-  'normal'`, with `size = 'normal'` as its default). The type rewrite only
-  applies when the file passes a prop of that name to a Gamut component.
-  Any other expression for a prop that has values to convert is left alone
-  with a warning, which names where the expression's values are declared.
+  Only literals are rewritten: as `prop="old"`, `prop={'old'}` or
+  `prop={1}`, in either branch of a ternary (`prop={cond ? 'old' :
+  'other'}`), and in the type of a prop that a Gamut attribute passes
+  through (`size?: 'small' | 'normal'`, with `size = 'normal'` as its
+  default). The type rewrite only applies to string values, and only when
+  the file passes a prop of that name to a Gamut component. Any other
+  expression for a prop that has values to convert is left alone with a
+  warning, which names where the expression's values are declared.
 
-  Idempotent: the new values aren't keys in any table, and a renamed prop
-  is no longer matched under its old name.
+  A prop that changed shape swaps the whole attribute (`shadow="outline"`
+  -> `outline`), and a removed prop is dropped with a warning.
+
+  Idempotent: the new values aren't keys in any table, and a renamed,
+  replaced or dropped prop is no longer matched under its old name.
 */
 
 const hasOwn = (object: object, key: string) =>
   Object.prototype.hasOwnProperty.call(object, key);
 
-/* Local binding name -> the component it imports, for the table's components. */
+/*
+  Local binding name -> the component it imports: the table's components,
+  or every import from the package when the table has `anyComponent` rules.
+*/
 const componentLocals = (
   j: JSCodeshift,
   root: Collection,
@@ -53,11 +56,69 @@ const componentLocals = (
       for (const spec of path.node.specifiers ?? []) {
         if (spec.type !== 'ImportSpecifier') continue;
         const imported = nameOf(spec.imported);
-        if (!hasOwn(config.components, imported)) continue;
+        if (!config.anyComponent && !hasOwn(config.components, imported)) {
+          continue;
+        }
         locals.set(nameOf(spec.local ?? spec.imported), imported);
       }
     });
   return locals;
+};
+
+const propsFor = (config: ComponentPropChanges, component: string) => ({
+  ...config.anyComponent,
+  ...(hasOwn(config.components, component) ? config.components[component] : {}),
+});
+
+/* A literal's value as text, as the tables key it: `'small'`, `1`, `-1`. */
+interface Literal {
+  value: string;
+  numeric: boolean;
+  start: number;
+  end: number;
+}
+
+const literalOf = (node: unknown): Literal | undefined => {
+  if (isStringLiteral(node)) {
+    return {
+      value: node.value,
+      numeric: false,
+      start: node.start,
+      end: node.end,
+    };
+  }
+  const n = node as {
+    type?: string;
+    value?: unknown;
+    operator?: string;
+    argument?: unknown;
+    start: number;
+    end: number;
+  } | null;
+  if (!n) return undefined;
+  const isNumber =
+    n.type === 'NumericLiteral' ||
+    (n.type === 'Literal' && typeof n.value === 'number');
+  if (isNumber) {
+    return {
+      value: String(n.value),
+      numeric: true,
+      start: n.start,
+      end: n.end,
+    };
+  }
+  if (n.type === 'UnaryExpression' && n.operator === '-') {
+    const inner = literalOf(n.argument);
+    if (inner?.numeric) {
+      return {
+        value: `-${inner.value}`,
+        numeric: true,
+        start: n.start,
+        end: n.end,
+      };
+    }
+  }
+  return undefined;
 };
 
 /* Only the parts of an expression that can carry the prop's value. */
@@ -109,19 +170,60 @@ interface Context {
   path: ASTPath<JSXOpeningElement>;
 }
 
-/* The new text for a literal, keeping the source's quote style. */
+/*
+  The new text for a literal. A string keeps the source's quote style; a
+  number becomes a string, in `quote` (the attribute form `"x"` when the
+  number stood alone in its braces).
+*/
 const literalEdit = (
-  literal: StringNode,
+  literal: Literal,
   values: Record<string, string>,
-  source: string
+  source: string,
+  quote = "'"
 ): Edit | undefined => {
   if (!hasOwn(values, literal.value)) return undefined;
-  const quote = source[literal.start];
+  const q = literal.numeric ? quote : source[literal.start];
   return {
     start: literal.start,
     end: literal.end,
-    text: `${quote}${values[literal.value]}${quote}`,
+    text: `${q}${values[literal.value]}${q}`,
   };
+};
+
+/* Drops an attribute and the whitespace before it. */
+const dropEdit = (attr: JSXAttribute, source: string): Edit => {
+  const { start, end } = attr as unknown as { start: number; end: number };
+  let from = start;
+  while (from > 0 && /\s/.test(source[from - 1])) from -= 1;
+  return { start: from, end, text: '' };
+};
+
+/* An expression already on the new scale, like `zIndexes.modal + 1`. */
+const isTrusted = (expression: unknown, roots: string[]): boolean => {
+  const n = expression as {
+    type?: string;
+    name?: string;
+    object?: unknown;
+    left?: unknown;
+    right?: unknown;
+  } | null;
+  if (!n || roots.length === 0) return false;
+  if (n.type === 'MemberExpression') {
+    let object = n.object as typeof n;
+    while (object?.type === 'MemberExpression') {
+      object = object.object as typeof n;
+    }
+    return object?.type === 'Identifier' && roots.includes(object.name!);
+  }
+  if (n.type === 'BinaryExpression') {
+    const ok = (side: unknown) => isTrusted(side, roots) || !!literalOf(side);
+    return (
+      (isTrusted(n.left, roots) || isTrusted(n.right, roots)) &&
+      ok(n.left) &&
+      ok(n.right)
+    );
+  }
+  return false;
 };
 
 const attributeEdits = (
@@ -130,47 +232,124 @@ const attributeEdits = (
   component: string,
   { source, warn, path }: Context
 ): Edit[] => {
-  const edits: Edit[] = [];
   const name = attr.name as unknown as {
     name: string;
     start: number;
     end: number;
   };
+  const label = `${component} ${name.name}`;
+  const noteFor = (value: string) =>
+    change.notes && hasOwn(change.notes, value)
+      ? change.notes[value]
+      : undefined;
+
+  if (change.removed) {
+    warn(
+      path.node,
+      `${label} was removed, so it was dropped. ${change.removed}`
+    );
+    return [dropEdit(attr, source)];
+  }
+
+  const container = attr.value?.type === 'JSXExpressionContainer';
+  const expression = attributeExpression(attr);
+  const whole = container ? literalOf(expression) : literalOf(attr.value);
+
+  if (change.replace) {
+    if (whole && hasOwn(change.replace, whole.value)) {
+      const text = change.replace[whole.value];
+      const note = noteFor(whole.value);
+      if (note) warn(path.node, `${label} '${whole.value}': ${note}`);
+      return [
+        text === null
+          ? dropEdit(attr, source)
+          : {
+              start: (attr as unknown as { start: number }).start,
+              end: (attr as unknown as { end: number }).end,
+              text,
+            },
+      ];
+    }
+    if (!whole && attr.value) {
+      const hint = change.hint ? ` ${change.hint}` : '';
+      warn(
+        path.node,
+        `${label} is not a literal, so it was not converted. Check its value by hand.${hint}`
+      );
+      return [];
+    }
+  }
+
+  const edits: Edit[] = [];
   if (change.rename) {
     edits.push({ start: name.start, end: name.end, text: change.rename });
   }
 
-  const values = change.values;
+  const { values } = change;
   if (!values || !attr.value) return edits;
 
-  if (isStringLiteral(attr.value)) {
-    const edit = literalEdit(attr.value, values, source);
+  const warnNumber = (literal: Literal) => {
+    if (
+      literal.numeric &&
+      change.otherNumbers &&
+      !hasOwn(values, literal.value) &&
+      !hasOwn(change.replace ?? {}, literal.value)
+    ) {
+      warn(
+        path.node,
+        `${label}={${literal.value}} was left as a number. ${change.otherNumbers}`
+      );
+    }
+  };
+  const noteLiteral = (literal: Literal) => {
+    const note = hasOwn(values, literal.value) && noteFor(literal.value);
+    if (note) warn(path.node, `${label} ${literal.value}: ${note}`);
+  };
+
+  if (whole) {
+    warnNumber(whole);
+    noteLiteral(whole);
+    /* A lone number swaps its braces too: `{1}` -> `"foreground"`. */
+    const target =
+      whole.numeric && container
+        ? {
+            ...whole,
+            start: (attr.value as unknown as { start: number }).start,
+            end: (attr.value as unknown as { end: number }).end,
+          }
+        : whole;
+    const edit = literalEdit(target, values, source, '"');
     return edit ? [...edits, edit] : edits;
   }
-  if (attr.value.type !== 'JSXExpressionContainer') return edits;
-
-  const expression = attributeExpression(attr);
   if (!expression) return edits;
+  if (isTrusted(expression, change.trustedRoots ?? [])) return edits;
+
   const isTernary = expression.type === 'ConditionalExpression';
   const branches: unknown[] = isTernary
     ? [expression.consequent, expression.alternate]
     : [expression];
 
   for (const branch of branches) {
-    if (isStringLiteral(branch)) {
-      const edit = literalEdit(branch, values, source);
-      if (edit) edits.push(edit);
-    }
+    const literal = literalOf(branch);
+    if (!literal) continue;
+    warnNumber(literal);
+    noteLiteral(literal);
+    const edit = literalEdit(literal, values, source);
+    if (edit) edits.push(edit);
   }
 
-  if (branches.every(isStringLiteral)) return edits;
+  if (branches.every((b) => literalOf(b) !== undefined)) return edits;
 
   const notes = valueNames(expression).map((n) => declarationNote(path, n));
   const sourceNote = notes.length > 0 ? ` Source: ${notes.join('; ')}.` : '';
+  const kind = Object.keys(values).some((v) => !Number.isNaN(Number(v)))
+    ? 'a literal'
+    : 'a string literal';
   const what = isTernary
-    ? `${component} ${name.name} has a branch that is not a string literal, so that branch was not converted.`
-    : `${component} ${name.name} is not a string literal, so it was not converted.`;
-  warn(path.node, `${what} Check its value by hand.${sourceNote}`);
+    ? `${label} has a branch that is not ${kind}, so that branch was not converted.`
+    : `${label} is not ${kind}, so it was not converted.`;
+  const hint = change.hint ? ` ${change.hint}` : '';
+  warn(path.node, `${what} Check its value by hand.${hint}${sourceNote}`);
   return edits;
 };
 
@@ -196,7 +375,7 @@ const linkedEdits = (
       .forEach((literalType) => {
         const literal = literalType.node.literal as unknown;
         if (!isStringLiteral(literal)) return;
-        const edit = literalEdit(literal, values, source);
+        const edit = literalEdit(literalOf(literal)!, values, source);
         if (edit) edits.push(edit);
       });
   });
@@ -215,7 +394,7 @@ const linkedEdits = (
     if (!isProp || owner.value !== path.node || owner.key?.name !== left.name) {
       return;
     }
-    const edit = literalEdit(path.node.right, values, source);
+    const edit = literalEdit(literalOf(path.node.right)!, values, source);
     if (edit) edits.push(edit);
   });
 
@@ -272,7 +451,7 @@ export const propValues: SpliceMigration = {
   name: 'prop-values',
   kind: 'splice',
   description:
-    'Rename props and convert their string values on Gamut components, as set in the preset manifest: size values, Select sizeVariant, and left/right alignment values.',
+    'Rename, replace or drop props and convert their literal values on Gamut components, as set in the preset manifest.',
   edits({ j, root, source, manifest, warn }) {
     const config = manifest.componentProps;
     if (!config) return [];
@@ -291,7 +470,7 @@ export const propValues: SpliceMigration = {
         const component = locals.get(element.name.name);
         if (!component) return;
 
-        const props = config.components[component];
+        const props = propsFor(config, component);
         for (const attr of element.attributes ?? []) {
           if (
             attr.type !== 'JSXAttribute' ||

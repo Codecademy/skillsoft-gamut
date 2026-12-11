@@ -1,4 +1,5 @@
 import type { Preset } from '../lib/types';
+import { elevation } from './elevation';
 import { scopeSwap } from './scope-swap';
 import { sizeAndAlignment } from './size-and-alignment';
 
@@ -11,6 +12,7 @@ import { sizeAndAlignment } from './size-and-alignment';
 export const presets: Record<string, Preset> = {
   [scopeSwap.name]: scopeSwap,
   [sizeAndAlignment.name]: sizeAndAlignment,
+  [elevation.name]: elevation,
 };
 
 /*
