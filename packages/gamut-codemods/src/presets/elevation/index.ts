@@ -14,7 +14,7 @@ export const elevation: Preset = {
     'Run your formatter and lint autofix.',
     'Type-check. Removed exports and theme keys show up as type errors wherever the codemod only warned.',
     'Work through the warnings above. Each raw zIndex number left in place now sits below every Gamut layer it used to clear.',
-    'Turn on @skillsoft/gamut/no-raw-z-index and @skillsoft/gamut/no-raw-box-shadow (both in configs.recommended). The codemod only converts JSX props; they find raw values in css(), styled() and style objects.',
+    'Turn on @skillsoft/gamut/no-raw-z-index and @skillsoft/gamut/no-raw-box-shadow (both in configs.recommended). The codemod converts only JSX props, and only warns about numeric zIndex in style objects; the rules also find z-index in styled() template strings and raw box-shadows.',
     "Check sticky headers and app bars: TableHeader now lifts to the low depth while rows scroll under it. To lift your own app bar the same way, use useScrolledUnder and useStickyLift: boxShadow={scrolledUnder && stickyLift ? 'low' : 'none'}.",
   ],
   conditionalChecklist: {},

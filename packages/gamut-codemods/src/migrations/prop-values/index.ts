@@ -447,6 +447,55 @@ const objectPropWarnings = (
   }
 };
 
+/*
+  Warns at numeric style-object values whose scale moved (`{ zIndex: 2 }`),
+  in files that import from the package or one of its siblings
+  (`@skillsoft/gamut-styles`). Any object literal counts, inside css() or
+  styled() or not, matching the lint rules. Nothing is rewritten.
+*/
+const objectNumberWarnings = (
+  j: JSCodeshift,
+  root: Collection,
+  config: ComponentPropChanges,
+  warn: Warn
+) => {
+  const rules = config.objectNumbers ?? [];
+  if (rules.length === 0) return;
+  const importsPackage = root
+    .find(j.ImportDeclaration)
+    .some((path: ASTPath<any>) =>
+      String(path.node.source.value).startsWith(config.package)
+    );
+  if (!importsPackage) return;
+
+  const check = (path: ASTPath<any>) => {
+    const { key, value, computed } = path.node as {
+      key: { type: string; name?: string; value?: unknown };
+      value: unknown;
+      computed?: boolean;
+    };
+    if (computed) return;
+    const keyName = key.type === 'Identifier' ? key.name : key.value;
+    const literal = literalOf(value);
+    if (typeof keyName !== 'string' || !literal?.numeric) return;
+    for (const rule of rules) {
+      if (!rule.keys.includes(keyName)) continue;
+      const token = hasOwn(rule.known, literal.value)
+        ? rule.known[literal.value]
+        : undefined;
+      warn(
+        path.node,
+        `style ${keyName}: ${literal.value} was left as a number. ${rule.note(
+          literal.value,
+          token
+        )}`
+      );
+    }
+  };
+  root.find(j.ObjectProperty).forEach(check);
+  root.find(j.Property).forEach(check);
+};
+
 export const propValues: SpliceMigration = {
   name: 'prop-values',
   kind: 'splice',
@@ -458,6 +507,7 @@ export const propValues: SpliceMigration = {
 
     const locals = componentLocals(j, root, config);
     objectPropWarnings(j, root, config, warn);
+    objectNumberWarnings(j, root, config, warn);
     if (locals.size === 0) return [];
 
     const edits: Edit[] = [];

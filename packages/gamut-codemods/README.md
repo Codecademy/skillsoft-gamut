@@ -56,7 +56,9 @@ npx @skillsoft/gamut-codemods elevation .
 
 Any other raw `zIndex` number, like `zIndex={2}` or `zIndex={10}`, is left alone with a warning. Gamut's layers moved from single digits to a scale spaced by 100, so a raw number now sits below Gamut's `foreground` layer. Expressions built on `zIndexes`, `elements` or `theme`, like `zIndex={zIndexes.modal + 1}`, are already on the scale and don't warn.
 
-Not covered, so check these by hand: `zIndex` and `boxShadow` in `css()`, `styled()` and style objects, and any value read from a variable. The `@skillsoft/gamut/no-raw-z-index` and `@skillsoft/gamut/no-raw-box-shadow` rules in `configs.recommended` find them.
+A numeric `zIndex` or `'z-index'` in an object literal, such as `css({ zIndex: 2 })` or a `styled()` object, gets a warning in files that import from `@skillsoft/gamut*`. It isn't rewritten: a token name only resolves through Gamut's `css()` and system props, and plain Emotion would emit it as invalid CSS. For `-1`, `0` and `1`, the warning names the token that replaced that layer.
+
+Not covered, so check these by hand: `z-index` in `styled` template strings, raw `boxShadow` values anywhere, and any value read from a variable. The `@skillsoft/gamut/no-raw-z-index` and `@skillsoft/gamut/no-raw-box-shadow` rules in `configs.recommended` find most of them.
 
 ## Running scope-swap
 

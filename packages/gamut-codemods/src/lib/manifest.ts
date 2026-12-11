@@ -116,6 +116,27 @@ export interface ComponentPropChanges {
   anyComponent?: Record<string, PropChange>;
   /* Object-literal properties the codemod can only warn about. */
   objectProps?: ObjectPropChange[];
+  // Numeric style-object values the codemod can only warn about.
+  objectNumbers?: ObjectNumberChange[];
+}
+
+/*
+  A numeric value in a style object (`css({ zIndex: 2 })`, a `styled()`
+  object, a loose `{ 'z-index': 10 }`) whose scale moved. Nothing is
+  rewritten: a token name only resolves through Gamut's css() and system
+  props, and plain Emotion would emit it as invalid CSS. Checked in files
+  that import from any package starting with `package`.
+*/
+export interface ObjectNumberChange {
+  // Property names to match, e.g. `zIndex` and `z-index`.
+  keys: string[];
+  // Old number -> the token that took its place, for a specific hint.
+  known: Record<string, string>;
+  /*
+    Builds the warning for one value. `token` is set when the number is
+    in `known`.
+  */
+  note: (value: string, token?: string) => string;
 }
 
 /*

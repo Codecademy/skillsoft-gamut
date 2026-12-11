@@ -14,13 +14,28 @@ const Z_INDEX_SCALE =
 
 const RAW_Z_INDEX = `Gamut's layers moved from single digits to the zIndexes scale (${Z_INDEX_SCALE}), so a raw number now sits below Gamut's foreground layer, and below any zIndex this codemod converted to a token. Use a token name (zIndex="modal"), or offset one (zIndex={zIndexes.modal + 1}).`;
 
+const RAW_Z_INDEX_STYLE = `Gamut's layers moved from single digits to the zIndexes scale (${Z_INDEX_SCALE}), so a raw number now sits below Gamut's foreground layer. In Gamut's css() or a system prop, use a token name (zIndex: 'modal'). In plain Emotion or CSS, use the number (zIndex: zIndexes.modal).`;
+
+// The layers Gamut drew at these numbers before the scale.
+const Z_INDEX_LAYERS: Record<string, string> = {
+  '-1': 'underlay',
+  '0': 'base',
+  '1': 'foreground',
+};
+
+const Z_INDEX_VALUES: Record<string, number> = {
+  underlay: -100,
+  base: 0,
+  foreground: 100,
+};
+
 /*
   Old Gamut layers -> tokens. Gamut drew underlays at -1, the ground at 0
   and raised content at 1, so those three numbers keep their place
   relative to Gamut's own surfaces. Anything else warns.
 */
 const zIndex = (values: Record<string, string> = {}): PropChange => ({
-  values: { '-1': 'underlay', '0': 'base', '1': 'foreground', ...values },
+  values: { ...Z_INDEX_LAYERS, ...values },
   otherNumbers: RAW_Z_INDEX,
   hint: `If it holds a number, check it against the new scale: ${RAW_Z_INDEX}`,
   trustedRoots: ['zIndexes', 'elements', 'theme'],
@@ -79,6 +94,16 @@ export const manifest: Manifest = {
     },
     // The zIndex system prop, on Box and every other component that takes it.
     anyComponent: { zIndex: zIndex() },
+    objectNumbers: [
+      {
+        keys: ['zIndex', 'z-index'],
+        known: Z_INDEX_LAYERS,
+        note: (value, token) =>
+          token
+            ? `Gamut's ${token} layer, which was ${value}, is ${Z_INDEX_VALUES[token]} now. In Gamut's css() or a system prop, use '${token}'. In plain Emotion or CSS, use zIndexes.${token}.`
+            : `${RAW_Z_INDEX_STYLE}`,
+      },
+    ],
   },
   themeKeys: [
     {
