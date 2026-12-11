@@ -26,7 +26,7 @@ export const Default: Story = {
   },
   render: (args) => (
     <FormGroup {...args}>
-      <Input disabled={args.disabled} error={!!args.error} id="default-input" />
+      <Input disabled={args.disabled} error={!!args.error} id={args.htmlFor} />
     </FormGroup>
   ),
   play: ({ canvas }) => {

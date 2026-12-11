@@ -68,7 +68,7 @@ export const WithinFormGroup: Story = {
     icon: icons.ViewIcon,
   },
   render: (args) => (
-    <FormGroup htmlFor="example-123" isSoloField label="i am a smol label">
+    <FormGroup htmlFor={args.id} isSoloField label="i am a smol label">
       <Input {...args} />
     </FormGroup>
   ),
