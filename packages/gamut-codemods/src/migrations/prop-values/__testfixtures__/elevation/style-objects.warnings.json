@@ -1,7 +1,7 @@
 [
   "fixture.tsx:4 style zIndex: 2 was left as a number. Gamut's layers moved from single digits",
   "In plain Emotion or CSS, use the number (zIndex: zIndexes.modal)",
-  "fixture.tsx:7 style zIndex: 1 was left as a number. Gamut's foreground layer, which was 1, is 100 now. In Gamut's css() or a system prop, use 'foreground'. In plain Emotion or CSS, use zIndexes.foreground.",
+  "fixture.tsx:7 style zIndex: 1 was left as a number. Gamut's foreground layer, which was 1, is 100 now, but foreground would lift it above any raw zIndex from 2 to 99 that it stacks with, such as a sibling at 2 or a header at 14. Move it to foreground only together with those numbers. In Gamut's css() or a system prop, use 'foreground'. In plain Emotion or CSS, use zIndexes.foreground.",
   "style zIndex: -1 was left as a number. Gamut's underlay layer, which was -1, is -100 now",
   "style z-index: 10 was left as a number"
 ]

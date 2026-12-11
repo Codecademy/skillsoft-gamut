@@ -2,5 +2,8 @@
   "Card shadow 'patternLeft': Card no longer draws a pattern underlay",
   "Card shadow 'patternRight'",
   "Card pattern was removed, so it was dropped",
-  "Card shadow is not a literal, so it was not converted. Check its value by hand. Card's shadow prop is now a boolean outline prop"
+  "fixture.tsx:5 StyledPattern was only used by a dropped prop, so it was removed.",
+  "Card shadow={shadow} is not a literal, so it became outline={shadow === 'outline'}. Check it by hand.",
+  "If the value comes from your own prop typed as Card's shadow, retype that prop too.",
+  "Card shadow={framed ? 'outline' : 'none'} is not a literal, so it became outline={(framed ? 'outline' : 'none') === 'outline'}"
 ]

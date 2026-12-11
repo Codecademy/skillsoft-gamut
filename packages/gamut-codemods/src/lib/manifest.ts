@@ -80,10 +80,18 @@ export interface PropChange {
   */
   trustedRoots?: string[];
   /*
-    Old values (keyed like `values`) that are converted or dropped, but
-    warn anyway, because the result only approximates the old value.
+    Old values (keyed like `values`) that warn with this text. A converted
+    or dropped value still warns, because the result only approximates the
+    old value. A number left in place warns with its note instead of
+    `otherNumbers`.
   */
   notes?: Record<string, string>;
+  /*
+    With `replace`: the attribute text for a value that isn't a literal,
+    given the expression's source (`shadow={kind}` -> `outline={kind ===
+    'outline'}`). It always warns, so the result gets checked by hand.
+  */
+  dynamic?: (expression: string) => string;
 }
 
 /*

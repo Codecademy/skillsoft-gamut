@@ -1,7 +1,19 @@
-import { CheckerLoose } from '@skillsoft/gamut-patterns';
-import { Card as GamutCard } from '@skillsoft/gamut';
+import styled from '@emotion/styled';
+import { CheckerRegular } from '@skillsoft/gamut-patterns';
+import { Card as GamutCard, CardProps } from '@skillsoft/gamut';
 
-export const Cards = ({ framed }: { framed: boolean }) => (
+
+const SharedPattern = styled(CheckerRegular)``;
+
+export const Shared = () => <SharedPattern />;
+
+export const Cards = ({
+  framed,
+  shadow,
+}: {
+  framed: boolean;
+  shadow: CardProps['shadow'];
+}) => (
   <>
     <GamutCard outline>Outline</GamutCard>
     <GamutCard isInteractive>
@@ -12,8 +24,14 @@ export const Cards = ({ framed }: { framed: boolean }) => (
     >
       Pattern
     </GamutCard>
+    <GamutCard>
+      Styled pattern
+    </GamutCard>
+    <GamutCard>Shared pattern</GamutCard>
     <GamutCard>Mirrored</GamutCard>
-    <GamutCard shadow={framed ? 'outline' : 'none'}>Dynamic</GamutCard>
+    <GamutCard>Off</GamutCard>
+    <GamutCard outline={shadow === 'outline'}>Forwarded</GamutCard>
+    <GamutCard outline={(framed ? 'outline' : 'none') === 'outline'}>Dynamic</GamutCard>
     <GamutCard>Plain</GamutCard>
   </>
 );

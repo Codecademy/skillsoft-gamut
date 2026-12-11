@@ -1,4 +1,7 @@
 [
+  "fixture.tsx:17 Box zIndex={1} was left as a number. Gamut's foreground layer, which was 1, is 100 now. It was left at 1 because foreground would lift it above any raw zIndex from 2 to 99 that it stacks with",
+  "fixture.tsx:20 Box zIndex={1} was left as a number. Gamut's foreground layer",
+  "ToolTip zIndex={1} was left as a number. Gamut's foreground layer",
   "Box zIndex={2} was left as a number. Gamut's layers moved from single digits to the zIndexes scale",
   "Box zIndex is not a literal, so it was not converted. Check its value by hand. If it holds a number",
   "layer is declared at line",

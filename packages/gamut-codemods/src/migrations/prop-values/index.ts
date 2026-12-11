@@ -70,10 +70,14 @@ const propsFor = (config: ComponentPropChanges, component: string) => ({
   ...(hasOwn(config.components, component) ? config.components[component] : {}),
 });
 
-/* A literal's value as text, as the tables key it: `'small'`, `1`, `-1`. */
+/*
+  A literal's value as text, as the tables key it: `'small'`, `1`, `-1`,
+  `false`.
+*/
 interface Literal {
   value: string;
   numeric: boolean;
+  boolean?: boolean;
   start: number;
   end: number;
 }
@@ -96,6 +100,18 @@ const literalOf = (node: unknown): Literal | undefined => {
     end: number;
   } | null;
   if (!n) return undefined;
+  const isBoolean =
+    n.type === 'BooleanLiteral' ||
+    (n.type === 'Literal' && typeof n.value === 'boolean');
+  if (isBoolean) {
+    return {
+      value: String(n.value),
+      numeric: false,
+      boolean: true,
+      start: n.start,
+      end: n.end,
+    };
+  }
   const isNumber =
     n.type === 'NumericLiteral' ||
     (n.type === 'Literal' && typeof n.value === 'number');
@@ -168,6 +184,8 @@ interface Context {
   source: string;
   warn: Warn;
   path: ASTPath<JSXOpeningElement>;
+  // Dropped attributes, for the unused-declaration cleanup.
+  dropped: JSXAttribute[];
 }
 
 /*
@@ -182,7 +200,7 @@ const literalEdit = (
   quote = "'"
 ): Edit | undefined => {
   if (!hasOwn(values, literal.value)) return undefined;
-  const q = literal.numeric ? quote : source[literal.start];
+  const q = literal.numeric || literal.boolean ? quote : source[literal.start];
   return {
     start: literal.start,
     end: literal.end,
@@ -230,7 +248,7 @@ const attributeEdits = (
   attr: JSXAttribute,
   change: PropChange,
   component: string,
-  { source, warn, path }: Context
+  { source, warn, path, dropped }: Context
 ): Edit[] => {
   const name = attr.name as unknown as {
     name: string;
@@ -243,12 +261,17 @@ const attributeEdits = (
       ? change.notes[value]
       : undefined;
 
+  const drop = () => {
+    dropped.push(attr);
+    return dropEdit(attr, source);
+  };
+
   if (change.removed) {
     warn(
       path.node,
       `${label} was removed, so it was dropped. ${change.removed}`
     );
-    return [dropEdit(attr, source)];
+    return [drop()];
   }
 
   const container = attr.value?.type === 'JSXExpressionContainer';
@@ -262,7 +285,7 @@ const attributeEdits = (
       if (note) warn(path.node, `${label} '${whole.value}': ${note}`);
       return [
         text === null
-          ? dropEdit(attr, source)
+          ? drop()
           : {
               start: (attr as unknown as { start: number }).start,
               end: (attr as unknown as { end: number }).end,
@@ -270,8 +293,37 @@ const attributeEdits = (
             },
       ];
     }
-    if (!whole && attr.value) {
-      const hint = change.hint ? ` ${change.hint}` : '';
+    const hint = change.hint ? ` ${change.hint}` : '';
+    if (whole) {
+      warn(
+        path.node,
+        `${label} ${whole.value} has no replacement, so it was left alone. Check it by hand.${hint}`
+      );
+      return [];
+    }
+    const code =
+      expression && expression.type !== 'JSXEmptyExpression'
+        ? source.slice(
+            (expression as unknown as { start: number }).start,
+            (expression as unknown as { end: number }).end
+          )
+        : undefined;
+    if (code !== undefined && change.dynamic) {
+      const simple = /^[\w$.]+$/.test(code);
+      const text = change.dynamic(simple ? code : `(${code})`);
+      warn(
+        path.node,
+        `${label}={${code}} is not a literal, so it became ${text}. Check it by hand.${hint}`
+      );
+      return [
+        {
+          start: (attr as unknown as { start: number }).start,
+          end: (attr as unknown as { end: number }).end,
+          text,
+        },
+      ];
+    }
+    if (attr.value) {
       warn(
         path.node,
         `${label} is not a literal, so it was not converted. Check its value by hand.${hint}`
@@ -297,7 +349,9 @@ const attributeEdits = (
     ) {
       warn(
         path.node,
-        `${label}={${literal.value}} was left as a number. ${change.otherNumbers}`
+        `${label}={${literal.value}} was left as a number. ${
+          noteFor(literal.value) ?? change.otherNumbers
+        }`
       );
     }
   };
@@ -496,6 +550,143 @@ const objectNumberWarnings = (
   root.find(j.Property).forEach(check);
 };
 
+interface Span {
+  start: number;
+  end: number;
+}
+
+const within = (node: Span, spans: Span[]) =>
+  spans.some((span) => node.start >= span.start && node.end <= span.end);
+
+// A whole statement, from the start of its line through its newline.
+const statementEdit = (node: Span, source: string): Edit => {
+  let { start } = node;
+  while (start > 0 && /[ \t]/.test(source[start - 1])) start -= 1;
+  let { end } = node;
+  if (source[end] === '\n') end += 1;
+  return { start, end, text: '' };
+};
+
+/*
+  Names an identifier or a JSX tag reads (`StyledPattern`,
+  `<StyledPattern />`) outside the given spans. Object keys and member
+  properties count too, so this errs toward keeping a declaration.
+*/
+const usedOutside = (
+  j: JSCodeshift,
+  root: Collection,
+  name: string,
+  spans: Span[]
+) =>
+  root
+    .find(j.Identifier, { name })
+    .some((p: ASTPath<any>) => !within(p.node, spans)) ||
+  root
+    .find(j.JSXIdentifier, { name })
+    .some((p: ASTPath<any>) => !within(p.node, spans));
+
+/*
+  A dropped attribute that passed a local declaration (`pattern=
+  {StyledPattern}`) can leave it unused, which fails lint. When the
+  declaration is a top-level, unexported `const X = …` that nothing else
+  reads, it is removed, along with the imports only it used. Anything
+  else is left for lint to find.
+*/
+const unusedDeclarationEdits = (
+  j: JSCodeshift,
+  root: Collection,
+  dropped: JSXAttribute[],
+  source: string,
+  warn: Warn
+): Edit[] => {
+  const removed: Span[] = dropped.map((attr) => attr as unknown as Span);
+  const declarations: { name: string; statement: Span; init: Span }[] = [];
+  const names = new Set<string>();
+  for (const attr of dropped) {
+    const expression = attributeExpression(attr);
+    if (expression?.type === 'Identifier' && expression.name) {
+      names.add(expression.name);
+    }
+  }
+  if (names.size === 0) return [];
+
+  for (const name of names) {
+    root
+      .find(j.VariableDeclaration)
+      .filter(
+        (p: ASTPath<any>) =>
+          p.parent?.node.type === 'Program' &&
+          p.node.declarations.length === 1 &&
+          p.node.declarations[0].id.type === 'Identifier' &&
+          p.node.declarations[0].id.name === name &&
+          !!p.node.declarations[0].init
+      )
+      .forEach((p: ASTPath<any>) => {
+        if (declarations.some((d) => d.name === name)) return;
+        const statement = p.node as Span;
+        const id = p.node.declarations[0].id as Span;
+        if (usedOutside(j, root, name, [...removed, id])) return;
+        declarations.push({
+          name,
+          statement,
+          init: p.node.declarations[0].init as Span,
+        });
+      });
+  }
+  const edits = declarations.map(({ name, statement }) => {
+    warn(
+      statement as Parameters<Warn>[0],
+      `${name} was only used by a dropped prop, so it was removed.`
+    );
+    return statementEdit(statement, source);
+  });
+  removed.push(...declarations.map((d) => d.statement));
+
+  /*
+    Imports that a dropped prop passed (`pattern={CheckerDense}`) or a
+    removed declaration read, and that nothing else reads.
+  */
+  root.find(j.ImportDeclaration).forEach((p: ASTPath<any>) => {
+    const declaration = p.node;
+    const specifiers: any[] = declaration.specifiers ?? [];
+    if (specifiers.length === 0) return;
+    const unused = (spec: any) => {
+      const local = nameOf(spec.local);
+      const reads = root
+        .find(j.Identifier, { name: local })
+        .filter((r: ASTPath<any>) => !within(r.node, [declaration]));
+      const freed =
+        names.has(local) ||
+        reads.some((r: ASTPath<any>) =>
+          declarations.some((d) => within(r.node, [d.init]))
+        );
+      return freed && !usedOutside(j, root, local, [...removed, declaration]);
+    };
+    const kept = specifiers.filter((spec) => !unused(spec));
+    if (kept.length === specifiers.length) return;
+    if (kept.length === 0) {
+      edits.push(statementEdit(declaration, source));
+      return;
+    }
+    const text = (spec: Span) => source.slice(spec.start, spec.end);
+    const leading = kept.filter((spec) => spec.type !== 'ImportSpecifier');
+    const named = kept.filter((spec) => spec.type === 'ImportSpecifier');
+    const parts = [
+      ...leading.map(text),
+      ...(named.length > 0 ? [`{ ${named.map(text).join(', ')} }`] : []),
+    ];
+    const kind = declaration.importKind === 'type' ? 'type ' : '';
+    edits.push({
+      start: declaration.start,
+      end: declaration.source.end,
+      text: `import ${kind}${parts.join(', ')} from ${text(
+        declaration.source
+      )}`,
+    });
+  });
+  return edits;
+};
+
 export const propValues: SpliceMigration = {
   name: 'prop-values',
   kind: 'splice',
@@ -511,6 +702,7 @@ export const propValues: SpliceMigration = {
     if (locals.size === 0) return [];
 
     const edits: Edit[] = [];
+    const dropped: JSXAttribute[] = [];
     const linked = new Map<string, Record<string, string>>();
     root
       .find(j.JSXOpeningElement)
@@ -536,6 +728,7 @@ export const propValues: SpliceMigration = {
               source,
               warn,
               path,
+              dropped,
             })
           );
 
@@ -552,6 +745,7 @@ export const propValues: SpliceMigration = {
       });
 
     edits.push(...linkedEdits(j, root, linked, source));
+    edits.push(...unusedDeclarationEdits(j, root, dropped, source, warn));
     return edits;
   },
 };

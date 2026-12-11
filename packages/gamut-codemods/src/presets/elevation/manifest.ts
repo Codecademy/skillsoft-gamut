@@ -16,12 +16,29 @@ const RAW_Z_INDEX = `Gamut's layers moved from single digits to the zIndexes sca
 
 const RAW_Z_INDEX_STYLE = `Gamut's layers moved from single digits to the zIndexes scale (${Z_INDEX_SCALE}), so a raw number now sits below Gamut's foreground layer. In Gamut's css() or a system prop, use a token name (zIndex: 'modal'). In plain Emotion or CSS, use the number (zIndex: zIndexes.modal).`;
 
-// The layers Gamut drew at these numbers before the scale.
-const Z_INDEX_LAYERS: Record<string, string> = {
+/*
+  The layers a raw number converts to on its own. Neither moves past a
+  positive number, so nothing left raw beside them changes order. 1 is
+  left alone: as foreground (100) it would jump above every raw 2 to 99
+  near it.
+*/
+const SAFE_Z_INDEX_LAYERS: Record<string, string> = {
   '-1': 'underlay',
   '0': 'base',
+};
+
+// The layers Gamut drew at these numbers before the scale.
+const Z_INDEX_LAYERS: Record<string, string> = {
+  ...SAFE_Z_INDEX_LAYERS,
   '1': 'foreground',
 };
+
+const FOREGROUND_WAS = "Gamut's foreground layer, which was 1, is 100 now";
+
+const FOREGROUND_RISK =
+  'foreground would lift it above any raw zIndex from 2 to 99 that it stacks with, such as a sibling at 2 or a header at 14. Move it to foreground only together with those numbers.';
+
+const FOREGROUND_NOTE = `${FOREGROUND_WAS}. It was left at 1 because ${FOREGROUND_RISK}`;
 
 const Z_INDEX_VALUES: Record<string, number> = {
   underlay: -100,
@@ -30,12 +47,14 @@ const Z_INDEX_VALUES: Record<string, number> = {
 };
 
 /*
-  Old Gamut layers -> tokens. Gamut drew underlays at -1, the ground at 0
-  and raised content at 1, so those three numbers keep their place
-  relative to Gamut's own surfaces. Anything else warns.
+  Old Gamut layers -> tokens. Gamut drew underlays at -1 and the ground at
+  0, so those numbers become underlay and base. Anything else warns: a
+  token lifts a number far above the raw numbers it stacked with.
 */
 const zIndex = (values: Record<string, string> = {}): PropChange => ({
-  values: { ...Z_INDEX_LAYERS, ...values },
+  values: { ...SAFE_Z_INDEX_LAYERS, ...values },
+  // BodyPortal maps its own 1, its old default.
+  notes: '1' in values ? {} : { '1': FOREGROUND_NOTE },
   otherNumbers: RAW_Z_INDEX,
   hint: `If it holds a number, check it against the new scale: ${RAW_Z_INDEX}`,
   trustedRoots: ['zIndexes', 'elements', 'theme'],
@@ -46,6 +65,9 @@ const overlayZIndex = zIndex({ '3': 'modal' });
 
 const PATTERN_REMOVED =
   'Card no longer draws a pattern underlay, so the shadow was dropped and the card renders without the pattern.';
+
+const SHADOW_HINT =
+  "Card's shadow prop is now a boolean outline prop: pass outline where the value was 'outline', and drop it otherwise. patternLeft and patternRight have no replacement. If the value comes from your own prop typed as Card's shadow, retype that prop too.";
 
 const DEPTH_NOTE =
   "Shadows moved to theme.depth: rest-shadow is theme.depth.low and hover-shadow is theme.depth['low-hover']. The transforms have no replacement. themed() can't read depth, so read it from the theme: ({ theme }) => theme.depth.low.";
@@ -65,16 +87,18 @@ export const manifest: Manifest = {
             none: null,
             patternLeft: null,
             patternRight: null,
+            false: null,
           },
+          dynamic: (value) => `outline={${value} === 'outline'}`,
           notes: {
             patternLeft: PATTERN_REMOVED,
             patternRight: PATTERN_REMOVED,
           },
-          hint: "Card's shadow prop is now a boolean outline prop: pass outline where the value was 'outline', and drop it otherwise. patternLeft and patternRight have no replacement.",
+          hint: SHADOW_HINT,
         },
         pattern: {
           removed:
-            'Card no longer draws a pattern underlay. Remove the pattern import if nothing else uses it.',
+            'Card no longer draws a pattern underlay. A pattern declared or imported only for this prop is removed too.',
         },
       },
       // BodyPortal defaulted to 1. Popover portaled at 5 and Toaster at 4.
@@ -98,10 +122,14 @@ export const manifest: Manifest = {
       {
         keys: ['zIndex', 'z-index'],
         known: Z_INDEX_LAYERS,
-        note: (value, token) =>
-          token
-            ? `Gamut's ${token} layer, which was ${value}, is ${Z_INDEX_VALUES[token]} now. In Gamut's css() or a system prop, use '${token}'. In plain Emotion or CSS, use zIndexes.${token}.`
-            : `${RAW_Z_INDEX_STYLE}`,
+        note: (value, token) => {
+          if (!token) return RAW_Z_INDEX_STYLE;
+          const swap = `In Gamut's css() or a system prop, use '${token}'. In plain Emotion or CSS, use zIndexes.${token}.`;
+          if (token === 'foreground') {
+            return `${FOREGROUND_WAS}, but ${FOREGROUND_RISK} ${swap}`;
+          }
+          return `Gamut's ${token} layer, which was ${value}, is ${Z_INDEX_VALUES[token]} now. ${swap}`;
+        },
       },
     ],
   },

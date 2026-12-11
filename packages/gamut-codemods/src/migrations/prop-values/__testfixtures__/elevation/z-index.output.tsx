@@ -14,15 +14,15 @@ const Local = (props: { zIndex: number }) => null;
 
 export const Layers = ({ open, layer }: { open: boolean; layer: number }) => (
   <>
-    <Box position="relative" zIndex="foreground" />
+    <Box position="relative" zIndex={1} />
     <Box position="absolute" zIndex="underlay" />
     <FlexBox zIndex="base" />
-    <Box zIndex={open ? 'foreground' : 'base'} />
+    <Box zIndex={open ? 1 : 'base'} />
     <Box zIndex="modal" />
     <Box zIndex={zIndexes.foreground + 1} />
     <Box zIndex={2} />
     <Box zIndex={layer} />
-    <ToolTip info="Tip" zIndex="foreground">
+    <ToolTip info="Tip" zIndex={1}>
       Hover
     </ToolTip>
     <BodyPortal zIndex="popover">Popover</BodyPortal>
