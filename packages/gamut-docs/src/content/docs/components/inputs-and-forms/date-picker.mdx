@@ -108,41 +108,9 @@ Pass `children` to skip the default layout entirely — `DatePicker` still provi
 
 <StoryEmbed id="organisms-datepicker--translations" height="26rem" />
 
-## Prop Reference
-
-### Mode
-
-Covered above under Patterns — [single](#building-a-single-date-picker) and [range](#building-a-range-picker).
-
-### Placement
-
-`placement="inline"` (used throughout this page) renders the calendar in normal layout flow; `placement="floating"` escapes via a portal:
-
-<StoryEmbed id="organisms-datepicker--floating-placement" height="26rem" />
-
-### Input size
-
-`inputSize="sm"` (the default is `"md"`) reduces the date input's padding:
-
-<StoryEmbed id="organisms-datepicker--range-small" height="24rem" />
-
 ### Quick actions
 
-Default (single: Yesterday/Today/Tomorrow; range: Last 7/30/90 days), disabled (`quickActions={null}`), and custom (`CalendarQuickAction[]`) are each their own story, for both modes.
-
-#### Single, default
-
-<StoryEmbed
-  id="organisms-datepicker--single-default-quick-actions"
-  height="24rem"
-/>
-
-#### Range, default
-
-<StoryEmbed
-  id="organisms-datepicker--range-default-quick-actions"
-  height="26rem"
-/>
+The calendar shows quick actions by default: Yesterday, Today, and Tomorrow for a single date, or Last 7, 30, and 90 days for a range. Pass your own `CalendarQuickAction[]` to `quickActions` to customize them, or `quickActions={null}` to remove them.
 
 #### Single, custom
 
@@ -158,8 +126,17 @@ Default (single: Yesterday/Today/Tomorrow; range: Last 7/30/90 days), disabled (
   height="26rem"
 />
 
-- [Single, no quick actions](https://gamut.codecademy.com/?path=/story/organisms-datepicker--single-no-quick-actions)
-- [Range, no quick actions](https://gamut.codecademy.com/?path=/story/organisms-datepicker--range-no-quick-actions)
+#### Single, no quick actions
+
+<StoryEmbed id="organisms-datepicker--single-no-quick-actions" height="24rem" />
+
+#### Range, no quick actions
+
+<StoryEmbed id="organisms-datepicker--range-no-quick-actions" height="26rem" />
+
+## Playground
+
+<StoryEmbed id="organisms-datepicker--default" height="26rem" />
 
 ## Accessibility considerations
 

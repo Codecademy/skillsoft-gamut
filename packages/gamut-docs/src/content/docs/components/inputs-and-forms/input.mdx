@@ -25,17 +25,32 @@ Use `Input` to handle `text`, `number`, and `file` input types within forms.
 
 ## Usage examples
 
+### Accepting a number
+
+Set `type="number"` for numeric entry. The browser renders it as a spinbutton:
+
+<StoryEmbed id="atoms-forminputs-input--number" height="6rem" />
+
+### Uploading a file
+
+Set `type="file"` to render a file picker:
+
+<StoryEmbed id="atoms-forminputs-input--file" height="6rem" />
+
 ### Pairing with FormGroup
 
 Give `FormGroup` an `htmlFor` and `Input` the matching `id` for an accessible label — `FormGroup` styles the error state to match too.
 
 #### Default
 
-<StoryEmbed id="atoms-forminputs-input--form-group-default" height="8rem" />
+<StoryEmbed id="atoms-forminputs-input--within-form-group" height="8rem" />
 
 #### Error
 
-<StoryEmbed id="atoms-forminputs-input--form-group-error" height="10rem" />
+<StoryEmbed
+  id="atoms-forminputs-input--within-form-group-error"
+  height="10rem"
+/>
 
 ### Adding a custom icon
 
@@ -70,60 +85,6 @@ export const CustomFormGroup: React.FC<{
 );
 ```
 
-## Prop Reference
-
-### Type
-
-#### Text
+## Playground
 
 <StoryEmbed id="atoms-forminputs-input--default" height="6rem" />
-
-#### Number
-
-<StoryEmbed id="atoms-forminputs-input--number" height="6rem" />
-
-#### File
-
-<StoryEmbed id="atoms-forminputs-input--file" height="6rem" />
-
-### State
-
-#### Error
-
-<StoryEmbed id="atoms-forminputs-input--error" height="6rem" />
-
-#### Validated
-
-<StoryEmbed id="atoms-forminputs-input--validated" height="6rem" />
-
-#### Disabled
-
-<StoryEmbed id="atoms-forminputs-input--disabled" height="6rem" />
-
-#### Placeholder
-
-<StoryEmbed id="atoms-forminputs-input--placeholder" height="6rem" />
-
-### Size
-
-`size="sm"` reduces padding for a more compact field, across every type and state:
-
-#### Text
-
-<StoryEmbed id="atoms-forminputs-input--text-small" height="6rem" />
-
-#### Text, error
-
-<StoryEmbed id="atoms-forminputs-input--text-small-error" height="6rem" />
-
-#### Number
-
-<StoryEmbed id="atoms-forminputs-input--number-small" height="6rem" />
-
-#### File
-
-<StoryEmbed id="atoms-forminputs-input--file-small" height="6rem" />
-
-#### Disabled
-
-<StoryEmbed id="atoms-forminputs-input--disabled-small" height="6rem" />

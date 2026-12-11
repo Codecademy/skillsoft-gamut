@@ -101,32 +101,14 @@ Pass `inputProps.hidden` to render a native `<input type="hidden">` with the sel
   height="10rem"
 />
 
-## Prop Reference
+### Adding detail to options
 
-### Option content
-
-`icon`, `subtitle`, `rightLabel`, and `abbreviation` can each be added to an option to enrich how it renders.
-
-#### Icon
-
-<StoryEmbed id="atoms-forminputs-selectdropdown--icons" height="10rem" />
-
-#### Subtitle
-
-<StoryEmbed id="atoms-forminputs-selectdropdown--subtitles" height="10rem" />
-
-#### Right label
-
-<StoryEmbed id="atoms-forminputs-selectdropdown--right-labels" height="10rem" />
-
-#### Abbreviation
+`icon`, `subtitle`, `rightLabel`, and `abbreviation` can each be added to an option to enrich how it renders. `abbreviation` replaces the full label in the input once the option is selected:
 
 <StoryEmbed
-  id="atoms-forminputs-selectdropdown--abbreviated-input"
+  id="atoms-forminputs-selectdropdown--abbreviated-with-subtitle-and-right-label"
   height="10rem"
 />
-
-#### Disabled option
 
 Set `disabled` on an individual option to keep it visible but unselectable:
 
@@ -135,75 +117,20 @@ Set `disabled` on an individual option to keep it visible but unselectable:
   height="10rem"
 />
 
-### Grouped options
+### Grouping options
 
-#### Dividers
+Nest options in groups. Give a group a `label` to title it, or set `divider` to separate it from the group above with a line. Options inside a group take the same `icon`, `subtitle`, and other content as ungrouped ones:
+
+<StoryEmbed
+  id="atoms-forminputs-selectdropdown--grouped-icons"
+  height="10rem"
+/>
 
 <StoryEmbed
   id="atoms-forminputs-selectdropdown--group-dividers"
   height="10rem"
 />
 
-#### Labels
+## Playground
 
-<StoryEmbed id="atoms-forminputs-selectdropdown--group-labels" height="10rem" />
-
-### Layout & positioning
-
-`inputWidth`/`dropdownWidth` size the input and menu independently, and `menuAlignment="end"` aligns the menu to the input's end edge instead of its start.
-
-#### Independent widths
-
-<StoryEmbed
-  id="atoms-forminputs-selectdropdown--independent-widths"
-  height="10rem"
-/>
-
-#### Menu alignment
-
-<StoryEmbed
-  id="atoms-forminputs-selectdropdown--menu-alignment-right"
-  height="10rem"
-/>
-
-#### Shown options limit
-
-`shownOptionsLimit` controls how many options are visible before the menu scrolls — the default and maximum is `6`:
-
-<StoryEmbed
-  id="atoms-forminputs-selectdropdown--shown-options-three"
-  height="14rem"
-/>
-
-#### Z-index
-
-`zIndex` (default `auto`) raises the dropdown above other positioned elements, like a sticky table header:
-
-<StoryEmbed
-  id="atoms-forminputs-selectdropdown--z-index-on-menu"
-  height="14rem"
-/>
-
-### Size
-
-#### Base
-
-<StoryEmbed id="atoms-forminputs-selectdropdown--base" height="8rem" />
-
-#### Small
-
-<StoryEmbed id="atoms-forminputs-selectdropdown--small" height="8rem" />
-
-### State
-
-#### Searchable
-
-<StoryEmbed id="atoms-forminputs-selectdropdown--searchable" height="8rem" />
-
-#### Disabled
-
-<StoryEmbed id="atoms-forminputs-selectdropdown--disabled" height="8rem" />
-
-#### Error
-
-<StoryEmbed id="atoms-forminputs-selectdropdown--error" height="8rem" />
+<StoryEmbed id="atoms-forminputs-selectdropdown--default" height="10rem" />
