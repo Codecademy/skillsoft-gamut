@@ -23,9 +23,9 @@ const meta: Meta<typeof Toggle> = {
         <Toggle
           {...args}
           checked={checked}
-          onClick={() => {
+          onClick={(event) => {
             setChecked((value) => !value);
-            args.onClick?.();
+            args.onClick?.(event);
           }}
         />
       );

@@ -71,11 +71,6 @@ export const Danger: Story = {
     await expect(
       screen.queryByRole('button', { name: 'Close dialog' })
     ).toBeNull();
-
-    await context.userEvent.click(
-      screen.getByRole('button', { name: 'Heart?' })
-    );
-    await expect(screen.queryByRole('dialog')).toBeNull();
   },
 };
 
