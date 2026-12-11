@@ -10,6 +10,7 @@ Each preset is one upgrade. Run them in order if you're more than one behind.
 | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
 | `scope-swap`         | Moving from `@codecademy/gamut*` to `@skillsoft/gamut*`                                                                                 |
 | `size-and-alignment` | Size values move to `sm` / `md` / `lg`, Select's `sizeVariant` becomes `size`, and left / right alignment values become `start` / `end` |
+| `elevation`          | Raw `zIndex` numbers become `zIndexes` tokens, `theme.elevation` becomes `theme.depth`, and Card's `shadow` prop becomes `outline`      |
 
 `npx @skillsoft/gamut-codemods list` shows every preset and the migrations inside it.
 
@@ -34,6 +35,30 @@ It rewrites JSX attributes on the components listed in `src/presets/size-and-ali
 Only string literals are converted, as `prop="old"` or `prop={'old'}`. Any other expression for a prop that has values to convert gets a warning, so check it by hand.
 
 Not covered, so check these by hand: values in object literals (such as DataList column `justify`), `textAlign` on `Text`, `position` on GridForm fields, and any prop read from a variable.
+
+## Running elevation
+
+Elevation is a surface's layer (its z-index) and its depth (its shadow). This release puts both on named scales: z-index on `zIndexes`, and shadows on `depth`, which replaces the `elevation` theme scale. Run it on code that already imports `@skillsoft/gamut`.
+
+```sh
+# Preview without writing anything
+npx @skillsoft/gamut-codemods elevation . --dry
+
+# Run it
+npx @skillsoft/gamut-codemods elevation .
+```
+
+| Migration         | What it does                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `prop-values`     | `zIndex` on any Gamut component: `-1` and `0` become `"underlay"` and `"base"`. On BodyPortal, Overlay, Modal, Dialog and SelectDropdown, the numbers Gamut itself used become their tokens too (BodyPortal `1` → `"floating"`, Overlay `3` → `"modal"`, SelectDropdown `2` → `"popover"`). Card: `shadow="outline"` → `outline`, `shadow="none"` and `shadow={false}` are dropped, any other expression becomes `outline={expr === 'outline'}` with a warning, and `patternLeft` / `patternRight` and `pattern` are dropped with a warning. A pattern declared or imported only for `pattern` is removed with its unused imports. |
+| `theme-keys`      | `theme.elevation['rest-shadow']` → `theme.depth.low` and `theme.elevation['hover-shadow']` → `theme.depth['low-hover']`, on any object (`props.theme`, `useTheme()`), keeping optional chaining. `hoverMirrored-shadow` converts to `low-hover` with a warning. The `*-transform` keys, dynamic keys, destructuring `elevation`, `Theme['elevation']` and `themed('elevation.…')` warn instead.                                                                                                                                                                                                                                    |
+| `removed-exports` | Report only. Warns at imports of `boxShadow`, `createShadow`, `ShadowDepth`, `coreElevation`, `percipioElevation` and the `Elevation*` types from `@skillsoft/gamut-styles`, saying what replaces each.                                                                                                                                                                                                                                                                                                                                                                                                                            |
+
+Any other raw `zIndex` number, like `zIndex={1}`, `zIndex={2}` or `zIndex={10}`, is left alone with a warning. `1` was Gamut's foreground layer, but `"foreground"` is 100, so converting it alone would lift it above the raw `2` to `99` it stacks with, such as a sibling at `2` or a header at `14`. Gamut's layers moved from single digits to a scale spaced by 100, so a raw number now sits below Gamut's `foreground` layer. Expressions built on `zIndexes`, `elements` or `theme`, like `zIndex={zIndexes.modal + 1}`, are already on the scale and don't warn.
+
+A numeric `zIndex` or `'z-index'` in an object literal, such as `css({ zIndex: 2 })` or a `styled()` object, gets a warning in files that import from `@skillsoft/gamut*`. It isn't rewritten: a token name only resolves through Gamut's `css()` and system props, and plain Emotion would emit it as invalid CSS. For `-1`, `0` and `1`, the warning names the token that replaced that layer.
+
+Not covered, so check these by hand: `z-index` in `styled` template strings, raw `boxShadow` values anywhere, and any value read from a variable. The `@skillsoft/gamut/no-raw-z-index` and `@skillsoft/gamut/no-raw-box-shadow` rules in `configs.recommended` find most of them.
 
 ## Running scope-swap
 
@@ -113,6 +138,7 @@ src/
   migrations/<name>/
     index.ts                 # a reusable migration
     __testfixtures__/        # <case>.input.<ext>, .output.<ext>, optional .warnings.json
+      <preset>/              # cases for one preset, when several presets share the migration
   lib/                       # shared types, module-string finder, leftovers, git guard
   transform.ts               # jscodeshift entry point
   cli.ts, bin.ts
@@ -132,7 +158,7 @@ Two rules hold it together:
 ### Changing a preset's manifest
 
 1. Add the row to `src/presets/<preset>/manifest.ts`.
-2. Add a fixture pair under the migration that handles it, e.g. `src/migrations/moved-exports/__testfixtures__/my-case.input.tsx` and `.output.tsx`.
+2. Add a fixture pair under the migration that handles it, e.g. `src/migrations/moved-exports/__testfixtures__/my-case.input.tsx` and `.output.tsx`. A migration that more than one preset uses, like `prop-values`, keeps each preset's fixtures in `__testfixtures__/<preset>/`, since the output depends on the manifest. Fixtures at the top of `__testfixtures__` run under every preset.
 3. If it should warn, add `my-case.warnings.json`: a list of substrings that must appear in the warnings.
 4. `yarn test`, or `yarn vitest run --project=node packages/gamut-codemods` once the packages are built.
 

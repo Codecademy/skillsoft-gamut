@@ -1,6 +1,6 @@
 ---
 name: gamut-migration
-description: Use this skill when running a @skillsoft/gamut-codemods preset to migrate code, or triaging what it reports. Covers scope-swap (moving an app from @codecademy/gamut* packages to @skillsoft/gamut*, including deep imports, Video, renamed Menu exports, tsconfig dom, jest mocks, ESLint plugin keys, Module Federation shared config, the removed gamut-kit, and preview builds), color-roles (moving color names onto color roles), and any later preset. Not for day-to-day Gamut usage after a migration (see gamut-review) or for building new UI.
+description: Use this skill when running a @skillsoft/gamut-codemods preset to migrate code, or triaging what it reports. Covers scope-swap (moving an app from @codecademy/gamut* packages to @skillsoft/gamut*, including deep imports, Video, renamed Menu exports, tsconfig dom, jest mocks, ESLint plugin keys, Module Federation shared config, the removed gamut-kit, and preview builds), color-roles (moving color names onto color roles), elevation (moving z-indexes and shadows onto the zIndexes and depth scales, and Card's shadow prop onto outline), and any later preset. Not for day-to-day Gamut usage after a migration (see gamut-review) or for building new UI.
 ---
 
 # Gamut Migration
@@ -9,10 +9,11 @@ Help an app move with a `@skillsoft/gamut-codemods` preset. The codemod does the
 
 ## Presets
 
-| Preset        | Use it for                                                  | Run order          |
-| ------------- | ----------------------------------------------------------- | ------------------ |
-| `scope-swap`  | Moving from `@codecademy/gamut*` to `@skillsoft/gamut*`     | First              |
-| `color-roles` | Moving Gamut color names onto the roles of the color system | After `scope-swap` |
+| Preset        | Use it for                                                          | Run order          |
+| ------------- | ------------------------------------------------------------------- | ------------------ |
+| `scope-swap`  | Moving from `@codecademy/gamut*` to `@skillsoft/gamut*`             | First              |
+| `color-roles` | Moving Gamut color names onto the roles of the color system         | After `scope-swap` |
+| `elevation`   | Moving z-indexes and shadows onto the `zIndexes` and `depth` scales | After `scope-swap` |
 
 For a short overview of every breaking change in the scope move, read [BREAKING_CHANGES.md](BREAKING_CHANGES.md). Load it only when you need the full list.
 
@@ -177,6 +178,48 @@ Some palette names have no default, because the right role depends on the brand 
 5. Record a decision the user made about a brand (which color is the accent, which blue is the primary) in the brand's own file, not in this skill.
 
 Start with the names that have the most sites. Open today: `yellow` (its role depends on the brand), dark navy fills (400 and darker, since the closest surface is light), the `blue-500` and `blue` fills and borders, and the palette names the rules above don't cover.
+
+## Preset: elevation
+
+`elevation` moves layers and shadows onto named scales: z-index onto `zIndexes` (underlay -100, base 0, foreground 100, floating 200, appBar 300, flyout 400, modal 500, popover 600, topmost 700), and shadows onto `theme.depth` (`low`, `low-hover`, `low-pressed`, `medium`, `high`). Run it after `scope-swap`, with the same steps as the Workflow.
+
+```sh
+npx @skillsoft/gamut-codemods elevation . --dry
+```
+
+What it rewrites:
+
+- `zIndex={-1}` and `zIndex={0}` on any Gamut component become `"underlay"` and `"base"`. Each portal's old default becomes its token: BodyPortal `1` → `"floating"`, Overlay, Modal and Dialog `3` → `"modal"`, SelectDropdown `2` → `"popover"`.
+- Card's `shadow` becomes the boolean `outline`: `shadow="outline"` → `outline`. `"none"` and `{false}` are dropped. Any other expression becomes `outline={expr === 'outline'}` with a warning. `patternLeft`, `patternRight` and `pattern` are dropped, and a pattern declared or imported only for `pattern` is removed with its unused imports.
+- `theme.elevation['rest-shadow']` → `theme.depth.low`, and `['hover-shadow']` and `['hoverMirrored-shadow']` → `theme.depth['low-hover']`.
+
+Warnings start with `[prop-values]`, `[theme-keys]` or `[removed-exports]`. Work through them with these rules:
+
+- **`zIndex={n} was left as a number`.** Gamut's layers are 100 apart now, so a raw number sits below Gamut's foreground layer and below every token the codemod wrote. Don't convert one number on its own. Find the numbers it stacks with (siblings, the app header, footers, often in other files) and move them together, keeping their order. Use a token, or offset one (`zIndex={zIndexes.modal + 1}`).
+- **`zIndex={1}` (Gamut's old foreground).** It's left at `1` on purpose. `"foreground"` is 100, so converting it alone lifts it above every raw `2` to `99` near it. In one repo that put full-screen decorations over footer buttons and a dotted background over an image. Treat it like any other raw number.
+- **`style zIndex: n was left as a number`.** The same rule, inside `css()`, `styled()` or another object. In Gamut's `css()` or a system prop, use the token name (`zIndex: 'modal'`). In plain Emotion or CSS, use the number (`zIndex: zIndexes.modal`), since a token name isn't valid CSS there.
+- **`Card shadow={…} is not a literal, so it became outline={… === 'outline'}`.** Check the expression. If it comes from the app's own prop typed as Card's `shadow` (`CardProps['shadow']`), retype that prop as a boolean `outline` and pass it straight through.
+- **`Card shadow 'patternLeft'` / `'patternRight'`, `Card pattern was removed`.** Card no longer draws a pattern underlay. Nothing replaces it, so confirm the card still reads well without it.
+- **`theme.elevation['rest-shadow'] is now theme.depth.low`.** In Original Codecademy, `low` is a -4px offset where `rest-shadow` had no shadow. Use `'none'` if the surface should stay flat at rest.
+- **`theme.elevation[…-transform] was removed`.** Depth only holds shadows. Write the hover transform yourself if you still want it.
+- **`theme.elevation was removed`, `themed('elevation.…')`.** Read the shadow from `theme.depth` instead. `themed()` can't read depth, so use `({ theme }) => theme.depth.low`.
+- **`[removed-exports]`.** `boxShadow`, `createShadow`, `ShadowDepth`, `coreElevation`, `percipioElevation` and the `Elevation*` types are gone from `@skillsoft/gamut-styles`. The warning names the replacement, such as `boxShadow="medium"` or `DepthToken`.
+
+Not covered, so check by hand: `z-index` in `styled` template strings, raw `boxShadow` values, and values read from variables. The `@skillsoft/gamut/no-raw-z-index` and `@skillsoft/gamut/no-raw-box-shadow` rules in `configs.recommended` find most of them.
+
+Checks before you call it done:
+
+1. Run the formatter and lint autofix. Removed patterns can leave blank lines.
+2. Type-check. Removed exports, theme keys and Card props fail where the codemod only warned.
+3. Turn on `no-raw-z-index` and `no-raw-box-shadow`, and work through what they report.
+4. Click through every screen with a raw z-index you left or moved: overlays, sticky headers, footers, and decorations behind content. A z-index regression doesn't fail the type check.
+
+Don't:
+
+- Convert a single raw z-index to a token without moving the numbers it stacks with.
+- Bring back a pattern underlay with a raw z-index.
+
+The codemod's README (`@skillsoft/gamut-codemods`, "Running elevation") lists the positions it covers and its limits.
 
 ## Adding a preset
 

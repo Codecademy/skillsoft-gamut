@@ -51,8 +51,47 @@ export interface DeepImport {
 export interface PropChange {
   /* The prop's new name, when the prop itself was renamed. */
   rename?: string;
-  /* Old string value -> new string value. Other values are left alone. */
+  /*
+    Old value -> new string value. Other values are left alone. Keys are
+    the value as text, so a numeric literal is matched by `'1'` or `'-1'`,
+    and comes out as a string literal (`zIndex={1}` -> `zIndex="foreground"`).
+  */
   values?: Record<string, string>;
+  /*
+    Old value -> the text that replaces the whole attribute, or null to
+    drop it. For a prop that changed shape: `shadow="outline"` -> `outline`.
+  */
+  replace?: Record<string, string | null>;
+  /*
+    The prop was removed: every use is dropped, and this explains it in
+    the warning.
+  */
+  removed?: string;
+  /*
+    Warns when a numeric literal isn't in `values` or `replace`. Strings
+    aren't checked, since new values (token names) are strings too.
+  */
+  otherNumbers?: string;
+  // Appended to the warning for a value that isn't a literal.
+  hint?: string;
+  /*
+    Identifiers whose member expressions are already on the new scale
+    (`zIndexes.modal + 1`), so they don't warn.
+  */
+  trustedRoots?: string[];
+  /*
+    Old values (keyed like `values`) that warn with this text. A converted
+    or dropped value still warns, because the result only approximates the
+    old value. A number left in place warns with its note instead of
+    `otherNumbers`.
+  */
+  notes?: Record<string, string>;
+  /*
+    With `replace`: the attribute text for a value that isn't a literal,
+    given the expression's source (`shadow={kind}` -> `outline={kind ===
+    'outline'}`). It always warns, so the result gets checked by hand.
+  */
+  dynamic?: (expression: string) => string;
 }
 
 /*
@@ -78,8 +117,70 @@ export interface ComponentPropChanges {
   package: string;
   /* Component export name -> prop name -> change. */
   components: Record<string, Record<string, PropChange>>;
+  /*
+    Prop name -> change, for every component imported from `package`. A
+    prop in `components` wins over the same prop here.
+  */
+  anyComponent?: Record<string, PropChange>;
   /* Object-literal properties the codemod can only warn about. */
   objectProps?: ObjectPropChange[];
+  // Numeric style-object values the codemod can only warn about.
+  objectNumbers?: ObjectNumberChange[];
+}
+
+/*
+  A numeric value in a style object (`css({ zIndex: 2 })`, a `styled()`
+  object, a loose `{ 'z-index': 10 }`) whose scale moved. Nothing is
+  rewritten: a token name only resolves through Gamut's css() and system
+  props, and plain Emotion would emit it as invalid CSS. Checked in files
+  that import from any package starting with `package`.
+*/
+export interface ObjectNumberChange {
+  // Property names to match, e.g. `zIndex` and `z-index`.
+  keys: string[];
+  // Old number -> the token that took its place, for a specific hint.
+  known: Record<string, string>;
+  /*
+    Builds the warning for one value. `token` is set when the number is
+    in `known`.
+  */
+  note: (value: string, token?: string) => string;
+}
+
+/*
+  Exports removed from a package with no drop-in replacement. The
+  migration warns at each import of one; nothing is rewritten.
+*/
+export interface RemovedExports {
+  // The NEW package name, like componentProps.
+  package: string;
+  // Export name -> what to use instead.
+  names: Record<string, string>;
+}
+
+/*
+  A theme scale whose keys moved: `theme.elevation['hover-shadow']` ->
+  `theme.depth['low-hover']`. Matched on member access in files that
+  import from one of `packages`, whatever the object is (`theme`,
+  `props.theme`, `useTheme()`).
+*/
+export interface ThemeKeyChanges {
+  /*
+    Package prefixes, at least one of which the file has to import from:
+    theme code often imports only `useTheme` from `@emotion/react`.
+  */
+  packages: string[];
+  // The old scale's key on the theme, e.g. `elevation`.
+  from: string;
+  // The new scale's key, e.g. `depth`.
+  to: string;
+  /*
+    Old key -> new key, or null when nothing replaces it. A key with a
+    note still converts (or not, when null) but warns with the note.
+  */
+  keys: Record<string, { to: string | null; note?: string }>;
+  // Warning for any other use of the old scale: destructuring, `themed()`, a dynamic key.
+  note: string;
 }
 
 export interface Manifest {
@@ -87,6 +188,10 @@ export interface Manifest {
   packages: Record<string, PackageRename>;
   /* Prop renames and value changes on specific components, by name. */
   componentProps?: ComponentPropChanges;
+  // Exports removed without a drop-in replacement, warned at each import.
+  removedExports?: RemovedExports[];
+  // Theme scales whose keys moved.
+  themeKeys?: ThemeKeyChanges[];
   /* Packages with no replacement under the new name. */
   removedPackages: Record<string, RemovedPackage>;
   /* Version range written to package.json, keyed by NEW package name. */
