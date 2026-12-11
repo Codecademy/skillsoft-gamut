@@ -80,34 +80,12 @@ const ThreeTabs: Story['render'] = (args) => (
 );
 
 export const Default: Story = {
-  render: (args) => (
-    <Tabs {...args}>
-      <TabList>
-        <Tab id="1">Tab 1</Tab>
-        <Tab id="2">Tab 2</Tab>
-        <Tab id="3">Tab 3</Tab>
-      </TabList>
-      <TabPanels>
-        <TabPanel id="1">
-          <Text as="h2">Welcome to Tab 1</Text>
-          <Text>{panelText(1)}</Text>
-        </TabPanel>
-        <TabPanel id="2" shouldForceMount>
-          <Text as="h2">Welcome to Tab 2</Text>
-          <Text>{panelText(2)}</Text>
-        </TabPanel>
-        <TabPanel id="3">
-          <Text as="h2">Welcome to Tab 3</Text>
-          <Text>{panelText(3)}</Text>
-        </TabPanel>
-      </TabPanels>
-    </Tabs>
-  ),
+  render: ThreeTabs,
   play: async ({ args, canvas, userEvent }) => {
     const tab1 = canvas.getByRole('tab', { name: 'Tab 1' });
     await expect(tab1).toHaveAttribute('aria-selected', 'true');
     await expect(canvas.getByText(panelText(1))).toBeVisible();
-    await expect(canvas.getByText(panelText(2))).not.toBeVisible();
+    await expect(canvas.queryByText(panelText(2))).toBeNull();
     await expect(canvas.queryByText(panelText(3))).toBeNull();
 
     await userEvent.click(canvas.getByRole('tab', { name: 'Tab 2' }));

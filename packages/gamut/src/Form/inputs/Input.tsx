@@ -28,9 +28,6 @@ export type InputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> &
      */
     activated?: boolean;
     className?: string;
-    /**
-     * [The for/id string of a label or labelable form-related element](https://developer.mozilla.org/en-US/docs/Web/API/HTMLLabelElement/htmlFor). The outer FormGroup or FormLabel should have an identical string as the inner FormElement for accessibility purposes.
-     */
     placeholder?: string;
     type?: string;
     valid?: boolean;
