@@ -14,11 +14,13 @@ describe('boxShadow', () => {
   );
 
   it('passes through a raw CSS shadow escape hatch', () => {
+    // eslint-disable-next-line @skillsoft/gamut/no-raw-box-shadow -- tests that a raw shadow passes through
+    const raw = '0 0 4px rgba(0, 0, 0, 0.15)';
     expect(system.shadow({ boxShadow: 'none', theme })).toEqual({
       boxShadow: 'none',
     });
-    expect(
-      system.shadow({ boxShadow: '0 0 4px rgba(0, 0, 0, 0.15)', theme })
-    ).toEqual({ boxShadow: '0 0 4px rgba(0, 0, 0, 0.15)' });
+    expect(system.shadow({ boxShadow: raw, theme })).toEqual({
+      boxShadow: raw,
+    });
   });
 });
