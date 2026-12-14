@@ -1,6 +1,6 @@
 import styled from '@emotion/styled';
 import type { PatternProps } from '@skillsoft/gamut-patterns';
-import { variant } from '@skillsoft/gamut-styles';
+import { css, variant } from '@skillsoft/gamut-styles';
 import * as React from 'react';
 
 import { Box } from '../Box';
@@ -21,11 +21,6 @@ export type ProgressBarProps = {
    * How much of the bar to fill in, as a number in [0, 100].
    */
   percent: number;
-
-  /**
-   * Base variant display themes.
-   */
-  variant?: 'blue' | 'yellow' | 'default';
 
   /**
    * Whether to flatten the bottom or top of the progress bar.
@@ -81,20 +76,12 @@ const progressBarSizeVariants = variant({
   },
 });
 
-const progressBarBackgroundVariants = variant({
-  defaultVariant: 'default',
-  /* Design's progress map: every variant is the same sunken track. */
-  base: {
-    borderWidth: '1px',
-    borderStyle: 'solid',
-    bg: 'surface-sunken',
-    borderColor: 'border-default',
-  },
-  variants: {
-    blue: {},
-    yellow: {},
-    default: {},
-  },
+/* Design's progress map: one sunken track for every bar. */
+const progressBarTrack = css({
+  borderWidth: '1px',
+  borderStyle: 'solid',
+  bg: 'surface-sunken',
+  borderColor: 'border-default',
 });
 
 const progressBarBackgroundOverride = variant({
@@ -108,49 +95,30 @@ const progressBarBackgroundOverride = variant({
   },
 });
 
-const progressBarForegroundVariants = variant({
-  defaultVariant: 'default',
-  base: {
-    alignItems: 'center',
-    height: '100%',
-    display: 'flex',
-    transition: 'width 0.5s',
-    position: 'relative',
-  },
-  /* Every bar is `text-default`, blue and yellow included. */
-  variants: {
-    blue: {
-      bg: 'text-default',
-      textColor: 'text-inverse',
-    },
-    yellow: {
-      bg: 'text-default',
-      textColor: 'text-inverse',
-    },
-    default: {
-      bg: 'text-default',
-      textColor: 'text-inverse',
-    },
-  },
+const progressBarBar = css({
+  alignItems: 'center',
+  height: '100%',
+  display: 'flex',
+  transition: 'width 0.5s',
+  position: 'relative',
+  bg: 'text-default',
+  textColor: 'text-inverse',
 });
 
-type ProgressBarElementProps = Pick<
-  ProgressBarProps,
-  'variant' | 'size' | 'flat'
->;
+type ProgressBarElementProps = Pick<ProgressBarProps, 'size' | 'flat'>;
 
 type ProgressBarElementWrapperProps = ProgressBarElementProps & {
   backgroundOverride: 'pattern' | 'none';
 };
 
 const ProgressBarWrapper = styled.div<ProgressBarElementWrapperProps>`
-  ${progressBarBackgroundVariants};
+  ${progressBarTrack};
   ${progressBarSizeVariants};
   ${progressBarBackgroundOverride};
   ${progressBarFlatVariants};
 `;
 
-const Bar = styled(Box)(progressBarForegroundVariants);
+const Bar = styled(Box)(progressBarBar);
 
 const DisplayedPercent = styled.span`
   font-weight: bold;
@@ -165,7 +133,6 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
   percent,
   pattern: Pattern,
   size = 'sm',
-  variant = 'default',
 }) => {
   const id = React.useId();
   return (
@@ -176,7 +143,6 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
       flat={flat}
       role="figure"
       size={size}
-      variant={variant}
     >
       <Text as="label" id={id} screenreader>{`Progress: ${percent}%`}</Text>
       {Pattern && <Pattern position="absolute" width="100%" zIndex={0} />}
@@ -184,7 +150,6 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
         borderRadiusBottomRight={flat ? 'none' : 'inherit'}
         borderRadiusTopRight={flat ? 'none' : 'inherit'}
         data-testid="progress-bar-bar"
-        variant={variant}
         width={`${Math.max(minimumPercent, percent)}%`}
       >
         {['lg', 'xl'].includes(size) && (

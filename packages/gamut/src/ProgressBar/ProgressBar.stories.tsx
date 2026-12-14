@@ -16,9 +16,6 @@ const meta: Meta<typeof ProgressBar> = {
       options: Object.keys(patterns),
       mapping: patterns,
     },
-    variant: {
-      table: { defaultValue: { summary: 'default' } },
-    },
   },
 };
 
@@ -26,25 +23,10 @@ export default meta;
 type Story = StoryObj<typeof ProgressBar>;
 
 export const Default: Story = {
-  args: {
-    variant: 'default',
-  },
   play: async ({ canvas }) => {
     canvas.getByRole('figure');
     canvas.getByText('Progress: 50%');
     await expect(canvas.queryByRole('img', { hidden: true })).toBeNull();
-  },
-};
-
-export const Blue: Story = {
-  args: {
-    variant: 'blue',
-  },
-};
-
-export const Yellow: Story = {
-  args: {
-    variant: 'yellow',
   },
 };
 
@@ -59,7 +41,6 @@ export const Medium: Story = {
   args: {
     size: 'md',
     percent: 50,
-    variant: 'yellow',
   },
 };
 
@@ -67,7 +48,6 @@ export const Large: Story = {
   args: {
     size: 'lg',
     percent: 75,
-    variant: 'blue',
   },
   play: async ({ canvas }) => {
     canvas.getByText('Progress: 75%');
@@ -82,7 +62,6 @@ export const XL: Story = {
   args: {
     size: 'xl',
     percent: 100,
-    variant: 'yellow',
   },
 };
 
@@ -96,7 +75,6 @@ export const MinimumPercent: Story = {
 export const PatternBackgroundStripesRegular: Story = {
   args: {
     size: 'lg',
-    variant: 'yellow',
     pattern: patterns.DiagonalARegular,
     percent: 50,
   },
@@ -105,7 +83,6 @@ export const PatternBackgroundStripesRegular: Story = {
 export const PatternBackgroundStripesDense: Story = {
   args: {
     size: 'md',
-    variant: 'blue',
     pattern: patterns.DiagonalADense,
     percent: 33,
   },
@@ -118,7 +95,6 @@ export const PatternBackgroundStripesDense: Story = {
 export const FlatTop: Story = {
   args: {
     flat: 'flat-top',
-    variant: 'yellow',
     size: 'xl',
     pattern: patterns.DiagonalADense,
     percent: 33,
@@ -128,7 +104,6 @@ export const FlatTop: Story = {
 export const FlatBottom: Story = {
   args: {
     flat: 'flat-bottom',
-    variant: 'yellow',
     size: 'xl',
     pattern: patterns.DiagonalADense,
     percent: 33,
