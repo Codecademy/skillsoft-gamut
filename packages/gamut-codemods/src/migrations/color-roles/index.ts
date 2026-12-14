@@ -31,6 +31,10 @@ import { GAMUT_ONLY_KEYS, owners } from './owners';
   - `theme.colors.text` / `theme.colors['text-disabled']`, also through
     `props.theme`, `useTheme()`, a variable holding `theme.colors`, or
     `colors` destructured from the theme (`({ theme: { colors } }) =>`);
+  - a mode's colors: `theme.modes.dark.text`, `modes[mode]['text']`, and
+    the active colors and modes from `useColorModes()`;
+  - `getColorValue('text')` from `useColorModes()`, and
+    `theme._getColorValue('text')`;
   - keys destructured from `theme.colors` (`const { text } = theme.colors`);
   - `themed('colors.primary')`;
   - `var(--color-text)` inside a string or template literal, which becomes
@@ -334,41 +338,127 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
     };
 
     /*
-      Names bound to the theme's colors, with the scope each is declared in,
-      so `colors.navy` counts only where `colors` is that binding (and not,
-      say, an imported `colors`). `const c = theme.colors`, `const { colors }
-      = theme`, `({ theme: { colors } }) =>`. Patterns that pull color keys
-      out of `theme.colors` are kept to visit as color names.
+      Names bound to the theme's color lookups, with the scope each is
+      declared in, so `colors.navy` counts only where `colors` is that binding
+      (and not, say, an imported `colors`). Three kinds:
+
+      - colors: an object keyed by color name. `theme.colors`, one mode of
+        `theme.modes` (`theme.modes.dark`, `modes[mode]`), and the active
+        mode's colors from `useColorModes()`.
+      - modes: `theme.modes`, or the modes from `useColorModes()`.
+      - getColor: `theme._getColorValue`, or the getter from
+        `useColorModes()`. Its first argument is a color name.
+
+      Bound by `const c = theme.colors`, `const { colors, modes } = theme`,
+      `({ theme: { colors } }) =>` and `const [mode, colors, modes,
+      getColorValue] = useColorModes()`. Patterns that pull color keys out of
+      a colors object are kept to visit as color names.
     */
-    const colorsBindings = new Map<string, Set<unknown>>();
+    type Kind = 'colors' | 'modes' | 'getColor';
+    const bindings = new Map<string, Map<unknown, Kind>>();
     const colorPatterns: Node[] = [];
-    const bind = (path: Path, name: string) => {
+    const bind = (path: Path, name: string, kind: Kind) => {
       const scope = path.scope?.lookup(name);
       if (!scope) return;
-      const scopes = colorsBindings.get(name) ?? new Set();
-      scopes.add(scope);
-      colorsBindings.set(name, scopes);
+      const scopes = bindings.get(name) ?? new Map();
+      scopes.set(scope, kind);
+      bindings.set(name, scopes);
     };
-    /* `pattern` destructures a theme: find its `colors`. */
-    const fromTheme = (path: Path, pattern: Node) => {
+    /* `useColorModes()`, and which of its results each index is. */
+    const isUseColorModes = (n: Node | null | undefined) =>
+      !!n &&
+      n.type === 'CallExpression' &&
+      n.callee?.type === 'Identifier' &&
+      n.callee.name === 'useColorModes';
+    const COLOR_MODES_RESULTS: (Kind | undefined)[] = [
+      undefined,
+      'colors',
+      'modes',
+      'getColor',
+    ];
+    const THEME_KEYS: Record<string, Kind> = {
+      colors: 'colors',
+      modes: 'modes',
+      _getColorValue: 'getColor',
+    };
+
+    const kindOf = (n: Node | null | undefined, at: Path): Kind | undefined => {
+      if (!n) return undefined;
+      if (n.type === 'Identifier') {
+        return bindings.get(n.name)?.get(at.scope?.lookup(n.name));
+      }
+      if (n.type === 'TSNonNullExpression' || n.type === 'TSAsExpression') {
+        return kindOf(n.expression, at);
+      }
+      if (!isMember(n)) return undefined;
+      if (!n.computed && isTheme(n.object)) {
+        return THEME_KEYS[n.property?.name];
+      }
+      if (
+        n.computed &&
+        isUseColorModes(n.object) &&
+        n.property?.type === 'NumericLiteral'
+      ) {
+        return COLOR_MODES_RESULTS[n.property.value];
+      }
+      /* One mode of the modes: `modes.dark`, `modes[mode]`. */
+      return kindOf(n.object, at) === 'modes' ? 'colors' : undefined;
+    };
+
+    /* `pattern` pulls names out of something of `kind`. */
+    const destructure = (path: Path, pattern: Node, kind: Kind) => {
+      if (kind === 'colors') {
+        colorPatterns.push(pattern);
+        return;
+      }
+      if (kind !== 'modes') return;
+      /* `const { light, dark } = theme.modes`: each one is a mode's colors. */
       for (const prop of pattern.properties ?? []) {
         if (prop.type !== 'ObjectProperty' && prop.type !== 'Property')
           continue;
-        if (keyName(prop) !== 'colors') continue;
         const value =
           prop.value?.type === 'AssignmentPattern'
             ? prop.value.left
             : prop.value;
-        if (value?.type === 'Identifier') bind(path, value.name);
+        if (value?.type === 'Identifier') bind(path, value.name, 'colors');
         else if (value?.type === 'ObjectPattern') colorPatterns.push(value);
+      }
+    };
+    /* `pattern` destructures a theme: find its `colors`, `modes` and getter. */
+    const fromTheme = (path: Path, pattern: Node) => {
+      for (const prop of pattern.properties ?? []) {
+        if (prop.type !== 'ObjectProperty' && prop.type !== 'Property')
+          continue;
+        const kind = THEME_KEYS[keyName(prop) ?? ''];
+        if (!kind) continue;
+        const value =
+          prop.value?.type === 'AssignmentPattern'
+            ? prop.value.left
+            : prop.value;
+        if (value?.type === 'Identifier') bind(path, value.name, kind);
+        else if (value?.type === 'ObjectPattern') {
+          destructure(path, value, kind);
+        }
       }
     };
     root.find(j.VariableDeclarator).forEach((p) => {
       const { id, init } = p.node as unknown as Node;
-      if (id.type === 'Identifier' && isThemeColors(init)) bind(p, id.name);
-      else if (id.type === 'ObjectPattern') {
+      if (id.type === 'Identifier') {
+        const kind = kindOf(init, p);
+        if (kind) bind(p, id.name, kind);
+      } else if (id.type === 'ObjectPattern') {
         if (isTheme(init)) fromTheme(p, id);
-        else if (isThemeColors(init)) colorPatterns.push(id);
+        else {
+          const kind = kindOf(init, p);
+          if (kind) destructure(p, id, kind);
+        }
+      } else if (id.type === 'ArrayPattern' && isUseColorModes(init)) {
+        (id.elements ?? []).forEach((el: Node | null, i: number) => {
+          const kind = COLOR_MODES_RESULTS[i];
+          if (!el || !kind) return;
+          if (el.type === 'Identifier') bind(p, el.name, kind);
+          else if (el.type === 'ObjectPattern') destructure(p, el, kind);
+        });
       }
     });
     root.find(j.ObjectPattern).forEach((p) => {
@@ -383,11 +473,9 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
       }
     });
 
-    /* `theme.colors`, or a name bound to it in this scope. */
+    /* A colors object: `theme.colors`, a mode, or a name bound to one. */
     const isColors = (n: Node | null | undefined, at: Path) =>
-      isThemeColors(n) ||
-      (n?.type === 'Identifier' &&
-        !!colorsBindings.get(n.name)?.has(at.scope?.lookup(n.name)));
+      kindOf(n, at) === 'colors';
 
     /*
       `const { text, navy: n } = theme.colors`: each key is a color name.
@@ -481,7 +569,30 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
                   }['${role}']`,
                 },
           node.start,
-          usedFor('a theme.colors lookup', propertyOf(p))
+          usedFor(
+            isThemeColors(node.object)
+              ? 'a theme.colors lookup'
+              : 'a theme color lookup',
+            propertyOf(p)
+          )
+        );
+        return;
+      }
+
+      /* `getColorValue('navy-900')`, `theme._getColorValue('text')`. */
+      if (
+        (node.type === 'CallExpression' ||
+          node.type === 'OptionalCallExpression') &&
+        kindOf(node.callee, p) === 'getColor' &&
+        isString(node.arguments?.[0])
+      ) {
+        const arg = node.arguments[0];
+        visit(
+          arg,
+          arg.value,
+          (role) => ({ start: arg.start + 1, end: arg.end - 1, text: role }),
+          node.start,
+          usedFor('a getColorValue() lookup', propertyOf(p))
         );
         return;
       }
