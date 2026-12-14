@@ -53,7 +53,7 @@ Two brands ship today:
 
 - `gamut`, the default, which replaces Percipio. Its theme is `gamutTheme`: Percipio's fonts, font weights and resting shadow, with colors generated from the Skillsoft brand's hues.
 - `codecademy`, the old Core theme rebuilt as a brand. Its theme is `codecademyTheme`.
-- `percipioTheme`, `adminTheme`, `platformTheme` and `lxStudioTheme` are removed. Use `gamutTheme` or `codecademyTheme`, whichever is closer to the product.
+- `percipioTheme`, `adminTheme`, `platformTheme` and `lxStudioTheme` are removed. Apps on `adminTheme` or `platformTheme` use `codecademyTheme`, which those themes extended; apps on `percipioTheme` or `lxStudioTheme` use `gamutTheme`.
 
 The `codecademy` brand takes its colors from what old Core showed in each job, and keeps its fonts and weights. Shadows are drawn in the shadow roles: Codecademy keeps old Core's hard offset, and `gamut` uses a soft shadow.
 
