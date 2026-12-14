@@ -6,33 +6,34 @@ import { MARK, markedBefore, staleMark } from '../color-roles/cssVars';
   The old themes' names → the themes that replace them, wherever they're
   imported from gamut-styles:
 
-  - `coreTheme` → `codecademyTheme`, its rebuild on the color roles.
-  - `percipioTheme`, `adminTheme`, `platformTheme` and `lxStudioTheme` →
-    `gamutTheme`. They're removed, and `gamutTheme` is the default theme.
+  - `coreTheme`, `adminTheme` and `platformTheme` → `codecademyTheme`, the
+    rebuild of the core theme the other two extended.
+  - `percipioTheme` and `lxStudioTheme` → `gamutTheme`, the default theme.
+  All five are removed.
   - Every old theme type (`CoreTheme`, `PercipioTheme`, …) → `GamutTheme`,
     which types every theme, and each `*ThemeShape` → `GamutThemeShape`.
 
   An aliased import (`percipioTheme as theme`) only has its imported name
   changed. An unaliased one is renamed everywhere the file uses it. Two old
-  names that land on one new name (`adminTheme` and `percipioTheme`) would
+  names that land on one new name (`adminTheme` and `coreTheme`) would
   import it twice, so the second import is dropped.
 
   `<GamutProvider theme={gamutTheme}>` passes the default, so the prop goes,
   and the import too when nothing else in the file uses it.
 
-  `platformTheme` started in dark mode and `gamutTheme` starts light, so a
+  `platformTheme` started in dark mode and `codecademyTheme` starts light, so a
   platform app would flip to light with nothing to say why. Its provider
   keeps the prop, with a comment saying how to keep the app dark.
 */
 
 const PLATFORM_DARK =
-  'platformTheme started in dark mode; gamutTheme starts light. Where the app should stay dark, wrap it in <ColorMode mode="dark" bg="surface-default">, then delete this comment.';
+  'platformTheme started in dark mode; codecademyTheme starts light. Where the app should stay dark, wrap it in <ColorMode mode="dark" bg="surface-default">, then delete this comment.';
 
 const OLD_THEMES: Record<string, 'gamut' | 'codecademy'> = {
   core: 'codecademy',
   percipio: 'gamut',
-  admin: 'gamut',
-  platform: 'gamut',
+  admin: 'codecademy',
+  platform: 'codecademy',
   lxStudio: 'gamut',
 };
 
@@ -60,7 +61,7 @@ export const colorRolesThemes: SpliceMigration<ColorRolesManifest> = {
   name: 'color-roles-themes',
   kind: 'splice',
   description:
-    'Rename the old themes to the themes that replace them: coreTheme to codecademyTheme, the rest to gamutTheme.',
+    'Rename the old themes to the themes that replace them: coreTheme, adminTheme and platformTheme to codecademyTheme, percipioTheme and lxStudioTheme to gamutTheme.',
   edits({ j, root, source, note, warn }) {
     const edits: Edit[] = [];
     const seen = new Set<number>();
@@ -96,7 +97,8 @@ export const colorRolesThemes: SpliceMigration<ColorRolesManifest> = {
 
     /*
       `<GamutProvider theme={gamutTheme}>` passes the default, so the prop
-      goes, along with the import if nothing else uses it.
+      goes, along with the import if nothing else uses it. A provider passing
+      `platformTheme` gets the dark-mode comment instead.
     */
     const providers = new Set(
       specifiers
@@ -115,7 +117,10 @@ export const colorRolesThemes: SpliceMigration<ColorRolesManifest> = {
     );
     const removed: { start: number; end: number }[] = [];
     const emptied = new Set<string>();
-    if (providers.size > 0 && gamutLocals.size > 0) {
+    if (
+      providers.size > 0 &&
+      (gamutLocals.size > 0 || platformLocals.size > 0)
+    ) {
       root.find(j.JSXAttribute).forEach((p) => {
         const attr = p.node as unknown as Node;
         const owner = p.parent?.node as Node | undefined;
@@ -125,14 +130,10 @@ export const colorRolesThemes: SpliceMigration<ColorRolesManifest> = {
           owner?.name?.type !== 'JSXIdentifier' ||
           !providers.has(owner.name.name) ||
           value?.type !== 'JSXExpressionContainer' ||
-          value.expression?.type !== 'Identifier' ||
-          !gamutLocals.has(value.expression.name)
+          value.expression?.type !== 'Identifier'
         ) {
           return;
         }
-        /* An earlier run's platform comment: the prop stays with it. */
-        const before = source.slice(0, attr.start).trimEnd();
-        if (before.endsWith(`${PLATFORM_DARK} */`)) return;
         if (platformLocals.has(value.expression.name)) {
           if (!markedBefore(source, attr.start)) {
             push({
@@ -143,6 +144,7 @@ export const colorRolesThemes: SpliceMigration<ColorRolesManifest> = {
           }
           return;
         }
+        if (!gamutLocals.has(value.expression.name)) return;
         let { start } = attr;
         while (start > 0 && /\s/.test(source[start - 1])) start -= 1;
         removed.push({ start, end: attr.end });
