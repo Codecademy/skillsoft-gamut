@@ -48,27 +48,11 @@ export const Default: Story = {
       </FlexBox>
     );
   },
-};
-
-export const Immediate: Story = {
-  args: {
-    delay: 0,
-    children: 'Child Content',
-  },
-  play: ({ canvas }) => {
-    canvas.getByText('Child Content');
-  },
-};
-
-export const Delayed: Story = {
-  args: {
-    delay: 300,
-    children: 'Child Content',
-  },
-  play: async ({ canvas }) => {
-    await expect(canvas.queryByText('Child Content')).toBeNull();
-    await waitFor(() => {
-      canvas.getByText('Child Content');
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Render!' }));
+    await expect(canvas.queryByText(/This text will be delayed/)).toBeNull();
+    await waitFor(() => canvas.getByText(/This text will be delayed/), {
+      timeout: 2000,
     });
   },
 };

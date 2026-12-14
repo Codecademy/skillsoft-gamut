@@ -250,12 +250,17 @@ export const WithoutUnit: Story = {
 export const Stacked: Story = {
   args: {
     barValues: stackedBarData,
+    animate: true,
     title: 'Skills progress chart',
     description: 'Progress toward total goals for each programming language',
   },
   play: async ({ canvas }) => {
-    await expect(canvas.getAllByTestId('background-bar')).toHaveLength(5);
-    await expect(canvas.getAllByTestId('foreground-bar')).toHaveLength(5);
+    const backgroundBars = canvas.getAllByTestId('background-bar');
+    const foregroundBars = canvas.getAllByTestId('foreground-bar');
+    await expect(backgroundBars).toHaveLength(5);
+    await expect(foregroundBars).toHaveLength(5);
+    await waitFor(() => expect(backgroundBars[0].style.width).toBe('75%'));
+    await waitFor(() => expect(foregroundBars[0].style.width).toBe('10%'));
 
     const [python, javascript] = canvas.getAllByRole('listitem');
     await expect(python).toHaveTextContent(
@@ -270,22 +275,6 @@ export const Stacked: Story = {
     for (const label of within(python).getAllByText('Python')) {
       await expect(label.previousElementSibling).toBeNull();
     }
-  },
-};
-
-export const Animated: Story = {
-  args: {
-    barValues: stackedBarData,
-    animate: true,
-    title: 'Animated skills chart',
-    description: 'Animated chart showing progress with entrance animations',
-  },
-  play: async ({ canvas }) => {
-    const [pythonTotal] = canvas.getAllByTestId('background-bar');
-    const [pythonProgress] = canvas.getAllByTestId('foreground-bar');
-
-    await waitFor(() => expect(pythonTotal.style.width).toBe('75%'));
-    await waitFor(() => expect(pythonProgress.style.width).toBe('10%'));
   },
 };
 

@@ -181,26 +181,16 @@ export const PositionAboveEnd: Story = {
   },
 };
 
-export const VerticalOffset: Story = {
-  args: { verticalOffset: 29 },
+export const Offsets: Story = {
+  args: { verticalOffset: 29, horizontalOffset: 30 },
   decorators: [centered],
   play: async (context) => {
     await openPopover(context);
     await waitFor(async () => {
       const target = getTargetRect(context.canvas);
-      await toBeWithin1px(getPopoverRect().top, target.bottom + 29);
-    });
-  },
-};
-
-export const HorizontalOffset: Story = {
-  args: { horizontalOffset: 30 },
-  decorators: [centered],
-  play: async (context) => {
-    await openPopover(context);
-    await waitFor(async () => {
-      const target = getTargetRect(context.canvas);
-      await toBeWithin1px(getPopoverRect().left, target.left - 30);
+      const popover = getPopoverRect();
+      await toBeWithin1px(popover.top, target.bottom + 29);
+      await toBeWithin1px(popover.left, target.left - 30);
     });
   },
 };
