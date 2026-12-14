@@ -1,14 +1,21 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, fn, waitFor } from 'storybook/test';
+import type { TypeWithDeepControls } from 'storybook-addon-deep-controls';
+
+import { gridFormArgTypes } from '~storybook/argTypes';
 
 import { GridForm } from '.';
 
 const onSubmit = fn();
 
-const meta: Meta<typeof GridForm> = {
+const meta: TypeWithDeepControls<Meta<typeof GridForm>> = {
   title: 'Inputs & forms/GridForm/Validation',
   component: GridForm,
-  parameters: { docs: { propsTable: false } },
+  parameters: {
+    docs: { propsTable: false },
+    deepControls: { enabled: true },
+  },
+  argTypes: { ...gridFormArgTypes },
   args: {
     onSubmit,
     submit: { contents: 'Submit', size: 4 },
