@@ -8,7 +8,6 @@ const meta: Meta<typeof FillButton> = {
   component: FillButton,
   args: {
     children: 'Click Me',
-    disabled: false,
     size: 'md',
     variant: 'primary',
   },
