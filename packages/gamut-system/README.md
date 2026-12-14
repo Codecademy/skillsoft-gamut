@@ -119,7 +119,9 @@ export default defineTheme({
 
 ## When a theme is refused
 
-The build checks every text role against 4.5:1 and every border and icon role against 3:1 on the surfaces each is meant for, checks hover and selection veils on what they produce over each surface, keeps the three status colors apart, and checks 204 text and icon pairings inside 25 real components. It runs every check again on its own `tokens.css` read back, so what ships is what was checked.
+The build checks every text role against 4.5:1 and every border and icon role against 3:1 on the surfaces each is meant for, checks hover and selection veils on what they produce over each surface, and checks 204 text and icon pairings inside 25 real components. It runs every check again on its own `tokens.css` read back, so what ships is what was checked.
+
+`validate:tokens` also reports how far apart the three status colors are, including under color-vision deficiencies. That probe is report-only: it doesn't refuse a theme.
 
 A failure names the check, its worst value and where:
 
