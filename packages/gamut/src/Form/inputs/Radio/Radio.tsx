@@ -19,9 +19,8 @@ import {
 } from './styles';
 
 export type RadioProps = InputHTMLAttributes<HTMLInputElement> &
-  Omit<BaseInputProps, 'label'> & {
+  BaseInputProps & {
     checked?: boolean;
-    disabled?: boolean;
     id?: string;
     /**
      * Infotip props to render to the right of your radio label.
