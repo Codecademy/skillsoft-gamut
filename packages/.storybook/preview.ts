@@ -98,7 +98,7 @@ export const globalTypes = {
     toolbar: {
       icon: 'paintbrush',
       items: [
-        { value: 'gamut', title: 'Skillsoft' },
+        { value: 'gamut', title: 'Gamut' },
         { value: 'codecademy', title: 'Codecademy' },
       ],
       showName: true,
