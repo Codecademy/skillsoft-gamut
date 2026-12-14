@@ -41,17 +41,13 @@ The same `closeButtonProps` shape as [Modal](/components/overlays/modal/#customi
   height="14rem"
 />
 
-### Replacing the close button entirely
-
-<StoryEmbed id="molecules-modals-dialog--custom-close" height="14rem" />
-
 ### Managing focus
 
 <StoryEmbed id="molecules-modals-dialog--focus-management" height="14rem" />
 
 ### Confirming a destructive action
 
-Use the `danger` variant when the confirm action is destructive, and pair it with a `cancelCta` as the safe way out:
+Use the `danger` variant when the confirm action is destructive, and pair it with a `cancelCta` as the safe way out. The following dialog also hides the built-in close button with `closeButtonProps={{ hidden: true }}`, so its CTAs are the only visible controls:
 
 <StoryEmbed id="molecules-modals-dialog--danger" height="14rem" />
 

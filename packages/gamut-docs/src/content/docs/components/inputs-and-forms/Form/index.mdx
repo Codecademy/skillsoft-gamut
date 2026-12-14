@@ -21,10 +21,7 @@ Most consumers shouldn't reach for these atoms directly — use [GridForm](/comp
 
 `FormGroup` doesn't automatically connect its label, description, or error to the field it wraps — no `aria-describedby`, no `id` injection. Match `htmlFor` on `FormGroup` to `id` on the field yourself:
 
-<StoryEmbed
-  id="atoms-formelements-formgroup--form-group-html-for"
-  height="8rem"
-/>
+<StoryEmbed id="atoms-formelements-formgroup--default" height="8rem" />
 
 Omitting `htmlFor` renders the label as a `<div>` instead of a `<label>` — pass `aria-labelledby` on the field directly to stay accessible without a real label element:
 

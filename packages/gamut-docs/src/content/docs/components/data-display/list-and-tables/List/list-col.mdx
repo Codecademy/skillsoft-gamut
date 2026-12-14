@@ -44,19 +44,14 @@ Pass `fill` on one or more columns in a row to have them grow and consume whatev
 
 ### End-aligning content
 
-Pass `justify="end"`. Avoid mixing start- and end-justified columns within the same list — it makes scanning harder:
-
-<StoryEmbed
-  id="organisms-lists-tables-list-listcol--justification"
-  height="8rem"
-/>
+Pass `justify="end"`, as the [Playground](#playground) does. Avoid mixing start- and end-justified columns within the same list — it makes scanning harder.
 
 ### Pinning a column while scrolling
 
 When the parent `List` has `scrollable`, its `type="header"` column stays pinned to the edge while the rest of the row scrolls horizontally:
 
 <StoryEmbed
-  id="organisms-lists-tables-list-listcol--horizontal-scrolling"
+  id="organisms-lists-tables-list-listcol--horizontal-scrolling-in-container"
   height="20rem"
 />
 
@@ -65,7 +60,7 @@ When the parent `List` has `scrollable`, its `type="header"` column stays pinned
 Place `columnHeader` `ListCol`s directly inside `TableHeader`, and pair them with `type="header"`/plain body cells in each `ListRow` below:
 
 <StoryEmbed
-  id="organisms-lists-tables-list-listcol--header-column-cells"
+  id="organisms-lists-tables-list-tableheader--with-table-header"
   height="16rem"
 />
 

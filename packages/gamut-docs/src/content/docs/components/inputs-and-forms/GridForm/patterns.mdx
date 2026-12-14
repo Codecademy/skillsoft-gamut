@@ -37,7 +37,10 @@ A form with exactly one visible field automatically skips the required-text lege
 
 Give a field an `onUpdate` callback to read its value in a parent component as it changes, without waiting for `onSubmit`:
 
-<StoryEmbed id="organisms-gridform-states--on-field-update" height="14rem" />
+<StoryEmbed
+  id="organisms-gridform-states--on-update-by-field-type"
+  height="14rem"
+/>
 
 ## Disabling fields
 
@@ -45,7 +48,10 @@ Give a field an `onUpdate` callback to read its value in a parent component as i
 
 Set `disabled` on any field to make it visually and functionally unusable:
 
-<StoryEmbed id="organisms-gridform-states--disabled-inputs" height="12rem" />
+<StoryEmbed
+  id="organisms-gridform-states--disabled-field-types"
+  height="12rem"
+/>
 
 ### After a successful submission
 
@@ -60,7 +66,10 @@ Set `disabled` on any field to make it visually and functionally unusable:
 
 `resetOnSubmit` clears the form back to its defaults once it submits successfully — same `wasSubmitSuccessful` caveat as above:
 
-<StoryEmbed id="organisms-gridform-states--reset-on-submit" height="14rem" />
+<StoryEmbed
+  id="organisms-gridform-states--resets-fields-to-defaults"
+  height="14rem"
+/>
 
 ## Combining loading, disabling, and resetting
 
@@ -70,15 +79,9 @@ Set `disabled` on any field to make it visually and functionally unusable:
 
 ## Custom and markdown errors
 
-A field can carry a `customError` in addition to its `validation` rules — a failing validation rule always wins over `customError` when both apply. Error text renders through Gamut's `Markdown` component, so a validation message can include a link.
-
-### Custom error
+A field can carry a `customError` in addition to its `validation` rules — a failing validation rule always wins over `customError` when both apply. Error text renders through Gamut's `Markdown` component, so an error message can include a link. The following field's `customError` includes one:
 
 <StoryEmbed id="organisms-gridform-states--custom-error" height="12rem" />
-
-### Markdown error
-
-<StoryEmbed id="organisms-gridform-states--markdown-errors" height="12rem" />
 
 ## Adding a cancel button
 
@@ -88,12 +91,9 @@ Pass `cancel` alongside `submit` to render a `TextButton` next to the submit but
 
 ## Making the submit button inline with a field
 
-Size a field and the submit button to share a row (for example, field `size={6}`, `submit.size={4}`). Pair this with `hideLabel` on the field so its label doesn't throw off the alignment — but if you hide the visible label, provide an `aria-label` or another nearby label so the field stays accessible:
+Size a field and the submit button to share a row (for example, field `size={6}`, `submit.size={4}`). Pair this with `hideLabel` on the field so its label doesn't throw off the alignment — but if you hide the visible label, provide an `aria-label` or another nearby label so the field stays accessible. The following form's submit button is also disabled:
 
-<StoryEmbed
-  id="organisms-gridform-buttons--submit-button-inline"
-  height="10rem"
-/>
+<StoryEmbed id="organisms-gridform-buttons--disabled" height="10rem" />
 
 ## Adding an InfoTip to a field
 
