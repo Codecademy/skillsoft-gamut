@@ -100,7 +100,7 @@ export const globalTypes = {
       icon: 'paintbrush',
       items: [
         { value: 'core', title: 'Core' },
-        { value: 'gamut', title: 'Skillsoft (color spike)' },
+        { value: 'gamut', title: 'Gamut (color spike)' },
         {
           value: 'codecademy',
           title: 'Codecademy (color spike)',
