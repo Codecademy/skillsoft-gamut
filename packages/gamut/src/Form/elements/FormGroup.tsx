@@ -14,12 +14,10 @@ import { FormGroupLabel } from './FormGroupLabel';
 export interface FormGroupProps
   extends ComponentProps<typeof FormGroupContainer>,
     Omit<BaseInputProps, 'name' | 'error'>,
-    Pick<FormGroupLabelProps, 'disabled' | 'infotip' | 'isSoloField'> {
-  /**
-   * [The for/id string of a label or labelable form-related element](https://developer.mozilla.org/en-US/docs/Web/API/HTMLLabelElement/htmlFor). The outer FormGroup or FormLabel should have an identical string as the inner FormElement for accessibility purposes.
-   */
+    Pick<FormGroupLabelProps, 'infotip' | 'isSoloField'> {
   error?: string;
   description?: string;
+  label?: string;
   labelSize?: 'sm' | 'lg';
 }
 

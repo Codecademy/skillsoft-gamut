@@ -5,8 +5,8 @@ import * as React from 'react';
 import type { BaseInputProps } from '../../types';
 
 export type RadioGroupProps = Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> &
-  Pick<InputHTMLAttributes<HTMLInputElement>, 'onChange' | 'disabled'> &
-  Pick<BaseInputProps, 'name'> & {
+  Pick<InputHTMLAttributes<HTMLInputElement>, 'onChange'> &
+  Pick<BaseInputProps, 'name' | 'disabled'> & {
     /**
      * @remarks This is meant to be `Radio`s.
      */
@@ -17,6 +17,7 @@ export type RadioGroupProps = Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> &
 
 export const RadioGroup: React.FC<RadioGroupProps> = ({
   children,
+  disabled,
   onChange,
   htmlForPrefix,
   name,
@@ -25,6 +26,7 @@ export const RadioGroup: React.FC<RadioGroupProps> = ({
   <div {...rest}>
     {React.Children.map(children, (child, index) =>
       cloneElement(child, {
+        disabled: child.props.disabled ?? disabled,
         onChange,
         htmlFor: `${htmlForPrefix}-${index}`,
         name,
