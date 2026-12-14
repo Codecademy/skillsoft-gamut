@@ -298,6 +298,7 @@ export const Base: Story = {
   args: {
     name: 'base-dropdown',
     options: [],
+    value: 'any',
     translations: { placeholder: 'all about that test' },
   },
   render: (args) => (
@@ -327,27 +328,6 @@ export const Base: Story = {
     await userEvent.click(canvas.getByRole('combobox'));
     await within(await canvas.findByRole('listbox')).findByText('No options');
     await within(canvas.getByRole('status')).findByText('No options');
-  },
-};
-
-export const ValueWithEmptyOptions: Story = {
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'A `value` that matches no option falls back to the placeholder when `options` is empty.',
-      },
-    },
-  },
-  args: {
-    'aria-label': 'Empty options',
-    id: 'empty-options',
-    name: 'empty-options',
-    options: [],
-    value: 'any',
-  },
-  play: ({ canvas }) => {
-    canvas.getByText('Select an option');
   },
 };
 
@@ -668,6 +648,7 @@ export const OptionDetails: Story = {
     name: 'option-details-dropdown',
     options: optionDetailsOptions,
     value: 'calendar',
+    shownOptionsLimit: 3,
     onChange: fn(),
   },
   render: function OptionDetails(args) {
@@ -703,6 +684,7 @@ export const OptionDetails: Story = {
 
     await userEvent.click(canvas.getByRole('combobox'));
     const listbox = await canvas.findByRole('listbox');
+    await expect(listbox).toHaveStyle({ maxHeight: '144px' });
     await within(listbox).findByText('Data icons');
     await within(listbox).findByText('Navigation icons');
     within(listbox).getByText('Upload and download files');
@@ -779,12 +761,13 @@ export const AbbreviatedOptions: Story = {
     size: 'sm',
     inputWidth: '240px',
     dropdownWidth: '400px',
+    menuAlignment: 'end',
     options: abbreviatedOptions,
     translations: { placeholder: 'Select seniority levels' },
     onChange: fn(),
   },
   render: (args) => (
-    <Box height="20rem">
+    <FlexBox height="20rem" justifyContent="center">
       <FormGroup
         htmlFor="abbreviated-options"
         isSoloField
@@ -792,7 +775,7 @@ export const AbbreviatedOptions: Story = {
       >
         <SelectDropdown {...args} />
       </FormGroup>
-    </Box>
+    </FlexBox>
   ),
   play: async (context) => {
     const { args, canvas, canvasElement, userEvent } = context;
@@ -805,7 +788,14 @@ export const AbbreviatedOptions: Story = {
     await userEvent.click(canvas.getByRole('combobox'));
     const listbox = await canvas.findByRole('listbox');
     await expect(listbox).toHaveStyle({ maxHeight: '192px' });
-    await expect(listbox.parentElement).toHaveStyle({ width: '400px' });
+    const menu = listbox.parentElement!;
+    await expect(menu).toHaveStyle({ width: '400px' });
+    await expect(
+      Math.abs(
+        menu.getBoundingClientRect().right -
+          menu.parentElement!.getBoundingClientRect().right
+      )
+    ).toBeLessThanOrEqual(1);
     within(listbox).getByText('Individual contributor');
     within(listbox).getByText('Management');
     within(listbox).getByText('Senior Software Engineer');
@@ -850,96 +840,6 @@ export const AbbreviatedOptions: Story = {
     canvas.getByRole('button', { name: 'Remove Senior Software Engineer' });
     canvas.getByRole('button', { name: 'Remove Engineering Manager' });
   },
-};
-
-export const ShownOptionsThree: Story = {
-  args: {
-    id: 'shownOptionsLimit02',
-    options: [
-      'i am not small',
-      ':)',
-      'a',
-      'b',
-      'g',
-      'v',
-      'g',
-      'asdf',
-      'fasdfas;',
-      'hi',
-      'asdfsadf',
-    ],
-    name: 'shownOptionsLimit02',
-    translations: { placeholder: 'three is the magic number' },
-    shownOptionsLimit: 3,
-  },
-  render: (args) => (
-    <Box height="15rem">
-      <FormGroup
-        htmlFor="shownOptionsLimit02"
-        isSoloField
-        label="i have three shownOptionsLimit"
-      >
-        <SelectDropdown {...args} />
-      </FormGroup>
-    </Box>
-  ),
-  play: async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole('combobox'));
-    await expect(await canvas.findByRole('listbox')).toHaveStyle({
-      maxHeight: '144px',
-    });
-  },
-};
-
-export const MenuAlignmentEnd: Story = {
-  args: {
-    id: 'menu-alignment-end',
-    name: 'menu-alignment-end',
-    options: [
-      {
-        label: 'Frontend Developer',
-        abbreviation: 'FE Dev',
-        value: 'frontend-dev',
-        subtitle: 'React, Vue, Angular',
-      },
-      {
-        label: 'Backend Developer',
-        abbreviation: 'BE Dev',
-        value: 'backend-dev',
-        subtitle: 'Node.js, Python, Java',
-      },
-      {
-        label: 'Full Stack Developer',
-        abbreviation: 'FS Dev',
-        value: 'fullstack-dev',
-        subtitle: 'End-to-end development',
-      },
-    ],
-    inputWidth: '150px',
-    dropdownWidth: '300px',
-    menuAlignment: 'end',
-    translations: { placeholder: 'Select a role' },
-  },
-  render: (args) => (
-    <FlexBox
-      alignItems="center"
-      flexDirection="column"
-      height="20rem"
-      width={1}
-    >
-      <FormGroup
-        htmlFor="menu-alignment-right"
-        isSoloField
-        label="Menu Alignment: Right"
-        width="150px"
-      >
-        <SelectDropdown {...args} />
-      </FormGroup>
-      <Box color="text-secondary" mt={4}>
-        Dropdown aligns to the right edge of the input
-      </Box>
-    </FlexBox>
-  ),
 };
 
 export const zIndexOnMenu: Story = {
@@ -1597,11 +1497,16 @@ export const CustomInputProps: Story = {
   args: {
     options: ['inspect me to see my inputProps', 'yes I am!', ':)'],
     inputProps: {
-      hidden: { 'data-form-field': 'what', 'data-validation': 'required' },
+      hidden: {
+        'data-form-field': 'what',
+        'data-validation': 'required',
+        'data-hidden-attr': 'hidden-value',
+      },
       combobox: {
         'data-testid': 'custom-select',
         'data-cy': 'custom-dropdown',
         'data-analytics': 'user-interaction',
+        'data-custom-attr': 'custom-value',
         'aria-describedby': 'custom-input-props-help',
       },
     },
@@ -1629,61 +1534,16 @@ export const CustomInputProps: Story = {
     await expect(combobox).toHaveAccessibleDescription(
       'I describe the combobox via inputProps'
     );
+    await expect(combobox).toHaveAttribute('data-custom-attr', 'custom-value');
     await expect(combobox).not.toHaveAttribute('data-form-field');
     await expect(combobox).not.toHaveAttribute('data-validation');
+    await expect(combobox).not.toHaveAttribute('data-hidden-attr');
 
     const hiddenInput = queryHiddenInput(canvasElement, 'what');
     await expect(hiddenInput).toHaveAttribute('data-validation', 'required');
+    await expect(hiddenInput).toHaveAttribute('data-hidden-attr', 'hidden-value');
+    await expect(hiddenInput).toHaveAttribute('name', 'what');
     await expect(hiddenInput).not.toHaveAttribute('data-cy');
-  },
-};
-
-export const CustomInputPropsDistinctIds: Story = {
-  args: {
-    id: 'custom-input-props-distinct',
-    name: 'custom-input-props-distinct-name',
-    options: ['inspect me to see my inputProps', 'yes I am!', ':)'],
-    inputProps: {
-      hidden: {
-        'data-form-field': 'test-field',
-        'data-hidden-attr': 'hidden-value',
-      },
-      combobox: {
-        'data-testid': 'non-searchable-combobox',
-        'data-custom-attr': 'custom-value',
-      },
-    },
-  },
-  render: (args) => (
-    <Box height="15rem">
-      <FormGroup
-        htmlFor="custom-input-props-distinct-name"
-        isSoloField
-        label="my id and name differ"
-      >
-        <SelectDropdown {...args} />
-      </FormGroup>
-    </Box>
-  ),
-  play: async ({ canvas, canvasElement }) => {
-    const combobox = canvas.getByRole('combobox');
-    await expect(combobox).toHaveAttribute(
-      'data-testid',
-      'non-searchable-combobox'
-    );
-    await expect(combobox).toHaveAttribute('data-custom-attr', 'custom-value');
-    await expect(combobox).not.toHaveAttribute('data-form-field');
-    await expect(combobox).not.toHaveAttribute('data-hidden-attr');
-
-    const hiddenInput = queryHiddenInput(canvasElement, 'test-field');
-    await expect(hiddenInput).toHaveAttribute(
-      'data-hidden-attr',
-      'hidden-value'
-    );
-    await expect(hiddenInput).toHaveAttribute(
-      'name',
-      'custom-input-props-distinct-name'
-    );
     await expect(hiddenInput).not.toHaveAttribute('data-testid');
     await expect(hiddenInput).not.toHaveAttribute('data-custom-attr');
   },

@@ -68,6 +68,10 @@ export const States: Story = {
           radioGroup: undefined,
           radioGroupError: undefined,
           radioGroupDisabled: undefined,
+          input: '',
+          select: 'one',
+          checkbox: false,
+          textArea: '',
         },
         validationRules: {
           radioGroup: {
@@ -79,6 +83,7 @@ export const States: Story = {
     return (
       <ConnectedForm
         display="flex"
+        flexWrap="wrap"
         mt={12}
         resetOnSubmit
         onSubmit={onSubmit}
@@ -90,7 +95,7 @@ export const States: Story = {
           name="radioGroup"
         />
         <ConnectedFormGroup
-          customError="custom error"
+          customError="custom error. [Sign in instead](/login)"
           field={{ component: ConnectedRadioGroupInput, options: radioOptions }}
           label="error state"
           name="radioGroupError"
@@ -100,6 +105,30 @@ export const States: Story = {
           field={{ component: ConnectedRadioGroupInput, options: radioOptions }}
           label="disabled state"
           name="radioGroupDisabled"
+        />
+        <ConnectedFormGroup
+          disabled
+          field={{ component: ConnectedInput }}
+          label="Input"
+          name="input"
+        />
+        <ConnectedFormGroup
+          disabled
+          field={{ component: ConnectedSelect, options: ['one', 'two'] }}
+          label="Select"
+          name="select"
+        />
+        <ConnectedFormGroup
+          disabled
+          field={{ component: ConnectedCheckbox, label: 'Checkbox' }}
+          label="Checkbox group"
+          name="checkbox"
+        />
+        <ConnectedFormGroup
+          disabled
+          field={{ component: ConnectedTextArea }}
+          label="Text area"
+          name="textArea"
         />
       </ConnectedForm>
     );
@@ -115,9 +144,11 @@ export const States: Story = {
         .map((radio) => expect(radio).toBeEnabled())
     );
 
-    await expect(await canvas.findByRole('alert')).toHaveTextContent(
-      'custom error'
-    );
+    const alert = await canvas.findByRole('alert');
+    await expect(alert).toHaveTextContent('custom error. Sign in instead');
+    await expect(
+      within(alert).getByRole('link', { name: 'Sign in instead' })
+    ).toHaveAttribute('href', '/login');
     await Promise.all(
       within(errorGroup)
         .getAllByRole('radio')
@@ -129,6 +160,19 @@ export const States: Story = {
         .getAllByRole('radio')
         .map((radio) => expect(radio).toBeDisabled())
     );
+
+    await expect(
+      canvas.getByRole('textbox', { name: /^Input/ })
+    ).toBeDisabled();
+    await expect(
+      canvas.getByRole('combobox', { name: /Select/ })
+    ).toBeDisabled();
+    await expect(
+      canvas.getByRole('checkbox', { name: 'Checkbox' })
+    ).toBeDisabled();
+    await expect(
+      canvas.getByRole('textbox', { name: /Text area/ })
+    ).toBeDisabled();
   },
 };
 
@@ -317,28 +361,6 @@ export const HiddenLabel: Story = {
   },
 };
 
-export const ErrorMessageLinks: Story = {
-  render: () => (
-    <ConnectedForm defaultValues={{ username: '' }} onSubmit={onSubmit}>
-      <ConnectedFormGroup
-        customError="That username is taken. [Sign in instead](/login)"
-        field={{ component: ConnectedInput }}
-        label="Username"
-        name="username"
-      />
-    </ConnectedForm>
-  ),
-  play: async ({ canvas }) => {
-    const alert = await canvas.findByRole('alert');
-    await expect(alert).toHaveTextContent(
-      'That username is taken. Sign in instead'
-    );
-    await expect(
-      within(alert).getByRole('link', { name: 'Sign in instead' })
-    ).toHaveAttribute('href', '/login');
-  },
-};
-
 export const LabelIndicators: Story = {
   render: () => (
     <ConnectedForm
@@ -371,58 +393,5 @@ export const LabelIndicators: Story = {
     canvas.getByLabelText('Required field*');
     canvas.getByLabelText('Optional field (optional)');
     canvas.getByLabelText('Solo field');
-  },
-};
-
-export const DisabledFields: Story = {
-  render: () => (
-    <ConnectedForm
-      defaultValues={{
-        input: '',
-        select: 'one',
-        checkbox: false,
-        textArea: '',
-      }}
-      onSubmit={onSubmit}
-    >
-      <ConnectedFormGroup
-        disabled
-        field={{ component: ConnectedInput }}
-        label="Input"
-        name="input"
-      />
-      <ConnectedFormGroup
-        disabled
-        field={{ component: ConnectedSelect, options: ['one', 'two'] }}
-        label="Select"
-        name="select"
-      />
-      <ConnectedFormGroup
-        disabled
-        field={{ component: ConnectedCheckbox, label: 'Checkbox' }}
-        label="Checkbox group"
-        name="checkbox"
-      />
-      <ConnectedFormGroup
-        disabled
-        field={{ component: ConnectedTextArea }}
-        label="Text area"
-        name="textArea"
-      />
-    </ConnectedForm>
-  ),
-  play: async ({ canvas }) => {
-    await expect(
-      canvas.getByRole('textbox', { name: /^Input/ })
-    ).toBeDisabled();
-    await expect(
-      canvas.getByRole('combobox', { name: /Select/ })
-    ).toBeDisabled();
-    await expect(
-      canvas.getByRole('checkbox', { name: 'Checkbox' })
-    ).toBeDisabled();
-    await expect(
-      canvas.getByRole('textbox', { name: /Text area/ })
-    ).toBeDisabled();
   },
 };

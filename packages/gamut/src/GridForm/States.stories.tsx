@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { useState } from 'react';
-import { expect, fn, waitFor, within } from 'storybook/test';
+import { expect, fn, waitFor } from 'storybook/test';
 import type { TypeWithDeepControls } from 'storybook-addon-deep-controls';
 
 import { gridFormArgTypes } from '~storybook/argTypes';
@@ -363,7 +363,8 @@ export const CustomError: Story = {
         name: 'custom-error',
         size: 9,
         type: 'text',
-        customError: 'NOT Flexo.',
+        customError:
+          'NOT Flexo. [an example](https://www.youtube.com/watch?v=5IuRzJRrRpQ)',
         validation: {
           required: true,
           pattern: {
@@ -378,8 +379,11 @@ export const CustomError: Story = {
     const input = canvas.getByRole('textbox', {
       name: 'Who is the best at bending?',
     });
-    canvas.getByText('NOT Flexo.');
+    canvas.getByText(/NOT Flexo\./);
     await expect(input).toBeInvalid();
+    await expect(
+      canvas.getByRole('link', { name: 'an example' })
+    ).toHaveAttribute('href', 'https://www.youtube.com/watch?v=5IuRzJRrRpQ');
 
     await userEvent.type(input, 'Bender');
     await userEvent.click(submitButton(canvas));
@@ -389,31 +393,6 @@ export const CustomError: Story = {
         expect.anything()
       )
     );
-    canvas.getByText('NOT Flexo.');
-  },
-};
-
-export const MarkdownErrors: Story = {
-  args: {
-    fields: [
-      {
-        label: 'there is a markdown error here!',
-        name: 'markdown-error',
-        type: 'email',
-        validation: {
-          required:
-            'This is [an example](https://www.youtube.com/watch?v=5IuRzJRrRpQ) error link.',
-        },
-        size: 9,
-      },
-    ],
-  },
-  play: async ({ canvas, userEvent }) => {
-    await userEvent.click(submitButton(canvas));
-
-    const alert = await canvas.findByRole('alert');
-    await expect(
-      within(alert).getByRole('link', { name: 'an example' })
-    ).toHaveAttribute('href', 'https://www.youtube.com/watch?v=5IuRzJRrRpQ');
+    canvas.getByText(/NOT Flexo\./);
   },
 };

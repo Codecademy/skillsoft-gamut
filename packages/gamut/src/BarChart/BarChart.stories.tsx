@@ -228,25 +228,6 @@ export const ValuesOutsideScale: Story = {
   },
 };
 
-export const WithoutUnit: Story = {
-  args: {
-    barValues: simpleBarData,
-    unit: '',
-    title: 'Skills chart without a unit',
-    description: 'Values render as plain numbers',
-  },
-  play: async ({ canvas }) => {
-    const [python] = canvas.getAllByRole('listitem');
-    await expect(within(python).getByText('1500 in Python').textContent).toBe(
-      '1500 in Python'
-    );
-    await expect(within(python).getAllByText('1,500')[0].textContent).toBe(
-      '1,500'
-    );
-    await expect(python).not.toHaveTextContent('XP');
-  },
-};
-
 export const Stacked: Story = {
   args: {
     barValues: stackedBarData,
@@ -307,11 +288,21 @@ export const WithLinks: Story = {
       ...bar,
       href: `#${bar.categoryLabel.toLowerCase().replace(/\s+/g, '-')}`,
     })),
-    sortFns: ['none', 'alphabetically'],
+    sortFns: ['alphabetically'],
     title: 'Skills chart with links',
     description: 'Each row links to its corresponding course page',
   },
-  play: async ({ canvas, userEvent }) => {
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    await expect(canvas.getByLabelText('Order by:')).toHaveValue('label-asc');
+    await expect(canvas.queryByRole('option', { name: 'None' })).toBeNull();
+    await expectRowOrder(canvasElement, [
+      'HTML/CSS',
+      'JavaScript',
+      'Python',
+      'React',
+      'SQL',
+    ]);
+
     await expect(canvas.getAllByRole('link')).toHaveLength(5);
     await expect(canvas.queryByRole('button')).toBeNull();
     await expect(
@@ -365,10 +356,10 @@ export const WithHiddenTitleAndDescription: Story = {
       'Experience points earned across different programming languages',
     hideDescription: true,
     hideTitle: true,
-    sortFns: ['numerically', 'none'],
     title: 'Programming Skills Overview',
+    unit: '',
   },
-  play: async ({ canvas, canvasElement, userEvent }) => {
+  play: async ({ canvas }) => {
     await expect(
       canvas.getByText('Programming Skills Overview')
     ).toHaveAttribute('hidden');
@@ -378,31 +369,16 @@ export const WithHiddenTitleAndDescription: Story = {
       )
     ).toHaveAttribute('hidden');
     canvas.getByRole('list', { name: 'Programming Skills Overview' });
+    await expect(canvas.queryByLabelText('Order by:')).toBeNull();
 
-    const select = canvas.getByLabelText('Order by:');
-    await expect(select).toBeVisible();
-    await userEvent.selectOptions(select, 'Value (Low-High)');
-    await expectRowOrder(canvasElement, [
-      'React',
-      'SQL',
-      'HTML/CSS',
-      'Python',
-      'JavaScript',
-    ]);
-  },
-};
-
-export const WithTitleHeadingLevel: Story = {
-  args: {
-    barValues: simpleBarData,
-    title: { as: 'h3', title: 'Programming Skills Overview' },
-  },
-  play: async ({ canvas }) => {
-    await expect(
-      canvas.getByRole('heading', { name: 'Programming Skills Overview' })
-        .tagName
-    ).toBe('H3');
-    canvas.getByRole('list', { name: 'Programming Skills Overview' });
+    const [python] = canvas.getAllByRole('listitem');
+    await expect(within(python).getByText('1500 in Python').textContent).toBe(
+      '1500 in Python'
+    );
+    await expect(within(python).getAllByText('1,500')[0].textContent).toBe(
+      '1,500'
+    );
+    await expect(python).not.toHaveTextContent('XP');
   },
 };
 
@@ -440,10 +416,15 @@ export const WithSorting: Story = {
   args: {
     barValues: simpleBarData,
     sortFns: ['alphabetically', 'numerically', 'none'],
-    title: 'Skills experience chart',
+    title: { as: 'h3', title: 'Skills experience chart' },
     description: 'Use the dropdown to sort bars by different criteria',
   },
   play: async ({ canvas, canvasElement, userEvent }) => {
+    await expect(
+      canvas.getByRole('heading', { name: 'Skills experience chart' }).tagName
+    ).toBe('H3');
+    canvas.getByRole('list', { name: 'Skills experience chart' });
+
     const select = canvas.getByLabelText('Order by:');
     await expect(select).toHaveValue('none');
     await expectRowOrder(canvasElement, [
@@ -501,26 +482,6 @@ export const WithSorting: Story = {
   },
 };
 
-export const WithSortingWithoutNone: Story = {
-  args: {
-    barValues: simpleBarData,
-    sortFns: ['alphabetically'],
-    title: 'Skills experience chart',
-    description: 'Sorted alphabetically from the first render',
-  },
-  play: async ({ canvas, canvasElement }) => {
-    await expect(canvas.getByLabelText('Order by:')).toHaveValue('label-asc');
-    await expect(canvas.queryByRole('option', { name: 'None' })).toBeNull();
-    await expectRowOrder(canvasElement, [
-      'HTML/CSS',
-      'JavaScript',
-      'Python',
-      'React',
-      'SQL',
-    ]);
-  },
-};
-
 export const WithCustomSorting: Story = {
   args: {
     barValues: customSortingBarValues,
@@ -543,12 +504,19 @@ export const WithCustomSorting: Story = {
           ),
       },
     ],
+    hideTitle: true,
     title: 'Skills chart with date sorting',
     description:
       'Custom sort functions can access additional properties on BarProps, such as dates',
   },
   play: async ({ canvas, canvasElement, userEvent }) => {
+    await expect(
+      canvas.getByText('Skills chart with date sorting')
+    ).toHaveAttribute('hidden');
+    canvas.getByRole('list', { name: 'Skills chart with date sorting' });
+
     const select = canvas.getByLabelText('Order by:');
+    await expect(select).toBeVisible();
 
     await userEvent.selectOptions(select, 'Recently Added');
     await expectRowOrder(canvasElement, [

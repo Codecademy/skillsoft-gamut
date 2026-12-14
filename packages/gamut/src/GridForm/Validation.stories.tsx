@@ -86,6 +86,11 @@ export const OnSubmit: Story = {
     ],
   },
   play: async ({ canvas, userEvent }) => {
+    /*
+     * TODO: Assert the input's accessible description is the error message once
+     * GridForm links errors to fields. GridFormInputGroup's FormError has no id
+     * and no GridForm input sets aria-describedby.
+     */
     const fields = [
       canvas.getByRole('checkbox', { name: 'I agree' }),
       canvas.getByRole('combobox', { name: /Team/ }),
@@ -110,6 +115,7 @@ export const OnSubmit: Story = {
 
     const alert = await canvas.findByRole('alert');
     await expect(alert).toHaveAttribute('aria-live', 'assertive');
+    await expect(alert).toHaveTextContent('Please check the box');
     const statuses = canvas.getAllByRole('status');
     await expect(statuses).toHaveLength(5);
     await Promise.all(
@@ -268,30 +274,6 @@ export const Rules: Story = {
         expect.anything()
       )
     );
-  },
-};
-
-export const ErrorWiring: Story = {
-  args: {
-    fields: [
-      requiredText,
-      { label: 'Nickname', name: 'nickname', size: 6, type: 'text' },
-    ],
-  },
-  play: async ({ canvas, userEvent }) => {
-    /*
-     * TODO: Assert the input's accessible description is the error message once
-     * GridForm links errors to fields. GridFormInputGroup's FormError has no id
-     * and no GridForm input sets aria-describedby.
-     */
-    const input = canvas.getByRole('textbox', { name: /^Name/ });
-
-    await userEvent.click(submitButton(canvas));
-
-    await expect(await canvas.findByRole('alert')).toHaveTextContent(
-      'Please enter your name'
-    );
-    await expect(input).toBeInvalid();
   },
 };
 

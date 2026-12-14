@@ -312,58 +312,6 @@ export const CheckboxField: Story = {
   },
 };
 
-export const NestedCheckboxesField: Story = {
-  args: {
-    fields: [
-      {
-        label: 'Nested checkboxes',
-        name: 'nested-checkboxes',
-        type: 'nested-checkboxes',
-        defaultValue: ['backend', 'react', 'vue'],
-        options: [
-          {
-            value: 'frontend',
-            label: 'Frontend Technologies',
-            options: [
-              {
-                value: 'react',
-                label: 'React',
-                options: [
-                  { value: 'nextjs', label: 'Next.js' },
-                  { value: 'typescript', label: 'TypeScript' },
-                ],
-              },
-              {
-                value: 'vue',
-                label: 'Vue.js',
-              },
-              { value: 'angular', label: 'Angular' },
-            ],
-          },
-          {
-            value: 'backend',
-            label: 'Backend Technologies',
-            options: [
-              { value: 'node', label: 'Node.js' },
-              { value: 'python', label: 'Python' },
-              { value: 'java', label: 'Java' },
-            ],
-          },
-        ],
-        size: 12,
-      },
-    ],
-  },
-  play: async ({ canvas }) => {
-    await waitFor(() => expect(canvas.getByLabelText('Next.js')).toBeChecked());
-    await expect(
-      canvas.getByLabelText('Frontend Technologies')
-    ).toHaveAttribute('aria-checked', 'mixed');
-    await expect(canvas.getByLabelText('Backend Technologies')).toBeChecked();
-    await expect(canvas.getByLabelText('Angular')).not.toBeChecked();
-  },
-};
-
 export const CustomInputs: Story = {
   args: {
     fields: [

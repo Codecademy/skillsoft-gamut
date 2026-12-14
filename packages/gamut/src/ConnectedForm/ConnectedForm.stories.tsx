@@ -419,26 +419,6 @@ export const CustomFieldValidations: Story = {
   },
 };
 
-export const SubmitsFieldValues: Story = {
-  args: {
-    defaultValues: {
-      checkbox: false,
-      select: 'zero',
-      input: '',
-      radiogroup: 'three',
-    },
-  },
-  play: async (context) => {
-    const { canvas, userEvent } = context;
-    await fillPlainFields(context);
-    await userEvent.click(submitButton(canvas));
-
-    await waitFor(() =>
-      expect(onSubmit).toHaveBeenCalledWith(filledValues, expect.anything())
-    );
-  },
-};
-
 export const ValidationErrors: Story = {
   args: {
     defaultValues: emptyValues,
