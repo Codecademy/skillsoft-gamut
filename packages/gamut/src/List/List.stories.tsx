@@ -537,9 +537,31 @@ export const WrapperWidth: Story = {
   },
 };
 
+/*
+ * An empty list fills with a dot pattern. Put the message on a
+ * `surface-current` card above it, as DataTable's own empty state does.
+ */
 export const Empty: Story = {
   args: {
-    emptyMessage: <Text>No crew members found</Text>,
+    height: 200,
+    emptyMessage: (
+      <FlexBox
+        as="tbody"
+        bg="surface-current"
+        left="calc(50% - 160px)"
+        p={32}
+        position="sticky"
+        top="calc(50% - 44px)"
+        width="320px"
+        zIndex="foreground"
+      >
+        <FlexBox as="tr" center width="100%">
+          <th>
+            <Text>No crew members found</Text>
+          </th>
+        </FlexBox>
+      </FlexBox>
+    ),
   },
   render: (args) => <List {...args} />,
   play: async ({ canvas }) => {

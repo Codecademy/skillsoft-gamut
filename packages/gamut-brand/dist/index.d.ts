@@ -1,0 +1,17 @@
+import type { BrandInput } from './brand';
+export declare const defineBrand: (brand: BrandInput) => BrandInput;
+export type { BrandInput, BrandOverrides, HueInput, ResolvedBrand, RoleOverride, Slot, Tier, } from './brand';
+export { DEFAULT_HUES, SLOTS } from './brand';
+export type { Grade } from './ramp';
+export { GRADES } from './ramp';
+export type { Mode, Ref, Role, RoleToken, RoleValue } from './roles';
+export { MODES, ROLE_TOKENS, ROLES } from './roles';
+export type { ColorSystem } from './system';
+export { createColorSystem } from './system';
+export type { Check } from './validate';
+export { validate } from './validate';
+export { TOKEN_MAP, validateMigration } from './migration';
+export { probeTenant } from './probe';
+export type { GeneratedBrand } from './generate';
+export { BrandCheckError, FILES, generateBrand, staleFiles, writeBrand, } from './generate';
+export * from './brands';

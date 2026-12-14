@@ -1,7 +1,7 @@
 type ThemeColors = Record<string, string>;
 
 /*
- * Brand shadows, drawn in the shadow roles. Every depth composes
+ * Theme shadows, drawn in the shadow roles. Every depth composes
  * `shadow-key` (the tight contact layer) and `shadow-ambient` (the soft
  * falloff), so the layer count is the same at every level and shadows
  * animate cleanly between them. Geometry lives here until depth becomes
@@ -12,7 +12,7 @@ const layers = (colors: ThemeColors, key: string, ambient: string): string =>
 
 /*
  * The depth scale: one shadow per depth, plus the low depth's interaction
- * states. Components ask for a depth, not a shadow; each brand decides what
+ * states. Components ask for a depth, not a shadow; each theme decides what
  * a depth looks like. `flat` has no entry, since it has no shadow.
  *
  * - `low`: interactive elements at rest, and sticky bars while content
@@ -44,7 +44,7 @@ export const softDepth: DepthScaleFactory = ({ colors }) => ({
 
 /*
  * The hard-offset depth scale, for the Codecademy theme only, drawn in
- * `shadow-key`. The brand makes `shadow-ambient` transparent, and the ambient
+ * `shadow-key`. The theme makes `shadow-ambient` transparent, and the ambient
  * layer stays at zero size. `low` is old core's CTAButton offset at rest
  * (-4px) and `low-hover` its hover offset (-8px); `low-pressed` drops the
  * shadow. Sticky bars don't take `low` in this theme (`useStickyLift`), so

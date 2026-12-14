@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`themes > skillsoft - theme shape 1`] = `
+exports[`themes > gamut - theme shape 1`] = `
 {
   "_getColorValue": [Function],
   "_tokens": {
@@ -123,7 +123,6 @@ exports[`themes > skillsoft - theme shape 1`] = `
         "action-primary": "#95b2e8",
         "action-primary-hover": "#c0cee9",
         "action-primary-pressed": "#e6eaf2",
-        "background-current": "#11141d",
         "border-default": "#807b6c",
         "border-strong": "#fbfaf7",
         "border-subtle": "#383730",
@@ -135,6 +134,7 @@ exports[`themes > skillsoft - theme shape 1`] = `
         "state-selected": "rgba(39, 110, 255, 0.08)",
         "surface-brand": "#11141d",
         "surface-brand-subtle": "#11141d",
+        "surface-current": "#11141d",
         "surface-default": "#11141d",
         "surface-error": "#410912",
         "surface-raised": "#1d212f",
@@ -171,7 +171,6 @@ exports[`themes > skillsoft - theme shape 1`] = `
         "action-primary": "#0c3fa8",
         "action-primary-hover": "#082e7d",
         "action-primary-pressed": "#051c50",
-        "background-current": "#fbfaf7",
         "border-default": "#717a97",
         "border-strong": "#11141d",
         "border-subtle": "#cbcdd3",
@@ -183,6 +182,7 @@ exports[`themes > skillsoft - theme shape 1`] = `
         "state-selected": "rgba(39, 110, 255, 0.08)",
         "surface-brand": "#fbfaf7",
         "surface-brand-subtle": "#fbfaf7",
+        "surface-current": "#fbfaf7",
         "surface-default": "#fbfaf7",
         "surface-error": "#f2e7e7",
         "surface-raised": "#ffffff",
@@ -252,7 +252,6 @@ exports[`themes > skillsoft - theme shape 1`] = `
     "1": "1px solid var(--color-border-strong)",
     "2": "2px solid var(--color-border-strong)",
   },
-  "brand": "skillsoft",
   "breakpoints": {
     "c_base": "@container (min-width: 1px)",
     "c_lg": "@container (min-width: 1200px)",
@@ -266,6 +265,7 @@ exports[`themes > skillsoft - theme shape 1`] = `
     "xl": "@media only screen and (min-width: 1440px)",
     "xs": "@media only screen and (min-width: 480px)",
   },
+  "colorTheme": "gamut",
   "colors": {
     "action-danger": "var(--color-action-danger)",
     "action-danger-hover": "var(--color-action-danger-hover)",
@@ -277,7 +277,6 @@ exports[`themes > skillsoft - theme shape 1`] = `
     "action-primary": "var(--color-action-primary)",
     "action-primary-hover": "var(--color-action-primary-hover)",
     "action-primary-pressed": "var(--color-action-primary-pressed)",
-    "background-current": "var(--color-background-current)",
     "black": "var(--color-black)",
     "black-a24": "var(--color-black-a24)",
     "black-a32": "var(--color-black-a32)",
@@ -386,6 +385,7 @@ exports[`themes > skillsoft - theme shape 1`] = `
     "state-selected": "var(--color-state-selected)",
     "surface-brand": "var(--color-surface-brand)",
     "surface-brand-subtle": "var(--color-surface-brand-subtle)",
+    "surface-current": "var(--color-surface-current)",
     "surface-default": "var(--color-surface-default)",
     "surface-error": "var(--color-surface-error)",
     "surface-raised": "var(--color-surface-raised)",
@@ -562,7 +562,6 @@ sans-serif",
       "action-primary": "palette-primary-400",
       "action-primary-hover": "palette-primary-300",
       "action-primary-pressed": "palette-primary-200",
-      "background-current": "palette-neutral-dark-1100",
       "border-default": "palette-neutral-light-600",
       "border-strong": "palette-neutral-light-100",
       "border-subtle": "palette-neutral-light-900",
@@ -574,6 +573,7 @@ sans-serif",
       "state-selected": "palette-primary-600-a8",
       "surface-brand": "palette-neutral-dark-1100",
       "surface-brand-subtle": "palette-neutral-dark-1100",
+      "surface-current": "palette-neutral-dark-1100",
       "surface-default": "palette-neutral-dark-1100",
       "surface-error": "palette-danger-1000",
       "surface-raised": "palette-neutral-dark-1000",
@@ -610,7 +610,6 @@ sans-serif",
       "action-primary": "palette-primary-800",
       "action-primary-hover": "palette-primary-900",
       "action-primary-pressed": "palette-primary-1000",
-      "background-current": "palette-neutral-light-100",
       "border-default": "palette-neutral-dark-600",
       "border-strong": "palette-neutral-dark-1100",
       "border-subtle": "palette-neutral-dark-300",
@@ -622,6 +621,7 @@ sans-serif",
       "state-selected": "palette-primary-600-a8",
       "surface-brand": "palette-neutral-light-100",
       "surface-brand-subtle": "palette-neutral-light-100",
+      "surface-current": "palette-neutral-light-100",
       "surface-default": "palette-neutral-light-100",
       "surface-error": "palette-danger-200",
       "surface-raised": "white",
@@ -648,7 +648,7 @@ sans-serif",
       "viz-seq-4": "palette-primary-900",
     },
   },
-  "name": "skillsoft",
+  "name": "gamut",
   "spacing": {
     "0": 0,
     "12": "0.75rem",
@@ -662,11 +662,11 @@ sans-serif",
     "8": "0.5rem",
     "96": "6rem",
   },
-  "tokensCss": "/* Generated by @skillsoft/gamut-brand from the "skillsoft" brand. Do not edit. */
+  "tokensCss": "/* Generated by @skillsoft/gamut-system from the "gamut" theme. Do not edit. */
 @layer reset, base, tokens, recipes, utilities;
 
 @layer tokens {
-  :root, [data-brand="skillsoft"] {
+  :root, [data-gamut-theme="gamut"] {
     --color-white: oklch(1.0000 0.0000 0.00);
     --color-black: oklch(0.0000 0.0000 0.00);
     --color-palette-neutral-light-100: oklch(0.9862 0.0041 93.70);
@@ -770,7 +770,7 @@ sans-serif",
   :root, [data-color-mode="light"] {
     color-scheme: light;
     color: var(--color-text-default);
-    --color-background-current: var(--color-surface-default);
+    --color-surface-current: var(--color-surface-default);
     --color-surface-sunken: var(--color-palette-neutral-light-200); /** Wells, insets, code blocks — anything recessed into the page. */
     --color-surface-default: var(--color-palette-neutral-light-100); /** The page background — the base every other surface elevates from. */
     --color-surface-raised: var(--color-white); /** The lighter surface step, not a depth: cards, menus, dialogs, fields, and flat bordered sections. Shadow, not the fill, says how high something sits. */
@@ -814,7 +814,7 @@ sans-serif",
     --color-viz-seq-3: var(--color-palette-primary-800); /** Sequential step 3, low to high. */
     --color-viz-seq-4: var(--color-palette-primary-900); /** Sequential step 4, low to high. */
     --color-shadow-key: var(--color-palette-neutral-dark-1100-a16); /** The tight, darker layer of an elevation shadow. Box-shadow color only; the elevation supplies offset and blur. */
-    --color-shadow-ambient: var(--color-palette-neutral-dark-1100-a12); /** The wide, soft layer of an elevation shadow, always paired with shadow-key. Transparent where a brand has no soft falloff. */
+    --color-shadow-ambient: var(--color-palette-neutral-dark-1100-a12); /** The wide, soft layer of an elevation shadow, always paired with shadow-key. Transparent where a theme has no soft falloff. */
     --color-shadow-scrim: var(--color-black-a60); /** The scrim behind modals and dialogs. Mode-independent. */
     --gradient-surface-brand: radial-gradient(circle calc(0.85 * 100cqw) at 100% -5%, color-mix(in oklab, var(--color-palette-accent-300) 45%, transparent) 0%, color-mix(in oklab, var(--color-palette-accent-300) 43%, transparent) 16%, color-mix(in oklab, var(--color-palette-accent-300) 24%, transparent) 36%, color-mix(in oklab, var(--color-palette-accent-300) 11%, transparent) 56%, color-mix(in oklab, var(--color-palette-accent-300) 4%, transparent) 76%, color-mix(in oklab, var(--color-palette-accent-300) 0%, transparent) 100%), radial-gradient(circle calc(1.21 * 100cqw) at 5% 100%, color-mix(in oklab, var(--color-palette-primary-300) 45%, transparent) 0%, color-mix(in oklab, var(--color-palette-primary-300) 43%, transparent) 16%, color-mix(in oklab, var(--color-palette-primary-300) 24%, transparent) 36%, color-mix(in oklab, var(--color-palette-primary-300) 11%, transparent) 56%, color-mix(in oklab, var(--color-palette-primary-300) 4%, transparent) 76%, color-mix(in oklab, var(--color-palette-primary-300) 0%, transparent) 100%);
     --gradient-surface-brand-subtle: radial-gradient(circle calc(0.78 * 100cqw) at 50% -10%, color-mix(in oklab, var(--color-palette-primary-300) 45%, transparent) 0%, color-mix(in oklab, var(--color-palette-primary-300) 43%, transparent) 16%, color-mix(in oklab, var(--color-palette-primary-300) 24%, transparent) 36%, color-mix(in oklab, var(--color-palette-primary-300) 11%, transparent) 56%, color-mix(in oklab, var(--color-palette-primary-300) 4%, transparent) 76%, color-mix(in oklab, var(--color-palette-primary-300) 0%, transparent) 100%);
@@ -823,7 +823,7 @@ sans-serif",
   [data-color-mode="dark"] {
     color-scheme: dark;
     color: var(--color-text-default);
-    --color-background-current: var(--color-surface-default);
+    --color-surface-current: var(--color-surface-default);
     --color-surface-sunken: var(--color-black); /** Wells, insets, code blocks — anything recessed into the page. */
     --color-surface-default: var(--color-palette-neutral-dark-1100); /** The page background — the base every other surface elevates from. */
     --color-surface-raised: var(--color-palette-neutral-dark-1000); /** The lighter surface step, not a depth: cards, menus, dialogs, fields, and flat bordered sections. Shadow, not the fill, says how high something sits. */
@@ -867,7 +867,7 @@ sans-serif",
     --color-viz-seq-3: var(--color-palette-primary-400); /** Sequential step 3, low to high. */
     --color-viz-seq-4: var(--color-palette-primary-300); /** Sequential step 4, low to high. */
     --color-shadow-key: var(--color-black-a32); /** The tight, darker layer of an elevation shadow. Box-shadow color only; the elevation supplies offset and blur. */
-    --color-shadow-ambient: var(--color-black-a24); /** The wide, soft layer of an elevation shadow, always paired with shadow-key. Transparent where a brand has no soft falloff. */
+    --color-shadow-ambient: var(--color-black-a24); /** The wide, soft layer of an elevation shadow, always paired with shadow-key. Transparent where a theme has no soft falloff. */
     --color-shadow-scrim: var(--color-black-a60); /** The scrim behind modals and dialogs. Mode-independent. */
     --gradient-surface-brand: radial-gradient(circle calc(0.85 * 100cqw) at 100% -5%, color-mix(in oklab, var(--color-palette-accent-900) 45%, transparent) 0%, color-mix(in oklab, var(--color-palette-accent-900) 43%, transparent) 16%, color-mix(in oklab, var(--color-palette-accent-900) 24%, transparent) 36%, color-mix(in oklab, var(--color-palette-accent-900) 11%, transparent) 56%, color-mix(in oklab, var(--color-palette-accent-900) 4%, transparent) 76%, color-mix(in oklab, var(--color-palette-accent-900) 0%, transparent) 100%), radial-gradient(circle calc(1.21 * 100cqw) at 5% 100%, color-mix(in oklab, var(--color-palette-primary-900) 45%, transparent) 0%, color-mix(in oklab, var(--color-palette-primary-900) 43%, transparent) 16%, color-mix(in oklab, var(--color-palette-primary-900) 24%, transparent) 36%, color-mix(in oklab, var(--color-palette-primary-900) 11%, transparent) 56%, color-mix(in oklab, var(--color-palette-primary-900) 4%, transparent) 76%, color-mix(in oklab, var(--color-palette-primary-900) 0%, transparent) 100%);
     --gradient-surface-brand-subtle: radial-gradient(circle calc(0.78 * 100cqw) at 50% -10%, color-mix(in oklab, var(--color-palette-primary-900) 45%, transparent) 0%, color-mix(in oklab, var(--color-palette-primary-900) 43%, transparent) 16%, color-mix(in oklab, var(--color-palette-primary-900) 24%, transparent) 36%, color-mix(in oklab, var(--color-palette-primary-900) 11%, transparent) 56%, color-mix(in oklab, var(--color-palette-primary-900) 4%, transparent) 76%, color-mix(in oklab, var(--color-palette-primary-900) 0%, transparent) 100%);

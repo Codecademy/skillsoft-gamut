@@ -152,15 +152,13 @@ const insideModalInfo =
 export const Default: Story = {
   render: (args) => (
     <FlexBox center m={24} py={64}>
-      <Text id="default-text" mr={4}>
-        Some text that needs info
-      </Text>
-      <InfoTip {...args} ariaLabel={undefined} ariaLabelledby="default-text" />
+      <Text mr={4}>Some text that needs info</Text>
+      <InfoTip {...args} />
     </FlexBox>
   ),
   play: async (context) => {
     const button = context.canvas.getByRole('button', {
-      name: 'Some text that needs info',
+      name: 'More information',
     });
     await expect(button).toHaveAttribute(
       'aria-roledescription',
@@ -168,7 +166,7 @@ export const Default: Story = {
     );
 
     await exerciseInfoTip(context, {
-      buttonName: 'Some text that needs info',
+      buttonName: 'More information',
       outsideText: 'Some text that needs info',
       placement: 'inline',
     });
@@ -557,7 +555,7 @@ export const InfoTipInsideModal: Story = {
               />
             </FlexBox>
 
-            <Text color="text-disabled" fontSize={14}>
+            <Text color="text-subtle" fontSize={14}>
               The InfoTip inside this modal can be closed with Escape without
               closing the modal itself. Inline placement works correctly.
             </Text>
@@ -603,14 +601,14 @@ export const ZIndex: Story = {
   },
   render: (args) => (
     <FlexBox center flexDirection="column" m={24} py={64}>
-      <Box bg="background-primary" zIndex="base">
+      <Box bg="surface-default" zIndex="base">
         I will not be behind the infotip, sad + unreadable
       </Box>
       <InfoTip
         ariaLabel="z-index example without override"
         info="I am inline, cool"
       />
-      <Box bg="background-primary" zIndex="base">
+      <Box bg="surface-default" zIndex="base">
         I will be behind the infotip, nice + great
       </Box>
       <InfoTip

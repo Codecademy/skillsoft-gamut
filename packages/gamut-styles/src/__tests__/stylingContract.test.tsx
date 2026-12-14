@@ -11,13 +11,7 @@ import {
   useCurrentMode,
 } from '../ColorMode';
 import { GamutProvider } from '../GamutProvider';
-import {
-  adminTheme,
-  lxStudioTheme,
-  originalCodecademyTheme,
-  platformTheme,
-  skillsoftTheme,
-} from '../themes';
+import { codecademyTheme, gamutTheme } from '../themes';
 import { themed } from '../utilities';
 import { css, states, system, variant } from '../variance';
 
@@ -32,11 +26,8 @@ import { css, states, system, variant } from '../variance';
  */
 
 const THEMES = {
-  admin: adminTheme,
-  platform: platformTheme,
-  lxStudio: lxStudioTheme,
-  skillsoft: skillsoftTheme,
-  originalCodecademy: originalCodecademyTheme,
+  gamut: gamutTheme,
+  codecademy: codecademyTheme,
 } as unknown as Record<string, Theme>;
 
 type Mode = 'light' | 'dark';
@@ -45,7 +36,7 @@ type Vars = Record<string, string>;
 
 /*
  * Custom properties a theme's injected tokens.css declares for a mode, in
- * cascade order: the brand's palette, then the mode's roles (the brand's
+ * cascade order: the theme's palette, then the mode's roles (the theme's
  * overrides are already in them). Innermost blocks only, so the @layer
  * wrapper is skipped. It's the theme's own string, so platform's editor
  * colors are in it too.
@@ -103,9 +94,7 @@ const isColor = (value: unknown, vars: Vars) => {
 
 /* Every color name a theme's modes define, with a palette color for each. */
 const namesOf = (theme: Theme) =>
-  Object.keys(theme.modes.light).filter(
-    (name) => name !== 'background-current'
-  );
+  Object.keys(theme.modes.light).filter((name) => name !== 'surface-current');
 
 /* Runs `write` for every name and returns the ones whose CSS doesn't resolve. */
 const failures = (
@@ -258,7 +247,7 @@ describe.each(CASES)('%s, %s', (_, mode, theme) => {
       const expected = t.colors[t.modes[mode][bg as never]];
       let ok = true;
       try {
-        expect(el).toHaveStyleRule('--color-background-current', expected);
+        expect(el).toHaveStyleRule('--color-surface-current', expected);
         expect(el).toHaveStyleRule('background-color', resolvesToColor(vars));
       } catch {
         ok = false;
@@ -281,7 +270,7 @@ describe.each(CASES)('%s, %s', (_, mode, theme) => {
     const someName = namesOf(t)[0];
     if (t.contentModes) {
       expect(el.getAttribute('data-color-mode')).toBe(other);
-      expect(el.getAttribute('data-brand')).toBe(t.brand);
+      expect(el.getAttribute('data-gamut-theme')).toBe(t.colorTheme);
       expect(el).not.toHaveStyleRule(`--color-${someName}`, expect.anything());
     } else {
       expect(el.getAttribute('data-color-mode')).toBeNull();
@@ -290,14 +279,12 @@ describe.each(CASES)('%s, %s', (_, mode, theme) => {
   });
 });
 
-it('resolves each brand’s roles against its own palette', () => {
+it('resolves each theme’s roles against its own palette', () => {
   const primary = (theme: Theme) =>
     resolveVars('var(--color-action-primary)', varsFor(theme, 'light'));
   /* Same lightness and grade, hyper's hue (274.1°) in place of Sapphire's. */
-  expect(primary(THEMES.originalCodecademy)).toBe(
-    'oklch(0.4115 0.2344 274.10)'
-  );
-  expect(primary(THEMES.skillsoft)).toBe('oklch(0.4115 0.1767 262.40)');
+  expect(primary(THEMES.codecademy)).toBe('oklch(0.4115 0.2344 274.10)');
+  expect(primary(THEMES.gamut)).toBe('oklch(0.4115 0.1767 262.40)');
 });
 
 /* An asymmetric matcher, so toHaveStyleRule can check a value resolves. */

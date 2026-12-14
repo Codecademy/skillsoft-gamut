@@ -10,7 +10,7 @@ const hoverBackgroundTransition = transitionConcat(
 );
 
 /*
- * Design's button map (gamut-brand src/migration.ts, COMPONENTS): each variant
+ * Design's button map (gamut-system src/migration.ts, COMPONENTS): each variant
  * takes an action family, and interface merges into primary. Every variant
  * gets the one `action-primary` focus ring.
  */
@@ -84,7 +84,7 @@ export const textButtonVariants = templateVariants(
         bg: 'state-pressed',
       },
       [InteractiveSelectors.DISABLED]: {
-        color: 'action-disabled', // pending design decision: action-disabled as disabled text
+        color: 'action-disabled',
         bg: 'transparent',
       },
     };
@@ -110,7 +110,7 @@ export const strokeButtonVariants = templateVariants(
     },
     [InteractiveSelectors.DISABLED]: {
       borderColor: 'action-disabled',
-      color: 'action-disabled', // pending design decision: action-disabled as disabled text
+      color: 'action-disabled',
       bg: 'transparent',
     },
   })

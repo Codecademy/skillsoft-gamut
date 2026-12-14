@@ -1,7 +1,7 @@
 import {
+  codecademyTheme,
   GamutProvider,
-  originalCodecademyTheme,
-  skillsoftTheme,
+  gamutTheme,
   theme,
 } from '@skillsoft/gamut-styles';
 import { MockGamutProvider, setupRtl } from '@skillsoft/gamut-tests';
@@ -27,8 +27,8 @@ describe('useCardDepth', () => {
   });
 
   it.each([
-    ['Original Codecademy', originalCodecademyTheme, 'translate(4px, -4px)'],
-    ['Skillsoft', skillsoftTheme, 'none'],
+    ['Codecademy', codecademyTheme, 'translate(4px, -4px)'],
+    ['Gamut', gamutTheme, 'none'],
   ])('takes the %s hover lift', (_, brandTheme, lift) => {
     const { animate, initial } = renderHook(() => useCardDepth(), {
       wrapper: ({ children }) => (

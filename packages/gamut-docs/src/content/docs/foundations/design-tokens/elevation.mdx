@@ -43,7 +43,7 @@ A depth names a height, and each theme decides what that height looks like. Ask 
 
 A surface that's part of the page has no depth and no shadow.
 
-Shadows are drawn in the `shadow-key` and `shadow-ambient` color roles, so they follow light and dark mode. A brand theme passes its own scale to `createBrandTheme` as `depth`. Skillsoft and the other brands use soft shadows that fall straight down. Original Codecademy uses a hard offset at `low` and `low-hover`, and no shadow at `medium` and `high`. There, `Popover`, `PreviewTip`, `Toast`, `Modal`, `Dialog` and the `DatePicker` calendar draw a checker pattern instead. An interactive `Card` in Original Codecademy also moves up and right on hover.
+Shadows are drawn in the `shadow-key` and `shadow-ambient` color roles, so they follow light and dark mode. A theme passes its own scale to `buildTheme` as `depth`. The Gamut theme and themes built on it use soft shadows that fall straight down. The Codecademy theme uses a hard offset at `low` and `low-hover`, and no shadow at `medium` and `high`. There, `Popover`, `PreviewTip`, `Toast`, `Modal`, `Dialog` and the `DatePicker` calendar draw a checker pattern instead. An interactive `Card` in the Codecademy theme also moves up and right on hover.
 
 <DesignTokenTable token="depth" />
 
@@ -75,4 +75,4 @@ const AppBar = ({ children }) => {
 };
 ```
 
-For a bar inside its own scroll container, pass that container's ref: `useScrolledUnder(scrollRef)`. `useStickyLift` returns `false` in Original Codecademy, whose `low` is a hard offset that doesn't suit a full-width bar, so sticky bars stay flat there.
+For a bar inside its own scroll container, pass that container's ref: `useScrolledUnder(scrollRef)`. `useStickyLift` returns `false` in the Codecademy theme, whose `low` is a hard offset that doesn't suit a full-width bar, so sticky bars stay flat there.

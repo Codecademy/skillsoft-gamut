@@ -32,7 +32,6 @@ vi.mock('../remoteAssets/fonts', () => {
         },
       ],
       percipio,
-      lxStudio: percipio,
     },
   };
 });
@@ -57,11 +56,6 @@ describe('fontUtils', () => {
 
     it('should return percipio fonts for percipio theme', () => {
       const fonts = getFonts('percipio');
-      expect(fonts).toBe(webFonts.percipio);
-    });
-
-    it('should return percipio fonts for lxStudio theme', () => {
-      const fonts = getFonts('lxStudio');
       expect(fonts).toBe(webFonts.percipio);
     });
 
@@ -109,7 +103,6 @@ describe('fontUtils', () => {
         webFonts: {
           core: undefined,
           percipio: webFonts.percipio,
-          lxStudio: webFonts.percipio,
         },
       }));
 

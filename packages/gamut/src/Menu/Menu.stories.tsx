@@ -309,7 +309,7 @@ export const IconOnly: Story = {
           icon={RatingStarCircleIcon}
           label={{
             alignment: 'end-center',
-            info: <Text color="hyper">I am bold and different</Text>,
+            info: <Text color="action-primary">I am bold and different</Text>,
             narrow: true,
           }}
         />
@@ -359,7 +359,7 @@ export const FloatingMenu: Story = {
           <Background bg="black" borderRadius="lg" height="100%" pl={48}>
             <FlexBox
               alignItems="center"
-              bg="navy"
+              bg="surface-default"
               dimensions="200px"
               height="100%"
               justifyContent="end"
