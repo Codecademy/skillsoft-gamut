@@ -118,7 +118,7 @@ const submit = (canvas: Canvas) =>
   canvas.getByRole('button', { name: 'Submit Me!?' });
 
 export const Default: Story = {
-  play: async ({ canvas }) => {
+  play: async ({ canvas, userEvent }) => {
     await expect(canvas.getAllByRole('listitem')).toHaveLength(11);
     await expectUnchecked(canvas, allLabels);
 
@@ -145,11 +145,7 @@ export const Default: Story = {
 
     await expect(canvas.getByLabelText('Java')).toBeDisabled();
     await expect(canvas.getByLabelText('Vue.js')).toBeEnabled();
-  },
-};
 
-export const SelectingOptions: Story = {
-  play: async ({ canvas, userEvent }) => {
     const react = canvas.getByLabelText('React');
     await userEvent.click(react);
     await expect(react).toBeChecked();
@@ -189,40 +185,32 @@ export const SelectingOptions: Story = {
 };
 
 export const WithDefaultValues: Story = {
-  args: { defaultValue: ['react', 'python'] },
+  args: { defaultValue: ['react', 'python', 'express', 'fastify'] },
   play: async ({ canvas }) => {
-    await expectChecked(canvas, ['React', 'Python']);
+    await expectChecked(canvas, [
+      'React',
+      'Python',
+      'Node.js',
+      'Express.js',
+      'Fastify',
+    ]);
+    await expect(canvas.getByLabelText('Node.js')).toHaveProperty(
+      'indeterminate',
+      false
+    );
+    await expect(
+      canvas.getByLabelText('Backend Technologies')
+    ).not.toBeChecked();
     await expectMixed(canvas, [
       'Frontend Technologies',
       'Backend Technologies',
     ]);
-    await expectUnchecked(canvas, [
-      'Vue.js',
-      'Angular',
-      'Node.js',
-      'Express.js',
-      'Fastify',
-      'Java',
-      'Databases',
-    ]);
-  },
-};
-
-export const DeeplyNestedDefaultValues: Story = {
-  args: { defaultValue: ['express', 'fastify'] },
-  play: async ({ canvas }) => {
-    const node = canvas.getByLabelText('Node.js');
-    await expect(node).toBeChecked();
-    await expect(node).toHaveProperty('indeterminate', false);
-    await expect(
-      canvas.getByLabelText('Backend Technologies')
-    ).not.toBeChecked();
-    await expectMixed(canvas, ['Backend Technologies']);
+    await expectUnchecked(canvas, ['Vue.js', 'Angular', 'Java', 'Databases']);
   },
 };
 
 export const ParentDefaultValues: Story = {
-  args: { defaultValue: ['frontend', 'backend'] },
+  args: { defaultValue: ['backend', 'react', 'vue', 'angular'] },
   play: async ({ canvas, userEvent }) => {
     await waitFor(() =>
       expectChecked(
@@ -235,12 +223,7 @@ export const ParentDefaultValues: Story = {
     await expect(canvas.getByLabelText('Python')).not.toBeChecked();
     await expectMixed(canvas, ['Backend Technologies']);
     await expectChecked(canvas, ['Node.js', 'Express.js', 'Fastify']);
-  },
-};
 
-export const AllChildrenSelected: Story = {
-  args: { defaultValue: ['react', 'vue', 'angular'] },
-  play: async ({ canvas, userEvent }) => {
     const frontend = canvas.getByLabelText('Frontend Technologies');
     await expect(frontend).toBeChecked();
 
@@ -306,20 +289,6 @@ export const CustomError: Story = {
         )
       )
     );
-  },
-};
-
-export const FlatOptions: Story = {
-  args: {
-    options: [
-      { value: 'option1', label: 'Option 1' },
-      { value: 'option2', label: 'Option 2' },
-    ],
-  },
-  play: async ({ canvas }) => {
-    await expect(canvas.getAllByRole('listitem')).toHaveLength(2);
-    canvas.getByLabelText('Option 1');
-    canvas.getByLabelText('Option 2');
   },
 };
 

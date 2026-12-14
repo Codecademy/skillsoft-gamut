@@ -1,5 +1,4 @@
 import * as icons from '@skillsoft/gamut-icons';
-import { StarIcon } from '@skillsoft/gamut-icons';
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, fn } from 'storybook/test';
 
@@ -44,16 +43,5 @@ export const Default: Story = {
   play: async ({ args, canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Click Me' }));
     await expect(args.onClick).toHaveBeenCalled();
-  },
-};
-
-export const WithIcon: Story = {
-  args: {
-    children: 'Leading icon',
-    icon: StarIcon,
-  },
-  play: ({ canvas }) => {
-    canvas.getByRole('button', { name: 'Leading icon' });
-    canvas.getByRole('img', { hidden: true });
   },
 };

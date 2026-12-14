@@ -62,49 +62,9 @@ export const Default: Story = {
   },
 };
 
-export const Popover: Story = {
-  args: {
-    variant: 'popover',
-  },
-  render: (args) => (
-    <FlexBox column width="fit-content">
-      <Menu {...args}>
-        <MenuItem label="testing" onClick={() => null}>
-          Menu item with Tooltip
-        </MenuItem>
-        <MenuItem active onClick={() => null}>
-          Active item
-        </MenuItem>
-        <MenuItem
-          icon={MultipleUsersIcon}
-          label={{
-            info: 'More info here...',
-            alignment: 'end-center',
-          }}
-          onClick={() => null}
-        >
-          Icon item with ToolTip
-        </MenuItem>
-        <MenuItem disabled href="/">
-          Disabled link no ToolTip
-        </MenuItem>
-        <MenuItem
-          disabled
-          label={{
-            info: 'This is disabled because...',
-            alignment: 'end-center',
-          }}
-          onClick={() => null}
-        >
-          Disabled button with ToolTip
-        </MenuItem>
-      </Menu>
-    </FlexBox>
-  ),
-};
-
 export const Fixed: Story = {
   args: {
+    spacing: 'condensed',
     variant: 'fixed',
   },
   render: (args) => (
@@ -149,6 +109,7 @@ export const Fixed: Story = {
 export const MenuRole: Story = {
   args: {
     role: 'menu',
+    spacing: 'condensed',
     children: (
       <>
         <MenuItem onClick={() => null}>Click action</MenuItem>
@@ -191,54 +152,6 @@ export const NavMenu: Story = {
   play: async ({ canvas }) => {
     await expect(canvas.getAllByRole('link')).toHaveLength(4);
     await expect(canvas.queryByRole('menuitem')).toBeNull();
-  },
-};
-
-export const PopoverCondensed: Story = {
-  args: {
-    variant: 'popover',
-    children: (
-      <>
-        <MenuItem>Menu item</MenuItem>
-        <MenuItem active>Active item</MenuItem>
-        <MenuItem icon={MultipleUsersIcon}>Icon item</MenuItem>
-        <MenuItem>Menu item</MenuItem>
-      </>
-    ),
-    spacing: 'condensed',
-  },
-};
-
-export const FixedCondensed: Story = {
-  args: {
-    variant: 'fixed',
-    children: (
-      <>
-        <MenuItem>Menu item</MenuItem>
-        <MenuItem active>Active item</MenuItem>
-        <MenuItem icon={MultipleUsersIcon}>Icon item</MenuItem>
-        <MenuItem>Menu item</MenuItem>
-      </>
-    ),
-    spacing: 'condensed',
-  },
-};
-
-export const PopoverMenuSeparator: Story = {
-  args: {
-    variant: 'popover',
-    children: (
-      <>
-        <MenuItem>Menu item</MenuItem>
-        <MenuItem active>Active item</MenuItem>
-        <MenuSeparator />
-        <MenuItem icon={MultipleUsersIcon}>Icon item</MenuItem>
-        <MenuItem>Menu item</MenuItem>
-      </>
-    ),
-  },
-  play: ({ canvas }) => {
-    canvas.getByRole('separator');
   },
 };
 

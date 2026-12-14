@@ -24,4 +24,13 @@ export const tipPropsArgTypes = {
       defaultValue: { summary: 'top-center' },
     },
   },
+  'tipProps.closeOnClick': {
+    control: 'boolean',
+    description:
+      'Whether the tooltip closes when the trigger is clicked or activated with the keyboard',
+    table: {
+      type: { summary: 'boolean' },
+      defaultValue: { summary: 'true' },
+    },
+  },
 } as const;

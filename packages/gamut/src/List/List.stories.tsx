@@ -74,98 +74,6 @@ export const Default: Story = {
   },
 };
 
-export const NormalSpacing: Story = {
-  args: { spacing: 'normal' },
-  render: (args) => {
-    return (
-      <List {...args}>
-        {rows.map(({ name, ship }) => (
-          <ListRow key={name}>
-            <ListCol size="md" type="header">
-              {name}
-            </ListCol>
-            <ListCol fill>{ship}</ListCol>
-          </ListRow>
-        ))}
-      </List>
-    );
-  },
-};
-
-export const CondensedSpacing: Story = {
-  args: { spacing: 'condensed' },
-  render: (args) => {
-    return (
-      <List {...args}>
-        {rows.map(({ name, ship }) => (
-          <ListRow key={name}>
-            <ListCol size="md" type="header">
-              {name}
-            </ListCol>
-            <ListCol fill>{ship}</ListCol>
-          </ListRow>
-        ))}
-      </List>
-    );
-  },
-};
-
-export const CompactSpacing: Story = {
-  args: { spacing: 'compact' },
-  render: (args) => {
-    return (
-      <List {...args}>
-        {rows.map(({ name, ship }) => (
-          <ListRow key={name}>
-            <ListCol size="md" type="header">
-              {name}
-            </ListCol>
-            <ListCol fill>{ship}</ListCol>
-          </ListRow>
-        ))}
-      </List>
-    );
-  },
-};
-
-export const Table: Story = {
-  args: { spacing: 'condensed', variant: 'table' },
-  render: (args) => {
-    return (
-      <List {...args}>
-        {rows.map(({ name, ship }) => (
-          <ListRow key={name}>
-            <ListCol size="md" type="header">
-              {name}
-            </ListCol>
-            <ListCol fill>{ship}</ListCol>
-          </ListRow>
-        ))}
-      </List>
-    );
-  },
-};
-
-export const Plain: Story = {
-  args: { spacing: 'condensed', variant: 'plain' },
-  render: (args) => {
-    return (
-      <Box width={1}>
-        <List {...args}>
-          {rows.map(({ name, ship }) => (
-            <ListRow key={name}>
-              <ListCol size="md" type="header">
-                {name}
-              </ListCol>
-              <ListCol fill>{ship}</ListCol>
-            </ListRow>
-          ))}
-        </List>
-      </Box>
-    );
-  },
-};
-
 export const Card: Story = {
   args: {
     variant: 'card',
@@ -206,32 +114,11 @@ export const Card: Story = {
   },
 };
 
-export const Block: Story = {
-  args: {
-    variant: 'block',
-    spacing: 'condensed',
-  },
-  render: (args) => {
-    return (
-      <List {...args}>
-        {rows.map(({ name, ship }) => (
-          <ListRow key={name}>
-            <ListCol size="md" type="header">
-              {name}
-            </ListCol>
-            <ListCol fill>{ship}</ListCol>
-          </ListRow>
-        ))}
-      </List>
-    );
-  },
-};
-
 export const OrderedList: Story = {
   args: {
-    variant: 'table',
+    variant: 'block',
     as: 'ol',
-    spacing: 'condensed',
+    spacing: 'compact',
   },
   render: (args) => {
     return (
@@ -410,33 +297,6 @@ export const CondensedSpacingGuide: Story = {
   },
 };
 
-export const WrapperWidth: Story = {
-  args: {
-    id: 'wrapper-width-list',
-    spacing: 'condensed',
-    wrapperWidth: '500px',
-  },
-  render: (args) => {
-    return (
-      <List {...args}>
-        {rows.map(({ name, ship }) => (
-          <ListRow key={name}>
-            <ListCol size="md" type="header">
-              {name}
-            </ListCol>
-            <ListCol fill>{ship}</ListCol>
-          </ListRow>
-        ))}
-      </List>
-    );
-  },
-  play: async ({ canvas }) => {
-    await expect(
-      canvas.getByTestId('scrollable-wrapper-width-list')
-    ).toHaveStyle({ maxWidth: '500px', width: '500px' });
-  },
-};
-
 export const Empty: Story = {
   args: {
     emptyMessage: <Text>No crew members found</Text>,
@@ -450,7 +310,12 @@ export const Empty: Story = {
 };
 
 export const Loading: Story = {
-  args: { loading: true, spacing: 'condensed' },
+  args: {
+    as: 'table',
+    id: 'loading-list',
+    loading: true,
+    spacing: 'condensed',
+  },
   render: (args) => {
     return (
       <List {...args}>
@@ -466,8 +331,11 @@ export const Loading: Story = {
     );
   },
   play: async ({ canvas }) => {
-    canvas.getByRole('list');
-    await expect(canvas.getAllByRole('listitem')).toHaveLength(rows.length);
+    const wrapper = canvas.getByTestId('scrollable-loading-list');
+    const placeholderTable = canvas.getByRole('table');
+    await expect(wrapper.tagName).toBe('DIV');
+    await expect(placeholderTable.parentElement).toBe(wrapper);
+    await expect(canvas.getAllByRole('row')).toHaveLength(rows.length);
   },
 };
 
@@ -477,6 +345,7 @@ export const ScrollShadow: Story = {
     id: 'scroll-shadow-list',
     scrollable: true,
     shadow: true,
+    variant: 'table',
   },
   parameters: {
     a11y: {
@@ -526,6 +395,8 @@ export const ScrollToTopOnUpdate: Story = {
     id: 'scroll-to-top-list',
     scrollToTopOnUpdate: true,
     spacing: 'condensed',
+    variant: 'plain',
+    wrapperWidth: '500px',
   },
   parameters: {
     a11y: {

@@ -29,12 +29,14 @@ export const Default: Story = {
 
 export const Secondary: Story = {
   args: {
+    icon: icons.MiniRibbonIcon,
     variant: 'secondary',
   },
 };
 
 export const Tertiary: Story = {
   args: {
+    size: 'sm',
     variant: 'tertiary',
   },
 };
@@ -58,6 +60,8 @@ export const TertiaryFill: Story = {
 
 export const Accent: Story = {
   args: {
+    icon: icons.MiniWarningTriangleIcon,
+    size: 'sm',
     variant: 'accent',
   },
 };
@@ -80,29 +84,4 @@ export const Custom: Story = {
       />
     </FlexBox>
   ),
-};
-
-export const SmallSize: Story = {
-  args: {
-    children: 'sm size',
-    size: 'sm',
-    variant: 'tertiary',
-  },
-};
-
-export const DefaultSizeWithIcon: Story = {
-  args: {
-    children: 'sample icon',
-    variant: 'tertiaryFill',
-    icon: icons.MiniStarIcon,
-  },
-};
-
-export const SmallSizeWithIcon: Story = {
-  args: {
-    children: 'sm icon',
-    size: 'sm',
-    variant: 'accent',
-    icon: icons.MiniWarningTriangleIcon,
-  },
 };

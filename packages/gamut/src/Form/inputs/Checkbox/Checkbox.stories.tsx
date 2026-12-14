@@ -103,56 +103,13 @@ export const CheckedOverridesIndeterminate: Story = {
   },
 };
 
-export const Disabled: Story = {
-  args: {
-    htmlFor: 'example-disabled',
-    label: 'Disabled',
-    name: 'example-disabled',
-    disabled: true,
-    checked: false,
-  },
-};
-
-export const CheckedAndDisabled: Story = {
-  args: {
-    htmlFor: 'example-checked-disabled',
-    label: 'Checked + Disabled',
-    name: 'example-checked-disabled',
-    disabled: true,
-    checked: true,
-  },
-};
-
-export const SpacingTight: Story = {
-  render: () => (
-    <Box as="fieldset" m={0} p={0}>
-      <legend>Tight Spacing</legend>
-      <FlexBox as="ul" column listStyle="none" m={0} p={0}>
-        {[
-          { id: 'spacing-1', label: 'a small space', checked: true },
-          { id: 'spacing-2', label: 'with three checkboxes', checked: false },
-          { id: 'spacing-3', label: 'neat huh?', checked: true },
-        ].map(({ id, label, checked }) => (
-          <Box as="li" key={id} mt={4}>
-            <Checkbox
-              checked={checked}
-              htmlFor={id}
-              label={label}
-              name={id}
-              readOnly
-              spacing="tight"
-            />
-          </Box>
-        ))}
-      </FlexBox>
-    </Box>
-  ),
-};
-
 export const LabelsAsReactNodes: Story = {
   args: {},
-  play: ({ canvas }) => {
+  play: async ({ canvas }) => {
     canvas.getByText('a string');
+    const stringCheckbox = canvas.getByRole('checkbox', { name: 'a string' });
+    await expect(stringCheckbox).toBeChecked();
+    await expect(stringCheckbox).toBeDisabled();
     canvas.getByRole('checkbox', { name: 'a node' });
     canvas.getByRole('link', { name: 'click' });
   },
@@ -163,6 +120,7 @@ export const LabelsAsReactNodes: Story = {
         <Box as="li" mt={4}>
           <Checkbox
             checked
+            disabled
             htmlFor="accessible-1"
             label="a string"
             name="accessible-1"
@@ -255,6 +213,7 @@ export const InfoTipLabelling: Story = {
           External Checkbox Label
         </Text>
         <Checkbox
+          disabled
           htmlFor="checkbox-labelledby"
           infotip={{
             info: 'Shared info',
@@ -277,6 +236,11 @@ export const InfoTipLabelling: Story = {
     await expect(
       canvas.queryByRole('button', { name: 'With ariaLabelledBy' })
     ).toBeNull();
+    const disabledCheckbox = canvas.getByRole('checkbox', {
+      name: 'With ariaLabelledBy',
+    });
+    await expect(disabledCheckbox).not.toBeChecked();
+    await expect(disabledCheckbox).toBeDisabled();
   },
 };
 
@@ -328,6 +292,7 @@ export const NestedCheckboxes: Story = {
                 htmlFor={`nested-child-${i}`}
                 label={component}
                 name={`nested-child-${i}`}
+                spacing="tight"
                 onChange={toggleChild(i)}
               />
             </Box>

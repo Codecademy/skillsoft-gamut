@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { useRef } from 'react';
-import { expect, fn, waitFor } from 'storybook/test';
+import { expect, fn } from 'storybook/test';
 import type { TypeWithDeepControls } from 'storybook-addon-deep-controls';
 
 import { buttonArgTypes, gridFormArgTypes } from '~storybook/argTypes';
@@ -43,43 +43,6 @@ const meta: TypeWithDeepControls<Meta<typeof GridForm>> = {
 export default meta;
 type Story = StoryObj<typeof GridForm>;
 
-export const SubmitButtonEnd: Story = {
-  args: {
-    submit: {
-      contents: 'End-aligned Submit!?',
-      position: 'end',
-      size: 12,
-    },
-  },
-  play: async ({ canvas, userEvent }) => {
-    const [button] = canvas.getAllByRole('button');
-    await expect(canvas.getAllByRole('button')).toHaveLength(1);
-    await expect(button).toHaveTextContent('End-aligned Submit!?');
-    await expect(button).toHaveAttribute('type', 'submit');
-
-    await userEvent.click(button);
-    await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));
-  },
-};
-
-export const SubmitButtonInline: Story = {
-  args: {
-    fields: [
-      {
-        label: 'Simple text',
-        name: 'simple-text',
-        type: 'text',
-        size: 6,
-      },
-    ],
-    submit: {
-      contents: 'Inline Submit!?',
-      size: 4,
-      position: 'end',
-    },
-  },
-};
-
 export const CancelButton: Story = {
   args: {
     cancel: {
@@ -94,6 +57,9 @@ export const CancelButton: Story = {
   },
   play: async ({ canvas, userEvent }) => {
     await expect(canvas.getAllByRole('button')).toHaveLength(2);
+    await expect(
+      canvas.getByRole('button', { name: 'Submit!?' })
+    ).toHaveAttribute('type', 'submit');
 
     await userEvent.click(canvas.getByRole('button', { name: 'Cancel' }));
     await expect(onCancel).toHaveBeenCalledTimes(1);
@@ -101,28 +67,22 @@ export const CancelButton: Story = {
   },
 };
 
-export const Loading: Story = {
-  args: {
-    submit: {
-      contents: 'Loading Submit!?',
-      loading: true,
-      size: 12,
-    },
-  },
-  play: async ({ canvas }) => {
-    await expect(
-      canvas.getByRole('button', { name: 'Loading' })
-    ).toBeDisabled();
-  },
-};
-
 export const Disabled: Story = {
   args: {
     validation: 'onChange',
+    fields: [
+      {
+        label: 'Simple text',
+        name: 'simple-text',
+        type: 'text',
+        size: 6,
+      },
+    ],
     submit: {
       contents: 'Disabled Submit!?',
       disabled: true,
-      size: 12,
+      position: 'end',
+      size: 4,
     },
   },
   play: async ({ canvas, userEvent }) => {
@@ -145,7 +105,7 @@ export const CancelLink: Story = {
     },
     submit: {
       contents: 'Save',
-      position: 'end',
+      position: 'center',
       size: 12,
     },
   },

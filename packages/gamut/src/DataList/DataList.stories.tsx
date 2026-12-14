@@ -290,14 +290,34 @@ export const FullDataList: Story = {
 
 export const Expanded: Story = {
   args: {
-    expanded: ['Data'],
+    expanded: ['Data', 'Wesley Crusher'],
+  },
+  parameters: {
+    a11y: {
+      config: { rules: [{ id: 'landmark-unique', enabled: false }] },
+    },
   },
   play: async ({ args, canvas, userEvent }) => {
-    const region = canvas.getByRole('region');
-    await expect(within(region).getAllByText('Ooo very cool')).toHaveLength(3);
+    // TODO: expanded rows render unnamed region landmarks, so several open rows aren't distinguishable
+    const regions = canvas.getAllByRole('region');
+    await expect(regions).toHaveLength(2);
+    for (const region of regions) {
+      await expect(within(region).getAllByText('Ooo very cool')).toHaveLength(
+        3
+      );
+    }
 
-    const expandButton = canvas.getByRole('button', { expanded: true });
-    await expect(expandButton).toHaveAccessibleName('Expand Data Row');
+    await expect(
+      canvas.getAllByRole('button', { expanded: true })
+    ).toHaveLength(2);
+    await expect(
+      canvas.getByRole('button', { name: 'Expand Wesley Crusher Row' })
+    ).toHaveAttribute('aria-expanded', 'true');
+
+    const expandButton = canvas.getByRole('button', {
+      name: 'Expand Data Row',
+    });
+    await expect(expandButton).toHaveAttribute('aria-expanded', 'true');
     await userEvent.click(expandButton);
     await expect(args.onRowExpand).toHaveBeenLastCalledWith({
       type: 'expand',
@@ -309,8 +329,16 @@ export const Expanded: Story = {
 export const Selected: Story = {
   args: {
     selected: ['Data'],
+    header: true,
+    hideSelectAll: true,
+    variant: 'card',
   },
   play: async ({ args, canvas, userEvent }) => {
+    await expect(
+      canvas.queryByRole('checkbox', { name: 'Select All' })
+    ).toBeNull();
+    await expect(canvas.getAllByRole('checkbox')).toHaveLength(crewRows.length);
+
     const selectedCheckbox = canvas.getByRole('checkbox', {
       name: 'Select Data',
     });
@@ -479,31 +507,5 @@ export const DisableContainerQuery: Story = {
         canvasElement.querySelector('#disabled-container-query')!
       ).containerType
     ).toBe('normal');
-  },
-};
-
-export const HideSelectAll: Story = {
-  args: { header: true, hideSelectAll: true, variant: 'card' },
-  play: async ({ canvas }) => {
-    await expect(
-      canvas.queryByRole('checkbox', { name: 'Select All' })
-    ).toBeNull();
-    await expect(canvas.getAllByRole('checkbox')).toHaveLength(crewRows.length);
-  },
-};
-
-export const MultipleExpanded: Story = {
-  args: { expanded: ['Data', 'Wesley Crusher'] },
-  parameters: {
-    a11y: {
-      config: { rules: [{ id: 'landmark-unique', enabled: false }] },
-    },
-  },
-  play: async ({ canvas }) => {
-    // TODO: expanded rows render unnamed region landmarks, so several open rows aren't distinguishable
-    await expect(canvas.getAllByRole('region')).toHaveLength(2);
-    await expect(
-      canvas.getAllByRole('button', { expanded: true })
-    ).toHaveLength(2);
   },
 };

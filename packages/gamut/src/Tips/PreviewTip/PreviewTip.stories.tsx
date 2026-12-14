@@ -42,21 +42,6 @@ export const Default: Story = {
   },
 };
 
-export const OverlineAndUsername: Story = {
-  args: {
-    overline: 'Article',
-    username: '@coolguy',
-  },
-  decorators: [centered],
-  play: async ({ canvas }) => {
-    await expect(
-      canvas.getByRole('link', { name: 'PreviewTip Anchor' })
-    ).toHaveAccessibleDescription(
-      `Preview: Article @coolguy ${linkDescription}`
-    );
-  },
-};
-
 export const AvatarTip: Story = {
   render: () => (
     <FlexBox center mt={16} py={96}>
@@ -70,6 +55,7 @@ export const AvatarTip: Story = {
         height={32}
         href="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExbGx4aDdoZ3htdm01MjRreTJ2NzZsbXhla2txYmJteGxiZGJ3cTM0bCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/ToMjGpqisXrK0S9hNoA/giphy.webp"
         linkDescription="# of contributions"
+        overline="Profile"
         truncateLines={1}
         username="@coolguy"
         width={32}
@@ -79,7 +65,9 @@ export const AvatarTip: Story = {
   play: async ({ canvas }) => {
     await expect(
       canvas.getByRole('link', { name: 'sanrio unmotivated gudetama' })
-    ).toHaveAccessibleDescription('Preview: @coolguy # of contributions');
+    ).toHaveAccessibleDescription(
+      'Preview: Profile @coolguy # of contributions'
+    );
   },
 };
 
