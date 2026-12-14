@@ -96,6 +96,13 @@ describe('gamut-system build', () => {
     expect(result.output).toContain('refusing to generate "acme"');
   }, 60000);
 
+  it('accepts a primary hue of 0', () => {
+    writeTheme(`{ name: 'acme', hues: { primary: 0 } }`);
+    const result = run('build', themeFile(), '--out', join(dir, 'out'));
+    expect(result.output).not.toContain('has to be a theme');
+    expect(result.status).toBe(0);
+  }, 60000);
+
   it('refuses a name that would break CSS or an import', () => {
     writeTheme(`{ name: 'acme corp', hues: { primary: 262 } }`);
     const result = run('build', themeFile());
