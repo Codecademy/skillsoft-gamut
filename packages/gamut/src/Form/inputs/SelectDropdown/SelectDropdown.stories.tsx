@@ -1541,7 +1541,10 @@ export const CustomInputProps: Story = {
 
     const hiddenInput = queryHiddenInput(canvasElement, 'what');
     await expect(hiddenInput).toHaveAttribute('data-validation', 'required');
-    await expect(hiddenInput).toHaveAttribute('data-hidden-attr', 'hidden-value');
+    await expect(hiddenInput).toHaveAttribute(
+      'data-hidden-attr',
+      'hidden-value'
+    );
     await expect(hiddenInput).toHaveAttribute('name', 'what');
     await expect(hiddenInput).not.toHaveAttribute('data-cy');
     await expect(hiddenInput).not.toHaveAttribute('data-testid');
