@@ -145,5 +145,21 @@ describe('color system', () => {
     expect(
       theme({ gradients: { 'surface-brand': { accent: 'acent' } } })
     ).toThrow('surface-brand moves accent to acent');
+    expect(
+      theme({
+        roles: { light: { 'shadow-ambient': { ref: 'black', alpha: 0.125 } } },
+      })
+    ).toThrow('shadow-ambient (light) alpha 0.125 has to be a whole percent');
+    expect(
+      theme({
+        roles: { dark: { 'shadow-key': { ref: 'black', alpha: 1.5 } } },
+      })
+    ).toThrow('shadow-key (dark) alpha 1.5 has to be a whole percent');
+    /* 0.07 * 100 is 7.000000000000001 in floating point; still whole. */
+    expect(
+      theme({
+        roles: { light: { 'shadow-ambient': { ref: 'black', alpha: 0.07 } } },
+      })
+    ).not.toThrow();
   });
 });
