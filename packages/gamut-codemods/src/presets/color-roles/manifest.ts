@@ -1,9 +1,11 @@
 import { aliases, oldPalette, roles } from './aliases';
+import { retired } from './retired';
 
 /*
   color-roles: today's Gamut color names → the roles of the generated color
   system. The rows are design's (aliases.ts, generated); this file holds the
-  shape and the props a color can appear in.
+  shape and the props a color can appear in. retired.ts adds the names
+  design's map doesn't list.
 */
 
 /*
@@ -29,12 +31,15 @@ export interface ColorRolesManifest {
   roles: string[];
   /* Old palette names (navy, hyper-500, …). No role replaces them by name. */
   oldPalette: string[];
-  /* Props whose values are color names: gamut-styles variance/config.ts `color`. */
+  /*
+    Props whose values are color names: gamut-styles variance/config.ts
+    `color`, plus BarChart's `styleConfig` keys.
+  */
   colorProps: string[];
 }
 
 export const manifest: ColorRolesManifest = {
-  aliases,
+  aliases: { ...aliases, ...retired },
   roles,
   /* Bare `white` is a Gamut color name, but design's list only has the steps. */
   oldPalette: [...oldPalette, 'white'],
@@ -49,6 +54,10 @@ export const manifest: ColorRolesManifest = {
     'borderColorRight',
     'borderColorTop',
     'borderColorBottom',
+    'seriesOneBarColor',
+    'seriesTwoBarColor',
+    'seriesOneLabel',
+    'seriesTwoLabel',
   ],
 };
 

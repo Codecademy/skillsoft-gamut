@@ -121,13 +121,28 @@ It maps today's color names (`text`, `primary`, `background-current`, …) onto 
 
 A name left in place is still an old name, so it fails the type check until someone picks its role. The leftovers report lists every `color-roles:` comment still in the code; delete each one once its name is resolved.
 
-It looks for color names where a color goes: the color props (`color`, `textColor`, `bg`, `borderColor`, `borderColor{X,Y,Left,Right,Top,Bottom}`) in JSX and in style objects, including ternaries, `&&`, and responsive objects and arrays; `theme.colors.x` and `theme.colors['x']`, also through `props.theme`, `useTheme()`, a variable holding `theme.colors`, or `colors` destructured from the theme; keys destructured from `theme.colors`; `themed('colors.x')`; and `var(--color-x)` in strings. `variant="primary"` and other strings that only look like color names are left alone.
+It looks for color names where a color goes: the color props (`color`, `textColor`, `bg`, `borderColor`, `borderColor{X,Y,Left,Right,Top,Bottom}`, and BarChart's `styleConfig` color keys) on Gamut components and in Gamut's style helpers (`css()`, `variant()`, `states()`), including ternaries, `&&`, and responsive objects and arrays; `theme.colors.x` and `theme.colors['x']`, also through `props.theme`, `useTheme()`, a variable holding `theme.colors`, or `colors` destructured from the theme; keys destructured from `theme.colors`; `themed('colors.x')`; and `var(--color-x)` in strings. `variant="primary"` and other strings that only look like color names are left alone.
+
+It only rewrites a color prop where Gamut reads it. A component counts as Gamut's when it's imported from a Gamut package (any subpath, so `@skillsoft/gamut/dist/Card` too) or is a `styled()` wrapper of one in the same file.
+
+- HTML and SVG elements, `style`, `css` and `sx` props, other libraries' components (MUI's `<Button color="primary">`) and their style calls (Emotion's `css()`) are left alone.
+- A component from a relative import or defined in the file, and an object that isn't passed anywhere, are only partly rewritten. Gamut-only keys (`bg`, `textColor`, `borderColorX`, …) are rewritten, since nothing else reads them. `color` and `borderColor` could be CSS colors, so they only get a warning.
+
+Some component props changed values too (`presets/color-roles/components.ts`):
+
+- Card's `variant` moves onto design's two: `white`, `beige` and `navy` become `default`; `yellow` and `hyper` become `brand`.
+- Variants that used to force dark mode now follow the page, so they render light. Card `navy` and `hyper`, Tabs `block`, and ProgressBar `blue` and `yellow` each get a `color-roles:` comment that says how to keep them dark: `<ColorMode mode="dark" bg="surface-default">`.
+- A variant set from a variable gets a warning listing the values that changed.
+- An Alert anywhere adds a checklist item. Its `general`, `success` and `error` fills are light tints now, so custom children with light text need a look.
+
+Platform's code-editor colors (`editor-keyword`, `editor-ui-background`, …) are retired. No role replaces them, so every use gets a comment, stylesheets included. A `<GamutProvider theme={platformTheme}>` keeps its `theme` prop as `gamutTheme`, with a comment: `platformTheme` started in dark mode, and `gamutTheme` starts light.
 
 For an old palette color, the use comes from the prop (`bg` is a fill), the style key (`backgroundColor`), or the CSS property in a template (`border: 1px solid ${…}` is a border). A color inside a function (`linear-gradient(…)`, `rgba(…)`) or under a property that isn't a fill, text or border (`box-shadow`, `fill`) has no known use, so it gets a comment.
 
 Limits:
 
 - A name held in a variable before it reaches a color prop (`const bg = 'background'`) isn't seen.
+- Card, Tabs and ProgressBar variants spread in from an object (`{...cardProps}`) aren't seen.
 - Names built at runtime (`` `${variant}-hover` ``) only warn.
 - MDX bodies aren't rewritten.
 

@@ -6,5 +6,6 @@ export const Panel = ({ muted }: { muted: boolean }) => (
     <Box bg="shadow-primary" />
     <Box bg="background-contrast" />
     <Box borderColor="border-disabled" />
+    <Box color="editor-keyword" />
   </Background>
 );

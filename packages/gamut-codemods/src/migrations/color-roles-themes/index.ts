@@ -1,6 +1,6 @@
 import type { Edit, SpliceMigration } from '../../lib/types';
 import type { ColorRolesManifest } from '../../presets/color-roles/manifest';
-import { staleMark } from '../color-roles/cssVars';
+import { MARK, markedBefore, staleMark } from '../color-roles/cssVars';
 
 /*
   The old themes' names → the themes that replace them, wherever they're
@@ -19,7 +19,14 @@ import { staleMark } from '../color-roles/cssVars';
 
   `<GamutProvider theme={gamutTheme}>` passes the default, so the prop goes,
   and the import too when nothing else in the file uses it.
+
+  `platformTheme` started in dark mode and `gamutTheme` starts light, so a
+  platform app would flip to light with nothing to say why. Its provider
+  keeps the prop, with a comment saying how to keep the app dark.
 */
+
+const PLATFORM_DARK =
+  'platformTheme started in dark mode; gamutTheme starts light. Where the app should stay dark, wrap it in <ColorMode mode="dark" bg="surface-default">, then delete this comment.';
 
 const OLD_THEMES: Record<string, 'gamut' | 'codecademy'> = {
   core: 'codecademy',
@@ -45,6 +52,7 @@ interface Node {
   type: string;
   start: number;
   end: number;
+  loc?: { start: { line: number } } | null;
   [key: string]: any;
 }
 
@@ -53,7 +61,7 @@ export const colorRolesThemes: SpliceMigration<ColorRolesManifest> = {
   kind: 'splice',
   description:
     'Rename the old themes to the themes that replace them: coreTheme to codecademyTheme, the rest to gamutTheme.',
-  edits({ j, root, source, note }) {
+  edits({ j, root, source, note, warn }) {
     const edits: Edit[] = [];
     const seen = new Set<number>();
     const push = (e: Edit) => {
@@ -100,6 +108,11 @@ export const colorRolesThemes: SpliceMigration<ColorRolesManifest> = {
         .filter((s) => finalImport(s) === 'gamutTheme')
         .map((s) => [s.local?.name, finalName(s)])
     );
+    const platformLocals = new Set(
+      specifiers
+        .filter((s) => s.imported?.name === 'platformTheme')
+        .map((s) => s.local?.name)
+    );
     const removed: { start: number; end: number }[] = [];
     const emptied = new Set<string>();
     if (providers.size > 0 && gamutLocals.size > 0) {
@@ -115,6 +128,19 @@ export const colorRolesThemes: SpliceMigration<ColorRolesManifest> = {
           value.expression?.type !== 'Identifier' ||
           !gamutLocals.has(value.expression.name)
         ) {
+          return;
+        }
+        /* An earlier run's platform comment: the prop stays with it. */
+        const before = source.slice(0, attr.start).trimEnd();
+        if (before.endsWith(`${PLATFORM_DARK} */`)) return;
+        if (platformLocals.has(value.expression.name)) {
+          if (!markedBefore(source, attr.start)) {
+            push({
+              start: attr.start,
+              end: attr.start,
+              text: `/* ${MARK} ${PLATFORM_DARK} */ `,
+            });
+          }
           return;
         }
         let { start } = attr;
@@ -182,6 +208,10 @@ export const colorRolesThemes: SpliceMigration<ColorRolesManifest> = {
         }
         if (!to) continue;
         note('color-roles:themes');
+        if (name === 'platformTheme') {
+          warn(spec, PLATFORM_DARK);
+          note('color-roles:platform-dark');
+        }
         const aliased = spec.local?.name !== name;
         if (!aliased) local.set(name, to);
         const binds = finalName(spec);
