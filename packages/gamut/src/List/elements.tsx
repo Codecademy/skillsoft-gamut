@@ -95,15 +95,6 @@ const rowStates = states({
       backgroundImage: `${veil('state-hover')}, ${veil('state-selected')}`,
     },
   },
-  /*
-   * A loading table row drops its stripe. The Shimmer's base is
-   * `surface-sunken`, the stripe's own fill, so it would vanish on it.
-   */
-  unstriped: {
-    '&:nth-of-type(2n)': {
-      bg: 'surface-raised',
-    },
-  },
 });
 
 const interactiveState = states({
