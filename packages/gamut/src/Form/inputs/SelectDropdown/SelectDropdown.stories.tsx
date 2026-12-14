@@ -992,33 +992,6 @@ export const MultipleSelectControlled: Story = {
       description: {
         story: `**Controlled multi-select** — pass \`value: string[]\` and update it in \`onChange\`. Use this when another part of the UI needs to react to the current selection in real time (e.g. a summary panel, an enabled/disabled submit button, or a filtered list). The live "Selected:" line below shows why you'd reach for controlled state.`,
       },
-      source: {
-        sourceState: 'shown',
-        code: `const [selected, setSelected] = useState<string[]>([]);
-
-<Box height="20rem">
-  <FormGroup
-    htmlFor="multi-controlled"
-    isSoloField
-    label="Pick your languages"
-  >
-    <SelectDropdown
-      id="multi-controlled"
-      multiple
-      name="multi-controlled"
-      options={multiOptions}
-      translations={{ placeholder: 'Select languages…' }}
-      value={selected}
-      onChange={(opts) => setSelected(opts.map((o) => o.value))}
-    />
-  </FormGroup>
-  <Box color="text-secondary" mt={8}>
-    {selected.length === 0
-      ? 'No languages selected yet.'
-      : \`Selected: \${selected.join(', ')}\`}
-  </Box>
-</Box>`,
-      },
     },
   },
   render: function MultipleSelectControlled() {
@@ -1067,30 +1040,7 @@ export const MultipleSelectControlled: Story = {
 
 export const Creatable: Story = {
   parameters: {
-    docs: {
-      source: {
-        sourceState: 'shown',
-        code: `const [options, setOptions] = useState(['Apple', 'Banana', 'Cherry']);
-
-<Box height="15rem">
-  <FormGroup
-    htmlFor="creatable-dropdown"
-    isSoloField
-    label="Type a new fruit and press Enter"
-  >
-    <SelectDropdown
-      isCreatable
-      name="creatable-dropdown"
-      options={options}
-      translations={{ placeholder: 'Select or type to add…' }}
-      onCreateOption={(inputValue) =>
-        setOptions((prev) => [...prev, inputValue])
-      }
-    />
-  </FormGroup>
-</Box>`,
-      },
-    },
+    docs: { source: { type: 'code' } },
   },
   args: {
     name: 'creatable-dropdown',
@@ -1195,29 +1145,7 @@ export const CreatableMultiUncontrolled: Story = {
 
 Use this when you only need the final value on submit and no other part of the UI reacts to selection changes — for example, a "tags" field on a content creation form where you just want to collect the submitted array.`,
       },
-      source: {
-        sourceState: 'shown',
-        code: `const [options, setOptions] = useState(['Apple', 'Banana', 'Cherry']);
-
-<Box height="18rem">
-  <FormGroup
-    htmlFor="creatable-multi-uncontrolled"
-    isSoloField
-    label="Pick fruits or add your own"
-  >
-    <SelectDropdown
-      isCreatable
-      multiple
-      name="creatable-multi-uncontrolled"
-      options={options}
-      translations={{ placeholder: 'Select or type to add…' }}
-      onCreateOption={(inputValue) =>
-        setOptions((prev) => [...prev, inputValue])
-      }
-    />
-  </FormGroup>
-</Box>`,
-      },
+      source: { type: 'code' },
     },
   },
   args: { onChange: fn() },
@@ -1259,35 +1187,7 @@ Use this when you need to read or reset the selection from outside the component
 
 **Pitfall:** Updating \`options\` in \`onCreateOption\` without also syncing \`value\` in \`onChange\` will clear the selection when \`options\` re-renders. Always keep both in sync. \`onChange\` receives \`meta.action === 'create-option'\` when the user picks the **Add** row; the first argument is the full selected array including the new entry.`,
       },
-      source: {
-        sourceState: 'shown',
-        code: `const [options, setOptions] = useState(['Apple', 'Banana', 'Cherry']);
-const [value, setValue] = useState<string[]>([]);
-
-<Box height="18rem">
-  <FormGroup
-    htmlFor="creatable-multi-dropdown"
-    isSoloField
-    label="Pick fruits or add your own"
-  >
-    <SelectDropdown
-      isCreatable
-      multiple
-      name="creatable-multi-dropdown"
-      options={options}
-      translations={{ placeholder: 'Select or type to add…' }}
-      value={value}
-      onChange={(selected, meta) => {
-        setValue(selected.map((option) => option.value));
-
-        if (meta.action === 'create-option' && meta.option) {
-          setOptions((prev) => [...prev, meta.option.value]);
-        }
-      }}
-    />
-  </FormGroup>
-</Box>`,
-      },
+      source: { type: 'code' },
     },
   },
   args: { onChange: fn() },
@@ -1328,77 +1228,6 @@ const [value, setValue] = useState<string[]>([]);
 };
 
 export const CreatableWithValidation: Story = {
-  parameters: {
-    docs: {
-      source: {
-        sourceState: 'shown',
-        code: `const [options, setOptions] = useState(['Apple', 'Banana', 'Cherry']);
-const [error, setError] = useState<string | undefined>();
-const lastInputRef = useRef('');
-
-// Three distinct validation reasons, each with its own message - only one
-// can apply to a given inputValue, so validationMessage always shows the
-// single most relevant reason instead of stacking them.
-const validate = (inputValue: string) => {
-  const trimmed = inputValue.trim();
-  if (trimmed.length < 3) return 'Enter at least 3 characters.';
-  if (!/^[a-zA-Z\\s]+$/.test(trimmed)) return 'Only letters are allowed.';
-  return undefined;
-};
-
-const handleInputChange = (
-  inputValue: string,
-  { action }: InputActionMeta
-) => {
-  if (action === 'input-change') {
-    lastInputRef.current = inputValue;
-    setError(validate(inputValue));
-    return;
-  }
-
-  if (action === 'input-blur' && lastInputRef.current) {
-    setError(validate(lastInputRef.current));
-  }
-};
-
-<Box height="15rem">
-  <FormGroup
-    error={error}
-    htmlFor="creatable-validated-dropdown"
-    isSoloField
-    label="Pick a fruit name that is at least 3 letters long"
-  >
-    <SelectDropdown
-      error={Boolean(error)}
-      isCreatable
-      isValidNewOption={(inputValue: string) =>
-        !validate(inputValue) && inputValue.trim().length > 0
-      }
-      name="creatable-validated-dropdown"
-      options={options}
-      translations={{
-        placeholder: 'Type at least 3 letters to add…',
-        validationMessage: ({ inputValue }) =>
-          // Falls back to "No matching fruit" once the input clears both
-          // validation reasons above but still doesn't match an option.
-          validate(inputValue) ?? 'No matching fruit',
-      }}
-      onChange={() => {
-        lastInputRef.current = '';
-        setError(undefined);
-      }}
-      onCreateOption={(inputValue) => {
-        setOptions((prev) => [...prev, inputValue.trim()]);
-        lastInputRef.current = '';
-        setError(undefined);
-      }}
-      onInputChange={handleInputChange}
-    />
-  </FormGroup>
-</Box>`,
-      },
-    },
-  },
   render: function CreatableWithValidation() {
     const [options, setOptions] = useState(['Apple', 'Banana', 'Cherry']);
     const [error, setError] = useState<string | undefined>();

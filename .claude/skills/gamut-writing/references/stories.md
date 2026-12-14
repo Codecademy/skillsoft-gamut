@@ -53,7 +53,7 @@ Removing a story drops a docs example, a test, and an a11y run at once. Before y
 
 ## Show code: render examples inline
 
-When a reader clicks **Show code**, Storybook prints the story's source and doesn't follow abstractions. A story that renders a wrapper component shows the reader the wrapper. Write the real markup in the story's `args` or `render`, so every snippet can be pasted into a project as is. Repetition across stories is the right trade.
+When a reader clicks **Show code**, Storybook prints either the story's source or JSX for what the story returns (see [Show code source](#show-code-source)), and neither looks inside a component the story defines. A story that renders a wrapper component shows the reader the wrapper. Write the real markup in the story's `args` or `render`, so every snippet can be pasted into a project as is. Repetition across stories is the right trade.
 
 ```tsx
 // ❌ Show code prints <InfoTipExample {...args} />
@@ -124,11 +124,18 @@ Deep controls flatten a nested object prop into one control per field (`closeBut
 
 ## Show code source
 
-By default **Show code** prints JSX generated from the rendered component and its args. Reach for an override in this order:
+What **Show code** prints depends on whether the story takes args:
 
-1. **Generated JSX** (the default): right for any story driven by args.
-2. **`parameters: { docs: { source: { type: 'code' } } }`**: prints the story's `render` source. Use it when the render sets things up in a way the reader needs to see and generated JSX would drop, such as calling `useConnectedForm` (ConnectedForm `Default`) or wiring a trigger (FloatingMenu).
-3. **A hand-written `source.code`**, with `sourceState: 'shown'` when the pattern is the point: for a teaching example whose real render is noisy with test scaffolding, such as SelectDropdown `MultipleSelectControlled`. Keep it to the usage pattern, and update it whenever the render changes, because nothing checks it against the story.
+- **A story that takes args** (no `render`, or a `render` with an `args` parameter) prints JSX generated from the element the story returns, with the current arg values filled in. The snippet follows the controls. It's a snapshot, though: state shows up as its current value (`value={[]}`) and handlers as `() => {}`.
+- **A `render` with no parameter** (`render: function DismissibleAlert() {...}`) prints the whole story export as written: `render` with its hooks and handlers, and also `play` and `parameters`. The controls panel has nothing to drive.
+
+A story gets one or the other, so pick by the story's job:
+
+- **The playground and simple variations take args.** Working controls and a snippet that follows them are the point. The props table and controls live here.
+- **A story that teaches wiring takes no args.** For controlled state, dismissal, a trigger, or a form hook, the full source is the point, and controls wouldn't add anything the playground doesn't already have. The reader also sees the `play`, so keep it short and readable: name it after a user flow, and pull long steps into a named helper.
+- **When a story seems to need both,** first see whether it can be two stories: the playground for controls, plus a pattern story for the wiring. When it has to stay one story that takes args, set `parameters: { docs: { source: { type: 'code' } } }`, which makes Show code print the whole export instead of the snapshot. ConnectedForm `Default` is the playground, so it takes args, and generating its snippet crashed the page. The SelectDropdown creatable stories take args for the `fn()` spies their plays assert on, and the snapshot would drop their `useState` wiring.
+
+Show code always comes from the story itself. Don't hand-write the snippet with `docs: { source: { code: '...' } }`: nothing checks the string against the render, so it drifts. Don't set `sourceState` under `docs.source` either; Storybook only reads it from `docs.canvas`, so it does nothing there. If a render is too noisy to read as an example, simplify the render.
 
 ## Title, names, and values
 
