@@ -19,6 +19,10 @@
     (text), and a hairline (border). White is a translucent tint in the old
     palette, so its brightness depends on what sits behind it; these three
     are what it means in practice.
+  - beige: old core's page color (`background-primary`), which design's map
+    renames to `surface-default`. As text it's the light ink of a dark area,
+    like white. Only bare `beige` and beige-100, which is the same color;
+    platform's lighter beige-0 has no rule.
   - navy: picked by brightness. Each step is composited over the light page
     and matched to the nearest role in its family. Dark navy fills (400 and
     up) have no dark background role in the light palette, so they stay
@@ -79,6 +83,11 @@ const WHITE: Record<UseKind, string> = {
   fill: 'surface-raised',
   text: 'text-inverse',
   border: 'border-subtle',
+};
+
+const BEIGE: Partial<Record<UseKind, string>> = {
+  fill: 'surface-default',
+  text: 'text-inverse',
 };
 
 /*
@@ -173,6 +182,10 @@ export const paletteDefault = (name: string, where: string): string | null => {
       return SUCCESS[kind];
     case 'white':
       return WHITE[kind];
+    case 'beige':
+      return shade === undefined || shade === '100'
+        ? BEIGE[kind] ?? null
+        : null;
     case 'gray': {
       const table = { fill: GRAY_FILL, text: GRAY_TEXT, border: GRAY_BORDER }[
         kind
@@ -213,6 +226,7 @@ export const DEFAULT_ROLES = [
   ...Object.values(ERROR),
   ...Object.values(SUCCESS),
   ...Object.values(WHITE),
+  ...Object.values(BEIGE),
   YELLOW_FILL_WARNING,
   YELLOW_TEXT_WARNING,
   ...Object.values(NAVY).flatMap((steps) => Object.values(steps)),

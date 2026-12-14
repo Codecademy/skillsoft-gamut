@@ -10,5 +10,8 @@ export const Status = () => (
     <Text color="navy-800">Heading</Text>
     <Box borderColor="navy-500" />
     <Text color="navy-300">Faint</Text>
+    <Box bg="beige" />
+    <Text color="beige">On a dark area</Text>
+    <Box bg="beige-0" />
   </Box>
 );
