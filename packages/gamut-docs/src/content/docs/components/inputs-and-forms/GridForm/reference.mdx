@@ -19,37 +19,37 @@ Text inputs support any HTML input type (`text`, `email`, `password`, `number`, 
 
 #### With an explicit type
 
-<StoryEmbed story="Fields.stories.tsx" name="TextField" height="10rem" />
+<StoryEmbed file="Fields.stories.tsx" story="TextField" height="10rem" />
 
 #### With type omitted (defaults to text)
 
-<StoryEmbed story="Fields.stories.tsx" name="DefaultTextField" height="10rem" />
+<StoryEmbed file="Fields.stories.tsx" story="DefaultTextField" height="10rem" />
 
 Placeholder text is a `type: 'text'` field using `placeholder` instead of a visible description — use it sparingly. Browsers often render placeholder text with too little contrast for AA, and it should only rephrase the label, never add information the label doesn't already have:
 
 <StoryEmbed
-  story="Fields.stories.tsx"
-  name="PlaceholderTextField"
+  file="Fields.stories.tsx"
+  story="PlaceholderTextField"
   height="10rem"
 />
 
 ### `textarea`
 
-<StoryEmbed story="Fields.stories.tsx" name="TextareaField" height="12rem" />
+<StoryEmbed file="Fields.stories.tsx" story="TextareaField" height="12rem" />
 
 ### `select`
 
-<StoryEmbed story="Fields.stories.tsx" name="SelectField" height="10rem" />
+<StoryEmbed file="Fields.stories.tsx" story="SelectField" height="10rem" />
 
 ### `radio-group`
 
-<StoryEmbed story="Fields.stories.tsx" name="RadioGroupField" height="12rem" />
+<StoryEmbed file="Fields.stories.tsx" story="RadioGroupField" height="12rem" />
 
 ### `file`
 
 Accepts a custom `validate` function for restricting file types/size:
 
-<StoryEmbed story="Fields.stories.tsx" name="FileUploadField" height="10rem" />
+<StoryEmbed file="Fields.stories.tsx" story="FileUploadField" height="10rem" />
 
 ### `checkbox`
 
@@ -57,19 +57,19 @@ Accepts a custom `validate` function for restricting file types/size:
 
 #### Default spacing
 
-<StoryEmbed story="Fields.stories.tsx" name="CheckboxField" height="12rem" />
+<StoryEmbed file="Fields.stories.tsx" story="CheckboxField" height="12rem" />
 
 #### Tight spacing
 
-<StoryEmbed story="Fields.stories.tsx" name="CheckboxSpacing" height="12rem" />
+<StoryEmbed file="Fields.stories.tsx" story="CheckboxSpacing" height="12rem" />
 
 ### `nested-checkboxes`
 
 Infinite levels of nesting are supported. A parent is `checked` when every child is checked, `indeterminate` when some are, and the submitted value is an array of every selected value, including children:
 
 <StoryEmbed
-  story="Fields.stories.tsx"
-  name="NestedCheckboxesField"
+  file="Fields.stories.tsx"
+  story="NestedCheckboxesField"
   height="16rem"
 />
 
@@ -77,35 +77,35 @@ Infinite levels of nesting are supported. A parent is `checked` when every child
 
 `custom` takes a `render` prop for a fully custom field. `custom-group` wraps that same render prop in a `FormGroup` — use it when the custom field still needs a label and `GridForm`-managed error region:
 
-<StoryEmbed story="Fields.stories.tsx" name="CustomInputs" height="14rem" />
+<StoryEmbed file="Fields.stories.tsx" story="CustomInputs" height="14rem" />
 
 ### `hidden`
 
 Submits `defaultValue` with the rest of the form, with no visible field at all:
 
-<StoryEmbed story="Fields.stories.tsx" name="HiddenInput" height="10rem" />
+<StoryEmbed file="Fields.stories.tsx" story="HiddenInput" height="10rem" />
 
 ### `sweet-container`
 
 A honeypot field — named to avoid tipping off bots that it's a spam trap, unlike the more recognizable "honeypot":
 
-<StoryEmbed story="Fields.stories.tsx" name="SweetContainer" height="10rem" />
+<StoryEmbed file="Fields.stories.tsx" story="SweetContainer" height="10rem" />
 
 ### InfoTips on fields
 
 #### Auto-labeled
 
 <StoryEmbed
-  story="Fields.stories.tsx"
-  name="InfoTipAutoLabelling"
+  file="Fields.stories.tsx"
+  story="InfoTipAutoLabelling"
   height="10rem"
 />
 
 #### ReactNode label
 
 <StoryEmbed
-  story="Fields.stories.tsx"
-  name="InfoTipWithReactNodeLabel"
+  file="Fields.stories.tsx"
+  story="InfoTipWithReactNodeLabel"
   height="16rem"
 />
 
@@ -153,14 +153,14 @@ A honeypot field — named to avoid tipping off bots that it's a spam trap, unli
 #### Fill
 
 <StoryEmbed
-  story="Buttons.stories.tsx"
-  name="SubmitButtonFill"
+  file="Buttons.stories.tsx"
+  story="SubmitButtonFill"
   height="10rem"
 />
 
 #### CTA
 
-<StoryEmbed story="Buttons.stories.tsx" name="SubmitButtonCTA" height="10rem" />
+<StoryEmbed file="Buttons.stories.tsx" story="SubmitButtonCTA" height="10rem" />
 
 ### Position
 
@@ -169,28 +169,28 @@ A honeypot field — named to avoid tipping off bots that it's a spam trap, unli
 #### Start
 
 <StoryEmbed
-  story="Buttons.stories.tsx"
-  name="SubmitButtonStart"
+  file="Buttons.stories.tsx"
+  story="SubmitButtonStart"
   height="10rem"
 />
 
 #### Center
 
 <StoryEmbed
-  story="Buttons.stories.tsx"
-  name="SubmitButtonCenter"
+  file="Buttons.stories.tsx"
+  story="SubmitButtonCenter"
   height="10rem"
 />
 
 #### End
 
-<StoryEmbed story="Buttons.stories.tsx" name="SubmitButtonEnd" height="10rem" />
+<StoryEmbed file="Buttons.stories.tsx" story="SubmitButtonEnd" height="10rem" />
 
 #### Stretch
 
 <StoryEmbed
-  story="Buttons.stories.tsx"
-  name="SubmitButtonStretch"
+  file="Buttons.stories.tsx"
+  story="SubmitButtonStretch"
   height="10rem"
 />
 
@@ -200,8 +200,8 @@ A honeypot field — named to avoid tipping off bots that it's a spam trap, unli
 
 #### Loading
 
-<StoryEmbed story="Buttons.stories.tsx" name="Loading" height="10rem" />
+<StoryEmbed file="Buttons.stories.tsx" story="Loading" height="10rem" />
 
 #### Disabled
 
-<StoryEmbed story="Buttons.stories.tsx" name="Disabled" height="10rem" />
+<StoryEmbed file="Buttons.stories.tsx" story="Disabled" height="10rem" />

@@ -72,33 +72,33 @@ const loadIndex = () => {
 };
 
 /**
- * @param story Path suffix of the stories file, e.g. "Button/CTAButton.stories.tsx"
- * @param name  Story export name, e.g. "Default"
+ * @param file  Path suffix of the stories file, e.g. "Button/CTAButton.stories.tsx"
+ * @param story Story export name, e.g. "Default"
  */
-export const resolveStoryId = async (story: string, name: string) => {
+export const resolveStoryId = async (file: string, story: string) => {
   const entries = await loadIndex();
   const inFile = entries.filter(
     (entry) =>
-      entry.importPath === story || entry.importPath.endsWith(`/${story}`)
+      entry.importPath === file || entry.importPath.endsWith(`/${file}`)
   );
   const files = [...new Set(inFile.map((entry) => entry.importPath))];
   // Check the file before the export, so an ambiguous path fails even when
   // only one of the matching files has an export with that name.
   const matches =
     files.length === 1
-      ? inFile.filter((entry) => entry.exportName === name)
+      ? inFile.filter((entry) => entry.exportName === story)
       : [];
 
   if (matches.length === 1) return matches[0].id;
 
   const errorMessage =
     files.length === 0
-      ? `No stories file ends with "${story}".`
+      ? `No stories file ends with "${file}".`
       : files.length > 1
-      ? `"${story}" is ambiguous; it matches ${files.join(
+      ? `"${file}" is ambiguous; it matches ${files.join(
           ', '
         )}. Use a longer path.`
-      : `No export named "${name}" in ${files.join(', ')}. Available: ${inFile
+      : `No export named "${story}" in ${files.join(', ')}. Available: ${inFile
           .map((entry) => entry.exportName)
           .join(', ')}.`;
   throw new Error(`StoryEmbed: ${errorMessage}`);

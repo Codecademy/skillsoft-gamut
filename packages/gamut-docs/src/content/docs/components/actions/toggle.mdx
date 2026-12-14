@@ -29,8 +29,8 @@ Use `Toggle` for a boolean value that's functionally similar to a checkbox, but 
 Track `checked` in your own state and pass `onChange`:
 
 <StoryEmbed
-  story="Toggle.stories.tsx"
-  name="InteractiveInputToggle"
+  file="Toggle.stories.tsx"
+  story="InteractiveInputToggle"
   height="8rem"
 />
 
@@ -39,8 +39,8 @@ Track `checked` in your own state and pass `onChange`:
 Same pattern, but with `as="button"` and `onClick` instead of `onChange` — Gamut's types prevent mixing `onClick` with `as="input"` or `onChange` with `as="button"`:
 
 <StoryEmbed
-  story="Toggle.stories.tsx"
-  name="InteractiveButtonToggle"
+  file="Toggle.stories.tsx"
+  story="InteractiveButtonToggle"
   height="8rem"
 />
 
@@ -49,8 +49,8 @@ Same pattern, but with `as="button"` and `onClick` instead of `onChange` — Gam
 Pass a `ReactNode` to `label` when the label needs its own markup or styling — pair it with `ariaLabel` so the toggle still has an accessible name:
 
 <StoryEmbed
-  story="Toggle.stories.tsx"
-  name="ReactComponentLabel"
+  file="Toggle.stories.tsx"
+  story="ReactComponentLabel"
   height="6rem"
 />
 
@@ -58,18 +58,18 @@ Pass a `ReactNode` to `label` when the label needs its own markup or styling —
 
 ### Element
 
-<StoryEmbed story="Toggle.stories.tsx" name="InputElement" height="6rem" />
-<StoryEmbed story="Toggle.stories.tsx" name="ButtonElement" height="6rem" />
+<StoryEmbed file="Toggle.stories.tsx" story="InputElement" height="6rem" />
+<StoryEmbed file="Toggle.stories.tsx" story="ButtonElement" height="6rem" />
 
 ### Size
 
-<StoryEmbed story="Toggle.stories.tsx" name="Medium" height="6rem" />
-<StoryEmbed story="Toggle.stories.tsx" name="Small" height="6rem" />
+<StoryEmbed file="Toggle.stories.tsx" story="Medium" height="6rem" />
+<StoryEmbed file="Toggle.stories.tsx" story="Small" height="6rem" />
 
 ### Label side
 
-<StoryEmbed story="Toggle.stories.tsx" name="LabelStart" height="6rem" />
-<StoryEmbed story="Toggle.stories.tsx" name="LabelEnd" height="6rem" />
+<StoryEmbed file="Toggle.stories.tsx" story="LabelStart" height="6rem" />
+<StoryEmbed file="Toggle.stories.tsx" story="LabelEnd" height="6rem" />
 
 ### Disabled
 
@@ -77,8 +77,8 @@ Disabling `Toggle` changes its opacity and cursor, but still shows its current c
 
 #### Unchecked
 
-<StoryEmbed story="Toggle.stories.tsx" name="Disabled" height="6rem" />
+<StoryEmbed file="Toggle.stories.tsx" story="Disabled" height="6rem" />
 
 #### Checked
 
-<StoryEmbed story="Toggle.stories.tsx" name="DisabledChecked" height="6rem" />
+<StoryEmbed file="Toggle.stories.tsx" story="DisabledChecked" height="6rem" />

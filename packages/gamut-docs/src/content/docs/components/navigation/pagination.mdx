@@ -29,13 +29,13 @@ Use `Pagination` to navigate between content split across multiple pages.
 
 Set `isNavigation` when each page is its own URL, and perform the actual navigation inside `onChange` — this renders `Pagination` as a `<nav>` with real links instead of a plain button group:
 
-<StoryEmbed story="Pagination.stories.tsx" name="Navigation" height="8rem" />
+<StoryEmbed file="Pagination.stories.tsx" story="Navigation" height="8rem" />
 
 ### Building controlled pagination
 
 Pass `pageNumber` to drive the current page from your own state, for example to keep it in sync with a query string. `Pagination` calls `onChange` whenever `pageNumber` changes, the same as it would for a click:
 
-<StoryEmbed story="Pagination.stories.tsx" name="Controlled" height="12rem" />
+<StoryEmbed file="Pagination.stories.tsx" story="Controlled" height="12rem" />
 
 ## Prop Reference
 
@@ -47,15 +47,15 @@ Pass `pageNumber` to drive the current page from your own state, for example to 
 
 Page-number buttons plus previous/next.
 
-<StoryEmbed story="Pagination.stories.tsx" name="Default" height="6rem" />
+<StoryEmbed file="Pagination.stories.tsx" story="Default" height="6rem" />
 
 #### Include skip to buttons
 
 Adds first/last-page jump buttons and ellipsis buttons that skip ahead by `chapterSize`.
 
 <StoryEmbed
-  story="Pagination.stories.tsx"
-  name="IncludeSkipToButtons"
+  file="Pagination.stories.tsx"
+  story="IncludeSkipToButtons"
   height="6rem"
 />
 
@@ -63,8 +63,8 @@ Adds first/last-page jump buttons and ellipsis buttons that skip ahead by `chapt
 
 #### Stroke
 
-<StoryEmbed story="Pagination.stories.tsx" name="Stroke" height="6rem" />
+<StoryEmbed file="Pagination.stories.tsx" story="Stroke" height="6rem" />
 
 #### Text
 
-<StoryEmbed story="Pagination.stories.tsx" name="Text" height="6rem" />
+<StoryEmbed file="Pagination.stories.tsx" story="Text" height="6rem" />

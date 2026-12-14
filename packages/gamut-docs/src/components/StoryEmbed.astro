@@ -24,17 +24,19 @@ interface Props {
    * Path suffix of the story's file, e.g. "Button/CTAButton.stories.tsx".
    * Add parent directories if the file name alone is ambiguous.
    */
+  file: string;
+  /**
+   * Story export name, e.g. "Default"
+   */
   story: string;
-  /** Story export name, e.g. "Default" */
-  name: string;
   height?: string;
 }
 
-const { story, name, height = '10rem' } = Astro.props;
+const { file, story, height = '10rem' } = Astro.props;
 
 // The id is resolved from the Storybook index (by file + export name) so it
 // can't drift from the stories' titles.
-const id = await resolveStoryId(story, name);
+const id = await resolveStoryId(file, story);
 
 // Port must match the `dev` target's `port` option in
 // packages/.storybook/project.json.

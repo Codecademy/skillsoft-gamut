@@ -28,8 +28,8 @@ Use `ListRow` to render one row inside a [List](/components/data-display/list-an
 Pass `expanded`/`renderExpanded` and put an `ExpandControl` in a `control` column — its chevron rotates automatically to match `expanded`, and the rest of the row stays inert:
 
 <StoryEmbed
-  story="ListRow.stories.tsx"
-  name="ExpandableButton"
+  file="ListRow.stories.tsx"
+  story="ExpandableButton"
   height="20rem"
 />
 
@@ -38,8 +38,8 @@ Pass `expanded`/`renderExpanded` and put an `ExpandControl` in a `control` colum
 Pass `onClick` alongside `expanded`/`renderExpanded` to make the entire row the expand trigger, instead of a separate button:
 
 <StoryEmbed
-  story="ListRow.stories.tsx"
-  name="ExpandableClickableRow"
+  file="ListRow.stories.tsx"
+  story="ExpandableClickableRow"
   height="20rem"
 />
 
@@ -47,4 +47,4 @@ Pass `onClick` alongside `expanded`/`renderExpanded` to make the entire row the 
 
 With `variant="plain"` on the parent `List`, wrap `ListRow` in your own `styled()` call to emphasize or group specific rows:
 
-<StoryEmbed story="ListRow.stories.tsx" name="PlainStyled" height="16rem" />
+<StoryEmbed file="ListRow.stories.tsx" story="PlainStyled" height="16rem" />
