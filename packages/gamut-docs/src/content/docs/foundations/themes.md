@@ -16,7 +16,7 @@ Each theme is one brand of the [color system](/concepts/color-system/), plus tha
 
 `GamutProvider` uses `gamutTheme` when you don't pass one. Every theme has the same palette keys and the same roles, so they all share one type, `GamutTheme`, and a component that type-checks against one works on all of them.
 
-`coreTheme` is still exported, on the old color names, until the move to roles is finished. Use `codecademyTheme` for new work.
+The old themes are removed: `coreTheme`, `percipioTheme`, `adminTheme`, `platformTheme` and `lxStudioTheme`. The `color-roles` codemod in `@skillsoft/gamut-codemods` renames them, `coreTheme` to `codecademyTheme` and the rest to `gamutTheme`.
 
 A team that needs its own colors can build its own brand and theme; see [Creating a custom theme](/guides/creating-a-custom-theme/).
 
