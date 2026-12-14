@@ -10,5 +10,8 @@ export const Status = () => (
     <Text color="text-default">Heading</Text>
     <Box borderColor="border-default" />
     <Text /* color-roles: 'navy-300' is an old palette color with no role of its own, used as the `color` prop. Pick the role from design's component map (@skillsoft/gamut-system src/migration.ts, COMPONENTS). */ color="navy-300">Faint</Text>
+    <Box bg="surface-default" />
+    <Text color="text-inverse">On a dark area</Text>
+    <Box /* color-roles: 'beige-0' is an old palette color with no role of its own, used as the `bg` prop. Pick the role from design's component map (@skillsoft/gamut-system src/migration.ts, COMPONENTS). */ bg="beige-0" />
   </Box>
 );

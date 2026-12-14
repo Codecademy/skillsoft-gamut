@@ -1,5 +1,9 @@
 import type { Edit, SpliceMigration } from '../../lib/types';
 import {
+  COMPONENT_NOTES,
+  COMPONENT_VALUES,
+} from '../../presets/color-roles/components';
+import {
   cssPropertyBefore,
   paletteDefault,
 } from '../../presets/color-roles/decisions';
@@ -16,6 +20,7 @@ import {
   paletteMessage,
   staleMark,
 } from './cssVars';
+import { GAMUT_ONLY_KEYS, owners } from './owners';
 
 /*
   Today's Gamut color names → roles, wherever a color name sits:
@@ -31,7 +36,15 @@ import {
   - `var(--color-text)` inside a string or template literal, which becomes
     `var(--color-text-default)` (stylesheets are the
     color-roles-stylesheets migration);
-  - Card's `variant`, onto design's `default` and `brand`.
+  - component props whose values changed (components.ts): Card's
+    `variant` onto design's `default` and `brand`, and a comment where a
+    variant that forced dark mode now follows the page.
+
+  Only where Gamut reads the name (owners.ts): props of Gamut components
+  and arguments of Gamut's style helpers. HTML and SVG elements, `style`
+  props and other libraries' components are left alone. A local component
+  or a free-standing object gets its Gamut-only keys (`bg`, `textColor`)
+  rewritten; its `color` and `borderColor` could be CSS, so they only warn.
 
   Rename and merge rows are applied. Split, retire and pending rows need a
   person: the name stays (so it still fails the type check) and a
@@ -44,21 +57,9 @@ import {
   passed to `bg` later, isn't seen.
 */
 
-/*
-  Card's variants are design's two: white, beige and navy
-  become `default`; yellow and hyper become `brand`.
-*/
-const CARD_VARIANTS: Record<string, string> = {
-  white: 'default',
-  beige: 'default',
-  navy: 'default',
-  yellow: 'brand',
-  hyper: 'brand',
-};
-
-const NAVY_CARD = `/* ${MARK} Card's 'navy' variant becomes 'default' (surface-raised), which renders light. If this card should stay dark, wrap it in <ColorMode mode="dark">. */ `;
-
-const GAMUT = /(^|\/)gamut$/;
+/* What a name outside Gamut would become, for the warning that leaves it. */
+const outsideMessage = (name: string, where: string, then: string) =>
+  `'${name}' is a Gamut color name in ${where}, but the codemod can't tell that Gamut reads it there, so it's left as is. If it reaches a Gamut component, ${then}`;
 
 /* Babel AST nodes, loosely: positions plus whatever the type carries. */
 interface Node {
@@ -179,6 +180,10 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
     const seen = new Set<number>();
 
     const marked = (at: number) => markedBefore(source, at);
+    const { ofElement, ofObject } = owners(j, root);
+
+    /* Set while visiting a name the codemod can't tie to Gamut: warn only. */
+    let outside = false;
 
     /* Drop an earlier run's comment for `name` at `at`, once. */
     const unmarked = new Set<number>();
@@ -215,6 +220,28 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
       if (seen.has(node.start)) return;
       seen.add(node.start);
       const alias = manifest.aliases[name];
+      if (outside) {
+        if (!alias && !palette.has(name)) return;
+        const role = alias
+          ? isAutomatic(alias)
+            ? alias.to[0]
+            : null
+          : paletteDefault(name, where);
+        warn(
+          node,
+          outsideMessage(
+            name,
+            where,
+            role
+              ? `use '${role}'.`
+              : alias
+              ? describe(name, alias)
+              : paletteMessage(name, where)
+          )
+        );
+        note('color-roles:outside-gamut');
+        return;
+      }
       if (alias) {
         if (isAutomatic(alias)) {
           edits.push(replace(alias.to[0]));
@@ -397,12 +424,18 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
       if (attr.name?.type !== 'JSXIdentifier' || !props.has(attr.name.name)) {
         return;
       }
+      const opening = p.parent?.node as Node | undefined;
+      if (opening?.type !== 'JSXOpeningElement') return;
+      const owner = ofElement(opening);
+      if (owner.kind === 'other') return;
+      outside = owner.kind === 'local' && !GAMUT_ONLY_KEYS.has(attr.name.name);
       const { value } = attr;
       const where = `the \`${attr.name.name}\` prop`;
       if (isString(value)) collect(value, where, attr.start);
       else if (value?.type === 'JSXExpressionContainer') {
         collect(value.expression, where);
       }
+      outside = false;
     });
 
     root.find(j.Node).forEach((p) => {
@@ -410,11 +443,15 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
       if (node.type === 'ObjectProperty' || node.type === 'Property') {
         const key = keyName(node);
         if (key && props.has(key)) {
+          const owner = ofObject(p);
+          if (owner.kind === 'other') return;
+          outside = owner.kind === 'local' && !GAMUT_ONLY_KEYS.has(key);
           collect(
             node.value,
             `the \`${key}\` value`,
             isString(node.value) ? node.start : undefined
           );
+          outside = false;
         }
         return;
       }
@@ -542,62 +579,77 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
       if (!open) replaced.forEach((name) => unmark(node.start, name));
     });
 
-    /* Card's variant, when Card comes from gamut. */
-    const cardNames = new Set<string>();
-    root.find(j.ImportDeclaration).forEach((p) => {
-      const decl = p.node as unknown as Node;
-      if (!GAMUT.test(decl.source.value)) return;
-      for (const spec of decl.specifiers ?? []) {
-        if (spec.type === 'ImportSpecifier' && spec.imported?.name === 'Card') {
-          cardNames.add(spec.local?.name ?? 'Card');
+    /*
+      Component props whose values changed (components.ts), on Gamut's
+      components, including `styled()` wrappers of them and deep imports.
+    */
+    root.find(j.JSXOpeningElement).forEach((p) => {
+      const el = p.node as unknown as Node;
+      const owner = ofElement(el);
+      if (owner.kind !== 'gamut') return;
+      const notice = COMPONENT_NOTES[owner.component];
+      if (notice) note(notice);
+      const table = COMPONENT_VALUES[owner.component];
+      if (!table) return;
+      for (const attr of el.attributes ?? []) {
+        if (attr.type !== 'JSXAttribute') continue;
+        const prop: string | undefined = attr.name?.name;
+        const changes = prop ? table[prop] : undefined;
+        if (!prop || !changes) continue;
+        /* The literals the value can be, and whether anything else can reach it. */
+        const lits: Node[] = [];
+        let dynamic = false;
+        const gather = (e: Node | null | undefined) => {
+          if (!e) return;
+          if (isString(e)) lits.push(e);
+          else if (e.type === 'ConditionalExpression') {
+            gather(e.consequent);
+            gather(e.alternate);
+          } else if (e.type === 'LogicalExpression') gather(e.right);
+          else if (
+            e.type === 'TSAsExpression' ||
+            e.type === 'ParenthesizedExpression'
+          ) {
+            gather(e.expression);
+          } else dynamic = true;
+        };
+        if (isString(attr.value)) gather(attr.value);
+        else if (attr.value?.type === 'JSXExpressionContainer') {
+          gather(attr.value.expression);
+        }
+        for (const lit of lits) {
+          const change = changes[lit.value];
+          if (!change) continue;
+          if (change.to) {
+            edits.push({
+              start: lit.start + 1,
+              end: lit.end - 1,
+              text: change.to,
+            });
+          }
+          if (change.comment) {
+            if (!marked(attr.start)) {
+              edits.push({
+                start: attr.start,
+                end: attr.start,
+                text: `/* ${MARK} ${change.comment} */ `,
+              });
+            }
+            warn(lit, change.comment);
+          }
+          if (change.note) note(change.note);
+        }
+        if (dynamic) {
+          const list = Object.entries(changes)
+            .map(([from, c]) => (c.to ? `'${from}' → '${c.to}'` : `'${from}'`))
+            .join(', ');
+          warn(
+            attr,
+            `${owner.component}'s \`${prop}\` is set from an expression the codemod can't read. Check each value it can take: ${list} changed.`
+          );
         }
       }
     });
-    if (cardNames.size > 0) {
-      root.find(j.JSXOpeningElement).forEach((p) => {
-        const el = p.node as unknown as Node;
-        if (el.name?.type !== 'JSXIdentifier' || !cardNames.has(el.name.name)) {
-          return;
-        }
-        for (const attr of el.attributes ?? []) {
-          if (attr.type !== 'JSXAttribute' || attr.name?.name !== 'variant') {
-            continue;
-          }
-          const lits: Node[] = [];
-          const gather = (e: Node | null | undefined) => {
-            if (!e) return;
-            if (isString(e)) lits.push(e);
-            else if (e.type === 'ConditionalExpression') {
-              gather(e.consequent);
-              gather(e.alternate);
-            } else if (e.type === 'LogicalExpression') gather(e.right);
-          };
-          if (isString(attr.value)) gather(attr.value);
-          else if (attr.value?.type === 'JSXExpressionContainer') {
-            gather(attr.value.expression);
-          }
-          for (const lit of lits) {
-            const to = CARD_VARIANTS[lit.value];
-            if (!to) continue;
-            edits.push({ start: lit.start + 1, end: lit.end - 1, text: to });
-            if (lit.value === 'navy') {
-              if (!marked(attr.start)) {
-                edits.push({
-                  start: attr.start,
-                  end: attr.start,
-                  text: NAVY_CARD,
-                });
-              }
-              warn(
-                lit,
-                "Card's 'navy' variant becomes 'default', which renders light. Wrap the card in <ColorMode mode=\"dark\"> if it should stay dark."
-              );
-              note('color-roles:card-navy');
-            }
-          }
-        }
-      });
-    }
 
     return edits;
   },

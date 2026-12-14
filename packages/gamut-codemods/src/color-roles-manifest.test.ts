@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
+
+import { aliases } from './presets/color-roles/aliases';
 import { isAutomatic, manifest } from './presets/color-roles/manifest';
+import { retired } from './presets/color-roles/retired';
 
 /*
   The color-roles data is generated from design's map, so these guard the
@@ -11,7 +14,13 @@ describe('color-roles manifest', () => {
   const roles = new Set(manifest.roles);
 
   it('has every alias design maps', () => {
-    expect(rows).toHaveLength(32);
+    expect(Object.keys(aliases)).toHaveLength(32);
+  });
+
+  it('adds the retired names without replacing design’s rows', () => {
+    const clash = Object.keys(retired).filter((n) => n in aliases);
+    expect(clash).toEqual([]);
+    expect(rows).toHaveLength(32 + Object.keys(retired).length);
   });
 
   it.each(rows.filter(([, a]) => isAutomatic(a)))(
