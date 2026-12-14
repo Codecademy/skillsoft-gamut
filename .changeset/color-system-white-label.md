@@ -1,5 +1,8 @@
 ---
 '@skillsoft/gamut-styles': minor
+'@skillsoft/gamut': minor
+'@skillsoft/gamut-agent-tools': minor
+'@skillsoft/variance': patch
 ---
 
 Add `@skillsoft/gamut-system`, for teams building their own theme on gamut, and give every theme its own `tokens.css`.
@@ -11,4 +14,5 @@ Add `@skillsoft/gamut-system`, for teams building their own theme on gamut, and 
 - **Breaking:** `initialMode` moved from `buildTheme`'s second argument to the theme (`defineTheme({ initialMode: 'dark' })`), because the theme's CSS has to know it. `ThemeBase` now requires gamut's font family and font weight keys.
 - The DTCG mode files include each theme's role overrides. They had the default roles for every theme.
 - **Breaking:** `lxStudioColors` and `lxStudioPalette` are removed from `@skillsoft/gamut-styles`.
-- **Breaking:** `gamut plugin --theme` takes `codecademy` (alias `cc`) or `percipio`. `core`, `admin`, `platform` and `lxstudio` are gone and fail with "Unknown theme".
+- **Breaking:** `gamut plugin --theme` takes `codecademy` (alias `cc`) or `percipio`. `core`, `admin`, `platform` and `lxstudio` are gone and fail with "Unknown theme", and `@skillsoft/gamut-agent-tools` no longer ships `DESIGN.LXStudio.md`.
+- `createTheme` in `@skillsoft/variance` types a theme's colors as `var(--color-*)`, the variables it emits. They were typed as `var(--colors-*)`.
