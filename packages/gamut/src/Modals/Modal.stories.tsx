@@ -92,11 +92,9 @@ export const Default: Story = {
     dialog.getByText('Modal Modality');
     dialog.getByText('Close the Modal!');
 
-    const closeButton = dialog.getByRole('button', { name: 'Close modal' });
-    await expect(closeButton).toBeEnabled();
-    await context.userEvent.click(closeButton);
-    await expect(context.args.onRequestClose).toHaveBeenCalledTimes(1);
-    await expectModalClosed();
+    await expect(
+      dialog.getByRole('button', { name: 'Close modal' })
+    ).toBeEnabled();
   },
 };
 
@@ -105,17 +103,22 @@ export const Dismissal: Story = {
     const { args, userEvent } = context;
 
     await openModal(context);
-    await userEvent.click(screen.getByTestId('modal-content'));
-    await expect(args.onRequestClose).not.toHaveBeenCalled();
-    screen.getByRole('dialog');
-
-    await userEvent.keyboard('{Escape}');
+    await userEvent.click(screen.getByRole('button', { name: 'Close modal' }));
     await expect(args.onRequestClose).toHaveBeenCalledTimes(1);
     await expectModalClosed();
 
     await openModal(context);
-    await userEvent.click(screen.getByTestId('overlay-content-container'));
+    await userEvent.click(screen.getByTestId('modal-content'));
+    await expect(args.onRequestClose).toHaveBeenCalledTimes(1);
+    screen.getByRole('dialog');
+
+    await userEvent.keyboard('{Escape}');
     await expect(args.onRequestClose).toHaveBeenCalledTimes(2);
+    await expectModalClosed();
+
+    await openModal(context);
+    await userEvent.click(screen.getByTestId('overlay-content-container'));
+    await expect(args.onRequestClose).toHaveBeenCalledTimes(3);
     await expectModalClosed();
   },
 };

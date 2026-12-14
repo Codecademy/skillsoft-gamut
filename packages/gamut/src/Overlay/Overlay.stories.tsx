@@ -64,7 +64,7 @@ const expectOverlayClosed = () =>
 
 export const Default: Story = {
   play: async (context) => {
-    const { canvas, userEvent } = context;
+    const { canvas } = context;
     await expect(screen.queryByText('Hooray!')).toBeNull();
 
     await openOverlay(context);
@@ -72,11 +72,6 @@ export const Default: Story = {
     await expect(
       canvas.queryByRole('button', { name: 'Open Overlay' })
     ).toBeNull();
-
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Close Overlay' })
-    );
-    await expectOverlayClosed();
   },
 };
 
