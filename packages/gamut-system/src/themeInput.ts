@@ -44,8 +44,9 @@ export type HueInput = number | string;
  * - `palette`: an exact hex in place of a generated rung, keyed `slot-grade`.
  *   Pick the grade whose fixed lightness is nearest, or the ladder bends.
  * - `roles`: a role pointed at another palette color in one mode. A bare ref
- *   keeps the role's alpha; `{ ref, alpha }` sets it too (alpha 0 is
- *   transparent, for a shadow layer a theme doesn't draw).
+ *   keeps the role's alpha; `{ ref, alpha }` sets it too, as a whole
+ *   percent such as 0.12 (alpha 0 is transparent, for a shadow layer a
+ *   theme doesn't draw).
  * - `gradients`: a gradient role's circles moved from one slot to another,
  *   in both modes. Grades, sizes and positions stay design's.
  */
