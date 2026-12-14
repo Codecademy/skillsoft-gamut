@@ -33,12 +33,17 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: ⚙️ Setup and install
         uses: ./.github/actions/setup-and-install
-      # Only `.nx/cache`. `.nx/workspace-data` holds the SQLite project graph,
-      # which is machine-specific and must be rebuilt per run.
+      # Only `.nx/cache`, minus `.nx/cache/cloud`. `.nx/workspace-data` holds the
+      # SQLite project graph, which is machine-specific and must be rebuilt per run.
+      # `.nx/cache/cloud` holds the Nx Cloud client bundle, which Nx downloads at
+      # runtime; restoring a stale copy breaks the build with "Nx Cloud remote cache
+      # was invoked improperly".
       - name: 🗂️ Nx cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: .nx/cache
+          path: |
+            .nx/cache
+            !.nx/cache/cloud
           key: nx-${{ runner.os }}-${{ github.sha }}
           restore-keys: nx-${{ runner.os }}-
       - name: 🏗 Build all packages
@@ -116,7 +121,9 @@ jobs:
       - name: 🗂️ Restore Nx cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: .nx/cache
+          path: |
+            .nx/cache
+            !.nx/cache/cloud
           key: nx-${{ runner.os }}-${{ github.sha }}
           restore-keys: nx-${{ runner.os }}-
       - name: 🏗 Build all packages
