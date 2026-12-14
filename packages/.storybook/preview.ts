@@ -95,16 +95,12 @@ export const globalTypes = {
   theme: {
     name: 'Theme',
     description: 'Global theme for components',
-    defaultValue: 'core',
+    defaultValue: 'gamut',
     toolbar: {
       icon: 'paintbrush',
       items: [
-        { value: 'core', title: 'Core' },
-        { value: 'gamut', title: 'Gamut (color spike)' },
-        {
-          value: 'codecademy',
-          title: 'Codecademy (color spike)',
-        },
+        { value: 'gamut', title: 'Gamut' },
+        { value: 'codecademy', title: 'Codecademy' },
       ],
       showName: true,
     },

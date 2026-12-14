@@ -4,7 +4,7 @@ import {
   createEmotionCache,
   GamutProvider,
   platformPalette,
-  CoreTheme,
+  type GamutTheme,
   codecademyTheme,
   ColorMode,
 } from '@skillsoft/gamut-styles';
@@ -28,7 +28,7 @@ const themeMap = {
 } as const;
 
 const themeSpecificStories = {
-  'foundations-theme-core-theme--docs': 'core',
+  'foundations-theme-core-theme--docs': 'codecademy',
 };
 export const DocsContainer: React.FC<{
   context: DocsContextProps;
@@ -41,7 +41,7 @@ export const DocsContainer: React.FC<{
     ?.storyId;
 
   const globalTheme =
-    (context as any).store.userGlobals?.globals?.theme || 'core';
+    (context as any).store.userGlobals?.globals?.theme || 'gamut';
   const globalLogicalProps = (context as any).store.userGlobals?.globals
     ?.logicalProps;
   const useLogicalProperties = globalLogicalProps !== 'false';
@@ -77,8 +77,8 @@ export const DocsContainer: React.FC<{
     >
       <GamutProvider
         cache={createEmotionCache({ speedy: false })}
-        // This is typed to the CoreTheme in theme.d.ts
-        theme={currentTheme as unknown as CoreTheme}
+        // This is typed to the GamutTheme in theme.d.ts
+        theme={currentTheme as unknown as GamutTheme}
         useLogicalProperties={useLogicalProperties}
       >
         <ColorMode mode="light">
