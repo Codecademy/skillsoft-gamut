@@ -36,12 +36,16 @@
     },
     "test": {
       "cache": true,
-      "dependsOn": ["^build"],
+      "dependsOn": [
+        "^build",
+        { "projects": ["gamut-icons", "gamut-patterns"], "target": "build" }
+      ],
       "inputs": [
         "default",
         "^production",
         "{workspaceRoot}/vitest.config.ts",
-        "{workspaceRoot}/script/vitest/*-setup.ts",
+        "{workspaceRoot}/script/vitest/*.ts",
+        "{workspaceRoot}/packages/.storybook/**/*",
         { "env": "CI" }
       ]
     },

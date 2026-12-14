@@ -11,9 +11,10 @@ import {
 import type { BaseInputProps } from '../types';
 
 export type TextWrapperProps = TextareaHTMLAttributes<HTMLTextAreaElement> &
-  Omit<BaseInputProps, 'label'> & {
+  BaseInputProps & {
     className?: string;
     value?: string;
+    placeholder?: string;
   };
 
 export interface TextAreaProps
