@@ -86,4 +86,4 @@ Treat any of these as a prompt to stop and check the table above, even mid-imple
 
 - The need is genuinely product-specific with no reasonable Gamut analog (e.g. a bespoke data visualization unique to one feature).
 - You're composing existing Gamut primitives (`Box` + system props + `css()`/`variant()`/`states()`) — this is the intended escape hatch, not "bespoke."
-- A deliberate, documented design decision to diverge from the library for this one surface (rare — confirm with design/DESIGN.md first).
+- A deliberate, documented design decision to diverge from the library for this one surface (rare — confirm with design first).

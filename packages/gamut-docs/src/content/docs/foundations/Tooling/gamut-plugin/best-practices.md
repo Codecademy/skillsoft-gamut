@@ -1,33 +1,32 @@
 ---
 title: Best practices
-description: How to use Gamut agent tools, DESIGN.md, and the gamut-review skill effectively in app repos.
+description: How to use Gamut agent tools and the gamut-review skill effectively in app repos.
 ---
 
 ## Recommended setup
 
-From your app repo root, install the plugin with the theme matching your product:
+From your app repo root, install the plugin:
 
 ```sh
-gamut plugin install cursor --theme codecademy
+gamut plugin install cursor
 ```
 
-Use `codecademy` or `percipio` when that matches your product. Refresh after upgrading `@skillsoft/gamut`:
+Refresh after upgrading `@skillsoft/gamut`:
 
 ```sh
-gamut plugin update cursor --theme codecademy --force
+gamut plugin update cursor
 ```
 
 ## Which artifact to use when
 
-| Artifact                         | Where it lives                             | Used for                                                                                                   |
-| -------------------------------- | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
-| `DESIGN.md` (from `DESIGN.*.md`) | App repo root                              | Coding agents and `gamut-review` — product tokens, semantic roles, patterns.                               |
-| `skills/`                        | Cursor/Claude after `gamut plugin install` | Task playbooks — invoke for focused work (theming, ColorMode, buttons, layout, forms, auditing, and more). |
-| `rules/`                         | Cursor/Claude after install                | Always-on guardrails for Gamut code, like accessibility.                                                   |
+| Artifact  | Where it lives                             | Used for                                                                                                   |
+| --------- | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| `skills/` | Cursor/Claude after `gamut plugin install` | Task playbooks — invoke for focused work (theming, ColorMode, buttons, layout, forms, auditing, and more). |
+| `rules/`  | Cursor/Claude after install                | Always-on guardrails for Gamut code, like accessibility.                                                   |
 
 ## Audit with gamut-review
 
-Before large PRs, or when onboarding an existing codebase, run the `gamut-review` skill. It checks for `DESIGN.md`, Gamut dependencies, `GamutProvider`, import patterns, hardcoded hex colors, and test conventions. Without `DESIGN.md` at the repo root, its color findings are lower-confidence — install with `--theme`, or copy the matching `DESIGN.*.md` manually.
+Before large PRs, or when onboarding an existing codebase, run the `gamut-review` skill. It checks Gamut dependencies, `GamutProvider`, import patterns, hardcoded hex colors, and test conventions.
 
 ## Agent skills
 
