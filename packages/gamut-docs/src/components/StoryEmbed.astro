@@ -1,5 +1,5 @@
 ---
-import { resolveStoryId } from '~/lib/storyIndex';
+import { resolveStoryId, storybookOrigin } from '~/lib/storyIndex';
 
 /**
  * A component page's Reference section (per
@@ -38,12 +38,6 @@ const { file, story, height = '10rem' } = Astro.props;
 // can't drift from the stories' titles.
 const id = await resolveStoryId(file, story);
 
-// Port must match the `dev` target's `port` option in
-// packages/.storybook/project.json.
-// TODO: update the origin after DNS skillsoft.gamut.com is live 
-const storybookOrigin = import.meta.env.DEV
-  ? 'http://localhost:6006'
-  : `${import.meta.env.BASE_URL.replace(/\/$/, '')}/storybook`;
 const src = `${storybookOrigin}/iframe.html?id=${id}&viewMode=story`;
 
 // Storybook ids are "<title>--<story-name>"; the docs page for the whole

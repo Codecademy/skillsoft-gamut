@@ -5,6 +5,7 @@ description: Single-date or range selection with a segmented date field, calenda
 
 import FigmaEmbed from '~/components/FigmaEmbed.astro';
 import StoryEmbed from '~/components/StoryEmbed.astro';
+import StoryLink from '~/components/StoryLink.astro';
 
 **Status:** Updating · [Figma](https://www.figma.com/design/ReGfRNillGABAj5SlITalN/%F0%9F%93%90-Gamut?node-id=127461-42132) · [Source](https://github.com/Codecademy/gamut/blob/main/packages/gamut/src/DatePicker/DatePicker.tsx)
 
@@ -186,8 +187,12 @@ Default (single: Yesterday/Today/Tomorrow; range: Last 7/30/90 days), disabled (
   height="26rem"
 />
 
-- [Single, no quick actions](https://gamut.codecademy.com/?path=/story/organisms-datepicker--single-no-quick-actions)
-- [Range, no quick actions](https://gamut.codecademy.com/?path=/story/organisms-datepicker--range-no-quick-actions)
+- <StoryLink file="DatePicker.stories.tsx" story="SingleNoQuickActions">
+    Single, no quick actions
+  </StoryLink>
+- <StoryLink file="DatePicker.stories.tsx" story="RangeNoQuickActions">
+    Range, no quick actions
+  </StoryLink>
 
 ## Accessibility considerations
 
