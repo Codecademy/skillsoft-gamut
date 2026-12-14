@@ -85,6 +85,12 @@ export const roleValueFor = (
     : { ...role[mode], ref: o };
 };
 
+/* 0.07 * 100 is 7.000000000000001, so whole within a hair. */
+const wholePercent = (alpha: number) =>
+  alpha >= 0 &&
+  alpha <= 1 &&
+  Math.abs(alpha * 100 - Math.round(alpha * 100)) < 1e-9;
+
 export const createColorSystem = (input: ThemeInput): ColorSystem => {
   const themeInput = resolveThemeInput(input);
 
@@ -161,13 +167,22 @@ export const createColorSystem = (input: ThemeInput): ColorSystem => {
       : { ...base, alpha: value.alpha, key: valueKey(value), ref: value.ref };
   };
 
-  /* Every role override has to name a real role. */
+  /*
+   * Every role override has to name a real role. An alpha has to be a whole
+   * percent: variable names carry it as one (`-a13`), so 0.125 and 0.13
+   * would share a name.
+   */
   const roleOverrides = input.overrides?.roles ?? {};
   for (const [mode, tokens] of Object.entries(roleOverrides)) {
-    for (const token of Object.keys(tokens ?? {})) {
+    for (const [token, o] of Object.entries(tokens ?? {})) {
       if (!ROLES.some((r) => r.token === token)) {
         throw new Error(
           `${themeInput.name}: no role ${token} to override (${mode})`
+        );
+      }
+      if (typeof o === 'object' && 'alpha' in o && !wholePercent(o.alpha)) {
+        throw new Error(
+          `${themeInput.name}: ${token} (${mode}) alpha ${o.alpha} has to be a whole percent from 0 to 1, such as 0.12`
         );
       }
     }
