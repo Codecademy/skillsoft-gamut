@@ -7,7 +7,7 @@
 Themes on the generated color system.
 
 - Adds `codecademyTheme`, the old core theme's colors, fonts and hard-offset elevation rebuilt on the generated system. `tokens.css` carries a palette block per theme under `[data-gamut-theme]`.
-- **Breaking:** `tokens.css` puts its rules in `@layer tokens`, with `reset, base, tokens, recipes, utilities` declared first.
+- **Breaking:** `tokens.css` puts its rules in `@layer tokens`, with `reset, base, tokens, recipes, utilities` declared first. Layers with the same name are one layer, so an app that declares its own `base` or `utilities` layer (Tailwind v4 does) shares it with Gamut's, and whichever declaration loads first sets the order.
 - A theme can override a palette step with an exact hex, or point a role at a different step (and, optionally, a different alpha) in one mode. Overrides go through the same contrast checks as generated values.
 - `ColorMode` on generated themes sets `data-color-mode` and `data-gamut-theme` instead of injecting every role variable.
 - A nested `ColorMode` with `bg="surface-current"` keeps its parent's color instead of painting transparent.
