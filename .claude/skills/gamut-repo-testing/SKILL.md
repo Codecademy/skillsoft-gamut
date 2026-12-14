@@ -9,6 +9,8 @@ How tests are written inside skillsoft-gamut. Stories run as tests in a real bro
 
 For `setupRtl`, harnesses, and `MockGamutProvider`, read the shipped [`gamut-testing`](../../../packages/gamut-agent-tools/skills/gamut-testing/SKILL.md) skill. That one is written for apps that consume Gamut. This one covers the conventions for Gamut's own tests.
 
+For which stories a component gets and how each is built (the playground, args, argTypes, deep controls, **Show code**), read [`gamut-writing`'s `stories.md`](../gamut-writing/references/stories.md).
+
 ---
 
 ## Where a test goes: `play` or unit test
@@ -31,7 +33,20 @@ A component made only of styling (like `Text`) gets stories and no unit test. Wh
 
 ### Granularity
 
-A story is one rendered state; its `play` drives interactions and asserts on them. Aim for about 3–7 stories per component, not one story per old `it()`. Group related flows in one `play`: a single `Dismissal` story can exercise confirm, cancel, the close button, inside-click, and Escape, reopening between each.
+A story is one rendered state, and its `play` is one user flow: the steps a person takes toward one goal, with assertions along the way.
+
+- Keep steps in one `play` when each depends on the state the last one left: select an option, remove it, then clear all.
+- Split them into separate stories when they're independent or need different args: filtering, resetting filters, and row actions on a DataTable each get their own story.
+- Several variations of one behavior can share a `play` when each resets first: a `Dismissal` story can exercise confirm, cancel, the close button, inside-click, and Escape, reopening between each.
+
+If the story's name needs "and", it's two stories. A failing `play` stops at its first failure, so independent checks in one `play` hide each other.
+
+### Stories tagged `!test`
+
+`tags: ['!test']` keeps a story in Storybook and the docs but out of the Vitest run, so neither its `play` nor axe runs. It has two uses:
+
+- **A known bug.** The story shows a ticketed bug that would fail the run today (Video `YoutubeWithCaptions`, Markdown `WithoutPlayerEmbed`). Keep the story and its tag as they are until the fix lands, and remove the tag in the change that fixes the bug.
+- **A catalog gallery.** Full galleries of icons, illustrations, and patterns render every asset, and testing each one isn't worth the run time.
 
 ### Migrating a unit test into stories
 
@@ -58,6 +73,7 @@ packages/gamut/src/Modals/
 - Import with relative paths (`./Dialog`, `../Box`). A self-import of `@skillsoft/gamut` from inside the package fails the `import-paths` lint rule. Import argTypes and blocks from `~storybook/*`.
 - Put example components and data the stories need inside the `.stories.tsx` file. A separate helper file gets swept into the library build.
 - A package that gains its first co-located story needs `**/*.stories.{ts,tsx,js,jsx}` in its `tsconfig.lib.json` `exclude`, and a `directory` entry in `packages/.storybook/main.ts`.
+- Keep story file paths to letters, digits, `-`, and `_`. A space or `&` in a folder name hangs Vitest browser mode at module load, before `testTimeout` can catch it. A `title` can still use them (`'Inputs & forms/Radio'`).
 
 ---
 
@@ -76,7 +92,9 @@ expect(view.queryByRole('dialog')).toBeNull();
 Treat every React, Framer Motion, or Storybook warning a run prints as a bug, and find its source before fixing it:
 
 - **The story or test is the source** (a missing handler, duplicate data, a bad arg): fix the story or test.
-- **The component is the source** (the story is a valid use of the component and still warns): fix the component. Keep the story as written, since it shows how consumers use the component. Reshaping it until the warning stops hides a bug they will hit. For example, a `TableHeader` passed as a `List` child stays a child even while it warns about `<thead>` inside `<tbody>`.
+- **The component is the source** (the story is a valid use of the component and still warns): keep the story as written, since it shows how consumers use the component. Reshaping it until the warning stops hides a bug they will hit. For example, a `TableHeader` passed as a `List` child stays a child even while it warns about `<thead>` inside `<tbody>`. Then:
+  - **A component you're building** gets the fix in the same change.
+  - **An existing component** gets a ticket, or a note on a matching ticket under the [GMT-1832](https://skillsoftdev.atlassian.net/browse/GMT-1832) epic, rather than a fix inside a story or test cleanup branch. Tell the user which ticket covers it.
 
 ---
 
@@ -160,6 +178,10 @@ play: ({ canvas }) => {
 
 Render overlays closed behind a trigger button and let `play` click them open. The Docs page renders every story stacked and doesn't run `play`, so stories with `isOpen: true` in args stack open overlays over each other. a11y runs after `play`, so it still checks the open overlay. Even a story that only shows an open state carries a `play` that opens it.
 
+axe checks whatever state a `play` ends in, so a `play` that tests close paths ends with the overlay closed. Leave every other overlay story open at the end, and make sure each variant of the overlay ends open in at least one story (`Default`, Dialog `Danger`), so its open state gets checked.
+
+Give every trigger in a file the same label ("Open dialog"), so one `openX` helper opens the overlay in every story.
+
 Wire the render's close handler to both local state and the `args` spy, so the overlay really closes when clicked by hand in Storybook and the spy still records the call.
 
 A story's `play` replaces the meta's `play` rather than composing with it. When `meta.play` opens the overlay, a story with its own `play` calls the open helper itself.
@@ -174,11 +196,7 @@ Imports, then `meta`, `export default meta`, and `type Story`, then helpers (pla
 
 ### Args and render
 
-- Write a `render` as an inline named function (`render: function DialogWithTrigger(args) {...}`) so "Show code" shows real usage and hooks lint passes.
-- Keep raw styled components (`Box`, `FlexBox`, `GridBox`, anything made with `styled()`) out of args, including inside nested `children` and arrays like `views`. Their `__emotion_real` property points back to the component, so control inference logs "We've detected a cycle in arg". Wrap the markup in a small component in the stories file and pass `<Wrapper />`, or pass the JSX from a story-level `render`. Strings, intrinsic elements, and plain function components are fine in args.
-- A story that sets `checked` or `value` also sets `onChange: fn()`, or React warns about a controlled input with no handler.
-- Give each field, column, or item in story data its own `name` or `key`. A copied entry that keeps its name produces a duplicate-key warning.
-- Add an `argTypes` entry only when inference can't do the job (a `mapping` select, a disabled control, a custom description). When you add one, set `table.type.summary` to the valid values and `table.defaultValue.summary` to the component's default, not the story's. Take `options` from a runtime export when the component has one, otherwise from a plain `as const` array in the story.
+Args, `render`, argTypes, and deep controls live in [`stories.md`](../gamut-writing/references/stories.md).
 
 ---
 
@@ -232,13 +250,13 @@ warn.mockRestore();
 
 Run these from the repo root on Node 22.22.2. Vitest's story globs and eslint's `tsconfig.json` lookup both break from another directory.
 
-| What                                           | Command                                                     |
-| ---------------------------------------------- | ----------------------------------------------------------- |
-| Stories, filtered by path                      | `yarn test:stories <path filter>`                           |
-| Stories, watch mode                            | `yarn test:stories:watch <path filter>`                     |
-| Unit tests, filtered by path                   | `yarn vitest run --project=jsdom <path filter>` (or `node`) |
-| Unit tests, watch mode                         | `yarn test:watch <path filter>`                             |
-| Every test, building the tested packages first | `yarn test`                                                 |
-| Lint the files you touched                     | `node_modules/.bin/eslint <files>`                          |
+| What                                                   | Command                                                     |
+| ------------------------------------------------------ | ----------------------------------------------------------- |
+| Stories, filtered by path                              | `yarn test:stories <path filter>`                           |
+| Stories, watch mode                                    | `yarn test:stories:watch <path filter>`                     |
+| Unit tests, filtered by path                           | `yarn vitest run --project=jsdom <path filter>` (or `node`) |
+| Unit tests, watch mode                                 | `yarn test:watch <path filter>`                             |
+| Every test, building each package's dependencies first | `yarn test`                                                 |
+| Lint the files you touched                             | `node_modules/.bin/eslint <files>`                          |
 
-Unit tests load other packages in this repo from their built `dist`, not their source: a test in `packages/gamut` that imports `@skillsoft/gamut-styles` gets `packages/gamut-styles/dist`. `yarn test` builds every tested package first; a filtered `yarn vitest run` does not. After editing a package that another package imports, build it (`yarn nx build <package>`) or run `yarn test` before trusting a filtered run.
+Unit tests load other packages in this repo from their built `dist`, not their source: a test in `packages/gamut` that imports `@skillsoft/gamut-styles` gets `packages/gamut-styles/dist`. `yarn test` first builds the packages each tested package depends on (plus `gamut-icons` and `gamut-patterns`); a filtered `yarn vitest run` does not. After editing a package that another package imports, build it (`yarn nx build <package>`) or run `yarn test` before trusting a filtered run.

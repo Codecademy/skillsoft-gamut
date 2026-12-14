@@ -37,7 +37,18 @@ This repository is a monorepo that we manage using [NX](https://nx.dev/). That m
 
 1.  Run `yarn start:storybook` to start the Storybook server
 2.  Add stories next to the component, as `packages/<package>/src/<Component>/<Component>.stories.tsx`
-3.  Stories are written using Storybook's [Component Story Format](https://storybook.js.org/docs/formats/component-story-format/). Docs pages are generated from the component's props and JSDoc.
+3.  Stories are written using Storybook's [Component Story Format](https://storybook.js.org/docs/formats/component-story-format/). Storybook builds a Docs page for each component from its stories and props. The docs site's written pages live separately, in `packages/gamut-docs`.
+4.  Stories also run as tests: each story renders in a real browser, runs its `play` function, and gets an a11y check. Run them with `yarn test:stories <path filter>`.
+
+### Agent skills for contributors
+
+Skills for working in this repo live in `.claude/skills/` and load automatically in Claude Code:
+
+- `gamut-writing`: docs site pages, `.stories.tsx` files, prop JSDoc, and code comments
+- `gamut-repo-testing`: story `play` functions, unit tests, and where each kind of test goes
+- `gamut-create-skill`: authoring a new skill for the shipped plugin
+
+These are separate from the [AI Tool Plugins](#ai-tool-plugins), which are for apps that use Gamut.
 
 ### Publishing Modules
 

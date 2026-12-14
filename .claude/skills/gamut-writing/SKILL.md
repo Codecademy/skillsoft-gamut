@@ -1,6 +1,6 @@
 ---
 name: gamut-writing
-description: Use this skill when documenting Gamut — writing or revising a docs site page in `packages/gamut-docs`, a `.stories.tsx` file, a category overview page, prop JSDoc, or code comments. Teaches the Gamut writing guide's structure, voice, and formatting rules plus a prose pass that strips AI-slop patterns; also use it when asked to clean up docs that read as AI-written.
+description: Use this skill when documenting Gamut — writing or revising a docs site page in `packages/gamut-docs`, a category overview page, prop JSDoc, or code comments; writing, auditing, or trimming `.stories.tsx` files, including playgrounds, args, argTypes, deep controls, and Show code; or cleaning up docs that read as AI-written. Teaches the Gamut writing guide's structure, voice, and formatting rules plus a prose pass that strips AI-slop patterns.
 ---
 
 # Gamut Writing
@@ -16,13 +16,16 @@ Docs site sources:
 
 ## Reference files
 
-| Writing                                                            | Read                                                  |
-| ------------------------------------------------------------------ | ----------------------------------------------------- |
-| A docs site page, `ComponentName.stories.tsx`, or an overview page | [`component-docs.md`](./references/component-docs.md) |
-| Prop JSDoc, code comments, or naming in a component file           | [`docs-in-code.md`](./references/docs-in-code.md)     |
-| Any prose at all — always, as the final pass                       | [`prose-quality.md`](./references/prose-quality.md)   |
+| Writing                                                       | Read                                                  |
+| ------------------------------------------------------------- | ----------------------------------------------------- |
+| A docs site page or an overview page in `packages/gamut-docs` | [`component-docs.md`](./references/component-docs.md) |
+| A `.stories.tsx` file, or an audit of one                     | [`stories.md`](./references/stories.md)               |
+| Prop JSDoc, code comments, or naming in a component file      | [`docs-in-code.md`](./references/docs-in-code.md)     |
+| Any prose at all — always, as the final pass                  | [`prose-quality.md`](./references/prose-quality.md)   |
 
-Read only what applies. `component-docs.md` carries the file layout, the page header, the section backbone, the embed components, and the story-file conventions.
+Read only what applies. `component-docs.md` carries the docs site's file layout, the page header, the section backbone, and the embed components. `stories.md` carries which stories a component gets and how each is built.
+
+**Story-only work** (args, argTypes, deep controls, adding or removing stories) goes straight to `stories.md` and follows it. Steps 1–3 below apply to the prose a story change touches: a story's name, a hand-written `docs.description`, or the docs page that embeds it.
 
 ## Why this needs a skill
 
@@ -110,7 +113,7 @@ Check your own output against this list:
 4. Headings are sentence case, start at `##`, and skip no levels.
 5. Code identifiers are in backticks; the component name is never pluralized.
 6. No directional language, no "click here", no `$` in shell blocks.
-7. Story examples are self-contained and copy-pasteable — see the **Show code** note in [`component-docs.md`](./references/component-docs.md).
+7. Story examples are self-contained and copy-pasteable — see the **Show code** section in [`stories.md`](./references/stories.md).
 8. The prose pass ran, and no sentence survives that would fit another component's page.
 
 Then tell the user what you changed, and list anything you left as `TODO:` along with what it needs — a Figma link, a designer's anatomy export, a status confirmation.
