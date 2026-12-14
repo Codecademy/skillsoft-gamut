@@ -3,14 +3,16 @@
   component map (@skillsoft/gamut-system src/migration.ts, COMPONENTS).
   Hand-written, like decisions.ts.
 
-  `to` is applied. `comment` goes in front of the prop for a person, and
-  `note` adds its checklist item. Several of these used to force dark mode
+  `to` is applied, and `remove` deletes the whole prop. `comment` goes in
+  front of the prop for a person (in its place, when the prop is deleted),
+  and `note` adds its checklist item. Several of these used to force dark mode
   (a navy or hyper card, block Tabs, blue ProgressBar) and now follow the
   page, so they render light; nothing in the types says so.
 */
 
 export interface ValueChange {
   to?: string;
+  remove?: boolean;
   comment?: string;
   note?: string;
 }
@@ -21,9 +23,6 @@ const STAY_DARK =
 
 const darkCard = (old: string, to: string) =>
   `Card's '${old}' variant was a dark card. It becomes '${to}', which follows the page and renders light. ${STAY_DARK}`;
-
-const plainBar = (old: string) =>
-  `ProgressBar's '${old}' variant now renders the same as 'default': a text-default bar on a sunken track. Drop it. If the old dark track was intended, wrap the bar in <ColorMode mode="dark" bg="surface-default">.`;
 
 export const COMPONENT_VALUES: Record<
   string,
@@ -59,11 +58,19 @@ export const COMPONENT_VALUES: Record<
       },
     },
   },
-  /* Every ProgressBar is the same sunken track and text-default bar. */
+  /*
+    ProgressBar's `variant` prop is gone: every bar is a text-default bar
+    on a sunken track. Only `blue` sat on a dark (navy) track.
+  */
   ProgressBar: {
     variant: {
-      blue: { comment: plainBar('blue'), note: 'color-roles:mode-flip' },
-      yellow: { comment: plainBar('yellow'), note: 'color-roles:mode-flip' },
+      default: { remove: true },
+      blue: {
+        remove: true,
+        comment: `ProgressBar's 'blue' variant drew a blue bar on a navy track. The variant prop is removed, and every bar is a text-default bar on a sunken track. ${STAY_DARK}`,
+        note: 'color-roles:mode-flip',
+      },
+      yellow: { remove: true },
     },
   },
 };
