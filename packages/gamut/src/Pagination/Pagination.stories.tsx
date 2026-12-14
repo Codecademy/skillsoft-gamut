@@ -248,7 +248,6 @@ export const Controlled: Story = {
           <FormGroup htmlFor="current-page" label="Current Page">
             <Input
               htmlFor="current-page"
-              label="current page"
               min={1}
               type="number"
               value={pageNumber}
@@ -258,7 +257,6 @@ export const Controlled: Story = {
           <FormGroup htmlFor="total-pages" label="Total Pages">
             <Input
               htmlFor="total-pages"
-              label="total pages"
               min={1}
               type="number"
               value={totalPages}

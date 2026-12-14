@@ -1,3 +1,5 @@
+import { tipBaseAlignmentOptions, tipPlacementOptions } from './tipOptions';
+
 export const infotipNestedArgTypes = {
   infotip: {
     table: {
@@ -14,18 +16,18 @@ export const infotipNestedArgTypes = {
   },
   'infotip.alignment': {
     control: 'radio',
-    options: ['bottom-start', 'bottom-end', 'top-start', 'top-end'],
+    options: tipBaseAlignmentOptions,
     table: {
       defaultValue: { summary: 'top-end' },
-      type: { summary: 'bottom-start | bottom-end | top-start | top-end' },
+      type: { summary: tipBaseAlignmentOptions.join(' | ') },
     },
   },
   'infotip.placement': {
     control: 'radio',
-    options: ['floating', 'inline'],
+    options: tipPlacementOptions,
     table: {
       defaultValue: { summary: 'inline' },
-      type: { summary: 'floating | inline' },
+      type: { summary: tipPlacementOptions.join(' | ') },
     },
   },
   'infotip.narrow': {
