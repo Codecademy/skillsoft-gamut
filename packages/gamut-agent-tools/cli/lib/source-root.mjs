@@ -3,7 +3,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 // This file lives at <package-root>/cli/lib/source-root.mjs, so the
-// package root (where skills/, rules/, DESIGN.*.md, .claude-plugin/, and
+// package root (where skills/, rules/, .claude-plugin/, and
 // .cursor-plugin/ live) is two directories up.
 const PACKAGE_ROOT = resolve(
   dirname(fileURLToPath(import.meta.url)),

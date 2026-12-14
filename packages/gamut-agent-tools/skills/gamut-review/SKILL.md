@@ -7,22 +7,11 @@ description: Use this skill when auditing existing code for Gamut usage and you 
 
 Audit existing code at the path the user provides (default: current working directory). Find violations and misuse; do not generate new code.
 
-When `DESIGN.md` is present at the audit root, use it as the authoritative reference for product design intent, token names, and component patterns. It is copied from `DESIGN.Codecademy.md` or `DESIGN.Percipio.md` in `@skillsoft/gamut` agent-tools (via `gamut plugin install --theme <name>`). When a finding maps to a skill, note it in the report so the developer knows where to get remediation guidance.
+When a finding maps to a skill, note it in the report so the developer knows where to get remediation guidance.
 
-Run Check 0 first, then Checks 1–6, then print a single consolidated report using the format at the end of this file.
+Run Checks 1–6, then print a single consolidated report using the format at the end of this file.
 
 Remediation skills: [`gamut-theming`](../gamut-theming/SKILL.md) · [`gamut-color-mode`](../gamut-color-mode/SKILL.md) · [`gamut-system-props`](../gamut-system-props/SKILL.md) · [`gamut-style-utilities`](../gamut-style-utilities/SKILL.md) · [`gamut-typography`](../gamut-typography/SKILL.md) · [`gamut-testing`](../gamut-testing/SKILL.md) · [`gamut-z-index`](../gamut-z-index/SKILL.md) · [`gamut-component-first`](../gamut-component-first/SKILL.md)
-
----
-
-## Check 0 — DESIGN.md present
-
-Resolve the audit root from the user's path if provided, otherwise the current working directory. Look for `DESIGN.md` at that root (not inside `node_modules` or package subfolders unless the audit path is explicitly that folder).
-
-| Result  | Action                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Found   | Report `✓ DESIGN.md present (<path>)`. Proceed with Checks 1–5 using this file for product/theme context.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| Missing | Report `✗ DESIGN.md not found` as a blocking finding. Include remediation: from the repo root run `gamut plugin install cursor --theme codecademy` (or `percipio`; also `claude`), or manually copy the matching `DESIGN.*.md` from `@skillsoft/gamut` agent-tools and rename to `DESIGN.md`. Still run Checks 1–3 and 5. For Check 4, list hex violations with `palette:` / `semantic:` only where Appendix A/B apply without product YAML — prefix the Hardcoded colors section with `⚠ low confidence — no DESIGN.md` and do not assume Codecademy semantics; do not use Appendix B shortcuts as authoritative. |
 
 ---
 
@@ -283,14 +272,14 @@ Align findings with project docs and Storybook:
 - [Meta / Best practices](https://gamut.codecademy.com/?path=/docs-meta-best-practices--page) — semantic colors + `css` / `variant` / `states` from `gamut-styles`.
 - Foundations / Theme stories (Gamut, Codecademy, Percipio) — verify hex ↔ semantic if the product is not Codecademy.
 
-Theme context: If Check 0 passed, infer product/theme from root `DESIGN.md` and `GamutProvider` / app config. If Check 0 failed, follow the low-confidence rules in Check 0 — do not assume Codecademy semantics. If `DESIGN.md` exists but theme is still unclear, add a report note to confirm against the correct theme Storybook page.
+Theme context: infer the product's theme from `GamutProvider` and app config. If it's still unclear, add a report note to confirm against the correct theme Storybook page, and don't assume Codecademy semantics.
 
 Discovery: Grep source files (`.ts`, `.tsx`, `.js`, `.jsx`, `.css`, `.scss`, `.less`) for inline hex literals (`#RGB` or `#RRGGBB`). Comparison is case-insensitive. Skip `node_modules`, `dist`, `.next`, `build`, `.turbo` (same spirit as other checks).
 
 ### Workflow (each hex match)
 
 1. Context — Inspect the surrounding line(s): CSS property (`color`, `background`, `border-color`, …), JSX prop (`color`, `bg`, `borderColor`, SVG fill), or asset. Note whether the subtree is a section with content (candidate for `<Background>` + palette `bg`) vs component chrome (prefer semantics).
-2. Identify palette — Normalize hex (case-insensitive); map to a Gamut palette name using Appendix A below. If missing from the appendix, match against `DESIGN.md` / `packages/gamut-styles` palette definitions.
+2. Identify palette — Normalize hex (case-insensitive); map to a Gamut palette name using Appendix A below. If missing from the appendix, match against the `packages/gamut-styles` palette definitions.
 3. Recommend semantic first — Use Appendix B (Core light literals) plus role:
    - Body / UI foreground → `text`; strong emphasis → `text-accent`.
    - Page or card fill → `background` / `background-primary` / state surfaces (`background-success`, `background-warning`, `background-error`).
@@ -474,10 +463,6 @@ Skill reference for remediation: [`gamut-component-first`](../gamut-component-fi
 ```
 Gamut Review — <absolute path>
 ══════════════════════════════════════════════════
-
-DESIGN.md
-  ✓  present   <path>/DESIGN.md
-  ✗  missing   run: gamut plugin install cursor --theme <codecademy|percipio|…>  [blocking for color audit]
 
 Dependencies
   ✓  @skillsoft/gamut            <version>

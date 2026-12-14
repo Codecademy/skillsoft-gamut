@@ -11,10 +11,7 @@
     "cli",
     "!cli/**/*.test.mjs",
     ".claude-plugin",
-    ".cursor-plugin",
-    "DESIGN.md",
-    "DESIGN.Codecademy.md",
-    "DESIGN.Percipio.md"
+    ".cursor-plugin"
   ],
   "homepage": "https://github.com/Codecademy/skillsoft-gamut#readme",
   "keywords": [
