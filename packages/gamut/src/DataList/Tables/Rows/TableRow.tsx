@@ -77,7 +77,12 @@ export const TableRow: DataRow = ({
     : {};
 
   return (
-    <ListRow as="tr" isSelected={selectable && selected} {...listRowProps}>
+    <ListRow
+      as="tr"
+      isSelected={selectable && selected}
+      unstriped={loading && variant === 'table'}
+      {...listRowProps}
+    >
       {selectable && (
         <ListCol
           {...listColProps}

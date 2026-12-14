@@ -61,4 +61,34 @@ describe('DataGrid', () => {
       );
     });
   });
+
+  describe('Loading', () => {
+    it('drops the table stripe so the shimmer shows on every row', () => {
+      renderView({ loading: true, rows: [] });
+
+      const loadingRow = screen.getAllByRole('row')[1];
+
+      expect(loadingRow).toHaveStyleRule(
+        'background-color',
+        'var(--color-surface-raised)',
+        {
+          target: ':nth-of-type(2n)',
+        }
+      );
+    });
+
+    it('keeps the stripe once the rows have loaded', () => {
+      renderView();
+
+      const row = screen.getAllByRole('row')[1];
+
+      expect(row).toHaveStyleRule(
+        'background-color',
+        'var(--color-surface-sunken)',
+        {
+          target: ':nth-of-type(2n)',
+        }
+      );
+    });
+  });
 });
