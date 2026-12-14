@@ -27,10 +27,11 @@ iframe.vds-youtube[data-no-controls] {
   padding: 0px 4px !important;
 }
 
-/* Small layout volume / time slider */
-:where(.vds-video-layout[data-sm] .vds-volume-slider .vds-slider-track) {
-  background-color: var(--color-gray-600);
-}
+/*
+ * Small layout volume / time slider. The track keeps Vidstack's own
+ * translucent white, which reads on video in every mode; the old palette's
+ * gray-600 isn't a variable any more.
+ */
 :where(.vds-video-layout[data-sm] .vds-volume-slider .vds-slider-track-fill) {
   background-color: var(--color-action-neutral);
 }
