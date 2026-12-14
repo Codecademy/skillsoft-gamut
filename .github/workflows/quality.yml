@@ -8,6 +8,8 @@ on:
 
 env:
   NODE_OPTIONS: '--max_old_space_size=8196'
+  # Experiment: Nx Cloud bundle retrieval fails in CI (WPLAT-5494).
+  NX_NO_CLOUD: 'true'
 
 permissions:
   contents: read
