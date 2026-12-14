@@ -152,15 +152,13 @@ const insideModalInfo =
 export const Default: Story = {
   render: (args) => (
     <FlexBox center m={24} py={64}>
-      <Text id="default-text" mr={4}>
-        Some text that needs info
-      </Text>
-      <InfoTip {...args} ariaLabel={undefined} ariaLabelledby="default-text" />
+      <Text mr={4}>Some text that needs info</Text>
+      <InfoTip {...args} />
     </FlexBox>
   ),
   play: async (context) => {
     const button = context.canvas.getByRole('button', {
-      name: 'Some text that needs info',
+      name: 'More information',
     });
     await expect(button).toHaveAttribute(
       'aria-roledescription',
@@ -168,7 +166,7 @@ export const Default: Story = {
     );
 
     await exerciseInfoTip(context, {
-      buttonName: 'Some text that needs info',
+      buttonName: 'More information',
       outsideText: 'Some text that needs info',
       placement: 'inline',
     });

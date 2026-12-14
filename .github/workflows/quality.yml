@@ -96,9 +96,18 @@ jobs:
       - name: 🔍 Check for duplicate dependencies
         run: yarn dedupe --check
 
+  # Unit and story tests run together, split across runners by Vitest's
+  # `--shard`. Public-repo runners are free, so more shards means more CPU.
+  # If you change the shard count, update `after_n_builds` in codecov.yml.
   test:
-    runs-on: ubuntu-latest
+    # Pinned: Playwright 1.58 can't install deps on ubuntu-latest (26.04).
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
+    strategy:
+      # Let every shard finish, so one run reports all failures.
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
     steps:
       - name: 📥 Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -110,13 +119,17 @@ jobs:
           path: .nx/cache
           key: nx-${{ runner.os }}-${{ github.sha }}
           restore-keys: nx-${{ runner.os }}-
-      - name: 🔍 Test
-        run: yarn test --coverage
+      - name: 🏗 Build all packages
+        run: yarn build
+      - name: ⚙️ Install Playwright
+        run: yarn playwright install chromium --with-deps
+      - name: 🔍 Unit and story tests
+        run: yarn vitest run --coverage --shard=${{ matrix.shard }}/${{ strategy.job-total }}
       - name: 📤 Upload test results
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         if: ${{ !cancelled() }}
         with:
-          name: test-results
+          name: test-results-${{ matrix.shard }}
           path: ./coverage
           retention-days: 30
       - name: ☂️ Upload coverage reports to Codecov
@@ -139,28 +152,6 @@ jobs:
           fail_ci_if_error: false
           directory: ./coverage
           report_type: test_results
-
-  test-storybook:
-    # Pinned: Playwright 1.58 can't install deps on ubuntu-latest (26.04).
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    steps:
-      - name: 📥 Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: ⚙️ Setup and install
-        uses: ./.github/actions/setup-and-install
-      - name: 🗂️ Restore Nx cache
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: .nx/cache
-          key: nx-${{ runner.os }}-${{ github.sha }}
-          restore-keys: nx-${{ runner.os }}-
-      - name: 🏗 Build all packages
-        run: yarn build
-      - name: ⚙️ Install Playwright
-        run: yarn playwright install chromium --with-deps
-      - name: 🔍 Storybook stories and accessibility tests
-        run: yarn test:stories
 
   # Code scanning diffs a PR against the base branch's analysis, and only main
   # has one. Stacked PRs get scanned when their parent targets main.
