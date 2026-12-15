@@ -64,7 +64,7 @@ export const colorRolesPreset: Preset<ColorRolesManifest> = {
     'color-roles:stylesheets':
       'Stylesheets used old `--color-*` variables. Renames are done; the type check can’t see stylesheets, so the leftovers report below is the only list of what’s left. Indented-syntax .sass files aren’t rewritten: search them for `--color-` by hand.',
     'color-roles:themes':
-      "Old theme names moved: `coreTheme`, `adminTheme` and `platformTheme` → `codecademyTheme`, and `percipioTheme` and `lxStudioTheme` → `gamutTheme`. Old theme types became `GamutTheme`, which types every theme, and `GamutProvider` no longer passes `theme={gamutTheme}`, the default. Admin and platform apps now get old core's hard-offset shadows, and lxStudio apps the Gamut theme's fonts and shadows: check them.",
+      "Old theme names moved: `coreTheme` and `platformTheme` → `codecademyTheme`, and `adminTheme`, `percipioTheme` and `lxStudioTheme` → `gamutTheme`. Old theme types became `GamutTheme`, which types every theme, and `GamutProvider` no longer passes `theme={gamutTheme}`, the default. Core and platform apps now get old core's hard-offset shadows, and admin, percipio and lxStudio apps the Gamut theme's fonts and shadows: check them.",
     'color-roles:mode-flip':
       'Some components used a variant that forced dark mode: Card `navy` and `hyper`, Tabs `block`, ProgressBar `blue`. They follow the page now, so they render light. Where one should stay dark, wrap it in `<ColorMode mode="dark" bg="surface-default">`, then delete the comment.',
     'color-roles:alert':

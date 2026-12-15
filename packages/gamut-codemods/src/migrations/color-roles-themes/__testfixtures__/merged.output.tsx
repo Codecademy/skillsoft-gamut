@@ -1,12 +1,12 @@
 import {
-  codecademyTheme,
-  GamutProvider,
   gamutTheme,
+  GamutProvider,
+  codecademyTheme,
 } from '@skillsoft/gamut-styles';
 import type { GamutTheme } from '@skillsoft/gamut-styles';
 
-export const themes = [codecademyTheme, gamutTheme, codecademyTheme];
+export const themes = [gamutTheme, gamutTheme, codecademyTheme];
 
-export const App = () => <GamutProvider theme={codecademyTheme} />;
+export const App = () => <GamutProvider />;
 
 export type Typed = GamutTheme | GamutTheme;

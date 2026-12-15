@@ -6,17 +6,18 @@ import { MARK, markedBefore, staleMark } from '../color-roles/cssVars';
   The old themes' names → the themes that replace them, wherever they're
   imported from gamut-styles:
 
-  - `coreTheme`, `adminTheme` and `platformTheme` → `codecademyTheme`, the
-    rebuild of the core theme the other two extended.
-  - `percipioTheme` and `lxStudioTheme` → `gamutTheme`, the default theme.
+  - `coreTheme` and `platformTheme` → `codecademyTheme`, the rebuild of the
+    core theme.
+  - `adminTheme`, `percipioTheme` and `lxStudioTheme` → `gamutTheme`, the
+    default theme.
   All five are removed.
   - Every old theme type (`CoreTheme`, `PercipioTheme`, …) → `GamutTheme`,
     which types every theme, and each `*ThemeShape` → `GamutThemeShape`.
 
   An aliased import (`percipioTheme as theme`) only has its imported name
   changed. An unaliased one is renamed everywhere the file uses it. Two old
-  names that land on one new name (`adminTheme` and `coreTheme`) would
-  import it twice, so the second import is dropped.
+  names that land on one new name (`adminTheme` and `percipioTheme`, say)
+  would import it twice, so the second import is dropped.
 
   `<GamutProvider theme={gamutTheme}>` passes the default, so the prop goes,
   and the import too when nothing else in the file uses it.
@@ -32,7 +33,7 @@ const PLATFORM_DARK =
 const OLD_THEMES: Record<string, 'gamut' | 'codecademy'> = {
   core: 'codecademy',
   percipio: 'gamut',
-  admin: 'codecademy',
+  admin: 'gamut',
   platform: 'codecademy',
   lxStudio: 'gamut',
 };
@@ -61,7 +62,7 @@ export const colorRolesThemes: SpliceMigration<ColorRolesManifest> = {
   name: 'color-roles-themes',
   kind: 'splice',
   description:
-    'Rename the old themes to the themes that replace them: coreTheme, adminTheme and platformTheme to codecademyTheme, percipioTheme and lxStudioTheme to gamutTheme.',
+    'Rename the old themes to the themes that replace them: coreTheme and platformTheme to codecademyTheme, adminTheme, percipioTheme and lxStudioTheme to gamutTheme.',
   edits({ j, root, source, note, warn }) {
     const edits: Edit[] = [];
     const seen = new Set<number>();

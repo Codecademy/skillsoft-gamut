@@ -136,7 +136,7 @@ Some component props changed values too (`presets/color-roles/components.ts`):
 - A variant set from a variable gets a warning listing the values that changed.
 - An Alert anywhere adds a checklist item. Its `general`, `success` and `error` fills are light tints now, so custom children with light text need a look.
 
-Platform's code-editor colors (`editor-keyword`, `editor-ui-background`, …) are retired. No role replaces them, so every use gets a comment, stylesheets included. Old themes move to the themes that replace them: `coreTheme`, `adminTheme` and `platformTheme` to `codecademyTheme`, and `percipioTheme` and `lxStudioTheme` to `gamutTheme`. A `<GamutProvider theme={platformTheme}>` becomes `theme={codecademyTheme}` with a comment: `platformTheme` started in dark mode, and `codecademyTheme` starts light.
+Platform's code-editor colors (`editor-keyword`, `editor-ui-background`, …) are retired. No role replaces them, so every use gets a comment, stylesheets included. Old themes move to the themes that replace them: `coreTheme` and `platformTheme` to `codecademyTheme`, and `adminTheme`, `percipioTheme` and `lxStudioTheme` to `gamutTheme`. A `<GamutProvider theme={platformTheme}>` becomes `theme={codecademyTheme}` with a comment: `platformTheme` started in dark mode, and `codecademyTheme` starts light.
 
 For an old palette color, the use comes from the prop (`bg` is a fill), the style key (`backgroundColor`), or the CSS property in a template (`border: 1px solid ${…}` is a border). A color inside a function (`linear-gradient(…)`, `rgba(…)`) or under a property that isn't a fill, text or border (`box-shadow`, `fill`) has no known use, so it gets a comment.
 
