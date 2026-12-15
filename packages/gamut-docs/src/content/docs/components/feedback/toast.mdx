@@ -24,15 +24,11 @@ Use `Toast` for low-priority, often decorative or celebratory feedback — for e
 
 ## Usage examples
 
-### Custom icons
+### Custom icons and rich content
 
-`icon` accepts a URL, rendered as a background image, or any other `ReactNode`, centered in a 64×64 circle automatically. A custom `ReactNode` icon must be sized to fit that circle itself. In the following [Toaster](/components/feedback/toaster/), the first toast's icon is a URL and the second's is an illustration:
+`icon` accepts a URL, rendered as a background image, or any other `ReactNode`, centered in a 64×64 circle automatically. A custom `ReactNode` icon must be sized to fit that circle itself. You can also compose an icon or an `Anchor` directly into `title` or `children`:
 
 <StoryEmbed id="molecules-toasts-toaster--default" height="20rem" />
-
-### Rich content in the title or body
-
-Compose an icon or an `Anchor` directly into `title` or `children`. In the [Custom icons](#custom-icons) example, the third toast has an icon in its title and the fourth has an `Anchor` in its body.
 
 ## Playground
 

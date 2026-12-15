@@ -47,7 +47,7 @@ The same `closeButtonProps` shape as [Modal](/components/overlays/modal/#customi
 
 ### Confirming a destructive action
 
-Use the `danger` variant when the confirm action is destructive, and pair it with a `cancelCta` as the safe way out. The following dialog also hides the built-in close button with `closeButtonProps={{ hidden: true }}`, so its CTAs are the only visible controls:
+Use the `danger` variant when the confirm action is destructive, and pair it with a `cancelCta` as the safe way out. Pass `closeButtonProps={{ hidden: true }}` to hide the built-in close button when the CTAs should be the only controls:
 
 <StoryEmbed id="molecules-modals-dialog--danger" height="14rem" />
 
