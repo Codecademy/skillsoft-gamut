@@ -1,5 +1,6 @@
 import { ColorMode } from '@skillsoft/gamut-styles';
 import type { Meta, StoryObj } from '@storybook/react';
+import { expect, waitFor } from 'storybook/test';
 
 import { Anchor } from '../Anchor';
 import { Box, FlexBox } from '../Box';
@@ -185,8 +186,8 @@ export const IsInteractive: Story = {
           </Box>
           <Box flexGrow={1}>
             <Anchor dimensions={1} href="" variant="interface">
-              <Card isInteractive shadow="patternRight" variant="brand">
-                Brand, patternRight and isInteractive, light mode
+              <Card isInteractive shadow="outline" variant="brand">
+                Brand, outline and isInteractive, light mode
               </Card>
             </Anchor>
           </Box>
@@ -196,15 +197,15 @@ export const IsInteractive: Story = {
         <FlexBox border={1} gap={16} p={24} row>
           <Box flexGrow={1}>
             <Anchor dimensions={1} href="" variant="interface">
-              <Card isInteractive shadow="patternRight" variant="default">
-                Default, patternRight and isInteractive, dark mode
+              <Card isInteractive shadow="patternLeft" variant="default">
+                Default, patternLeft and isInteractive, dark mode
               </Card>
             </Anchor>
           </Box>
           <Box flexGrow={1}>
             <Anchor dimensions={1} href="" variant="interface">
-              <Card isInteractive shadow="patternRight" variant="brand">
-                Brand, patternRight and isInteractive, dark mode
+              <Card isInteractive shadow="none" variant="brand">
+                Brand, no shadow and isInteractive, dark mode
               </Card>
             </Anchor>
           </Box>
@@ -212,27 +213,22 @@ export const IsInteractive: Story = {
       </ColorMode>
     </FlexBox>
   ),
-  play: ({ canvas }) => {
-    canvas.getByText('Default, patternRight and isInteractive, light mode');
-    canvas.getByText('Brand, patternRight and isInteractive, dark mode');
-  },
-};
+  play: async ({ canvas, userEvent }) => {
+    const patternRight = canvas.getByText(
+      'Default, patternRight and isInteractive, light mode'
+    );
+    const outline = canvas.getByText(
+      'Brand, outline and isInteractive, light mode'
+    );
 
-export const Dynamic: Story = {
-  render: () => (
-    <FlexBox row>
-      <ColorMode
-        bg="surface-default"
-        border={1}
-        flexGrow={1}
-        mode="light"
-        p={32}
-      >
-        <Card>Lookie here, a default variant in light mode!</Card>
-      </ColorMode>
-      <ColorMode bg="surface-default" flexGrow={1} mode="dark" p={32}>
-        <Card>Lookie here, a default variant in dark mode!</Card>
-      </ColorMode>
-    </FlexBox>
-  ),
+    for (const card of [patternRight, outline]) {
+      const { boxShadow } = getComputedStyle(card);
+
+      await userEvent.hover(card);
+      await waitFor(() =>
+        expect(getComputedStyle(card).boxShadow).not.toBe(boxShadow)
+      );
+      await userEvent.unhover(card);
+    }
+  },
 };
