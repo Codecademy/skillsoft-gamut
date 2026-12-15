@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AssetProvider } from './AssetProvider';
 import { gamutTheme } from './themes';
 
-const typedPercipioTheme = gamutTheme as any;
+const typedGamutTheme = gamutTheme as any;
 
 const { getFontsMock } = vi.hoisted(() => ({ getFontsMock: vi.fn() }));
 
@@ -35,7 +35,6 @@ vi.mock('./remoteAssets/fonts', () => {
         },
       ],
       percipio,
-      lxStudio: percipio,
     },
   };
 });
@@ -289,12 +288,12 @@ describe('Font Loading and Error Handling', () => {
       const { rerender } = render(<AssetProvider theme={gamutTheme} />);
 
       for (let i = 0; i < 5; i += 1) {
-        rerender(<AssetProvider theme={typedPercipioTheme} />);
+        rerender(<AssetProvider theme={typedGamutTheme} />);
         rerender(<AssetProvider theme={gamutTheme} />);
       }
 
       expect(() => {
-        rerender(<AssetProvider theme={typedPercipioTheme} />);
+        rerender(<AssetProvider theme={typedGamutTheme} />);
       }).not.toThrow();
     });
   });

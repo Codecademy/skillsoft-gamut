@@ -5,7 +5,7 @@ description: Build a custom theme with gamut-styles' createTheme builder.
 
 ## When to reach for this
 
-Most apps should [choose an existing theme](/guides/theming-your-app/) rather than build a new one — reach for a custom theme only for a genuinely new product surface that doesn't fit Core, Admin, LX Studio, Percipio, or Platform. If you're unsure, check with your team first — a designer should have signed off on this new theme prior to implementation.
+Most apps should [choose an existing theme](/guides/theming-your-app/) rather than build a new one — reach for a custom theme only for a genuinely new product surface that doesn't fit Gamut or Codecademy.
 
 ## The `createTheme` builder
 
@@ -25,16 +25,16 @@ const myTheme = createTheme({
   .build();
 ```
 
-## 1. Start from `coreTheme`
+## 1. Start from `gamutTheme`
 
-Extend `coreTheme` unless you're certain you have a full replacement for every token — see [Themes](/foundations/themes/) for what Core already provides:
+Extend `gamutTheme` unless you're certain you have a full replacement for every token — see [Themes](/foundations/themes/) for what Core already provides:
 
 ```tsx
 import { createTheme } from '@skillsoft/variance';
-import { coreTheme } from '@skillsoft/gamut-styles';
+import { gamutTheme } from '@skillsoft/gamut-styles';
 
 const myCustomTheme = createTheme({
-  ...coreTheme,
+  ...gamutTheme,
   // your overrides here
 });
 ```
@@ -62,7 +62,7 @@ const myColorPalette = {
   error: '#DC2626',
 };
 
-const myTheme = createTheme({ ...coreTheme }).addColors(myColorPalette);
+const myTheme = createTheme({ ...gamutTheme }).addColors(myColorPalette);
 ```
 
 ## 3. Map colors to semantic tokens per color mode
@@ -70,7 +70,7 @@ const myTheme = createTheme({ ...coreTheme }).addColors(myColorPalette);
 `.addColorModes` maps your palette onto the same semantic aliases Gamut components already read from — `text`, `background`, `primary`, `secondary`, `border`, and the rest — once per color mode. See [Color modes](/concepts/color-modes/) for what each alias means:
 
 ```tsx
-const myTheme = createTheme({ ...coreTheme })
+const myTheme = createTheme({ ...gamutTheme })
   .addColors(myColorPalette)
   .addColorModes('light', {
     light: {
@@ -92,13 +92,13 @@ const myTheme = createTheme({ ...coreTheme })
 
 ## 4. Override or add scales
 
-Override an existing scale — `spacing`, `fontFamily`, `fontWeight`, and the rest — directly in the initial `createTheme()` object. Reach for `.addScale()` only for a genuinely new scale that doesn't already exist on `coreTheme`:
+Override an existing scale — `spacing`, `fontFamily`, `fontWeight`, and the rest — directly in the initial `createTheme()` object. Reach for `.addScale()` only for a genuinely new scale that doesn't already exist on `gamutTheme`:
 
 ```tsx
 const myTheme = createTheme({
-  ...coreTheme,
-  fontFamily: { ...coreTheme.fontFamily, base: '"Roboto", sans-serif' },
-  spacing: { ...coreTheme.spacing, xs: 4, sm: 8, md: 16 },
+  ...gamutTheme,
+  fontFamily: { ...gamutTheme.fontFamily, base: '"Roboto", sans-serif' },
+  spacing: { ...gamutTheme.spacing, xs: 4, sm: 8, md: 16 },
 })
   .addColors(myColorPalette)
   .addColorModes('light', colorModeConfig)
@@ -113,7 +113,7 @@ const myTheme = createTheme({
 `.createScaleVariables` turns a scale into real CSS custom properties, for better runtime performance:
 
 ```tsx
-const myTheme = createTheme({ ...coreTheme })
+const myTheme = createTheme({ ...gamutTheme })
   .addColors(myColorPalette)
   .addColorModes('light', colorModeConfig)
   .addScale('shadows', shadowConfig)
@@ -131,10 +131,7 @@ To preview it against real components in Storybook before shipping, register it 
 ```tsx
 // packages/.storybook/theming/GamutThemeProvider.tsx
 const themeMap = {
-  core: coreTheme,
-  admin: adminTheme,
-  lxStudio: lxStudioTheme,
-  percipio: percipioTheme,
+  core: gamutTheme,
   'your-theme-here': yourCustomTheme,
 } as const;
 ```
@@ -143,7 +140,7 @@ const themeMap = {
 // packages/.storybook/preview.ts
 theme: {
   name: 'Theme',
-  defaultValue: 'percipio',
+  defaultValue: 'core',
   toolbar: {
     icon: 'paintbrush',
     items: [
@@ -156,7 +153,7 @@ theme: {
 
 ## Best practices
 
-- Replace every token, or extend from `coreTheme` — a partial theme breaks compatibility with existing components.
+- Replace every token, or extend from `gamutTheme` — a partial theme breaks compatibility with existing components.
 - Override an existing scale in `createTheme()`'s initial object; reach for `.addScale()` only for scales that don't already exist.
 - Map your palette to semantic color names (`primary`, `secondary`, and the rest), not just raw brand colors.
 - Provide both light and dark color modes.

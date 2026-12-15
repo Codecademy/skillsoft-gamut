@@ -2,8 +2,12 @@ import { createTheme } from '@skillsoft/variance';
 import mapValues from 'lodash/mapValues';
 import pickBy from 'lodash/pickBy';
 
-import { tokensCss } from '../tokens/generated/tokensCss';
-import type * as defaults from '../tokens/generated/values';
+import type * as defaults from '../tokens/generated/gamut/values';
+import type {
+  fontFamily as baseFontFamily,
+  fontWeight as baseFontWeight,
+  fontWeightMediumTitle,
+} from '../variables';
 import {
   borderRadii,
   containerQueries,
@@ -16,11 +20,13 @@ import {
 import type { ElevationScaleFactory } from '../variables/elevation';
 
 /*
- * An Emotion theme for one theme of the generated color system (see
- * colorSystem/README.md). Every theme has the same palette keys and the same
- * roles, so every theme has the same shape and gamut is typed against
- * any of them. Only `white` and `black` survive from the old themes, as the
- * system's boundary tokens.
+ * An Emotion theme built from the `values.ts` that @skillsoft/gamut-system
+ * writes for a theme input: gamut's own and any team's. Every theme has the
+ * same palette keys and the same roles, so every theme has the same shape
+ * and type, and gamut's system props and styling functions are typed
+ * against all of them (`GamutTheme`).
+ * Only `white` and `black` survive from the old themes, as the system's
+ * boundary tokens.
  *
  * `surface-current`, the old `background-current`, stays: it's ColorMode's mechanism for the color under
  * a Background, not a color of its own. Values are sRGB, not OKLCH:
@@ -32,25 +38,53 @@ import type { ElevationScaleFactory } from '../variables/elevation';
 type PaletteKey = keyof typeof defaults.palette;
 type RoleName = keyof typeof defaults.roles.light;
 
+/* A theme's generated `values.ts`, imported as a module: `import * as values from './acme/values'`. */
 export interface ThemeValues {
-  colorTheme: { name: string };
+  colorTheme: { name: string; initialMode: 'light' | 'dark' };
   palette: Record<PaletteKey, { srgb: string }>;
   roles: Record<'light' | 'dark', Record<RoleName, { ref: string }>>;
   contentModes: Record<string, 'light' | 'dark'>;
+  /* The theme's tokens.css, which GamutProvider injects. */
+  tokensCss: string;
 }
 
-/* What a theme keeps from its old theme: everything that isn't color. */
+type FontWeightKey = keyof typeof baseFontWeight;
+type OptionalFontWeightKey = Exclude<
+  keyof typeof fontWeightMediumTitle,
+  FontWeightKey
+>;
+
+/*
+ * Everything about a theme that isn't color. The keys are fixed, so every
+ * theme has the type gamut is checked against: a font or weight a
+ * theme leaves out would type-check and then render nothing.
+ */
 export interface ThemeBase {
   name: string;
-  fontFamily: Record<string, string>;
-  fontWeight: Record<string | number, number | string>;
+  fontFamily: Record<keyof typeof baseFontFamily, string>;
+  /*
+   * `bold` and `500` are optional only because the old core family's themes
+   * never had them; Skillsoft's do. A new theme should set both.
+   */
+  fontWeight: Record<FontWeightKey, number | string> &
+    Partial<Record<OptionalFontWeightKey, number | string>>;
   elevation: ElevationScaleFactory;
+  /* Defaults to gamut's shared radii. */
+  borderRadii?: Record<keyof typeof borderRadii, string>;
 }
 
 export const buildTheme = (
   values: ThemeValues,
-  { name, fontFamily, fontWeight, elevation }: ThemeBase
+  {
+    name,
+    fontFamily,
+    fontWeight,
+    elevation,
+    borderRadii: radii = borderRadii,
+  }: ThemeBase
 ) => {
+  /* The theme's tokens.css puts this mode on :root, so the theme starts there too. */
+  const { initialMode } = values.colorTheme;
   const refs = (mode: 'light' | 'dark') => ({
     ...(mapValues(values.roles[mode], (v) => v.ref) as Record<
       RoleName,
@@ -61,7 +95,7 @@ export const buildTheme = (
 
   const built = createTheme({
     breakpoints: { ...mediaQueries, ...containerQueries },
-    borderRadii,
+    borderRadii: radii,
     fontSize,
     fontFamily,
     lineHeight,
@@ -72,7 +106,7 @@ export const buildTheme = (
     .addColors(
       mapValues(values.palette, (v) => v.srgb) as Record<PaletteKey, string>
     )
-    .addColorModes('light', { light: refs('light'), dark: refs('dark') })
+    .addColorModes(initialMode, { light: refs('light'), dark: refs('dark') })
     .addScale('borders', ({ colors }: { colors: Record<string, string> }) => ({
       1: `1px solid ${colors['border-strong']}`,
       2: `2px solid ${colors['border-strong']}`,
@@ -83,9 +117,9 @@ export const buildTheme = (
     .build();
 
   /*
-   * tokens.css owns the color values, and the theme carries it as
-   * `tokensCss` for GamutProvider to inject. It holds every theme, keyed on
-   * `data-gamut-theme`. The theme doesn't also inject the palette as variables, so
+   * tokens.css owns the color values, and the theme carries its own
+   * as `tokensCss` for GamutProvider to inject: this theme's palette and
+   * roles, no other theme's. The theme doesn't also inject the palette as variables, so
    * the OKLCH in tokens.css is what renders. The theme keeps names
    * (`var(--color-*)`), `colorTheme` (ColorMode sets it as `data-gamut-theme`), and
    * `contentModes`, which Background reads instead of measuring contrast.
@@ -96,7 +130,7 @@ export const buildTheme = (
     ...built,
     colorTheme: values.colorTheme.name,
     contentModes: values.contentModes,
-    tokensCss,
+    tokensCss: values.tokensCss,
     _variables: {
       ...built._variables,
       /* The light-mode aliases on these would override a dark root's roles. */

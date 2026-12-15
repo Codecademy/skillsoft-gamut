@@ -48,7 +48,6 @@ vi.mock('./remoteAssets/fonts', () => {
         },
       ],
       percipio,
-      lxStudio: percipio,
     },
   };
 });
@@ -247,7 +246,7 @@ describe('AssetProvider', () => {
     });
 
     it('should handle theme without name property', () => {
-      const themeWithoutName = { ...gamutTheme, name: undefined } as any;
+      const themeWithoutName = { ...gamutTheme, name: undefined };
       mockGetFonts.mockReturnValue([]);
 
       renderView({ theme: themeWithoutName });
