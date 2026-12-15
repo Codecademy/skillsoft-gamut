@@ -14,3 +14,8 @@ Add a `color-roles` preset that moves Gamut color names onto the color system's 
 - The source run skips build output and caches (`.next`, `.nx`, `coverage`, `tmp`).
 - Moving an app to a different theme than the codemod picks can surface new type errors, because the themes' spacing scales differ.
 - Adds the `gamut-migration` agent skill, which covers every codemod preset and replaces `gamut-scope-swap`.
+- `backdrop` is renamed `shadow-scrim`, in code and in `--color-backdrop` CSS variables.
+- `theme` imported from `@skillsoft/gamut-styles` (it was `coreTheme`) becomes `codecademyTheme` under the same local name, so the look stays Codecademy's. A warning says how to get the Skillsoft look.
+- `lxStudioBorderRadii`, `lxStudioColors` and `lxStudioPalette` get a warning: nothing replaces them.
+- `color` names read from an object the codemod can't tell is the theme, like `t.colors['navy']`, get a warning instead of being left silently.
+- `gamut plugin install` and `update` lose `--theme` and `--force` in scripts, CI config and docs. Their flags are dropped with a warning.

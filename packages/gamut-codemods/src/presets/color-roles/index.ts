@@ -6,6 +6,7 @@ import type { Preset } from '../../lib/types';
 import { colorRoles } from '../../migrations/color-roles';
 import { colorRolesStylesheets } from '../../migrations/color-roles-stylesheets';
 import { colorRolesThemes } from '../../migrations/color-roles-themes';
+import { pluginFlags } from '../../migrations/color-roles-plugin-flags';
 import type { ColorRolesManifest } from './manifest';
 import { manifest } from './manifest';
 
@@ -22,7 +23,7 @@ const OLD_NAMES = new RegExp(
     .map(escape)
     .join(
       '|'
-    )})['"\`]|colors\\.[A-Za-z]|\\.modes\\b|\\b(?:_?getColorValue|useColorModes)\\b|--color-[A-Za-z0-9]|\\b(?:Card|Tabs|ProgressBar|Alert)\\b|\\b(?:percipio|core|admin|platform|lxStudio|Percipio|Core|Admin|Platform|LxStudio)Theme(?:Shape)?\\b|theme=\\{\\s*gamutTheme\\s*\\}`
+    )})['"\`]|colors\\.[A-Za-z]|\\.modes\\b|\\b(?:_?getColorValue|useColorModes)\\b|--color-[A-Za-z0-9]|\\blxStudio(?:BorderRadii|Colors|Palette)\\b|\\btheme\\b(?=[^;]*from\\s*['"][^'"]*gamut-styles)|\\b(?:Card|Tabs|ProgressBar|Alert)\\b|\\b(?:percipio|core|admin|platform|lxStudio|Percipio|Core|Admin|Platform|LxStudio)Theme(?:Shape)?\\b|theme=\\{\\s*gamutTheme\\s*\\}`
 );
 
 /* Source files, and the stylesheets color-roles-stylesheets rewrites. */
@@ -52,13 +53,26 @@ export const colorRolesPreset: Preset<ColorRolesManifest> = {
     }
     return hits;
   },
-  migrations: [colorRoles, colorRolesThemes, colorRolesStylesheets],
+  migrations: [
+    colorRoles,
+    colorRolesThemes,
+    colorRolesStylesheets,
+    pluginFlags,
+  ],
   checklist: [
     'Run your formatter (prettier --write). The `color-roles:` comments can make lines long.',
     'Type-check. Every name the codemod left in place is still an old name, so it fails until someone picks its role.',
     'Work through the leftovers: each `color-roles:` comment carries design’s rule for choosing. Replace the name, then delete the comment.',
   ],
   conditionalChecklist: {
+    'color-roles:theme-export':
+      '`theme` was the Core theme, so it now imports `codecademyTheme` under the same name. Where the app should have the Skillsoft look, import `gamutTheme` instead.',
+    'color-roles:removed-exports':
+      'lxStudioBorderRadii, lxStudioColors and lxStudioPalette were removed with lxStudioTheme, and nothing replaces them. The warnings say where each is used.',
+    'color-roles:lookups':
+      "A color name is read from an object the codemod can't tell is Gamut's theme. If it is, the name has to change; the warnings say where.",
+    'color-roles:plugin-flags':
+      '`gamut plugin install` and `update` no longer take --theme or --force. Their flags were removed from the command line, and the warnings say what was dropped.',
     'color-roles:manual':
       'Some names are splits, retirements or pending (see the warnings). Splits need the role for where the color is used; retired names have a rule instead of a role; pending names wait for a system that doesn’t exist yet. Shadows split onto `shadow-key` and `shadow-ambient`, the two layers every elevation shadow draws.',
     'color-roles:stylesheets':

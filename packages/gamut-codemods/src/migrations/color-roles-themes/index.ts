@@ -50,6 +50,17 @@ const RENAMES: Record<string, string> = Object.fromEntries(
 
 const GAMUT_STYLES = /(^|\/)gamut-styles$/;
 
+/* Removed with lxStudioTheme. No role or token replaces them. */
+const LX_EXPORTS = new Set([
+  'lxStudioBorderRadii',
+  'lxStudioColors',
+  'lxStudioPalette',
+]);
+const LX_EXPORT_MESSAGE =
+  'Removed with lxStudioTheme, and no color-system role or token replaces it. Move the value into the app that uses it.';
+const THEME_EXPORT_MESSAGE =
+  '`theme` was coreTheme. It is now gamutTheme, which would change the look, so this imports codecademyTheme, which keeps the Codecademy look. For the Skillsoft look, import gamutTheme instead.';
+
 interface Node {
   type: string;
   start: number;
@@ -63,7 +74,7 @@ export const colorRolesThemes: SpliceMigration<ColorRolesManifest> = {
   kind: 'splice',
   description:
     'Rename the old themes to the themes that replace them: coreTheme and platformTheme to codecademyTheme, adminTheme, percipioTheme and lxStudioTheme to gamutTheme.',
-  edits({ j, root, source, note, warn }) {
+  edits({ j, root, source, note, warn, manifest }) {
     const edits: Edit[] = [];
     const seen = new Set<number>();
     const push = (e: Edit) => {
@@ -209,6 +220,26 @@ export const colorRolesThemes: SpliceMigration<ColorRolesManifest> = {
           dropped.add(spec);
           continue;
         }
+        if (LX_EXPORTS.has(name)) {
+          warn(spec, `${name}: ${LX_EXPORT_MESSAGE}`);
+          note('color-roles:removed-exports');
+          continue;
+        }
+        /*
+          `theme` was coreTheme. It's now gamutTheme, so it would silently
+          switch the look: import codecademyTheme under the same local name.
+        */
+        if (name === 'theme') {
+          warn(spec, THEME_EXPORT_MESSAGE);
+          note('color-roles:theme-export');
+          const aliased = spec.local?.name !== name;
+          push({
+            start: spec.imported.start,
+            end: spec.imported.end,
+            text: aliased ? 'codecademyTheme' : 'codecademyTheme as theme',
+          });
+          continue;
+        }
         if (!to) continue;
         note('color-roles:themes');
         if (name === 'platformTheme') {
@@ -249,6 +280,36 @@ export const colorRolesThemes: SpliceMigration<ColorRolesManifest> = {
         push({ ...range, text: '' });
       }
     }
+
+    /*
+      `t.colors['navy']` on an object the color-roles pass doesn't recognize.
+      It may be Gamut's theme, so say so rather than guess. `theme.colors` is
+      left to that pass.
+    */
+    const oldKeys = new Set([
+      ...Object.keys(manifest.aliases),
+      ...manifest.oldPalette,
+    ]);
+    root.find(j.MemberExpression).forEach((p) => {
+      const n = p.node as unknown as Node;
+      const holder = n.object as Node | undefined;
+      if (
+        holder?.type !== 'MemberExpression' ||
+        holder.property?.name !== 'colors' ||
+        holder.computed ||
+        holder.object?.type !== 'Identifier' ||
+        holder.object.name === 'theme'
+      ) {
+        return;
+      }
+      const key = n.computed ? n.property?.value : n.property?.name;
+      if (typeof key !== 'string' || !oldKeys.has(key)) return;
+      warn(
+        n,
+        `'${key}' is read from \`${holder.object.name}.colors\`. If that's Gamut's theme, the name must change; check it by hand.`
+      );
+      note('color-roles:lookups');
+    });
 
     if (local.size === 0) return edits;
 

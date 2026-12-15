@@ -1,4 +1,5 @@
 import { aliases, oldPalette, roles } from './aliases';
+import { added } from './added';
 import { retired } from './retired';
 
 /*
@@ -39,7 +40,7 @@ export interface ColorRolesManifest {
 }
 
 export const manifest: ColorRolesManifest = {
-  aliases: { ...aliases, ...retired },
+  aliases: { ...aliases, ...retired, ...added },
   roles,
   /* Bare `white` is a Gamut color name, but design's list only has the steps. */
   oldPalette: [...oldPalette, 'white'],

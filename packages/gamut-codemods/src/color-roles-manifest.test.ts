@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { aliases } from './presets/color-roles/aliases';
 import { isAutomatic, manifest } from './presets/color-roles/manifest';
+import { added } from './presets/color-roles/added';
 import { retired } from './presets/color-roles/retired';
 
 /*
@@ -20,7 +21,9 @@ describe('color-roles manifest', () => {
   it('adds the retired names without replacing design’s rows', () => {
     const clash = Object.keys(retired).filter((n) => n in aliases);
     expect(clash).toEqual([]);
-    expect(rows).toHaveLength(32 + Object.keys(retired).length);
+    expect(rows).toHaveLength(
+      32 + Object.keys(retired).length + Object.keys(added).length
+    );
   });
 
   it.each(rows.filter(([, a]) => isAutomatic(a)))(
