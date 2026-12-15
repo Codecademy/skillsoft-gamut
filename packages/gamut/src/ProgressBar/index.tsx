@@ -95,6 +95,7 @@ const progressBarBackgroundOverride = variant({
   },
 });
 
+/* Design's progress map: every bar is `text-default`, with `text-inverse` text. */
 const progressBarBar = css({
   alignItems: 'center',
   height: '100%',
