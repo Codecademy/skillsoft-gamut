@@ -11,7 +11,7 @@ import StoryEmbed from '~/components/StoryEmbed.astro';
 
 Use `TableHeader` for the header row of a [List](/components/data-display/list-and-tables/list/) rendered `as="table"`. It's always sticky, and reads `spacing`, `scrollable`, and `variant` from the parent `List` the same way `ListRow` does — it has no layout props of its own beyond standard `<tr>` attributes.
 
-The header is flat at the top of the list and lifts to the `low` depth while rows scroll under it. Original Codecademy doesn't lift sticky bars, so the header stays flat there.
+The header is flat at the top of the list and lifts to the `low` depth while rows scroll under it. The Codecademy theme doesn't lift sticky bars, so the header stays flat there.
 
 **Best practices:**
 
@@ -25,6 +25,7 @@ The header is flat at the top of the list and lifts to the `low` depth while row
 ## Playground
 
 <StoryEmbed
-  id="organisms-lists-tables-list-tableheader--with-table-header"
+  file="TableHeader.stories.tsx"
+  story="WithTableHeader"
   height="16rem"
 />

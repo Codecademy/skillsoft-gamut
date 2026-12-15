@@ -196,11 +196,11 @@ export const StickyOnVerticalScroll: ListCompositionStory = {
   },
 };
 
-// Original Codecademy doesn't lift sticky bars, so the header stays flat.
-export const StickyOnVerticalScrollOriginalCodecademy: ListCompositionStory = {
+// The Codecademy theme doesn't lift sticky bars, so the header stays flat.
+export const StickyOnVerticalScrollCodecademy: ListCompositionStory = {
   ...StickyOnVerticalScroll,
   args: { ...StickyOnVerticalScroll.args, id: 'sticky-header-list-occ' },
-  globals: { theme: 'originalCodecademy' },
+  globals: { theme: 'codecademy' },
   play: async ({ canvas }) => {
     const wrapper = canvas.getByTestId('scrollable-sticky-header-list-occ')
       .parentElement!;

@@ -1,14 +1,11 @@
 import {
   AssetProvider,
-  skillsoftTheme,
+  gamutTheme,
   createEmotionCache,
   GamutProvider,
   platformPalette,
-  adminTheme,
-  lxStudioTheme,
-  type SkillsoftTheme,
-  platformTheme,
-  originalCodecademyTheme,
+  type GamutTheme,
+  codecademyTheme,
   ColorMode,
 } from '@skillsoft/gamut-styles';
 import {
@@ -21,23 +18,17 @@ import { useMemo } from 'react';
 import { HelmetProvider } from 'react-helmet-async';
 import { createGamutDocsTheme } from '../../theming/GamutTheme';
 import { createTheme } from '@skillsoft/variance';
-export const storybookTheme = createTheme(skillsoftTheme)
+export const storybookTheme = createTheme(gamutTheme)
   .addColors(platformPalette)
   .build();
 
 const themeMap = {
-  admin: adminTheme,
-  lxStudio: lxStudioTheme,
-  platform: platformTheme,
-  skillsoft: skillsoftTheme,
-  originalCodecademy: originalCodecademyTheme,
+  gamut: gamutTheme,
+  codecademy: codecademyTheme,
 } as const;
 
 const themeSpecificStories = {
-  'foundations-theme-lx-studio-theme--docs': 'lxStudio',
-  'foundations-theme-platform-theme--docs': 'platform',
-  'foundations-theme-admin-theme--docs': 'admin',
-  'foundations-theme-core-theme--docs': 'originalCodecademy',
+  'foundations-theme-core-theme--docs': 'codecademy',
 };
 export const DocsContainer: React.FC<{
   context: DocsContextProps;
@@ -50,7 +41,7 @@ export const DocsContainer: React.FC<{
     ?.storyId;
 
   const globalTheme =
-    (context as any).store.userGlobals?.globals?.theme || 'skillsoft';
+    (context as any).store.userGlobals?.globals?.theme || 'gamut';
   const globalLogicalProps = (context as any).store.userGlobals?.globals
     ?.logicalProps;
   const useLogicalProperties = globalLogicalProps !== 'false';
@@ -86,8 +77,8 @@ export const DocsContainer: React.FC<{
     >
       <GamutProvider
         cache={createEmotionCache({ speedy: false })}
-        // This is typed to the SkillsoftTheme in theme.d.ts
-        theme={currentTheme as unknown as SkillsoftTheme}
+        // This is typed to the GamutTheme in theme.d.ts
+        theme={currentTheme as unknown as GamutTheme}
         useLogicalProperties={useLogicalProperties}
       >
         <ColorMode mode="light">

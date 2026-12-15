@@ -23,7 +23,7 @@ const HOVER_TRANSITION = {
 } as const;
 
 /*
- * Design's card map (gamut-brand src/migration.ts, COMPONENTS):
+ * Design's card map (gamut-system src/migration.ts, COMPONENTS):
  * two variants replace the old color names. `default` is `surface-raised`
  * (old default, white, beige and navy); `brand` is the featured card on the
  * `surface-brand` gradient (old yellow and hyper). Every card has a
@@ -76,7 +76,7 @@ export const interactiveStates = states({
 export const outlineStates = states({
   outline: {
     // eslint-disable-next-line @skillsoft/gamut/no-raw-box-shadow -- the outline is Codecademy's offset look, not a depth
-    boxShadow: `-${SHADOW_OFFSET}px ${SHADOW_OFFSET}px ${theme.colors['background-current']}, -${SHADOW_OFFSET}px ${SHADOW_OFFSET}px 0 1px ${theme.colors['border-subtle']}`,
+    boxShadow: `-${SHADOW_OFFSET}px ${SHADOW_OFFSET}px ${theme.colors['surface-current']}, -${SHADOW_OFFSET}px ${SHADOW_OFFSET}px 0 1px ${theme.colors['border-subtle']}`,
   },
 });
 
@@ -112,7 +112,7 @@ export const useCardDepth = (borderRadius?: string, isInteractive = true) => {
     initialOutline: {
       ...rest,
       // eslint-disable-next-line @skillsoft/gamut/no-raw-box-shadow -- the outline is Codecademy's offset look, not a depth
-      boxShadow: `-${SHADOW_OFFSET_INITIAL}px ${SHADOW_OFFSET_INITIAL}px 0 0px ${theme.colors['background-current']}, -${SHADOW_OFFSET_INITIAL}px ${SHADOW_OFFSET_INITIAL}px 0 1px ${theme.colors['border-subtle']}`,
+      boxShadow: `-${SHADOW_OFFSET_INITIAL}px ${SHADOW_OFFSET_INITIAL}px 0 0px ${theme.colors['surface-current']}, -${SHADOW_OFFSET_INITIAL}px ${SHADOW_OFFSET_INITIAL}px 0 1px ${theme.colors['border-subtle']}`,
       borderRadius,
       transition: REST_TRANSITION,
     },

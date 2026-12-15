@@ -33,11 +33,16 @@ export default defineConfig({
       exclude: [
         ...configDefaults.coverage.exclude!,
         '**/dist/**',
+        '**/*.stories.tsx',
+        // The storybook project's root is `packages`, so its setup file resolves under it.
+        '**/script/vitest/**',
         'packages/gamut-icons/src/icons/**',
         'packages/gamut-patterns/src/patterns/**',
       ],
-      // Match Jest: only report files the tests load.
+      // Only report files the tests load.
       all: false,
+      // A failing story shouldn't drop its package's coverage from Codecov.
+      reportOnFailure: true,
     },
     reporters: process.env.CI ? ['default', 'junit'] : ['default'],
     outputFile: { junit: join(outputDirectory, 'junit.xml') },
@@ -129,7 +134,7 @@ export default defineConfig({
         test: {
           name: 'node',
           include: [
-            'packages/{eslint-plugin-gamut,gamut-brand,gamut-codemods}/**/*.test.ts',
+            'packages/{eslint-plugin-gamut,gamut-system,gamut-codemods}/**/*.test.ts',
             'packages/gamut-agent-tools/**/*.test.mjs',
           ],
           // Codemod fixtures are inputs, not tests, and may be deliberately odd code.

@@ -144,16 +144,16 @@ export const CenterEnd: Story = {
 
 export const PopoverCheckerDense: Story = {
   args: { pattern: patterns.CheckerDense, position: 'below' },
-  globals: { theme: 'originalCodecademy' },
+  globals: { theme: 'codecademy' },
   play: async (context) => {
     await openPopover(context);
     screen.getByTestId('popover-pattern');
   },
 };
 
-export const PopoverPatternSkillsoft: Story = {
+export const PopoverPatternGamut: Story = {
   args: { pattern: patterns.CheckerDense, position: 'below' },
-  globals: { theme: 'skillsoft' },
+  globals: { theme: 'gamut' },
   play: async (context) => {
     await openPopover(context);
     screen.getByText('Hooray!');
@@ -163,27 +163,27 @@ export const PopoverPatternSkillsoft: Story = {
 
 export const PopoverCheckerLoose: Story = {
   args: { pattern: patterns.CheckerLoose, position: 'below' },
-  globals: { theme: 'originalCodecademy' },
+  globals: { theme: 'codecademy' },
 };
 
 export const PopoverCheckerRegular: Story = {
   args: { pattern: patterns.CheckerRegular, position: 'below' },
-  globals: { theme: 'originalCodecademy' },
+  globals: { theme: 'codecademy' },
 };
 
 export const PopoverDiagonalADense: Story = {
   args: { pattern: patterns.DiagonalADense, position: 'below' },
-  globals: { theme: 'originalCodecademy' },
+  globals: { theme: 'codecademy' },
 };
 
 export const PopoverDiagonalALoose: Story = {
   args: { pattern: patterns.DiagonalALoose, position: 'below' },
-  globals: { theme: 'originalCodecademy' },
+  globals: { theme: 'codecademy' },
 };
 
 export const PopoverDiagonalARegular: Story = {
   args: { pattern: patterns.DiagonalARegular, position: 'below' },
-  globals: { theme: 'originalCodecademy' },
+  globals: { theme: 'codecademy' },
 };
 
 export const WithoutFocus: Story = {

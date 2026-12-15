@@ -39,16 +39,16 @@ Work in this order: ground in source, draft to the structure, then edit the pros
 
 Documentation is derived, not invented. Read the real artifacts first:
 
-| To write                              | Read                                                                                                      |
-| ------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| Prop names, types, defaults, variants | The component's props type and implementation in `packages/gamut/src/<ComponentName>/`                    |
-| The header's **Source** link          | The actual source path; build the URL from it (see [`component-docs.md`](./references/component-docs.md)) |
-| The header's **Status**               | The component's real state — do not default to `Current` without checking                                 |
-| Story embeds (`<StoryEmbed id="…">`)  | The story's real id from Storybook's address bar — ids are exact strings, not guessable                   |
-| Anatomy diagram (`<FigmaEmbed url>`)  | An existing Figma frame with a `node-id`, or a `TODO:` for a designer                                     |
-| Internal links                        | The target page's path under `packages/gamut-docs/src/content/docs/`                                      |
-| Accessibility considerations          | The implementation — verify focus handling, roles, and keyboard behavior rather than asserting them       |
-| The header's **Figma** link           | An existing doc for a sibling component, or ask the user                                                  |
+| To write                                 | Read                                                                                                      |
+| ---------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Prop names, types, defaults, variants    | The component's props type and implementation in `packages/gamut/src/<ComponentName>/`                    |
+| The header's **Source** link             | The actual source path; build the URL from it (see [`component-docs.md`](./references/component-docs.md)) |
+| The header's **Status**                  | The component's real state — do not default to `Current` without checking                                 |
+| Story embeds (`<StoryEmbed file story>`) | The stories file's path and the story's export name, read from the `.stories.tsx` source                  |
+| Anatomy diagram (`<FigmaEmbed url>`)     | An existing Figma frame with a `node-id`, or a `TODO:` for a designer                                     |
+| Internal links                           | The target page's path under `packages/gamut-docs/src/content/docs/`                                      |
+| Accessibility considerations             | The implementation — verify focus handling, roles, and keyboard behavior rather than asserting them       |
+| The header's **Figma** link              | An existing doc for a sibling component, or ask the user                                                  |
 
 Never invent a Figma URL, a prop, a variant name, a story id, or an accessibility guarantee. When a value is not determinable from the repo, write `TODO:` with what is needed and tell the user in your summary. A placeholder costs the team one minute; a plausible-looking fabricated Figma node id or a prop that does not exist costs a debugging session and quietly erodes trust in every other page.
 
@@ -105,7 +105,7 @@ The single most useful test from that pass, if you remember nothing else: **if a
 Check your own output against this list:
 
 1. Every prop, variant, and story export you named exists in the source. Re-grep the ones you are least sure about.
-2. Every `<StoryEmbed id="…">` matches a real story id, and every internal link matches a real page path.
+2. Every `<StoryEmbed>` names a real stories file and export (the docs build fails on a miss), and every internal link matches a real page path.
 3. No fabricated Figma URL. Unresolved values are marked `TODO:` and surfaced in your summary.
 4. Headings are sentence case, start at `##`, and skip no levels.
 5. Code identifiers are in backticks; the component name is never pluralized.

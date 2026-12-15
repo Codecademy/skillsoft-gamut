@@ -486,7 +486,7 @@ export const WithExternalTitle: Story = {
     <>
       <Box
         as="h2"
-        bg="background-selected"
+        bg="state-selected"
         border={1}
         borderRadius="lg"
         id="external-chart-title"

@@ -22,9 +22,9 @@ export type SelectOptions = string[] | Record<string, number | string>;
 
 export type SelectComponentProps = Pick<
   SelectHTMLAttributes<HTMLSelectElement>,
-  'disabled' | 'id'
+  'id'
 > &
-  Pick<BaseInputProps, 'htmlFor' | 'error'> & {
+  Pick<BaseInputProps, 'htmlFor' | 'error' | 'disabled'> & {
     options?: SelectOptions;
   };
 
@@ -98,11 +98,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectWrapperProps>(
           aria-hidden
           bottom="0"
           color={
-            disabled
-              ? 'action-disabled' // pending design decision: action-disabled as disabled text
-              : error
-              ? 'text-error'
-              : 'text-default'
+            disabled ? 'action-disabled' : error ? 'text-error' : 'text-default'
           }
           position="absolute"
           pr={12}

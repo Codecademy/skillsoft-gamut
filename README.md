@@ -218,18 +218,6 @@ npx gamut plugin install cursor
 
 Copies skills, rules, and agents into your project's `.cursor/` directory.
 
-### Themes — DESIGN.md
-
-Add `--theme` to also write a `DESIGN.md` into the current directory with theme-specific design tokens and component guidance:
-
-```bash
-npx gamut plugin install cursor --theme core       # Codecademy Core
-npx gamut plugin install cursor --theme percipio   # Percipio / LX Studio
-npx gamut plugin install cursor --theme admin      # Admin / Platform
-```
-
-Use `--force` to overwrite an existing `DESIGN.md`.
-
 ### Scoped installs
 
 Install only a subset of the plugin content with `--scope`:

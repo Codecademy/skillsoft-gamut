@@ -15,11 +15,6 @@ figma.connect(
   'https://www.figma.com/design/ReGfRNillGABAj5SlITalN/%F0%9F%93%90-Gamut?node-id=18640%3A20613',
   {
     props: {
-      variant: figma.enum('variant', {
-        default: 'default',
-        yellow: 'yellow',
-        blue: 'blue',
-      }),
       size: figma.enum('size', {
         Small: 'small',
         Medium: 'medium',

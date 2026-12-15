@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
-import { skillsoftTheme } from '../themes';
+import { gamutTheme } from '../themes';
 import { spacing } from '../variables';
 import { themed } from './themed';
 
-const theme = skillsoftTheme;
+const theme = gamutTheme;
 
 describe('themed', () => {
   it('returns a function', () => {

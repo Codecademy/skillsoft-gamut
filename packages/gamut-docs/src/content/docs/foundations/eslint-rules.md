@@ -89,7 +89,7 @@ Disable it inline, with a comment justifying the choice, for a deliberate one-of
 
 ```tsx
 // eslint-disable-next-line gamut/no-raw-box-shadow -- the outline is Codecademy's offset look, not a depth
-boxShadow: `-8px 8px ${theme.colors['background-current']}`,
+boxShadow: `-8px 8px ${theme.colors['surface-current']}`,
 ```
 
 ## `gamut/prefer-themed`
@@ -101,11 +101,11 @@ Suggests the `themed()` utility over reaching directly into `theme` inside a sty
 ```tsx
 // Instead of:
 const StyledDiv = styled.div`
-  color: ${({ theme }) => theme.colors.primary};
+  color: ${({ theme }) => theme.colors['action-primary']};
 `;
 
 // Prefer:
-const StyledBox = styled(Box)(css({ color: themed('colors.primary') }));
+const StyledBox = styled(Box)(css({ color: themed('colors.action-primary') }));
 ```
 
 ## Configuration

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { skillsoftTheme as theme } from '../../themes';
+import { gamutTheme as theme } from '../../themes';
 import * as system from '../props';
 
 describe('boxShadow', () => {

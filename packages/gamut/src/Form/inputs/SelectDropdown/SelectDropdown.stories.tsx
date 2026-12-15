@@ -53,6 +53,12 @@ const meta: TypeWithDeepControls<Meta<typeof SelectDropdown>> = {
       },
     },
     size: { control: 'radio' },
+    inputWidth: {
+      control: 'text',
+    },
+    dropdownWidth: {
+      control: 'text',
+    },
     placeholder: { table: { disable: true } },
     formatCreateLabel: { table: { disable: true } },
     validationMessage: { table: { disable: true } },
@@ -162,6 +168,15 @@ const createKeepsSelections: NonNullable<Story['play']> = async (context) => {
   await canvas.findByRole('button', { name: 'Remove Apple' });
   await canvas.findByRole('button', { name: 'Remove Banana' });
   await canvas.findByRole('button', { name: 'Remove Kiwi' });
+};
+
+export const Default: Story = {
+  args: {},
+  render: (args) => (
+    <Box height="18rem">
+      <SelectDropdown {...args} />
+    </Box>
+  ),
 };
 
 export const Base: Story = {
@@ -2623,13 +2638,4 @@ export const DeprecatedValidationMessagePrecedence: Story = {
     await userEvent.keyboard('{Escape}');
     await expect(screen.queryByRole('listbox')).toBeNull();
   },
-};
-
-export const Default: Story = {
-  args: {},
-  render: (args) => (
-    <Box height="18rem">
-      <SelectDropdown {...args} />
-    </Box>
-  ),
 };

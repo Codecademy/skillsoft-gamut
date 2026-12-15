@@ -234,7 +234,7 @@ export interface HeaderProps
 
 /*
  * The sticky header: flat at the top of the list, lifting to the `low` depth
- * while rows scroll under it. Original Codecademy's `low` has no resting
+ * while rows scroll under it. The Codecademy theme's `low` has no resting
  * shadow, so it doesn't lift there.
  */
 export const StickyHeadEl = styled('thead', styledOptions(['scrolledUnder']))<{
@@ -395,7 +395,7 @@ const columnStates = states({
     '&:after': {
       display: { _: 'block', c_base: 'none', c_sm: 'block' },
       content: '""',
-      bg: 'background-current',
+      bg: 'surface-current',
       right: -4,
       top: 0,
       bottom: -3,
@@ -520,9 +520,9 @@ export const StickyHeaderColWrapper = styled.th(
       content: '""',
       position: 'absolute',
       bg: {
-        _: 'background-current',
+        _: 'surface-current',
         c_base: 'inherit',
-        c_sm: 'background-current',
+        c_sm: 'surface-current',
       },
       width: '100%',
       height: '100%',

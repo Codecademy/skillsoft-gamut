@@ -88,7 +88,7 @@ export const Transparent: Story = {
   render: () => (
     <BackgroundWithPadding bg="surface-default">
       <Disclosure
-        body="Notice the border and it uses `background-current` to inherit the existing background color."
+        body="Notice the border and it uses `surface-current` to inherit the existing background color."
         heading="transparent"
         variant="transparent"
       />

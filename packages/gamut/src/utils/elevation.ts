@@ -9,12 +9,12 @@ import type * as React from 'react';
  * A depth's shadow, for styles the `boxShadow` prop can't reach: styled
  * functions and react-select's style objects. Surfaces that float over the
  * page (Popover, Menu, the SelectDropdown menu, Tips and Toast) take `medium`;
- * surfaces that block it (Modal and Dialog) take `high`. Original
- * Codecademy's `medium` and `high` have no shadow, so its pattern underlay
+ * surfaces that block it (Modal and Dialog) take `high`. The Codecademy
+ * theme's `medium` and `high` have no shadow, so its checker pattern
  * separates them instead.
  *
  * Each of these surfaces has a 1px `border-subtle` edge. The elevation
- * proposal gives Original Codecademy `border-default` (its ink outline) at
+ * proposal gives the Codecademy theme `border-default` (its ink outline) at
  * `medium` and `high`, through a `border-overlay` alias that doesn't exist
  * yet. Until it does, every theme draws `border-subtle`.
  */
@@ -25,32 +25,32 @@ export const depthShadow =
   });
 
 /*
- * The pattern underlay behind Popover (and Coachmark), Modal and Dialog,
- * Toast, PreviewTip and the DatePicker calendar is Original Codecademy's
- * alone (design's map), drawn in `border-subtle`. Skillsoft and the other brands separate those surfaces
- * with their edge and shadow instead (design's elevation proposal). Themes
- * from before the color system keep the pattern.
+ * The checker pattern behind Popover (and Coachmark), Modal and Dialog,
+ * Toast, PreviewTip and the DatePicker calendar is the Codecademy theme's
+ * alone (design's map), drawn in `border-subtle`. The other themes separate
+ * those surfaces with their edge and shadow instead (design's elevation
+ * proposal). Themes from before the color system keep the pattern.
  *
  * Returns the pattern to draw, `CheckerDense` unless one is passed, or
- * `null` when the theme has no underlay.
+ * `null` when the theme has no checker pattern.
  */
 export const useCheckerPattern = (
   Pattern: React.ComponentType<PatternProps> = CheckerDense
 ): React.ComponentType<PatternProps> | null =>
-  useIsOriginalCodecademy() ? Pattern : null;
+  useIsCodecademyTheme() ? Pattern : null;
 
 /*
- * How an interactive surface moves on hover, as a CSS transform. Original
- * Codecademy's card moves up and right, toward its hard-offset shadow; other
- * themes don't move it, since their shadow alone shows the hover.
+ * How an interactive surface moves on hover, as a CSS transform. The
+ * Codecademy theme's card moves up and right, toward its hard-offset shadow;
+ * other themes don't move it, since their shadow alone shows the hover.
  */
 export const useHoverLift = (): string =>
-  useIsOriginalCodecademy() ? 'translate(4px, -4px)' : 'none';
+  useIsCodecademyTheme() ? 'translate(4px, -4px)' : 'none';
 
-// Original Codecademy, or a theme from before the color system.
-export const useIsOriginalCodecademy = () => {
-  const { brand } = useTheme() as { brand?: string };
-  return brand === undefined || brand === 'originalCodecademy';
+// The Codecademy theme, or a theme from before the color system.
+export const useIsCodecademyTheme = () => {
+  const { colorTheme } = useTheme() as { colorTheme?: string };
+  return colorTheme === undefined || colorTheme === 'codecademy';
 };
 
 export const checkerPatternColor = 'border-subtle' as const;

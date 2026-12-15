@@ -1,7 +1,7 @@
 import type { RefObject } from 'react';
 import { useEffect, useState } from 'react';
 
-import { useIsOriginalCodecademy } from './elevation';
+import { useIsCodecademyTheme } from './elevation';
 
 /**
  * Whether content is scrolled under a sticky bar: `true` while the scroll
@@ -40,7 +40,7 @@ export const useScrolledUnder = (
 
 /**
  * Whether the theme lifts sticky bars to the `low` depth while content
- * scrolls under them. Original Codecademy's `low` is a hard offset, which
+ * scrolls under them. The Codecademy theme's `low` is a hard offset, which
  * doesn't suit a full-width bar, so its sticky bars stay flat.
  */
-export const useStickyLift = (): boolean => !useIsOriginalCodecademy();
+export const useStickyLift = (): boolean => !useIsCodecademyTheme();

@@ -1,6 +1,6 @@
 ---
 name: gamut-theming
-description: Use this skill when choosing or extending Gamut themes (Core, Admin, Platform, LX Studio, Percipio), wiring GamutProvider and Emotion theme TypeScript augmentation, or following CreatingThemes — not for day-to-day css(), variant(), or states() patterns (see gamut-style-utilities).
+description: Use this skill when choosing or extending Gamut themes (Gamut, Codecademy, Percipio), wiring GamutProvider and Emotion theme TypeScript augmentation, or following CreatingThemes — not for day-to-day css(), variant(), or states() patterns (see gamut-style-utilities).
 ---
 
 # Gamut Theming
@@ -31,7 +31,7 @@ Optionally add a `peerDependencies` block in `package.json` listing `@skillsoft/
 
 Wrap the app root in `<GamutProvider>` from `@skillsoft/gamut-styles`. This wires up the theme, color mode, and logical properties for all child components.
 
-At runtime, `GamutProvider` defaults to Core when `theme` is omitted (`theme = coreTheme` in the implementation). For non-Core products and for TypeScript (`theme` is required on `GamutProviderProps`), pass `theme` explicitly using the table below.
+At runtime, `GamutProvider` defaults to Core when `theme` is omitted (`theme = gamutTheme` in the implementation). For non-Core products and for TypeScript (`theme` is required on `GamutProviderProps`), pass `theme` explicitly using the table below.
 
 ```tsx
 import { GamutProvider, theme } from '@skillsoft/gamut-styles';
@@ -45,10 +45,7 @@ const App = () => (
 
 | Theme     | Used for                                                   | Import from `@skillsoft/gamut-styles` |
 | --------- | ---------------------------------------------------------- | -------------------------------------- |
-| Core      | Codecademy default                                         | `coreTheme` or `theme` (default)       |
-| Admin     | Codecademy admin tools                                     | `adminTheme`                           |
-| Platform  | Codecademy learning environment / shared platform surfaces | `platformTheme`                        |
-| LX Studio | Learning Experience Studio                                 | `lxStudioTheme`                        |
+| Core      | Codecademy default                                         | `gamutTheme` or `theme` (default)       |
 | Percipio  | Skillsoft Percipio platform                                | `percipioTheme`                        |
 
 ## TypeScript (`theme.d.ts`)
@@ -72,10 +69,7 @@ Use the theme interface that matches your provider:
 
 | `GamutProvider` `theme` prop | Import for `Theme extends …` |
 | ---------------------------- | ---------------------------- |
-| `theme` or `coreTheme`       | `CoreTheme`                  |
-| `adminTheme`                 | `AdminTheme`                 |
-| `platformTheme`              | `PlatformTheme`              |
-| `lxStudioTheme`              | `LxStudioTheme`              |
+| `theme` or `gamutTheme`       | `CoreTheme`                  |
 | `percipioTheme`              | `PercipioTheme`              |
 
 Example when the app uses Percipio:

@@ -53,8 +53,8 @@ const rows = [
 
 const DangerousListRow = styled(ListRow)(
   css({
-    bg: 'background-error',
-    color: 'feedback-error',
+    bg: 'surface-error',
+    color: 'text-error',
     fontWeight: 'bold',
     borderRadius: 'sm',
   })
@@ -63,7 +63,7 @@ const DangerousListRow = styled(ListRow)(
 const BorderedListRow = styled(ListRow)(
   css({
     border: 1,
-    borderColor: 'primary',
+    borderColor: 'action-primary',
     borderRadius: 'md',
   })
 );

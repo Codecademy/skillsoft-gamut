@@ -94,15 +94,12 @@ export const globalTypes = {
   theme: {
     name: 'Theme',
     description: 'Global theme for components',
-    defaultValue: 'skillsoft',
+    defaultValue: 'gamut',
     toolbar: {
       icon: 'paintbrush',
       items: [
-        { value: 'skillsoft', title: 'Skillsoft' },
-        { value: 'originalCodecademy', title: 'Original Codecademy' },
-        { value: 'admin', title: 'Admin' },
-        { value: 'lxStudio', title: 'LX Studio' },
-        { value: 'platform', title: 'Learning Platform' },
+        { value: 'gamut', title: 'Gamut' },
+        { value: 'codecademy', title: 'Codecademy' },
       ],
       showName: true,
     },

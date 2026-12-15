@@ -66,7 +66,7 @@ const LoadingExample = () => {
           I am a perpetually loading preview.
         </PreviewTip>
         <PreviewTip
-          alignment="bottom-left"
+          alignment="bottom-start"
           height={32}
           href="/test"
           linkDescription={load ? 'loading...' : 'test'}
@@ -85,10 +85,10 @@ const LoadingExample = () => {
 const TruncationExample = (args: React.ComponentProps<typeof PreviewTip>) => {
   return (
     <FlexBox justifyContent="space-around" py={96} width="100%">
-      <PreviewTip {...args} alignment="top-right" truncateLines={2} />
+      <PreviewTip {...args} alignment="top-end" truncateLines={2} />
       <PreviewTip
         {...args}
-        alignment="bottom-left"
+        alignment="bottom-start"
         linkDescription="This is a long link description. There is nothing fun or funny in this PreviewTip, and this definitely is way too long to be a 'summary' of anything at all. No one wants to read a preview that's as long as the article, its like a trailer that gives away the whole movie. Be better than that. Be a serious person."
         truncateLines={5}
       />
@@ -165,18 +165,18 @@ const openFloatingTip = async ({
   await screen.findByText(linkDescription);
 };
 
-export const FloatingPatternOriginalCodecademy: Story = {
+export const FloatingPatternCodecademy: Story = {
   args: { placement: 'floating', alignment: 'top-end' },
-  globals: { theme: 'originalCodecademy' },
+  globals: { theme: 'codecademy' },
   play: async (context) => {
     await openFloatingTip(context);
     screen.getByTestId('popover-pattern');
   },
 };
 
-export const FloatingPatternSkillsoft: Story = {
+export const FloatingPatternGamut: Story = {
   args: { placement: 'floating', alignment: 'top-end' },
-  globals: { theme: 'skillsoft' },
+  globals: { theme: 'gamut' },
   play: async (context) => {
     await openFloatingTip(context);
     await expect(screen.queryByTestId('popover-pattern')).toBeNull();
