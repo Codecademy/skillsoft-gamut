@@ -1,0 +1,3 @@
+.x {
+  color: var(--other, /* color-roles: 'navy-500' is an old palette color with no role of its own, used as a CSS variable. Pick the role from design's component map (@skillsoft/gamut-system src/migration.ts, COMPONENTS). */ --color-navy-500);
+}

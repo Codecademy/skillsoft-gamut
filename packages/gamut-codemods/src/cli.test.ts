@@ -335,3 +335,14 @@ describe('parseArgs', () => {
     expect(() => parseArgs(['scope-swap', 'a', '--drry'])).toThrow(/--drry/);
   });
 });
+
+describe('main: a single file as the target', () => {
+  it('hands the one file to the runner', async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cli-file-root-'));
+    const file = path.join(dir, 'Box.tsx');
+    fs.writeFileSync(file, 'export const x = 1;\n');
+    expect(await main(['color-roles', file, '--force'])).toBe(0);
+    const files: string[] = mockRun.mock.calls[0][1];
+    expect(files).toEqual([file]);
+  });
+});

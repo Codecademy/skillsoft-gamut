@@ -32,7 +32,7 @@ const fixLine = (line: string, warn: (message: string) => void): string => {
 };
 
 export const pluginFlags: FileMigration<ColorRolesManifest> = {
-  name: 'plugin-flags',
+  name: 'color-roles-plugin-flags',
   kind: 'file',
   description:
     'Drop --theme and --force from `gamut plugin install` and `update`, which no longer take them.',
