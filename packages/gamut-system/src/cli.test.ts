@@ -15,8 +15,8 @@ const JITI = join(
   dirname(require.resolve('jiti/package.json')),
   'lib/jiti-cli.mjs'
 );
-const CLI = join(__dirname, '../cli.ts');
-const INDEX = join(__dirname, '../index.ts');
+const CLI = join(__dirname, 'cli.ts');
+const INDEX = join(__dirname, 'index.ts');
 
 const run = (...args: string[]) => {
   const result = spawnSync(process.execPath, [JITI, CLI, ...args], {
