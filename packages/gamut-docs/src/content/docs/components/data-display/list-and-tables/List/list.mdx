@@ -35,7 +35,8 @@ Use `List` to lay out repeated rows of content. It can look and behave like a ta
 A row combining icons, stat columns, and row-level controls (`TextButton`, `FillButton`, `IconButton`), at condensed spacing:
 
 <StoryEmbed
-  id="organisms-lists-tables-list-list--condensed-spacing-guide"
+  file="List.stories.tsx"
+  story="CondensedSpacingGuide"
   height="20rem"
 />
 
@@ -43,17 +44,15 @@ A row combining icons, stat columns, and row-level controls (`TextButton`, `Fill
 
 Pass `as="ol"`:
 
-<StoryEmbed
-  id="organisms-lists-tables-list-list--ordered-list"
-  height="16rem"
-/>
+<StoryEmbed file="List.stories.tsx" story="OrderedList" height="16rem" />
 
 ### Opting out of container-query stacking
 
 Pass `disableContainerQuery` when `List` sits in a container whose width doesn't reflect the space actually available:
 
 <StoryEmbed
-  id="organisms-lists-tables-list-list--disable-container-query"
+  file="List.stories.tsx"
+  story="DisableContainerQuery"
   height="20rem"
 />
 
@@ -67,4 +66,4 @@ Pass `disableContainerQuery` when `List` sits in a container whose width doesn't
 
 ## Playground
 
-<StoryEmbed id="organisms-lists-tables-list-list--default" height="12rem" />
+<StoryEmbed file="List.stories.tsx" story="Default" height="12rem" />

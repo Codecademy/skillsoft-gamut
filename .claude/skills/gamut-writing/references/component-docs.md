@@ -127,17 +127,18 @@ The Figma URL must include a `node-id` for the frame. If there is no frame yet, 
 
 ## Embeds and asides
 
-| Element      | Import                                                   | Use                                                    |
-| ------------ | -------------------------------------------------------- | ------------------------------------------------------ |
-| `StoryEmbed` | `import StoryEmbed from '~/components/StoryEmbed.astro'` | A live story canvas; takes `id` and optional `height`  |
-| `FigmaEmbed` | `import FigmaEmbed from '~/components/FigmaEmbed.astro'` | An anatomy diagram; takes a Figma `url` with `node-id` |
-| `Aside`      | `import { Aside } from '@astrojs/starlight/components'`  | A tip or caveat worth interrupting for                 |
+| Element      | Import                                                   | Use                                                                   |
+| ------------ | -------------------------------------------------------- | --------------------------------------------------------------------- |
+| `StoryEmbed` | `import StoryEmbed from '~/components/StoryEmbed.astro'` | A live story canvas; takes `file`, `story`, and optional `height`     |
+| `StoryLink`  | `import StoryLink from '~/components/StoryLink.astro'`   | A text link to one story; takes `file` and `story`, like `StoryEmbed` |
+| `FigmaEmbed` | `import FigmaEmbed from '~/components/FigmaEmbed.astro'` | An anatomy diagram; takes a Figma `url` with `node-id`                |
+| `Aside`      | `import { Aside } from '@astrojs/starlight/components'`  | A tip or caveat worth interrupting for                                |
 
 ```mdx
-<StoryEmbed id="status-badge--secondary" height="4rem" />
+<StoryEmbed file="Badge.stories.tsx" story="Secondary" height="4rem" />
 ```
 
-Story ids are exact strings: the meta's `title` and the story's export name, both kebab-cased and joined with `--`. Run `yarn start:storybook` and copy the id from the address bar rather than deriving it by hand. A wrong id renders an empty frame.
+`file` is the end of the stories file's path; add parent folders when the file name alone is ambiguous, such as `GridForm/Buttons.stories.tsx`. `story` is the story's export name, exactly as written in the source. The embed looks up the Storybook id from Storybook's index, so it survives a change to the meta's `title`. A wrong `file` or `story` fails the docs build with the available export names. Link to a story from prose with `StoryLink` rather than a hardcoded Storybook URL, which breaks when the story's title moves.
 
 In `.md` pages, which cannot import components, use Starlight's `:::tip` or `:::caution` blocks instead of `Aside`.
 
@@ -218,7 +219,7 @@ export const Default: Story = {
 
 Prefer `args` alone for simple variations, and add `render` only when the example needs surrounding markup or layout to make sense.
 
-Story export names become the story ids the doc page embeds, so name them after the behavior they show: `Secondary`, `SmallSizeWithIcon`, `WithCloseButton`, `Dismissible`. Renaming an export breaks every `StoryEmbed` that points at it, so search `packages/gamut-docs` for the old id first.
+Doc pages embed stories by export name, so name them after the behavior they show: `Secondary`, `SmallSizeWithIcon`, `WithCloseButton`, `Dismissible`. Renaming an export breaks every `StoryEmbed` that points at it, so search `packages/gamut-docs` for `story="<OldName>"` first.
 
 ## Overview pages
 

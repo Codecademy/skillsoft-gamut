@@ -36,11 +36,11 @@ Use `DatePicker` to let a reader select a single date or a date range, either by
 
 ### Building a single date picker
 
-<StoryEmbed id="organisms-datepicker--default" height="26rem" />
+<StoryEmbed file="DatePicker.stories.tsx" story="Default" height="26rem" />
 
 ### Building a range picker
 
-<StoryEmbed id="organisms-datepicker--range" height="26rem" />
+<StoryEmbed file="DatePicker.stories.tsx" story="Range" height="26rem" />
 
 ### Starting with a date already selected
 
@@ -49,13 +49,18 @@ Set `selectedDate` (single mode) or `startDate`/`endDate` (range mode) to a non-
 #### Single date
 
 <StoryEmbed
-  id="organisms-datepicker--with-initial-date-single"
+  file="DatePicker.stories.tsx"
+  story="WithInitialDateSingle"
   height="26rem"
 />
 
 #### Range
 
-<StoryEmbed id="organisms-datepicker--with-initial-date-range" height="26rem" />
+<StoryEmbed
+  file="DatePicker.stories.tsx"
+  story="WithInitialDateRange"
+  height="26rem"
+/>
 
 ### Disabling specific dates
 
@@ -63,30 +68,41 @@ Pass a `disableDate` function returning `true` for any date that shouldn't be se
 
 #### Disabling a fixed list
 
-<StoryEmbed id="organisms-datepicker--match-disabled-dates" height="26rem" />
+<StoryEmbed
+  file="DatePicker.stories.tsx"
+  story="MatchDisabledDates"
+  height="26rem"
+/>
 
 #### Disabling weekends
 
-<StoryEmbed id="organisms-datepicker--range-disabled-weekends" height="26rem" />
+<StoryEmbed
+  file="DatePicker.stories.tsx"
+  story="RangeDisabledWeekends"
+  height="26rem"
+/>
 
 #### Disabling before today
 
 <StoryEmbed
-  id="organisms-datepicker--range-disabled-before-today"
+  file="DatePicker.stories.tsx"
+  story="RangeDisabledBeforeToday"
   height="26rem"
 />
 
 #### Disabling more than 30 days before today
 
 <StoryEmbed
-  id="organisms-datepicker--range-disabled-more-than-30-days-before-today"
+  file="DatePicker.stories.tsx"
+  story="RangeDisabledMoreThan30DaysBeforeToday"
   height="26rem"
 />
 
 #### Limiting to a 30-day window from the start date
 
 <StoryEmbed
-  id="organisms-datepicker--range-30-day-window-from-start"
+  file="DatePicker.stories.tsx"
+  story="Range30DayWindowFromStart"
   height="26rem"
 />
 
@@ -94,13 +110,17 @@ Pass a `disableDate` function returning `true` for any date that shouldn't be se
 
 Pass `children` to skip the default layout entirely — `DatePicker` still provides context, so you can compose your own arrangement of `DatePickerInput`(s) and `DatePickerCalendar` via `useDatePicker()`:
 
-<StoryEmbed id="organisms-datepicker--composed-with-context" height="26rem" />
+<StoryEmbed
+  file="DatePicker.stories.tsx"
+  story="ComposedWithContext"
+  height="26rem"
+/>
 
 ### Localizing
 
 `locale` drives segment order, month/weekday names, and date `aria-label`s via `Intl` APIs. `translations` overrides the UI strings (button labels, quick-action text, validation messages) directly:
 
-<StoryEmbed id="organisms-datepicker--translations" height="26rem" />
+<StoryEmbed file="DatePicker.stories.tsx" story="Translations" height="26rem" />
 
 ### Quick actions
 
@@ -109,28 +129,38 @@ The calendar shows quick actions by default: Yesterday, Today, and Tomorrow for 
 #### Single, custom
 
 <StoryEmbed
-  id="organisms-datepicker--single-custom-quick-actions"
+  file="DatePicker.stories.tsx"
+  story="SingleCustomQuickActions"
   height="24rem"
 />
 
 #### Range, custom
 
 <StoryEmbed
-  id="organisms-datepicker--range-custom-quick-actions"
+  file="DatePicker.stories.tsx"
+  story="RangeCustomQuickActions"
   height="26rem"
 />
 
 #### Single, no quick actions
 
-<StoryEmbed id="organisms-datepicker--single-no-quick-actions" height="24rem" />
+<StoryEmbed
+  file="DatePicker.stories.tsx"
+  story="SingleNoQuickActions"
+  height="24rem"
+/>
 
 #### Range, no quick actions
 
-<StoryEmbed id="organisms-datepicker--range-no-quick-actions" height="26rem" />
+<StoryEmbed
+  file="DatePicker.stories.tsx"
+  story="RangeNoQuickActions"
+  height="26rem"
+/>
 
 ## Playground
 
-<StoryEmbed id="organisms-datepicker--default" height="26rem" />
+<StoryEmbed file="DatePicker.stories.tsx" story="Default" height="26rem" />
 
 ## Accessibility considerations
 

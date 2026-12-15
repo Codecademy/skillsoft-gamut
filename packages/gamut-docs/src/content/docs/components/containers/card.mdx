@@ -1,6 +1,6 @@
 ---
 title: Card
-description: A contained surface with background color variants, optional shadow/pattern treatments, and hover behavior.
+description: A contained surface with two variants, optional shadow/pattern treatments, and hover behavior.
 ---
 
 import FigmaEmbed from '~/components/FigmaEmbed.astro';
@@ -14,8 +14,8 @@ Use `Card` to present a piece of information as a distinct, contained surface, w
 
 **Best practices:**
 
-- Use `variant="default"` (the default) for a background that follows the current color mode automatically; use `white`/`yellow`/`beige` inside a light-mode surface, or `navy`/`hyper` inside a dark-mode surface, when a static color is what's needed.
-- Add `isInteractive` when wrapping `Card` in an `Anchor` — it applies a `'md'` border radius and a hover shadow effect, and a card with a pattern loses its pattern on hover.
+- Use `variant="default"` (the default) for a card on `surface-raised`, which follows the color mode. Use `variant="brand"` for a featured card on the brand gradient. Every card has a `border-subtle` hairline. The old color variants (`white`, `beige`, `navy`, `yellow`, `hyper`) are gone; for a dark card, wrap it in `<ColorMode mode="dark">`.
+- Add `isInteractive` when wrapping `Card` in an `Anchor`. It applies an `'md'` border radius and the theme's raised shadow, and on hover a `state-hover` layer and a deeper shadow; a card with a pattern loses its pattern on hover. A card that isn't interactive has no shadow.
 - `borderRadius` defaults to `'none'` (non-interactive) or `'md'` (`isInteractive`), and can be overridden — the outline/pattern shadow automatically matches whatever `borderRadius` is set.
 
 **When NOT to use:**
@@ -34,8 +34,8 @@ The shadow/pattern treatment (`shadow`) always renders along the bottom edge plu
 
 Wrap `Card` in an `Anchor` and add `isInteractive` to get the hover shadow and `'md'` border radius:
 
-<StoryEmbed id="atoms-card--is-interactive" height="14rem" />
+<StoryEmbed file="Card.stories.tsx" story="IsInteractive" height="14rem" />
 
 ## Playground
 
-<StoryEmbed id="atoms-card--default" height="12rem" />
+<StoryEmbed file="Card.stories.tsx" story="Default" height="12rem" />

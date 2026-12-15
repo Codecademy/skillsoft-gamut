@@ -29,13 +29,13 @@ Use `Input` to handle `text`, `number`, and `file` input types within forms.
 
 Set `type="number"` for numeric entry. The browser renders it as a spinbutton:
 
-<StoryEmbed id="atoms-forminputs-input--number" height="6rem" />
+<StoryEmbed file="Input.stories.tsx" story="Number" height="6rem" />
 
 ### Uploading a file
 
 Set `type="file"` to render a file picker:
 
-<StoryEmbed id="atoms-forminputs-input--file" height="6rem" />
+<StoryEmbed file="Input.stories.tsx" story="File" height="6rem" />
 
 ### Pairing with FormGroup
 
@@ -43,12 +43,13 @@ Give `FormGroup` an `htmlFor` and `Input` the matching `id` for an accessible la
 
 #### Default
 
-<StoryEmbed id="atoms-forminputs-input--within-form-group" height="8rem" />
+<StoryEmbed file="Input.stories.tsx" story="WithinFormGroup" height="8rem" />
 
 #### Error
 
 <StoryEmbed
-  id="atoms-forminputs-input--within-form-group-error"
+  file="Input.stories.tsx"
+  story="WithinFormGroupError"
   height="10rem"
 />
 
@@ -85,4 +86,4 @@ export const CustomFormGroup: React.FC<{
 
 ## Playground
 
-<StoryEmbed id="atoms-forminputs-input--default" height="6rem" />
+<StoryEmbed file="Input.stories.tsx" story="Default" height="6rem" />

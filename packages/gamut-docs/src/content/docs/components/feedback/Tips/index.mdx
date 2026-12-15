@@ -6,6 +6,7 @@ sidebar:
 ---
 
 import StoryEmbed from '~/components/StoryEmbed.astro';
+import StoryLink from '~/components/StoryLink.astro';
 
 Tips share one underlying mechanism — each chooses between the same inline and floating renderers — but differ in what triggers them and what they can show:
 
@@ -15,7 +16,7 @@ Tips share one underlying mechanism — each chooses between the same inline and
 
 All three share a `placement` prop (`'inline'` default, or `'floating'`), a `narrow` prop that forces the tip to its narrowest width for tight or edge-of-page spaces, and, inline only, an `inheritDims` prop and a `zIndex` override.
 
-Alignment is a shared concept — a tip positions itself relative to whatever triggers it — but the exact values differ by component: `ToolTip` aligns to a side (`top-center`, `bottom-center`, `start-center`, `end-center`), while `InfoTip` and `PreviewTip` align to a corner (`top-start`, `top-end`, `bottom-start`, `bottom-end`). See [ToolTip's horizontal alignment story](https://gamut.codecademy.com/?path=/story/molecules-tips-tooltip--horizontal-alignments) for how alignment adapts under RTL layouts.
+Alignment is a shared concept — a tip positions itself relative to whatever triggers it — but the exact values differ by component: `ToolTip` aligns to a side (`top-center`, `bottom-center`, `start-center`, `end-center`), while `InfoTip` and `PreviewTip` align to a corner (`top-start`, `top-end`, `bottom-start`, `bottom-end`). See <StoryLink file="ToolTip.stories.tsx" story="HorizontalAlignmentsRtl">ToolTip's RTL alignment story</StoryLink> for how alignment adapts under RTL layouts.
 
 ## Usage examples
 
@@ -25,9 +26,9 @@ The patterns below are shared, close to verbatim, across the Tips family — per
 
 `placement="floating"` escapes the confines of a tight parent container. Every Tip's own docs warn to reach for it only when it's actually needed — inline placement keeps the tip in normal document flow and is the safer default:
 
-<StoryEmbed id="molecules-tips-tooltip--floating" height="14rem" />
+<StoryEmbed file="ToolTip.stories.tsx" story="Floating" height="14rem" />
 
-The same prop works the same way on [InfoTip](https://gamut.codecademy.com/?path=/story/molecules-tips-infotip--placement) and [PreviewTip](https://gamut.codecademy.com/?path=/story/molecules-tips-previewtip--floating-preview-tip).
+The same prop works the same way on <StoryLink file="InfoTip.stories.tsx" story="Placement">InfoTip</StoryLink> and <StoryLink file="PreviewTip.stories.tsx" story="FloatingPreviewTip">PreviewTip</StoryLink>.
 
 ### Overriding stacking order
 

@@ -29,20 +29,25 @@ Use `Checkbox` to handle boolean values within forms.
 
 Drive `checked` from your own state and update it in `onChange`.
 
-<StoryEmbed id="atoms-forminputs-checkbox--default" height="6rem" />
+<StoryEmbed file="Checkbox.stories.tsx" story="Default" height="6rem" />
 
 ### Building a parent/child indeterminate group
 
 Compute the parent's `checked`/`indeterminate` from its children's state — `checked` when all children are checked, `indeterminate` when some are, neither when none are:
 
-<StoryEmbed id="atoms-forminputs-checkbox--nested-checkboxes" height="14rem" />
+<StoryEmbed
+  file="Checkbox.stories.tsx"
+  story="NestedCheckboxes"
+  height="14rem"
+/>
 
 ### Labels as ReactNodes
 
 A `ReactNode` label (for example, one containing a link) needs `aria-label`, and — if the link itself needs to be independently reachable by screen readers — `dontAriaHideLabel`, since the visible label text is `aria-hidden` by default:
 
 <StoryEmbed
-  id="atoms-forminputs-checkbox--labels-as-react-nodes"
+  file="Checkbox.stories.tsx"
+  story="LabelsAsReactNodes"
   height="10rem"
 />
 
@@ -50,7 +55,7 @@ A `ReactNode` label (for example, one containing a link) needs `aria-label`, and
 
 Pass `infotip` to render an `InfoTip` next to the label — it's auto-labeled by the checkbox's own label unless you override with `ariaLabel`/`ariaLabelledby`:
 
-<StoryEmbed id="atoms-forminputs-checkbox--info-tip" height="6rem" />
+<StoryEmbed file="Checkbox.stories.tsx" story="InfoTip" height="6rem" />
 
 ### Wrapping a multiline label
 
@@ -58,4 +63,4 @@ Set `multiline` for a long label, such as a terms-and-conditions disclaimer. The
 
 ## Playground
 
-<StoryEmbed id="atoms-forminputs-checkbox--default" height="4rem" />
+<StoryEmbed file="Checkbox.stories.tsx" story="Default" height="4rem" />

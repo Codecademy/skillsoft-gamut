@@ -38,7 +38,7 @@ For link-based navigation, swap `TabList`/`Tab` for a **TabNav** (a `<nav>` wrap
 
 Pass `selectedKey` and `onSelectionChange` to drive the active tab from your own state — the newly selected tab's `id` is passed to the callback:
 
-<StoryEmbed id="molecules-tabs--controlled" height="14rem" />
+<StoryEmbed file="Tabs.stories.tsx" story="Controlled" height="14rem" />
 
 ### Adding a status badge to a tab
 
@@ -48,26 +48,26 @@ Compose a `Badge` into a `Tab`'s children to flag new or updated content, like t
 
 Swap `TabList`/`Tab` for `TabNav`/`TabNavLink` when tabs should navigate to a new URL instead of switching in-page content. Give `TabNav` its own `aria-label` to distinguish it from other navigation on the page:
 
-<StoryEmbed id="molecules-tabs--tabs-nav" height="8rem" />
+<StoryEmbed file="Tabs.stories.tsx" story="TabsNav" height="8rem" />
 
 ### Tabs with interactive content
 
 When a `TabPanel` contains interactive content, like a button or a link, tabbing into the panel focuses that content directly instead of the whole panel:
 
-<StoryEmbed id="molecules-tabs--interactive-content" height="12rem" />
+<StoryEmbed file="Tabs.stories.tsx" story="InteractiveContent" height="12rem" />
 
 ### Keeping inactive panels mounted
 
 Pass `shouldForceMount` to a `TabPanel` to keep it in the DOM, still visually hidden, while inactive — useful for preserving a panel's internal state across tab switches:
 
-<StoryEmbed id="molecules-tabs--force-mount" height="12rem" />
+<StoryEmbed file="Tabs.stories.tsx" story="ForceMount" height="12rem" />
 
 ### Disabling tabs
 
 Disable an individual tab with `isDisabled` on the `Tab`, or disable several at once with `disabledKeys` on `Tabs`:
 
-<StoryEmbed id="molecules-tabs--disabled" height="8rem" />
+<StoryEmbed file="Tabs.stories.tsx" story="Disabled" height="8rem" />
 
 ## Playground
 
-<StoryEmbed id="molecules-tabs--default" height="8rem" />
+<StoryEmbed file="Tabs.stories.tsx" story="Default" height="8rem" />

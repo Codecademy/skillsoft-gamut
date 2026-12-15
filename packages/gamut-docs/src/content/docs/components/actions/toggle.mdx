@@ -28,26 +28,30 @@ Use `Toggle` for a boolean value that's functionally similar to a checkbox, but 
 
 Track `checked` in your own state and pass `onChange`:
 
-<StoryEmbed id="atoms-toggle--default" height="8rem" />
+<StoryEmbed file="Toggle.stories.tsx" story="Default" height="8rem" />
 
 ### Building a button toggle
 
 Same pattern, but with `as="button"` and `onClick` instead of `onChange` — Gamut's types prevent mixing `onClick` with `as="input"` or `onChange` with `as="button"`:
 
-<StoryEmbed id="atoms-toggle--button-element" height="8rem" />
+<StoryEmbed file="Toggle.stories.tsx" story="ButtonElement" height="8rem" />
 
 ### Using a React component as the label
 
 Pass a `ReactNode` to `label` when the label needs its own markup or styling — pair it with `ariaLabel` so the toggle still has an accessible name:
 
-<StoryEmbed id="atoms-toggle--react-component-label" height="6rem" />
+<StoryEmbed
+  file="Toggle.stories.tsx"
+  story="ReactComponentLabel"
+  height="6rem"
+/>
 
 ### Toggling without a visible label
 
 Omit `label` and pass `ariaLabel` when the surrounding UI already makes the toggle's purpose clear:
 
-<StoryEmbed id="atoms-toggle--aria-label-only" height="6rem" />
+<StoryEmbed file="Toggle.stories.tsx" story="AriaLabelOnly" height="6rem" />
 
 ## Playground
 
-<StoryEmbed id="atoms-toggle--default" height="6rem" />
+<StoryEmbed file="Toggle.stories.tsx" story="Default" height="6rem" />

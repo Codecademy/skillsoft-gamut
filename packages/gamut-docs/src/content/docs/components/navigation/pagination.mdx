@@ -29,14 +29,14 @@ Use `Pagination` to navigate between content split across multiple pages.
 
 Set `isNavigation` when each page is its own URL, and perform the actual navigation inside `onChange` — this renders `Pagination` as a `<nav>` with real links instead of a plain button group:
 
-<StoryEmbed id="molecules-pagination--navigation" height="8rem" />
+<StoryEmbed file="Pagination.stories.tsx" story="Navigation" height="8rem" />
 
 ### Building controlled pagination
 
 Pass `pageNumber` to drive the current page from your own state, for example to keep it in sync with a query string. `Pagination` calls `onChange` whenever `pageNumber` changes, the same as it would for a click:
 
-<StoryEmbed id="molecules-pagination--controlled" height="12rem" />
+<StoryEmbed file="Pagination.stories.tsx" story="Controlled" height="12rem" />
 
 ## Playground
 
-<StoryEmbed id="molecules-pagination--default" height="6rem" />
+<StoryEmbed file="Pagination.stories.tsx" story="Default" height="6rem" />

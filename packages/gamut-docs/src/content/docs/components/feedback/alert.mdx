@@ -41,13 +41,17 @@ When a floating alert's text would overflow, Alert truncates it to one line and 
 
 Pass `onClose` to render a dismiss button and react to it. `Alert` doesn't track its own visibility — unmount it yourself once the user dismisses it:
 
-<StoryEmbed id="molecules-alert--dismissible" height="10rem" />
+<StoryEmbed file="Alert.stories.tsx" story="Dismissible" height="10rem" />
 
 ### Customizing the close button
 
 The close button's tooltip text, tooltip alignment, disabled state, and ref are configured through `closeButtonProps` rather than as top-level props, since they only apply when `onClose` is set:
 
-<StoryEmbed id="molecules-alert--close-button-customization" height="10rem" />
+<StoryEmbed
+  file="Alert.stories.tsx"
+  story="CloseButtonCustomization"
+  height="10rem"
+/>
 
 ### Adding a call to action
 
@@ -64,4 +68,4 @@ The close button's tooltip text, tooltip alignment, disabled state, and ref are 
 
 ## Playground
 
-<StoryEmbed id="molecules-alert--default" height="5rem" />
+<StoryEmbed file="Alert.stories.tsx" story="Default" height="5rem" />

@@ -37,20 +37,21 @@ Use `Dialog` for a structured confirmation prompt with two options — for examp
 The same `closeButtonProps` shape as [Modal](/components/overlays/modal/#customizing-the-close-button):
 
 <StoryEmbed
-  id="molecules-modals-dialog--close-button-customization"
+  file="Dialog.stories.tsx"
+  story="CloseButtonCustomization"
   height="14rem"
 />
 
 ### Managing focus
 
-<StoryEmbed id="molecules-modals-dialog--focus-management" height="14rem" />
+<StoryEmbed file="Dialog.stories.tsx" story="FocusManagement" height="14rem" />
 
 ### Confirming a destructive action
 
 Use the `danger` variant when the confirm action is destructive, and pair it with a `cancelCta` as the safe way out. Pass `closeButtonProps={{ hidden: true }}` to hide the built-in close button when the CTAs should be the only controls:
 
-<StoryEmbed id="molecules-modals-dialog--danger" height="14rem" />
+<StoryEmbed file="Dialog.stories.tsx" story="Danger" height="14rem" />
 
 ## Playground
 
-<StoryEmbed id="molecules-modals-dialog--default" height="12rem" />
+<StoryEmbed file="Dialog.stories.tsx" story="Default" height="12rem" />

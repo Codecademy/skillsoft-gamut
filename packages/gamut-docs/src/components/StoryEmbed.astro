@@ -1,4 +1,6 @@
 ---
+import { resolveStoryId, storybookOrigin } from '~/lib/storyIndex';
+
 /**
  * A component page's Reference section (per
  * docs/adr/0001-documentation-site-information-architecture.md §3) embeds
@@ -18,19 +20,24 @@
  * the built Storybook there too), so a same-origin relative path is enough.
  */
 interface Props {
-  /** Storybook story id, e.g. "atoms-buttons-fillbutton--default" */
-  id: string;
+  /**
+   * Path suffix of the story's file, e.g. "Button/CTAButton.stories.tsx".
+   * Add parent directories if the file name alone is ambiguous.
+   */
+  file: string;
+  /**
+   * Story export name, e.g. "Default"
+   */
+  story: string;
   height?: string;
 }
 
-const { id, height = '10rem' } = Astro.props;
+const { file, story, height = '10rem' } = Astro.props;
 
-// Port must match the `dev` target's `port` option in
-// packages/.storybook/project.json.
-// TODO: update the origin after DNS skillsoft.gamut.com is live 
-const storybookOrigin = import.meta.env.DEV
-  ? 'http://localhost:6006'
-  : `${import.meta.env.BASE_URL.replace(/\/$/, '')}/storybook`;
+// The id is resolved from the Storybook index (by file + export name) so it
+// can't drift from the stories' titles.
+const id = await resolveStoryId(file, story);
+
 const src = `${storybookOrigin}/iframe.html?id=${id}&viewMode=story`;
 
 // Storybook ids are "<title>--<story-name>"; the docs page for the whole

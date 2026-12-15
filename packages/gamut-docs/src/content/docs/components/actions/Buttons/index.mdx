@@ -29,7 +29,7 @@ The patterns below are shared, close to verbatim, across the button family — p
 
 There's no story dedicated to this pattern specifically — set `href` in any button's Playground Controls to see it live. For example:
 
-<StoryEmbed id="atoms-buttons-fillbutton--default" />
+<StoryEmbed file="FillButton.stories.tsx" story="Default" />
 
 ### Leading or trailing icon
 
@@ -41,7 +41,7 @@ There's no story dedicated to this pattern specifically — set `href` in any bu
 
 For `FillButton`, `StrokeButton`, `TextButton`, and `CTAButton`: the `disabled` prop removes the button from the tab order, so a tooltip explaining _why_ it's disabled can't be reached by keyboard. In that case, wrap the button in a `ToolTip` and use `aria-disabled` instead of `disabled` — Gamut's disabled styles also match `[aria-disabled='true']`, and the button stays focusable so the tooltip is reachable. `ToolTip`'s own `Disabled` story demonstrates exactly this, with `FillButton`:
 
-<StoryEmbed id="molecules-tips-tooltip--disabled" height="12rem" />
+<StoryEmbed file="ToolTip.stories.tsx" story="Disabled" height="12rem" />
 
 The same wiring works with `StrokeButton`, `TextButton`, or `CTAButton` in place of `FillButton`. `IconButton` has its own version of this pattern, since its `tip` prop already serves as its tooltip — see [IconButton](/components/actions/buttons/icon-button/#usage-examples).
 
@@ -49,6 +49,14 @@ The same wiring works with `StrokeButton`, `TextButton`, or `CTAButton` in place
 
 When several buttons from this family appear together (as in a form or toolbar), check that the full set — not just one button in isolation — reads correctly in both color modes:
 
-<StoryEmbed id="atoms-buttons-button--buttons-light-mode" height="30rem" />
+<StoryEmbed
+  file="ButtonExamples.stories.tsx"
+  story="ButtonsLightMode"
+  height="30rem"
+/>
 
-<StoryEmbed id="atoms-buttons-button--buttons-dark-mode" height="30rem" />
+<StoryEmbed
+  file="ButtonExamples.stories.tsx"
+  story="ButtonsDarkMode"
+  height="30rem"
+/>

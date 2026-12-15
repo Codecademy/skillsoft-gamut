@@ -27,14 +27,16 @@ Use `SelectDropdown` when a design calls for a styled dropdown menu, searchable 
 #### Default
 
 <StoryEmbed
-  id="atoms-forminputs-selectdropdown--form-group-select-dropdown"
+  file="SelectDropdown.stories.tsx"
+  story="FormGroupSelectDropdown"
   height="10rem"
 />
 
 #### Error
 
 <StoryEmbed
-  id="atoms-forminputs-selectdropdown--form-group-error"
+  file="SelectDropdown.stories.tsx"
+  story="FormGroupError"
   height="12rem"
 />
 
@@ -50,14 +52,16 @@ Set `multiple` to let users pick more than one option — selected values render
 #### Uncontrolled
 
 <StoryEmbed
-  id="atoms-forminputs-selectdropdown--multiple-select"
+  file="SelectDropdown.stories.tsx"
+  story="MultipleSelect"
   height="10rem"
 />
 
 #### Controlled
 
 <StoryEmbed
-  id="atoms-forminputs-selectdropdown--multiple-select-controlled"
+  file="SelectDropdown.stories.tsx"
+  story="MultipleSelectControlled"
   height="10rem"
 />
 
@@ -67,19 +71,25 @@ Set `isCreatable` to show an **Add "value"** row when the input doesn't match an
 
 #### Single-select
 
-<StoryEmbed id="atoms-forminputs-selectdropdown--creatable" height="10rem" />
+<StoryEmbed
+  file="SelectDropdown.stories.tsx"
+  story="Creatable"
+  height="10rem"
+/>
 
 #### Multi-select, uncontrolled
 
 <StoryEmbed
-  id="atoms-forminputs-selectdropdown--creatable-multi-uncontrolled"
+  file="SelectDropdown.stories.tsx"
+  story="CreatableMultiUncontrolled"
   height="10rem"
 />
 
 #### Multi-select, controlled
 
 <StoryEmbed
-  id="atoms-forminputs-selectdropdown--creatable-multi"
+  file="SelectDropdown.stories.tsx"
+  story="CreatableMulti"
   height="10rem"
 />
 
@@ -88,7 +98,8 @@ Set `isCreatable` to show an **Add "value"** row when the input doesn't match an
 Use `isValidNewOption` to control when the "Add" row appears (minimum length, pattern matching, dedup, a cap on item count) and `validationMessage` to replace the in-menu "No options" text with validation-specific copy:
 
 <StoryEmbed
-  id="atoms-forminputs-selectdropdown--creatable-with-validation"
+  file="SelectDropdown.stories.tsx"
+  story="CreatableWithValidation"
   height="12rem"
 />
 
@@ -97,7 +108,8 @@ Use `isValidNewOption` to control when the "Add" row appears (minimum length, pa
 Pass `inputProps.hidden` to render a native `<input type="hidden">` with the selected value(s), so the field participates in a plain HTML form submission:
 
 <StoryEmbed
-  id="atoms-forminputs-selectdropdown--custom-input-props"
+  file="SelectDropdown.stories.tsx"
+  story="CustomInputProps"
   height="10rem"
 />
 
@@ -106,14 +118,16 @@ Pass `inputProps.hidden` to render a native `<input type="hidden">` with the sel
 `icon`, `subtitle`, `rightLabel`, and `abbreviation` can each be added to an option to enrich how it renders. `abbreviation` replaces the full label in the input once the option is selected:
 
 <StoryEmbed
-  id="atoms-forminputs-selectdropdown--option-details"
+  file="SelectDropdown.stories.tsx"
+  story="OptionDetails"
   height="28rem"
 />
 
 Set `disabled` on an individual option to keep it visible but unselectable:
 
 <StoryEmbed
-  id="atoms-forminputs-selectdropdown--disabled-options"
+  file="SelectDropdown.stories.tsx"
+  story="DisabledOptions"
   height="10rem"
 />
 
@@ -123,4 +137,4 @@ Nest options in groups. Give a group a `label` to title it, or set `divider` to 
 
 ## Playground
 
-<StoryEmbed id="atoms-forminputs-selectdropdown--default" height="10rem" />
+<StoryEmbed file="SelectDropdown.stories.tsx" story="Default" height="10rem" />

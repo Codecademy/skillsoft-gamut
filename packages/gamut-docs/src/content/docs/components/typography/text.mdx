@@ -32,20 +32,20 @@ import StoryEmbed from '~/components/StoryEmbed.astro';
 
 Pass `truncate` (`'ellipsis'` or `'fade'`) together with `truncateLines` (1–5) — Gamut's types require both together, or neither:
 
-<StoryEmbed id="typography-text--truncation" height="20rem" />
+<StoryEmbed file="Text.stories.tsx" story="Truncation" height="20rem" />
 
 ### Adding a highlight
 
 Pass `highlight` for a bolded, marker-style background bar behind the text:
 
-<StoryEmbed id="typography-text--highlight" height="6rem" />
+<StoryEmbed file="Text.stories.tsx" story="Highlight" height="6rem" />
 
 ### Hiding text visually while keeping it for screen readers
 
 Pass `screenreader` to visually hide text while keeping it in the accessibility tree. Wrap the parent in a `Box` with `aria-labelledby` pointing at the `Text`'s `id`, and add `aria-hidden` on the `Text` itself if the wrapping element already conveys the same information, to avoid it being announced twice:
 
-<StoryEmbed id="typography-text--screenreader" height="10rem" />
+<StoryEmbed file="Text.stories.tsx" story="Screenreader" height="10rem" />
 
 ## Playground
 
-<StoryEmbed id="typography-text--default" height="6rem" />
+<StoryEmbed file="Text.stories.tsx" story="Default" height="6rem" />

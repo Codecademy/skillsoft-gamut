@@ -12,13 +12,27 @@
     "lodash": "^4.17.23",
     "polished": "^4.1.2"
   },
+  "devDependencies": {
+    "@skillsoft/gamut-system": "workspace:*",
+    "@types/culori": "^4",
+    "culori": "^4.0.2",
+    "jiti": "2.4.2"
+  },
   "exports": {
     "./package.json": "./package.json",
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.mjs",
       "require": "./dist/index.js"
-    }
+    },
+    "./tokens": {
+      "types": "./dist/tokens/index.d.ts",
+      "import": "./dist/tokens/index.mjs",
+      "require": "./dist/tokens/index.js"
+    },
+    "./tokens/gamut.css": "./dist/tokens/generated/gamut/tokens.css",
+    "./tokens/*.css": "./dist/tokens/generated/*/tokens.css",
+    "./tokens/*.tokens.json": "./dist/tokens/generated/*.tokens.json"
   },
   "files": [
     "dist",
@@ -39,8 +53,12 @@
   },
   "repository": "git@github.com:Codecademy/skillsoft-gamut.git",
   "scripts": {
-    "build": "nx build gamut-styles"
+    "build": "nx build gamut-styles",
+    "build:tokens": "jiti scripts/build-tokens.ts",
+    "validate:tokens": "jiti scripts/validate-tokens.ts"
   },
-  "sideEffects": false,
+  "sideEffects": [
+    "**/*.css"
+  ],
   "types": "dist/index.d.ts"
 }

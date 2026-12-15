@@ -17,40 +17,41 @@ Every field in `GridForm`'s `fields` array is a plain object with a `type` discr
 
 Text inputs support any HTML input type (`text`, `email`, `password`, `number`, `tel`, `url`, `search`, `date`, `time`, and more) under the same shape. Omitting `type` defaults to `text`:
 
-<StoryEmbed id="organisms-gridform-fields--text-field" height="10rem" />
+<StoryEmbed file="Fields.stories.tsx" story="TextField" height="10rem" />
 
 Placeholder text is a `type: 'text'` field using `placeholder` instead of a visible description — use it sparingly. Browsers often render placeholder text with too little contrast for AA, and it should only rephrase the label, never add information the label doesn't already have.
 
 ### `textarea`
 
-<StoryEmbed id="organisms-gridform-fields--textarea-field" height="12rem" />
+<StoryEmbed file="Fields.stories.tsx" story="TextareaField" height="12rem" />
 
 ### `select`
 
-<StoryEmbed id="organisms-gridform-fields--select-field" height="10rem" />
+<StoryEmbed file="Fields.stories.tsx" story="SelectField" height="10rem" />
 
 ### `radio-group`
 
-<StoryEmbed id="organisms-gridform-fields--radio-group-field" height="12rem" />
+<StoryEmbed file="Fields.stories.tsx" story="RadioGroupField" height="12rem" />
 
 ### `file`
 
 Accepts a custom `validate` function for restricting file types/size:
 
-<StoryEmbed id="organisms-gridform-fields--file-upload-field" height="10rem" />
+<StoryEmbed file="Fields.stories.tsx" story="FileUploadField" height="10rem" />
 
 ### `checkbox`
 
 `spacing="tight"` fits checkboxes into smaller areas:
 
-<StoryEmbed id="organisms-gridform-fields--checkbox-field" height="12rem" />
+<StoryEmbed file="Fields.stories.tsx" story="CheckboxField" height="12rem" />
 
 ### `nested-checkboxes`
 
 Infinite levels of nesting are supported. A parent is `checked` when every child is checked, `indeterminate` when some are, and the submitted value is an array of every selected value, including children:
 
 <StoryEmbed
-  id="organisms-gridform-nestedcheckboxes--with-default-values"
+  file="GridFormNestedCheckboxInput.stories.tsx"
+  story="WithDefaultValues"
   height="16rem"
 />
 
@@ -58,24 +59,25 @@ Infinite levels of nesting are supported. A parent is `checked` when every child
 
 `custom` takes a `render` prop for a fully custom field. `custom-group` wraps that same render prop in a `FormGroup` — use it when the custom field still needs a label and `GridForm`-managed error region:
 
-<StoryEmbed id="organisms-gridform-fields--custom-inputs" height="14rem" />
+<StoryEmbed file="Fields.stories.tsx" story="CustomInputs" height="14rem" />
 
 ### `hidden`
 
 Submits `defaultValue` with the rest of the form, with no visible field at all:
 
-<StoryEmbed id="organisms-gridform-fields--hidden-input" height="10rem" />
+<StoryEmbed file="Fields.stories.tsx" story="HiddenInput" height="10rem" />
 
 ### `sweet-container`
 
 A honeypot field — named to avoid tipping off bots that it's a spam trap, unlike the more recognizable "honeypot":
 
-<StoryEmbed id="organisms-gridform-fields--sweet-container" height="10rem" />
+<StoryEmbed file="Fields.stories.tsx" story="SweetContainer" height="10rem" />
 
 ### InfoTips on fields
 
 <StoryEmbed
-  id="organisms-gridform-fields--info-tip-with-react-node-label"
+  file="Fields.stories.tsx"
+  story="InfoTipWithReactNodeLabel"
   height="16rem"
 />
 
@@ -133,10 +135,11 @@ A honeypot field — named to avoid tipping off bots that it's a spam trap, unli
 `submit.loading` also accepts a function of the form state, such as `({ isSubmitting }) => isSubmitting`:
 
 <StoryEmbed
-  id="organisms-gridform-buttons--loading-while-submitting"
+  file="Buttons.stories.tsx"
+  story="LoadingWhileSubmitting"
   height="12rem"
 />
 
 #### Disabled
 
-<StoryEmbed id="organisms-gridform-buttons--disabled" height="10rem" />
+<StoryEmbed file="Buttons.stories.tsx" story="Disabled" height="10rem" />

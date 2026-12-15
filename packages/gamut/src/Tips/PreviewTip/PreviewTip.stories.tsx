@@ -1,5 +1,5 @@
 import { SmileyIndifferentIcon } from '@skillsoft/gamut-icons';
-import type { Decorator, Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react';
 import { useState } from 'react';
 import { expect, fn, screen, waitFor } from 'storybook/test';
 
@@ -23,14 +23,68 @@ const meta: Meta<typeof PreviewTip> = {
 export default meta;
 type Story = StoryObj<typeof PreviewTip>;
 
-const centered: Decorator = (StoryComponent) => (
-  <FlexBox center pb={96}>
-    <StoryComponent />
-  </FlexBox>
-);
+const DefaultExample = (args: React.ComponentProps<typeof PreviewTip>) => {
+  return (
+    <FlexBox center pb={96}>
+      <PreviewTip {...args} />
+    </FlexBox>
+  );
+};
+
+const AvatarExample = () => {
+  return (
+    <FlexBox center mt={16} py={96}>
+      <PreviewTip
+        aria-label="sanrio unmotivated gudetama"
+        avatar={
+          <Box bg="text-default" borderRadius="full" height="100%" width="100%">
+            <SmileyIndifferentIcon color="text-inverse" size="100%" />
+          </Box>
+        }
+        height={32}
+        href="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExbGx4aDdoZ3htdm01MjRreTJ2NzZsbXhla2txYmJteGxiZGJ3cTM0bCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/ToMjGpqisXrK0S9hNoA/giphy.webp"
+        linkDescription="# of contributions"
+        overline="Profile"
+        truncateLines={1}
+        username="@coolguy"
+        width={32}
+      />
+    </FlexBox>
+  );
+};
+
+const LoadingExample = () => {
+  const [load, setIsTempLoad] = useState(true);
+
+  const onFocus = () => {
+    setTimeout(() => setIsTempLoad(false), 4000);
+  };
+
+  return (
+    <FlexBox center py={96}>
+      <FlexBox justifyContent="space-between" mt={16} py={96} width="100%">
+        <PreviewTip href="/test" linkDescription="loading..." loading>
+          I am a perpetually loading preview.
+        </PreviewTip>
+        <PreviewTip
+          alignment="bottom-start"
+          height={32}
+          href="/test"
+          linkDescription={load ? 'loading...' : 'test'}
+          loading={load}
+          truncateLines={1}
+          width={32}
+          onFocus={onFocus}
+        >
+          I will show loading for a few seconds on keyboard focus.
+        </PreviewTip>
+      </FlexBox>
+    </FlexBox>
+  );
+};
 
 export const Default: Story = {
-  decorators: [centered],
+  render: (args) => <DefaultExample {...args} />,
   play: async ({ args, canvas, userEvent }) => {
     const link = canvas.getByRole('link', { name: 'PreviewTip Anchor' });
     await expect(link).toHaveAccessibleDescription(
@@ -43,25 +97,7 @@ export const Default: Story = {
 };
 
 export const AvatarTip: Story = {
-  render: () => (
-    <FlexBox center mt={16} py={96}>
-      <PreviewTip
-        aria-label="sanrio unmotivated gudetama"
-        avatar={
-          <Box bg="navy" borderRadius="full" height="100%" width="100%">
-            <SmileyIndifferentIcon color="yellow" size="100%" />
-          </Box>
-        }
-        height={32}
-        href="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExbGx4aDdoZ3htdm01MjRreTJ2NzZsbXhla2txYmJteGxiZGJ3cTM0bCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/ToMjGpqisXrK0S9hNoA/giphy.webp"
-        linkDescription="# of contributions"
-        overline="Profile"
-        truncateLines={1}
-        username="@coolguy"
-        width={32}
-      />
-    </FlexBox>
-  ),
+  render: () => <AvatarExample />,
   play: async ({ canvas }) => {
     await expect(
       canvas.getByRole('link', { name: 'sanrio unmotivated gudetama' })
@@ -97,35 +133,7 @@ export const FloatingPreviewTip: Story = {
 };
 
 export const LoadingTip: Story = {
-  render: function LoadingPreviewTips() {
-    const [load, setIsTempLoad] = useState(true);
-
-    const onFocus = () => {
-      setTimeout(() => setIsTempLoad(false), 4000);
-    };
-
-    return (
-      <FlexBox center py={96}>
-        <FlexBox justifyContent="space-between" mt={16} py={96} width="100%">
-          <PreviewTip href="/test" linkDescription="loading..." loading>
-            I am a perpetually loading preview.
-          </PreviewTip>
-          <PreviewTip
-            alignment="bottom-start"
-            height={32}
-            href="/test"
-            linkDescription={load ? 'loading...' : 'test'}
-            loading={load}
-            truncateLines={1}
-            width={32}
-            onFocus={onFocus}
-          >
-            I will show loading for a few seconds on keyboard focus.
-          </PreviewTip>
-        </FlexBox>
-      </FlexBox>
-    );
-  },
+  render: () => <LoadingExample />,
   play: async ({ canvas }) => {
     await expect(
       canvas.getByRole('link', { name: 'I am a perpetually loading preview.' })
