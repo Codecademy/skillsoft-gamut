@@ -11,6 +11,6 @@ import DesignTokenTable from '~/components/DesignTokenTable.astro';
 
 Elevation describes how a surface like `Card` renders shadow and lift. The scale has three states — `rest`, `hover`, and `hoverMirrored` — each with a `shadow` and a `transform` token, accessed with a dash-case key, `elevation['<state>-<property>']`. `hoverMirrored` is for a surface that casts its shadow to the right instead of the left, such as `Card`'s `patternRight` shadow.
 
-Shadow colors reference the `shadow-primary` color mode alias, so they follow light and dark mode automatically. A theme can supply its own scale with `addScale('elevation', ...)` — Percipio, for example, replaces the hard offset shadow with a soft, blurred one and no lift.
+Every shadow is drawn in two roles, `shadow-key` (the tight contact layer) and `shadow-ambient` (the soft falloff), so shadows follow color mode automatically. Each theme supplies its own geometry: Codecademy keeps a hard offset, and the other themes use a soft shadow with no lift.
 
 <DesignTokenTable token="elevation" />
