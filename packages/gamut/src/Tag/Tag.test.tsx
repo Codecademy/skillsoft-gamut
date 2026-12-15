@@ -1,7 +1,7 @@
 import { setupRtl } from '@skillsoft/gamut-tests';
 import { describe, expect, it } from 'vitest';
 
-import { Tag } from '..';
+import { Tag } from '.';
 
 const renderView = setupRtl(Tag, { children: 'Python' });
 

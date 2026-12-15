@@ -34,8 +34,8 @@ export const Default: Story = {
         sapiente recusandae iusto.
       </Text>
     ),
-    overline: 'overline is text-secondary and fontFamily: accent',
-    subheading: 'subheading is text-secondary',
+    overline: 'Overline',
+    subheading: 'Subheading',
     ctaText: 'Optional button - must include a callback!',
     ctaCallback: fn(),
     hasPanelBg: true,
@@ -65,9 +65,10 @@ export const Default: Story = {
   },
 };
 
-export const SubtleBgBordered: Story = {
+export const Subtle: Story = {
   args: {
-    body: 'Uses `surface-sunken`. For this example there is a `<Background>` set to `"surface-default"`.',
+    body: 'Uses `surface-sunken`, with `hasBorder` set to false. For this example there is a `<Background>` set to `"surface-default"`.',
+    hasBorder: false,
     heading: 'subtle',
     spacing: 'condensed',
     variant: 'subtle',
