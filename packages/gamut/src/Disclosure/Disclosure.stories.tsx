@@ -15,8 +15,8 @@ const meta: Meta<typeof Disclosure> = {
 export default meta;
 type Story = StoryObj<typeof Disclosure>;
 
-const withPrimaryBackground: Decorator = (StoryComponent) => (
-  <Background bg="background-primary">
+const withSurfaceBackground: Decorator = (StoryComponent) => (
+  <Background bg="surface-default">
     <FlexBox p={16}>
       <StoryComponent />
     </FlexBox>
@@ -67,20 +67,20 @@ export const Default: Story = {
 
 export const SubtleBgBordered: Story = {
   args: {
-    body: 'Uses `background-selected`. For this example there is a `<Background>` set to `"background-primary"`.',
+    body: 'Uses `surface-sunken`. For this example there is a `<Background>` set to `"surface-default"`.',
     heading: 'subtle',
     spacing: 'condensed',
     variant: 'subtle',
   },
-  decorators: [withPrimaryBackground],
+  decorators: [withSurfaceBackground],
 };
 
 export const Transparent: Story = {
   args: {
-    body: 'Notice the border and it uses `background-current` to inherit the existing background color.',
+    body: 'Notice the border and it uses `surface-current` to inherit the existing background color.',
     heading: 'transparent',
     spacing: 'compact',
     variant: 'transparent',
   },
-  decorators: [withPrimaryBackground],
+  decorators: [withSurfaceBackground],
 };

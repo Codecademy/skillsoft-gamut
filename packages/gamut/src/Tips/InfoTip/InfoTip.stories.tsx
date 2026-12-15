@@ -527,7 +527,7 @@ export const InfoTipInsideModal: Story = {
               />
             </FlexBox>
 
-            <Text color="text-disabled" fontSize={14}>
+            <Text color="text-subtle" fontSize={14}>
               The InfoTip inside this modal can be closed with Escape without
               closing the modal itself. Inline placement works correctly.
             </Text>

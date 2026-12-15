@@ -16,9 +16,6 @@ const meta: Meta<typeof ProgressBar> = {
       options: Object.keys(patterns),
       mapping: patterns,
     },
-    variant: {
-      table: { defaultValue: { summary: 'default' } },
-    },
   },
 };
 
@@ -26,9 +23,6 @@ export default meta;
 type Story = StoryObj<typeof ProgressBar>;
 
 export const Default: Story = {
-  args: {
-    variant: 'default',
-  },
   play: async ({ canvas }) => {
     canvas.getByRole('figure');
     canvas.getByText('Progress: 50%');
@@ -40,14 +34,16 @@ export const Large: Story = {
   args: {
     size: 'lg',
     percent: 75,
-    variant: 'blue',
   },
   play: async ({ canvas }) => {
     canvas.getByText('Progress: 75%');
-    await expect(canvas.getByText('75%')).toHaveAttribute(
-      'aria-hidden',
-      'true'
-    );
+    // Two copies of the label (track and bar), both decorative: the screen
+    // reader value comes from the visually hidden "Progress" label.
+    const copies = canvas.getAllByText('75%');
+    await expect(copies).toHaveLength(2);
+    for (const copy of copies) {
+      await expect(copy.closest('[aria-hidden="true"]')).not.toBeNull();
+    }
   },
 };
 
@@ -55,7 +51,6 @@ export const XL: Story = {
   args: {
     size: 'xl',
     percent: 100,
-    variant: 'yellow',
     pattern: patterns.DiagonalADense,
   },
   play: ({ canvas }) => {

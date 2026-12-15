@@ -1,6 +1,6 @@
 import styled from '@emotion/styled';
 import type { PatternProps } from '@skillsoft/gamut-patterns';
-import { theme, variant } from '@skillsoft/gamut-styles';
+import { css, variant } from '@skillsoft/gamut-styles';
 import * as React from 'react';
 
 import { Box } from '../Box';
@@ -21,11 +21,6 @@ export type ProgressBarProps = {
    * How much of the bar to fill in, as a number in [0, 100].
    */
   percent: number;
-
-  /**
-   * Base variant display themes.
-   */
-  variant?: 'blue' | 'yellow' | 'default';
 
   /**
    * Whether to flatten the bottom or top of the progress bar.
@@ -81,23 +76,12 @@ const progressBarSizeVariants = variant({
   },
 });
 
-const progressBarBackgroundVariants = variant({
-  defaultVariant: 'default',
-  base: {
-    borderWidth: '1px',
-    borderStyle: 'solid',
-  },
-  variants: {
-    blue: {
-      bg: 'navy',
-      borderColor: 'border-primary',
-    },
-    yellow: {
-      bg: 'gray-100',
-      borderColor: 'border-primary',
-    },
-    default: {},
-  },
+/* Design's progress map: one sunken track for every bar. */
+const progressBarTrack = css({
+  borderWidth: '1px',
+  borderStyle: 'solid',
+  bg: 'surface-sunken',
+  borderColor: 'border-default',
 });
 
 const progressBarBackgroundOverride = variant({
@@ -111,55 +95,59 @@ const progressBarBackgroundOverride = variant({
   },
 });
 
-const progressBarForegroundVariants = variant({
-  defaultVariant: 'default',
-  base: {
-    alignItems: 'center',
-    height: '100%',
-    display: 'flex',
-    transition: 'width 0.5s',
-    position: 'relative',
-  },
-  variants: {
-    blue: {
-      bg: 'blue',
-      textColor: 'white',
-    },
-    yellow: {
-      bg: 'yellow',
-      textColor: 'navy',
-    },
-    default: {
-      bg: 'text',
-      textColor: 'background',
-    },
-  },
+/* Design's progress map: every bar is `text-default`, with `text-inverse` text. */
+const progressBarBar = css({
+  alignItems: 'center',
+  height: '100%',
+  display: 'flex',
+  transition: 'width 0.5s',
+  position: 'relative',
+  /* Clips the bar's copy of the label to the bar. */
+  overflow: 'hidden',
+  bg: 'text-default',
+  textColor: 'text-inverse',
 });
 
-type ProgressBarElementProps = Pick<
-  ProgressBarProps,
-  'variant' | 'size' | 'flat'
->;
+type ProgressBarElementProps = Pick<ProgressBarProps, 'size' | 'flat'>;
 
 type ProgressBarElementWrapperProps = ProgressBarElementProps & {
   backgroundOverride: 'pattern' | 'none';
 };
 
 const ProgressBarWrapper = styled.div<ProgressBarElementWrapperProps>`
-  ${progressBarBackgroundVariants};
+  ${progressBarTrack};
   ${progressBarSizeVariants};
   ${progressBarBackgroundOverride};
   ${progressBarFlatVariants};
 `;
 
-const Bar = styled(Box)(progressBarForegroundVariants);
+const Bar = styled(Box)(progressBarBar);
 
 const DisplayedPercent = styled.span`
   font-weight: bold;
   padding: 0.5rem;
   text-align: end;
+  white-space: nowrap;
   width: 100%;
 `;
+
+/*
+ * Design's two-tone label: `text-inverse` where it sits on the bar,
+ * `text-default` where it runs onto the track. The track's copy sits at the
+ * same place under the bar, so the bar covers it and the wrapper clips it.
+ */
+const TrackLabel = styled(Box)(
+  css({
+    alignItems: 'center',
+    color: 'text-default',
+    display: 'flex',
+    height: '100%',
+    left: 0,
+    position: 'absolute',
+    top: 0,
+    transition: 'width 0.5s',
+  })
+);
 
 export const ProgressBar: React.FC<ProgressBarProps> = ({
   flat,
@@ -167,10 +155,10 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
   percent,
   pattern: Pattern,
   size = 'sm',
-  variant = 'default',
 }) => {
-  const showBarBorder = percent > 0 || minimumPercent > 0;
   const id = React.useId();
+  const width = `${Math.max(minimumPercent, percent)}%`;
+  const showLabel = ['lg', 'xl'].includes(size);
   return (
     <ProgressBarWrapper
       aria-labelledby={id}
@@ -179,21 +167,21 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
       flat={flat}
       role="figure"
       size={size}
-      variant={variant}
     >
       <Text as="label" id={id} screenreader>{`Progress: ${percent}%`}</Text>
       {Pattern && <Pattern position="absolute" width="100%" zIndex={0} />}
+      {showLabel && (
+        <TrackLabel aria-hidden width={width}>
+          <DisplayedPercent>{percent}%</DisplayedPercent>
+        </TrackLabel>
+      )}
       <Bar
         borderRadiusBottomRight={flat ? 'none' : 'inherit'}
         borderRadiusTopRight={flat ? 'none' : 'inherit'}
-        boxShadow={
-          showBarBorder ? `0.5px 0 0 0.5px ${theme.colors.navy}` : 'none'
-        }
         data-testid="progress-bar-bar"
-        variant={variant}
-        width={`${Math.max(minimumPercent, percent)}%`}
+        width={width}
       >
-        {['lg', 'xl'].includes(size) && (
+        {showLabel && (
           <DisplayedPercent aria-hidden>{percent}%</DisplayedPercent>
         )}
       </Bar>

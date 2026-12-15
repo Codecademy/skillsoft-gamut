@@ -1,0 +1,32 @@
+---
+import { resolveStoryId, storybookOrigin } from '~/lib/storyIndex';
+
+/**
+ * A text link to one story in Storybook. It resolves the story's id the same
+ * way `StoryEmbed` does, so the link keeps working when the story's title
+ * moves. Use it in prose; use `StoryEmbed` to show the story itself.
+ */
+interface Props {
+  /**
+   * Path suffix of the story's file, e.g. "Checkbox/Checkbox.stories.tsx".
+   * Add parent directories if the file name alone is ambiguous.
+   */
+  file: string;
+  /**
+   * Story export name, e.g. "SpacingTight"
+   */
+  story: string;
+}
+
+const { file, story } = Astro.props;
+const id = await resolveStoryId(file, story);
+
+// When Prettier moves a link's text onto its own line (as it does for a link
+// that starts a list item), MDX wraps that text in a <p>. Unwrap a lone <p> so
+// the link stays inline.
+const label = (await Astro.slots.render('default'))
+  .trim()
+  .replace(/^<p>((?:(?!<\/?p[\s>])[\s\S])*)<\/p>$/, '$1');
+---
+
+<a href={`${storybookOrigin}/?path=/story/${id}`} set:html={label} />

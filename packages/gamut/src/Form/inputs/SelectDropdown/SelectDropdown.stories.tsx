@@ -466,22 +466,26 @@ export const NoOptionsAnnouncement: Story = {
     translations: { validationMessage: 'No fruits available' },
     onMenuClose: fn(),
   },
-  render: function NoOptionsAnnouncement(args) {
-    const [hasCustomMessage, setHasCustomMessage] = useState(true);
+  render: (args) => {
+    const NoOptionsAnnouncementContent = () => {
+      const [hasCustomMessage, setHasCustomMessage] = useState(true);
 
-    return (
-      <FlexBox column gap={16} height="15rem">
-        <Box>
-          <StrokeButton size="sm" onClick={() => setHasCustomMessage(false)}>
-            Use default message
-          </StrokeButton>
-        </Box>
-        <SelectDropdown
-          {...args}
-          translations={hasCustomMessage ? args.translations : undefined}
-        />
-      </FlexBox>
-    );
+      return (
+        <FlexBox column gap={16} height="15rem">
+          <Box>
+            <StrokeButton size="sm" onClick={() => setHasCustomMessage(false)}>
+              Use default message
+            </StrokeButton>
+          </Box>
+          <SelectDropdown
+            {...args}
+            translations={hasCustomMessage ? args.translations : undefined}
+          />
+        </FlexBox>
+      );
+    };
+
+    return <NoOptionsAnnouncementContent />;
   },
   play: async ({ args, canvas, userEvent }) => {
     const combobox = canvas.getByRole('combobox');
@@ -994,33 +998,37 @@ export const MultipleSelectControlled: Story = {
       },
     },
   },
-  render: function MultipleSelectControlled() {
-    const [selected, setSelected] = useState<string[]>([]);
+  render: () => {
+    const MultipleSelectControlledContent = () => {
+      const [selected, setSelected] = useState<string[]>([]);
 
-    return (
-      <Box height="20rem">
-        <FormGroup
-          htmlFor="multi-controlled"
-          isSoloField
-          label="Pick your languages"
-        >
-          <SelectDropdown
-            id="multi-controlled"
-            multiple
-            name="multi-controlled"
-            options={multiOptions}
-            translations={{ placeholder: 'Select languages…' }}
-            value={selected}
-            onChange={(opts) => setSelected(opts.map((o) => o.value))}
-          />
-        </FormGroup>
-        <Box color="text-secondary" mt={8}>
-          {selected.length === 0
-            ? 'No languages selected yet.'
-            : `Selected: ${selected.join(', ')}`}
+      return (
+        <Box height="20rem">
+          <FormGroup
+            htmlFor="multi-controlled"
+            isSoloField
+            label="Pick your languages"
+          >
+            <SelectDropdown
+              id="multi-controlled"
+              multiple
+              name="multi-controlled"
+              options={multiOptions}
+              translations={{ placeholder: 'Select languages…' }}
+              value={selected}
+              onChange={(opts) => setSelected(opts.map((o) => o.value))}
+            />
+          </FormGroup>
+          <Box color="text-subtle" mt={8}>
+            {selected.length === 0
+              ? 'No languages selected yet.'
+              : `Selected: ${selected.join(', ')}`}
+          </Box>
         </Box>
-      </Box>
-    );
+      );
+    };
+
+    return <MultipleSelectControlledContent />;
   },
   play: async (context) => {
     const { canvas, userEvent } = context;
@@ -1049,28 +1057,32 @@ export const Creatable: Story = {
     onCreateOption: fn(),
     onInputChange: fn(),
   },
-  render: function Creatable(args) {
-    const [options, setOptions] = useState(['Apple', 'Banana', 'Cherry']);
+  render: (args) => {
+    const CreatableContent = () => {
+      const [options, setOptions] = useState(['Apple', 'Banana', 'Cherry']);
 
-    return (
-      <Box height="15rem">
-        <FormGroup
-          htmlFor="creatable-dropdown"
-          isSoloField
-          label="Type a new fruit and press Enter"
-        >
-          <SelectDropdown
-            {...args}
-            id="creatable-dropdown"
-            options={options}
-            onCreateOption={(inputValue) => {
-              args.onCreateOption?.(inputValue);
-              setOptions((prev) => [...prev, inputValue]);
-            }}
-          />
-        </FormGroup>
-      </Box>
-    );
+      return (
+        <Box height="15rem">
+          <FormGroup
+            htmlFor="creatable-dropdown"
+            isSoloField
+            label="Type a new fruit and press Enter"
+          >
+            <SelectDropdown
+              {...args}
+              id="creatable-dropdown"
+              options={options}
+              onCreateOption={(inputValue) => {
+                args.onCreateOption?.(inputValue);
+                setOptions((prev) => [...prev, inputValue]);
+              }}
+            />
+          </FormGroup>
+        </Box>
+      );
+    };
+
+    return <CreatableContent />;
   },
   play: async ({ args, canvas, canvasElement, userEvent }) => {
     const combobox = canvas.getByRole('combobox');
@@ -1149,30 +1161,34 @@ Use this when you only need the final value on submit and no other part of the U
     },
   },
   args: { onChange: fn() },
-  render: function CreatableMultiUncontrolled(args) {
-    const [options, setOptions] = useState(['Apple', 'Banana', 'Cherry']);
+  render: (args) => {
+    const CreatableMultiUncontrolledContent = () => {
+      const [options, setOptions] = useState(['Apple', 'Banana', 'Cherry']);
 
-    return (
-      <Box height="18rem">
-        <FormGroup
-          htmlFor="creatable-multi-uncontrolled"
-          isSoloField
-          label="Pick fruits or add your own"
-        >
-          <SelectDropdown
-            isCreatable
-            multiple
-            name="creatable-multi-uncontrolled"
-            options={options}
-            translations={{ placeholder: 'Select or type to add…' }}
-            onChange={args.onChange as MultiSelectDropdownProps['onChange']}
-            onCreateOption={(inputValue) =>
-              setOptions((prev) => [...prev, inputValue])
-            }
-          />
-        </FormGroup>
-      </Box>
-    );
+      return (
+        <Box height="18rem">
+          <FormGroup
+            htmlFor="creatable-multi-uncontrolled"
+            isSoloField
+            label="Pick fruits or add your own"
+          >
+            <SelectDropdown
+              isCreatable
+              multiple
+              name="creatable-multi-uncontrolled"
+              options={options}
+              translations={{ placeholder: 'Select or type to add…' }}
+              onChange={args.onChange as MultiSelectDropdownProps['onChange']}
+              onCreateOption={(inputValue) =>
+                setOptions((prev) => [...prev, inputValue])
+              }
+            />
+          </FormGroup>
+        </Box>
+      );
+    };
+
+    return <CreatableMultiUncontrolledContent />;
   },
   play: createKeepsSelections,
 };
@@ -1191,105 +1207,113 @@ Use this when you need to read or reset the selection from outside the component
     },
   },
   args: { onChange: fn() },
-  render: function CreatableMulti(args) {
-    const [options, setOptions] = useState(['Apple', 'Banana', 'Cherry']);
-    const [value, setValue] = useState<string[]>([]);
-    const onChange = args.onChange as MultiSelectDropdownProps['onChange'];
+  render: (args) => {
+    const CreatableMultiContent = () => {
+      const [options, setOptions] = useState(['Apple', 'Banana', 'Cherry']);
+      const [value, setValue] = useState<string[]>([]);
+      const onChange = args.onChange as MultiSelectDropdownProps['onChange'];
 
-    return (
-      <Box height="18rem">
-        <FormGroup
-          htmlFor="creatable-multi-dropdown"
-          isSoloField
-          label="Pick fruits or add your own"
-        >
-          <SelectDropdown
-            isCreatable
-            multiple
-            name="creatable-multi-dropdown"
-            options={options}
-            translations={{ placeholder: 'Select or type to add…' }}
-            value={value}
-            onChange={(selected, meta) => {
-              setValue(selected.map((option) => option.value));
+      return (
+        <Box height="18rem">
+          <FormGroup
+            htmlFor="creatable-multi-dropdown"
+            isSoloField
+            label="Pick fruits or add your own"
+          >
+            <SelectDropdown
+              isCreatable
+              multiple
+              name="creatable-multi-dropdown"
+              options={options}
+              translations={{ placeholder: 'Select or type to add…' }}
+              value={value}
+              onChange={(selected, meta) => {
+                setValue(selected.map((option) => option.value));
 
-              if (meta.action === 'create-option' && meta.option) {
-                setOptions((prev) => [...prev, meta.option.value]);
-              }
+                if (meta.action === 'create-option' && meta.option) {
+                  setOptions((prev) => [...prev, meta.option.value]);
+                }
 
-              onChange?.(selected, meta);
-            }}
-          />
-        </FormGroup>
-      </Box>
-    );
+                onChange?.(selected, meta);
+              }}
+            />
+          </FormGroup>
+        </Box>
+      );
+    };
+
+    return <CreatableMultiContent />;
   },
   play: createKeepsSelections,
 };
 
 export const CreatableWithValidation: Story = {
-  render: function CreatableWithValidation() {
-    const [options, setOptions] = useState(['Apple', 'Banana', 'Cherry']);
-    const [error, setError] = useState<string | undefined>();
-    const lastInputRef = useRef('');
+  render: () => {
+    const CreatableWithValidationContent = () => {
+      const [options, setOptions] = useState(['Apple', 'Banana', 'Cherry']);
+      const [error, setError] = useState<string | undefined>();
+      const lastInputRef = useRef('');
 
-    const validate = (inputValue: string) => {
-      const trimmed = inputValue.trim();
-      if (trimmed.length < 3) return 'Enter at least 3 characters.';
-      if (!/^[a-zA-Z\s]+$/.test(trimmed)) return 'Only letters are allowed.';
-      return undefined;
+      const validate = (inputValue: string) => {
+        const trimmed = inputValue.trim();
+        if (trimmed.length < 3) return 'Enter at least 3 characters.';
+        if (!/^[a-zA-Z\s]+$/.test(trimmed)) return 'Only letters are allowed.';
+        return undefined;
+      };
+
+      const handleInputChange = (
+        inputValue: string,
+        { action }: InputActionMeta
+      ) => {
+        if (action === 'input-change') {
+          lastInputRef.current = inputValue;
+          setError(validate(inputValue));
+          return;
+        }
+
+        if (action === 'input-blur' && lastInputRef.current) {
+          setError(validate(lastInputRef.current));
+        }
+      };
+
+      return (
+        <Box height="15rem">
+          <FormGroup
+            error={error}
+            htmlFor="creatable-validated-dropdown"
+            isSoloField
+            label="Pick a fruit name that is at least 3 letters long"
+          >
+            <SelectDropdown
+              error={Boolean(error)}
+              isCreatable
+              isValidNewOption={(inputValue: string) =>
+                !validate(inputValue) && inputValue.trim().length > 0
+              }
+              name="creatable-validated-dropdown"
+              options={options}
+              translations={{
+                placeholder: 'Type at least 3 letters to add…',
+                validationMessage: ({ inputValue }) =>
+                  validate(inputValue) ?? 'No matching fruit',
+              }}
+              onChange={() => {
+                lastInputRef.current = '';
+                setError(undefined);
+              }}
+              onCreateOption={(inputValue) => {
+                setOptions((prev) => [...prev, inputValue.trim()]);
+                lastInputRef.current = '';
+                setError(undefined);
+              }}
+              onInputChange={handleInputChange}
+            />
+          </FormGroup>
+        </Box>
+      );
     };
 
-    const handleInputChange = (
-      inputValue: string,
-      { action }: InputActionMeta
-    ) => {
-      if (action === 'input-change') {
-        lastInputRef.current = inputValue;
-        setError(validate(inputValue));
-        return;
-      }
-
-      if (action === 'input-blur' && lastInputRef.current) {
-        setError(validate(lastInputRef.current));
-      }
-    };
-
-    return (
-      <Box height="15rem">
-        <FormGroup
-          error={error}
-          htmlFor="creatable-validated-dropdown"
-          isSoloField
-          label="Pick a fruit name that is at least 3 letters long"
-        >
-          <SelectDropdown
-            error={Boolean(error)}
-            isCreatable
-            isValidNewOption={(inputValue: string) =>
-              !validate(inputValue) && inputValue.trim().length > 0
-            }
-            name="creatable-validated-dropdown"
-            options={options}
-            translations={{
-              placeholder: 'Type at least 3 letters to add…',
-              validationMessage: ({ inputValue }) =>
-                validate(inputValue) ?? 'No matching fruit',
-            }}
-            onChange={() => {
-              lastInputRef.current = '';
-              setError(undefined);
-            }}
-            onCreateOption={(inputValue) => {
-              setOptions((prev) => [...prev, inputValue.trim()]);
-              lastInputRef.current = '';
-              setError(undefined);
-            }}
-            onInputChange={handleInputChange}
-          />
-        </FormGroup>
-      </Box>
-    );
+    return <CreatableWithValidationContent />;
   },
   play: async ({ canvas, userEvent }) => {
     const combobox = canvas.getByRole('combobox');
@@ -1370,7 +1394,10 @@ export const CustomInputProps: Story = {
 
     const hiddenInput = queryHiddenInput(canvasElement, 'what');
     await expect(hiddenInput).toHaveAttribute('data-validation', 'required');
-    await expect(hiddenInput).toHaveAttribute('data-hidden-attr', 'hidden-value');
+    await expect(hiddenInput).toHaveAttribute(
+      'data-hidden-attr',
+      'hidden-value'
+    );
     await expect(hiddenInput).toHaveAttribute('name', 'what');
     await expect(hiddenInput).not.toHaveAttribute('data-cy');
     await expect(hiddenInput).not.toHaveAttribute('data-testid');

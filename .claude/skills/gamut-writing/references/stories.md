@@ -47,7 +47,7 @@ Removing a story drops a docs example, a test, and an a11y run at once. Before y
 
 1. **Every variant value still renders somewhere.** A story that renders a distinct variant or state is its axe coverage. Move the value onto a surviving story's args (Pagination `ChapterSize` became `variant: 'text'` on another story; DataList `HideSelectAll` became `variant: 'card'`), so the remaining stories each show a different variant rather than all showing the default.
 2. **Every unique `play` assertion moves onto another story's `play`.** Adjust that story's args if it needs them. A new `*.test.tsx` is only for what a `play` can't assert (see the play-or-unit-test table in `gamut-repo-testing`).
-3. **No docs page embeds it.** Search `packages/gamut-docs` for the story id. Where a page embedded it, describe its values in prose there, and put any new grid embed under a heading that names what it shows.
+3. **No docs page embeds it.** Search `packages/gamut-docs` for `story="<ExportName>"` (pages embed with `StoryEmbed` and link with `StoryLink`, both by `file` and `story`). Where a page embedded it, describe its values in prose there, and put any new grid embed under a heading that names what it shows.
 
 **Fold** a story into another only when the two show the same thing, one is a subset of the other, or a single value fits onto an existing story. Keep independent behaviors in separate stories: each story is its own named test, and a combined `play` stops at its first failure, hides the checks after it, and comes to depend on order (shared `fn()` spies, leftover open state). The test for a `play`'s size is in `gamut-repo-testing`'s Granularity section.
 
@@ -141,7 +141,7 @@ Show code always comes from the story itself. Don't hand-write the snippet with 
 
 - Set `title` to the docs site category and the component name, in sentence case (`'Inputs & forms/Radio'`), so the Storybook sidebar matches the docs site.
 - Name a story after the case it shows: `WithCloseButton`, `Dismissible`, `AriaLabelOnly`. A prop value that is the component's default makes a poor name; Toggle's `Medium` became `AriaLabelOnly` once it was clear the story's real case was a toggle named only by `ariaLabel`.
-- Story export names become the ids docs pages embed. Search `packages/gamut-docs` for the old id before renaming or removing an export.
+- Docs pages embed a story by its file and export name, so renaming or removing an export breaks every page that points at it, and the docs build fails. Search `packages/gamut-docs` for `story="<OldName>"` first. Changing the meta's `title` doesn't break embeds.
 - Use concrete values a reader would really see: a badge says `Beta`, a label says **Save changes**, a boolean is `isModalOpen`. Placeholder names like `foo`, `bar`, or `isBar` make the reader translate before they can evaluate, and make the copied snippet worse.
 - `.vscode/stories.code-snippets` has a `component-story` scaffold for the file skeleton. Mention it to a human writing stories by hand.
 
