@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { codecademyTheme } from '../codecademy';
-import { gamutTheme } from '../gamut';
+import { codecademyTheme } from './codecademy';
+import { gamutTheme } from './gamut';
 
 /*
  * Theme elevations draw every depth in the shadow roles, so
