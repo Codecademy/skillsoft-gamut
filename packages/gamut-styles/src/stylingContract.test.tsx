@@ -3,17 +3,17 @@ import { render } from '@testing-library/react';
 import { parse } from 'culori';
 import { describe, expect, it } from 'vitest';
 
-import { Background } from '../Background';
+import { Background } from './Background';
 import {
   ColorMode,
   modeColorProps,
   useColorModes,
   useCurrentMode,
-} from '../ColorMode';
-import { GamutProvider } from '../GamutProvider';
-import { codecademyTheme, gamutTheme } from '../themes';
-import { themed } from '../utilities';
-import { css, states, system, variant } from '../variance';
+} from './ColorMode';
+import { GamutProvider } from './GamutProvider';
+import { codecademyTheme, gamutTheme } from './themes';
+import { themed } from './utilities';
+import { css, states, system, variant } from './variance';
 
 /*
  * The styling-function contract: every css-in-js function that takes a color

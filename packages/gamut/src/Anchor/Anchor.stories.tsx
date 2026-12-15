@@ -42,38 +42,6 @@ const meta: Meta<typeof Anchor> = {
 
 export default meta;
 
-const AnchorVariants = ({ useIcon }: { useIcon: boolean }) => (
-  <LayoutGrid>
-    {(['light', 'dark'] as const).map((mode) => (
-      <Column key={mode} size={6}>
-        <ColorMode
-          bg="surface-default"
-          display="grid"
-          gridTemplateColumns="repeat(4, 1fr)"
-          mode={mode}
-          p={32}
-        >
-          {variants.map((variant) => (
-            <Box key={`${variant}-${mode}`}>
-              <Text as="p" fontWeight="title">
-                {startCase(variant)}
-              </Text>
-              <Anchor
-                href={`#${variant}`}
-                icon={useIcon ? icons.MiniStarIcon : undefined}
-                mr={8}
-                variant={variant}
-              >
-                Click Me
-              </Anchor>
-            </Box>
-          ))}
-        </ColorMode>
-      </Column>
-    ))}
-  </LayoutGrid>
-);
-
 type Story = StoryObj<typeof Anchor>;
 
 export const Default: Story = {
@@ -117,11 +85,43 @@ export const IconAnchor: Story = {
 };
 
 export const Modes: Story = {
-  render: () => <AnchorVariants useIcon={false} />,
+  args: { icon: undefined },
+  render: (args) => (
+    <LayoutGrid>
+      {(['light', 'dark'] as const).map((mode) => (
+        <Column key={mode} size={6}>
+          <ColorMode
+            bg="surface-default"
+            display="grid"
+            gridTemplateColumns="repeat(4, 1fr)"
+            mode={mode}
+            p={32}
+          >
+            {variants.map((variant) => (
+              <Box key={`${variant}-${mode}`}>
+                <Text as="p" fontWeight="title">
+                  {startCase(variant)}
+                </Text>
+                <Anchor
+                  href={`#${variant}`}
+                  icon={args.icon}
+                  mr={8}
+                  variant={variant}
+                >
+                  Click Me
+                </Anchor>
+              </Box>
+            ))}
+          </ColorMode>
+        </Column>
+      ))}
+    </LayoutGrid>
+  ),
 };
 
 export const IconModes: Story = {
-  render: () => <AnchorVariants useIcon />,
+  args: { icon: icons.MiniStarIcon },
+  render: Modes.render,
 };
 
 export const PolymorphicAnchor: Story = {
