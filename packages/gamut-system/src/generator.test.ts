@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { validateMigration } from '../migration';
-import type { Grade } from '../ramp';
+import { validateMigration } from './migration';
+import type { Grade } from './ramp';
 import {
   CHROMA_CURVE,
   contrast,
@@ -12,12 +12,12 @@ import {
   NEUTRAL_CHROMA_MULTIPLIER,
   oklchToHex,
   SEPARATION_GUARANTEE,
-} from '../ramp';
-import { MODES, ROLE_TOKENS } from '../roles';
-import { createColorSystem } from '../system';
-import type { ThemeInput } from '../themeInput';
-import { DEFAULT_THEME_INPUT, THEME_INPUTS } from '../themes';
-import { validate } from '../validate';
+} from './ramp';
+import { MODES, ROLE_TOKENS } from './roles';
+import { createColorSystem } from './system';
+import type { ThemeInput } from './themeInput';
+import { DEFAULT_THEME_INPUT, THEME_INPUTS } from './themes';
+import { validate } from './validate';
 
 /*
   What the generator promises for any theme, not just ours. The values gamut's

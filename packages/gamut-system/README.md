@@ -165,7 +165,7 @@ themes/gamut.ts         one hue per slot (or just `primary`)
   → generate.ts             Style Dictionary → tokens.css, read back and checked again
 ```
 
-`src/__tests__/generator.test.ts` holds the rules: every grade's lightness, chroma inside sRGB, the separation guarantee at every hue, one role mapping for every theme, and every check passing for gamut's themes and for a primary at every 5° of hue.
+`src/generator.test.ts` holds the rules: every grade's lightness, chroma inside sRGB, the separation guarantee at every hue, one role mapping for every theme, and every check passing for gamut's themes and for a primary at every 5° of hue.
 
 After changing the generator, regenerate gamut's themes and review the diff:
 
