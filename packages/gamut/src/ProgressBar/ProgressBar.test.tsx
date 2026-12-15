@@ -2,8 +2,8 @@ import { MockGamutProvider } from '@skillsoft/gamut-tests';
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
+import type { ProgressBarProps } from '.';
 import { ProgressBar } from '.';
-import type { ProgressBarProps } from './types';
 
 describe('ProgressBar', () => {
   describe.each([
@@ -15,7 +15,7 @@ describe('ProgressBar', () => {
       const renderWithLogicalProps = (props: Partial<ProgressBarProps> = {}) =>
         render(
           <MockGamutProvider useLogicalProperties={useLogicalProperties}>
-            <ProgressBar percent={50} variant="blue" {...props} />
+            <ProgressBar percent={50} {...props} />
           </MockGamutProvider>
         );
 

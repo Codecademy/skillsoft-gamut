@@ -33,6 +33,24 @@ describe('theme role overrides', () => {
     });
   });
 
+  /* A bare-reference override keeps the role's alpha, so the emitted entry is -a12. */
+  it('emit the translucent entry a bare-reference override needs', () => {
+    const system = createColorSystem({
+      ...gamutThemeInput,
+      overrides: {
+        roles: {
+          light: { 'shadow-ambient': { slot: 'primary', grade: 800 } },
+        },
+      },
+    });
+    const palette = toDtcgPalette(system) as Record<string, unknown>;
+    const value = toDtcgMode(system, 'light')['shadow-ambient'] as {
+      $value: string;
+    };
+    expect(value.$value).toBe('{palette.primary.800-a12}');
+    expect(resolveRef(palette, value.$value)).toBeDefined();
+  });
+
   /* Every reference the emitted JSON makes has a palette entry to resolve to. */
   it('emits a palette entry for every role reference', () => {
     const system = createColorSystem(codecademyThemeInput);

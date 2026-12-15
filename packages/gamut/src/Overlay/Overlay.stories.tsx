@@ -27,7 +27,7 @@ const meta: Meta<typeof Overlay> = {
               args.onRequestClose();
             }}
           >
-            <Background bg="background" borderRadius="md">
+            <Background bg="surface-raised" borderRadius="md">
               <FlexBox
                 alignItems="center"
                 data-testid="overlay-content"

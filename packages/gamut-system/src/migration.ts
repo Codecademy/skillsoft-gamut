@@ -1405,7 +1405,7 @@ export const COMPONENTS: ComponentMapping[] = [
     id: 'progress',
     name: 'ProgressBar / Loading',
     summary:
-      'Every bar is `text-default` on a sunken track, blue and yellow included, and the navy edge goes away. The label is two-tone: `text-inverse` where it sits on the bar, `text-default` where it sits on the track.',
+      'Every bar is `text-default` on a sunken track, and the navy edge goes away. The `blue` and `yellow` variants are removed with the `variant` prop. The label is two-tone: `text-inverse` where it sits on the bar, `text-default` where it sits on the track.',
     variants: [
       {
         name: 'Bar',
@@ -1420,7 +1420,7 @@ export const COMPONENTS: ComponentMapping[] = [
         name: 'Blue, Yellow',
         slots: [
           s('Bar', 'fill', 'blue / yellow', 'text-default', {
-            note: 'The same as the default bar.',
+            note: 'Removed: the default bar.',
           }),
           s('Bar label', 'text', 'white / navy', 'text-inverse'),
         ],
