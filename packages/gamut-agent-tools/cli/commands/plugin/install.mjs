@@ -3,11 +3,6 @@ import { resolve } from 'node:path';
 
 import { claudePluginSpec, marketplaceName } from '../../lib/claude.mjs';
 import { cursorDestPath } from '../../lib/cursor.mjs';
-import {
-  installDesignMd,
-  listCanonicalThemes,
-  resolveTheme,
-} from '../../lib/design.mjs';
 import { log, warn } from '../../lib/io.mjs';
 import { runCommand } from '../../lib/run-command.mjs';
 import { getFlag, resolveSourceRoot } from '../../lib/source-root.mjs';
@@ -151,31 +146,18 @@ export default async function install(args) {
     );
   }
 
-  const sourceRoot = await resolveSourceRoot(args);
-  const theme = getFlag(args, '--theme');
-  const force = args.includes('--force');
-
-  if (theme) {
-    resolveTheme(theme);
+  if (args.includes('--theme')) {
+    throw new Error(
+      '--theme was removed: gamut no longer ships DESIGN.md files, because ' +
+        'they described the old color palettes. Run the command without it.'
+    );
   }
+
+  const sourceRoot = await resolveSourceRoot(args);
 
   if (target === 'cursor') {
     await installCursor(sourceRoot, scope);
   } else if (target === 'claude') {
     await installClaude(sourceRoot);
   }
-
-  if (theme) {
-    const { dest, label } = await installDesignMd(
-      sourceRoot,
-      process.cwd(),
-      theme,
-      {
-        force,
-      }
-    );
-    log(`DESIGN.md: installed (${label}) → ${dest}`);
-  }
 }
-
-export { listCanonicalThemes };

@@ -98,9 +98,9 @@ const Page = () => (
 );
 ```
 
-### `background-current` CSS variable
+### `surface-current` CSS variable
 
-When `<Background>` is rendered, it sets a `background-current` CSS variable on the theme. Use this to reference an ancestor's background color (e.g. for simulating transparency or masking content).
+When `<Background>` is rendered, it sets a `surface-current` CSS variable on the theme. Use this to reference an ancestor's background color (e.g. for simulating transparency or masking content).
 
 ## Color mode hooks
 
@@ -134,7 +134,7 @@ These tokens describe roles; actual colors come from the active theme + ColorMod
 
 ## Raw palette (Core-centric reference)
 
-Raw tokens name fixed swatches for `<Background bg="…">`, illustration, and surfaces. Confirm allowed keys in the active theme or `DESIGN.md` before using in non-Core apps.
+Raw tokens name fixed swatches for `<Background bg="…">`, illustration, and surfaces. Confirm allowed keys in the active theme before using them in non-Core apps.
 
 Named shorthand aliases on Core: `beige`, `blue`, `green`, `hyper`, `navy`, `orange`, `pink`, `red`, `yellow`, `black`, `white`
 
@@ -142,7 +142,7 @@ Named shorthand aliases on Core: `beige`, `blue`, `green`, `hyper`, `navy`, `ora
 
 ```
 Which product theme is GamutProvider using?
-  └─ Unknown → check DESIGN.md / gamut-theming / Storybook theme page
+  └─ Unknown → check gamut-theming / Storybook theme page
 
 Coloring UI text or backgrounds?
   └─ Must adapt to light/dark OR theme? → semantic alias (text, background, primary, …)
