@@ -66,7 +66,7 @@ export const colorRolesPreset: Preset<ColorRolesManifest> = {
     'color-roles:themes':
       "Old theme names moved: `coreTheme`, `adminTheme` and `platformTheme` → `codecademyTheme`, and `percipioTheme` and `lxStudioTheme` → `gamutTheme`. Old theme types became `GamutTheme`, which types every theme, and `GamutProvider` no longer passes `theme={gamutTheme}`, the default. Admin and platform apps now get old core's hard-offset shadows, and lxStudio apps the Gamut theme's fonts and shadows: check them.",
     'color-roles:mode-flip':
-      'Some components used a variant that forced dark mode: Card `navy` and `hyper`, Tabs `block`, ProgressBar `blue`. They follow the page now, so they render light. Where one should stay dark, wrap it in `<ColorMode mode="dark" bg="surface-default">`, then delete the comment.',
+      'Some components used a variant that forced dark mode: Card `navy` and `hyper`, Tabs `block`, ProgressBar `blue` and `yellow`. They follow the page now, so they render light. Where one should stay dark, wrap it in `<ColorMode mode="dark" bg="surface-default">`, then delete the comment.',
     'color-roles:alert':
       'Alert’s `general`, `success` and `error` fills are light tints now (they were saturated blue, green and red), so an Alert’s content renders in light mode. Check any children that set their own colors, like white text.',
     'color-roles:platform-dark':

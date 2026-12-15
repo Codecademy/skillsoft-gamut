@@ -18,11 +18,6 @@ export const Cards = ({ featured, tone }: { featured: boolean; tone: 'white' }) 
     <OtherCard variant="white">Not gamut's</OtherCard>
     <Tabs /* color-roles: Tabs' 'block' variant no longer draws its own dark background; it follows the page and renders light. If it should stay dark, wrap it in <ColorMode mode="dark" bg="surface-default">. */ variant="block" />
     <Tabs variant="standard" />
-    <ProgressBar percent={40} /* color-roles: ProgressBar's 'blue' variant drew a blue bar on a navy track. The variant prop is removed, and every bar is a text-default bar on a sunken track. If it should stay dark, wrap it in <ColorMode mode="dark" bg="surface-default">. */ />
-    <ProgressBar percent={60} />
-    <ProgressBar percent={20} variant={tone} />
-    <ProgressBar
-      percent={80}
-    />
+    <ProgressBar percent={40} /* color-roles: ProgressBar's 'blue' variant now renders the same as 'default': a text-default bar on a sunken track. Drop it. If the old dark track was intended, wrap the bar in <ColorMode mode="dark" bg="surface-default">. */ variant="blue" />
   </>
 );

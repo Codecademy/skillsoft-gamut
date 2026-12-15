@@ -41,9 +41,8 @@ import { GAMUT_ONLY_KEYS, owners } from './owners';
     `var(--color-text-default)` (stylesheets are the
     color-roles-stylesheets migration);
   - component props whose values changed (components.ts): Card's
-    `variant` onto design's `default` and `brand`, ProgressBar's removed
-    `variant` deleted, and a comment where a variant that forced dark mode
-    now follows the page.
+    `variant` onto design's `default` and `brand`, and a comment where a
+    variant that forced dark mode now follows the page.
 
   Only where Gamut reads the name (owners.ts): props of Gamut components
   and arguments of Gamut's style helpers. HTML and SVG elements, `style`
@@ -729,16 +728,10 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
         else if (attr.value?.type === 'JSXExpressionContainer') {
           gather(attr.value.expression);
         }
-        /* A removed prop goes whole, once every value it can take is known. */
-        const removing =
-          !dynamic &&
-          lits.length > 0 &&
-          lits.every((lit) => changes[lit.value]?.remove);
-        const inPlace: string[] = [];
         for (const lit of lits) {
           const change = changes[lit.value];
           if (!change) continue;
-          if (change.to && !removing) {
+          if (change.to) {
             edits.push({
               start: lit.start + 1,
               end: lit.end - 1,
@@ -746,11 +739,7 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
             });
           }
           if (change.comment) {
-            if (removing) {
-              if (!inPlace.includes(change.comment)) {
-                inPlace.push(change.comment);
-              }
-            } else if (!marked(attr.start)) {
+            if (!marked(attr.start)) {
               edits.push({
                 start: attr.start,
                 end: attr.start,
@@ -761,22 +750,7 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
           }
           if (change.note) note(change.note);
         }
-        if (removing) {
-          /* Take the whitespace in front with it, so no gap is left. */
-          let start = attr.start;
-          while (start > 0 && /\s/.test(source[start - 1])) start -= 1;
-          edits.push({
-            start,
-            end: attr.end,
-            text: inPlace.map((c) => ` /* ${MARK} ${c} */`).join(''),
-          });
-        }
-        if (dynamic && Object.values(changes).every((c) => c.remove)) {
-          warn(
-            attr,
-            `${owner.component}'s \`${prop}\` prop is removed, and it's set from an expression the codemod can't read. Delete it.`
-          );
-        } else if (dynamic) {
+        if (dynamic) {
           const list = Object.entries(changes)
             .map(([from, c]) => (c.to ? `'${from}' → '${c.to}'` : `'${from}'`))
             .join(', ');

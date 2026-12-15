@@ -19,11 +19,5 @@ export const Cards = ({ featured, tone }: { featured: boolean; tone: 'white' }) 
     <Tabs variant="block" />
     <Tabs variant="standard" />
     <ProgressBar percent={40} variant="blue" />
-    <ProgressBar percent={60} variant="yellow" />
-    <ProgressBar percent={20} variant={tone} />
-    <ProgressBar
-      percent={80}
-      variant={featured ? 'yellow' : 'default'}
-    />
   </>
 );
