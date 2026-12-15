@@ -2,8 +2,8 @@ import { MockGamutProvider } from '@skillsoft/gamut-tests';
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import { ProgressBar } from '.';
 import type { ProgressBarProps } from '.';
+import { ProgressBar } from '.';
 
 describe('ProgressBar', () => {
   describe.each([
