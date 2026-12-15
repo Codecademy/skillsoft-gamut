@@ -1,0 +1,40 @@
+{
+  "name": "gamut-system",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/gamut-system/src",
+  "projectType": "library",
+  "tags": [],
+  "targets": {
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    },
+    "build": {
+      "outputs": ["{projectRoot}/dist"],
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "packages/gamut-system",
+        "commands": [
+          "rm -rf ./dist",
+          "tsdown",
+          "tsc --emitDeclarationOnly --project tsconfig.lib.json",
+          "chmod +x ./dist/cli.mjs"
+        ],
+        "parallel": false
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "outputs": ["{workspaceRoot}/coverage/vitest/gamut-system"],
+      "options": {
+        "command": "vitest run --project=node packages/gamut-system/"
+      }
+    },
+    "clean": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "{projectRoot}",
+        "command": "rm -rf ./dist"
+      }
+    }
+  }
+}

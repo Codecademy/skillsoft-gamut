@@ -1,5 +1,5 @@
 import type { EmotionCache, Theme } from '@emotion/react';
-import { CacheProvider, ThemeProvider } from '@emotion/react';
+import { CacheProvider, Global, ThemeProvider } from '@emotion/react';
 import type { CSSObject } from '@skillsoft/variance';
 import { MotionConfig } from 'framer-motion';
 import { setNonce } from 'get-nonce';
@@ -9,13 +9,23 @@ import * as React from 'react';
 import { createEmotionCache } from './cache';
 import { Reboot, Typography } from './globals';
 import { Variables } from './globals/Variables';
-import { coreTheme } from './themes/core';
+import { gamutTheme } from './themes/gamut';
 
 export interface GamutProviderProps {
   children?: React.ReactNode;
   useGlobals?: boolean;
+  /*
+   * Whether to inject the theme's color tokens. A theme on the generated
+   * color system carries its theme's tokens.css as `tokensCss`: that theme's
+   * colors only, starting on :root in the theme's initial mode. Turn it off
+   * only if the page loads the theme's CSS file itself
+   * (`@skillsoft/gamut-styles/tokens/<theme>.css`, or the one a team's
+   * `gamut-system build` wrote).
+   */
+  useTokens?: boolean;
   useCache?: boolean;
-  theme: Theme;
+  /* The theme to provide. Defaults to `gamutTheme`. */
+  theme?: Theme;
   variables?: Record<string, CSSObject>;
   /**
    * Pass a cache to the provider to override the default cache
@@ -51,9 +61,10 @@ export const useNonce = (): string | undefined =>
 export const GamutProvider: React.FC<GamutProviderProps> = ({
   children,
   cache,
-  theme = coreTheme,
+  theme = gamutTheme,
   variables,
   useGlobals = true,
+  useTokens = true,
   useCache = true,
   nonce,
   useLogicalProperties = false,
@@ -89,6 +100,8 @@ export const GamutProvider: React.FC<GamutProviderProps> = ({
 
   const globals = shouldInsertGlobals && (
     <>
+      {/* First, so tokens.css's @layer order is declared before anything else. */}
+      {useTokens && 'tokensCss' in theme && <Global styles={theme.tokensCss} />}
       <Typography theme={themeWithLogicalProperties} />
       <Reboot theme={themeWithLogicalProperties} />
       <Variables variables={theme._variables} />

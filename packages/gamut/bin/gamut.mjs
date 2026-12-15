@@ -45,14 +45,13 @@ function printPluginHelp() {
 gamut plugin — Manage the Gamut plugin
 
 Subcommands:
-  install [target] [--scope <scope>] [--theme <theme>]  Install the plugin (+ optional DESIGN.md)
-  remove  [target]                                      Remove an installed plugin
-  update  [target] [--scope <scope>] [--theme <theme>]  Update an installed plugin
-  list                                                   Show installation status for all targets
+  install [target] [--scope <scope>]  Install the plugin
+  remove  [target]                    Remove an installed plugin
+  update  [target] [--scope <scope>]  Update an installed plugin
+  list                                Show installation status for all targets
 
 Targets:   cursor (default)  |  claude
 Scopes:    all (default)     |  skills  |  rules  |  agents
-Themes:    core | admin | platform | percipio | lxstudio  (--theme copies DESIGN.md to repo root)
 
 Run "gamut plugin <subcommand> --help" for subcommand-specific options.
 
@@ -62,7 +61,6 @@ automatically the first time you run "gamut plugin install" or "update".
 Examples:
   gamut plugin install
   gamut plugin install claude
-  gamut plugin install cursor --theme percipio
   gamut plugin install cursor --scope skills
   gamut plugin remove claude
   gamut plugin update
@@ -85,10 +83,6 @@ Arguments:
 Options:
   --scope <scope>      Content to install (default: all)
                        all | skills | rules | agents
-  --theme <theme>      Copy DESIGN.*.md to ./DESIGN.md in the current directory
-                       core | admin | platform | percipio | lxstudio
-                       (admin/platform use Codecademy DESIGN; aliases: codecademy, cc, lx-studio)
-  --force              Overwrite existing DESIGN.md when using --theme
   --plugin-dir <path>  Use this directory instead of ${AGENT_TOOLS_PACKAGE}
   --no-install         Don't auto-install ${AGENT_TOOLS_PACKAGE} if missing
   -h, --help           Show this help message
@@ -100,8 +94,6 @@ proceeding, unless --no-install is passed.
 Examples:
   gamut plugin install
   gamut plugin install claude
-  gamut plugin install cursor --theme core
-  gamut plugin install cursor --theme percipio --force
   gamut plugin install cursor --scope skills
   gamut plugin install cursor --plugin-dir ./my-agent-tools
 `,
@@ -119,8 +111,6 @@ Arguments:
 Options:
   --scope <scope>      Content to update (default: all)
                        all | skills | rules | agents
-  --theme <theme>      Refresh ./DESIGN.md (same themes as install)
-  --force              Overwrite existing DESIGN.md when using --theme
   --plugin-dir <path>  Use this directory instead of ${AGENT_TOOLS_PACKAGE}
   --no-install         Don't auto-install ${AGENT_TOOLS_PACKAGE} if missing
   -h, --help           Show this help message
@@ -128,7 +118,6 @@ Options:
 Examples:
   gamut plugin update
   gamut plugin update claude
-  gamut plugin update cursor --theme core --force
   gamut plugin update cursor --scope skills
 `,
   list: `

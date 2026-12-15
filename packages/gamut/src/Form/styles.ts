@@ -11,7 +11,7 @@ export type conditionalStyleProps = {
 export enum InputSelectors {
   HOVER = '&:hover',
   ACTIVE = '&:active',
-  PLACEHOLDER = '&:placeholder',
+  PLACEHOLDER = '&::placeholder',
   FOCUS = '&:focus',
   FOCUS_LABEL_DIV_CHILD = '&:focus + label > div',
   DISABLED = "&:disabled, &[aria-disabled='true']",
@@ -26,24 +26,25 @@ export enum InputSelectors {
 export const formBaseStyles = {
   fontWeight: 'base',
   fontSize: 16,
-  color: 'text',
+  color: 'text-default',
 } as const;
 
 export const formBaseComponentStyles = {
   width: 1,
   outline: 'none',
-  bg: 'background',
+  bg: 'surface-raised',
   minWidth: 'auto',
   ...formBaseStyles,
 } as const;
 
 export const formFieldFocusStyles = {
-  borderColor: 'primary',
-  boxShadow: `inset 0 0 0 1px ${theme.colors.primary}`,
+  borderColor: 'action-primary',
+  boxShadow: `inset 0 0 0 1px ${theme.colors['action-primary']}`,
 } as const;
 
+/* A disabled label is `action-disabled`, the same color as a disabled fill. */
 export const formFieldTextDisabledStyles = {
-  color: 'text-disabled',
+  color: 'action-disabled',
   cursor: 'not-allowed',
 } as const;
 
@@ -53,9 +54,19 @@ export const formFieldBaseDisabledStyles = {
   ...formFieldTextDisabledStyles,
 } as const;
 
+/*
+ * A disabled field drops to `surface-sunken` and draws its outline, value and
+ * chevron in `action-disabled`, the same color as its label. It has no
+ * disabled fill, so nothing in it is a knockout.
+ */
 export const formFieldDisabledStyles = {
   ...formFieldBaseDisabledStyles,
-  bg: 'background-disabled',
+  borderColor: 'action-disabled',
+  bg: 'surface-sunken',
+  /*
+   * A selector nested this deep skips the theme scale, so hover names the
+   * color directly: `currentColor` is the `action-disabled` ink above.
+   */
   [InputSelectors.HOVER]: {
     borderColor: 'currentColor',
   },
@@ -74,11 +85,14 @@ export const formBaseFieldStylesObject = {
     'ease-in-out'
   ),
   border: 1,
+  borderColor: 'border-default',
   borderRadius: 'md',
+  /* Hover darkens the outline; blue only ever means focus. */
   [InputSelectors.HOVER]: {
-    borderColor: 'primary',
+    borderColor: 'border-strong',
   },
   [InputSelectors.PLACEHOLDER]: {
+    color: 'text-subtle',
     fontStyle: 'italic',
   },
   [InputSelectors.DISABLED]: {
@@ -106,17 +120,20 @@ export const formFieldStyles = css({
 
 export const conditionalStyles = variant({
   variants: {
+    /* Error is a 2px `text-error` outline at rest, not only on focus. */
     error: {
-      borderColor: 'feedback-error',
+      borderColor: 'text-error',
+      boxShadow: `inset 0 0 0 1px ${theme.colors['text-error']}`,
       [InputSelectors.HOVER]: {
-        borderColor: 'feedback-error',
+        borderColor: 'text-error',
       },
       [InputSelectors.FOCUS]: {
-        borderColor: 'feedback-error',
-        boxShadow: `inset 0 0 0 1px ${theme.colors['feedback-error']}`,
+        borderColor: 'text-error',
+        boxShadow: `inset 0 0 0 1px ${theme.colors['text-error']}`,
       },
     },
-    activated: { borderColor: 'currentColor' },
+    /* An edited field keeps its `border-default` outline. */
+    activated: { borderColor: 'border-default' },
   },
 });
 

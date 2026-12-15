@@ -160,23 +160,8 @@ export const platformPalette = {
   ...truePlatformColors,
 } as const;
 
-/**
- * LX Studio Colors
- */
-
-/** Primary brand blue; used by LX Studio and Percipio theme `primary` tokens */
+/** Primary brand blue; used by the Percipio theme `primary` tokens */
 export const sapphire = '#1C50BB';
-
-export const lxStudioColors = {
-  lxStudioSuccess: '#06844F',
-  lxStudioBgPrimary: '#FAFBFC',
-  sapphire,
-} as const;
-
-export const lxStudioPalette = {
-  ...corePalette,
-  ...lxStudioColors,
-};
 
 /**
  * Percipio Colors
@@ -209,7 +194,7 @@ export const percipioColors = {
   // Multiuse colors
   percipioDanger: '#B83C3C',
 
-  /** Shared with LX Studio; `primary` color mode resolves here */
+  /** `primary` color mode resolves here */
 } as const;
 
 export const percipioPalette = {

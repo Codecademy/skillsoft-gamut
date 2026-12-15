@@ -24,7 +24,8 @@
     "**/*.stories.tsx",
     "**/*.stories.js",
     "**/*.stories.jsx",
-    "integration/**/*"
+    "integration/**/*",
+    "src/colorSystem/build.ts"
   ],
   "include": ["src/**/*.js", "src/**/*.jsx", "src/**/*.ts", "src/**/*.tsx"]
 }
