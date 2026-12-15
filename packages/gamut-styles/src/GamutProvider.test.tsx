@@ -8,8 +8,6 @@ import { createEmotionCache } from './cache';
 import { GamutProvider, useNonce } from './GamutProvider';
 import { gamutTheme } from './themes';
 
-const withoutTokens = ({ tokensCss, ...rest }: typeof gamutTheme) =>
-  rest as typeof gamutTheme;
 import { setupRtl } from './testUtils';
 
 vi.mock('./cache', () => {
@@ -20,6 +18,9 @@ vi.mock('./cache', () => {
 vi.mock('get-nonce', () => ({
   setNonce: vi.fn(),
 }));
+
+const withoutTokens = ({ tokensCss, ...rest }: typeof gamutTheme) =>
+  rest as typeof gamutTheme;
 
 const renderView = setupRtl(GamutProvider, { theme: gamutTheme });
 
@@ -38,7 +39,7 @@ const emotionCss = () =>
 describe(GamutProvider, () => {
   beforeEach(() => {
     vi.resetAllMocks();
-    (setNonce as jest.Mock).mockClear();
+    vi.mocked(setNonce).mockClear();
   });
 
   it('renders with a cache by default', () => {
