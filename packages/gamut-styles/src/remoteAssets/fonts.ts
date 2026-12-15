@@ -190,4 +190,5 @@ export const webFonts = {
   percipio,
   lxStudio: percipio,
   gamut: percipio,
+  codecademy: core,
 } as const;

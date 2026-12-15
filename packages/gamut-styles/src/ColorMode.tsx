@@ -172,6 +172,7 @@ export const ColorMode = forwardRef<
   const contextBg = bg ? 'surface-current' : undefined;
   // This makes sure the surface-current context is always set to the correct color + not the semantic color name.
   const currentParentBg = useContext(BackgroundCurrentContext);
+  const inheritedBg = currentParentBg['surface-current'];
 
   const bgCurrent =
     bg === 'surface-current'
@@ -180,12 +181,46 @@ export const ColorMode = forwardRef<
         : modes[active]['surface-current']
       : bg;
 
+  /*
+   * Generated themes (they carry `contentModes`) take every color value from
+   * tokens.css, keyed on the `data-color-mode` attribute, so a mode switch is
+   * the attribute. `data-gamut-theme` goes with it: roles resolve their palette
+   * where they're declared, so each mode switch re-declares them against
+   * this theme's palette. The only variable left to set is a
+   * surface-current from `bg`. Other themes still serialize the whole mode.
+   */
+  const fromTokensCss = Boolean(theme.contentModes);
+  const modeAttrs = fromTokensCss
+    ? { 'data-color-mode': mode, 'data-gamut-theme': theme.colorTheme }
+    : {};
+
   /** Serialize color variables for the current mode
    * 1. If all variables are required add all mode variables to the current context
    * 2. If the user has specified a background color - set that color to the current-bg
    * 3. If not
    */
   const { variables } = useMemo(() => {
+    if (fromTokensCss) {
+      /*
+       * A nested `surface-current` repeats the parent's palette color. It
+       * can't just inherit the variable: tokens.css resets it on every
+       * data-color-mode element, so the nested wrapper would fall back to the
+       * default surface. With no parent color, nothing is set.
+       */
+      /*
+       * A same-mode wrapper with no `bg` inherits too: its data-color-mode
+       * reset would otherwise paint the page color over a parent's surface.
+       */
+      const inherits =
+        bg === 'surface-current' || (bg === undefined && active === mode);
+      const color = inherits ? inheritedBg : bg;
+      return {
+        variables:
+          color === undefined
+            ? {}
+            : { '--color-surface-current': colors[color] as string },
+      };
+    }
     return serializeTokens(
       mapValues(modes[mode], (color, key) => {
         if (key === 'surface-current' && typeof bg !== 'undefined') {
@@ -196,7 +231,7 @@ export const ColorMode = forwardRef<
       'color',
       theme
     );
-  }, [colors, mode, modes, theme, bg]);
+  }, [colors, mode, modes, theme, bg, inheritedBg, fromTokensCss, active]);
 
   if (active === mode) {
     const vars = alwaysSetVariables
@@ -207,7 +242,13 @@ export const ColorMode = forwardRef<
       <BackgroundCurrentContext.Provider
         value={{ 'surface-current': bgCurrent }}
       >
-        <VariableProvider {...rest} bg={contextBg} ref={ref} variables={vars} />
+        <VariableProvider
+          {...modeAttrs}
+          {...rest}
+          bg={contextBg}
+          ref={ref}
+          variables={vars}
+        />
       </BackgroundCurrentContext.Provider>
     );
   }
@@ -215,6 +256,7 @@ export const ColorMode = forwardRef<
   return (
     <ThemeProvider theme={{ mode }}>
       <VariableProvider
+        {...modeAttrs}
         {...rest}
         bg={contextBg}
         ref={ref}

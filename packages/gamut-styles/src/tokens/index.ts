@@ -6,3 +6,5 @@
  * (`@skillsoft/gamut-styles/tokens/*.tokens.json`).
  */
 export * from './generated/values';
+/* The other themes, by name: `themes.core.palette`, `themes.core.contentModes`, … */
+export * as colorThemes from './generated/themes';
