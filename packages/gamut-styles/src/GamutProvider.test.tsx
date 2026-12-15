@@ -6,9 +6,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { createEmotionCache } from './cache';
 import { GamutProvider, useNonce } from './GamutProvider';
-import { gamutTheme } from './themes';
-
 import { setupRtl } from './testUtils';
+import { gamutTheme } from './themes';
 
 vi.mock('./cache', () => {
   const cacheMock = vi.fn();
