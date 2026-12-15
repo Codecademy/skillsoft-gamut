@@ -27,11 +27,17 @@ Use `ProgressBar` to indicate a known amount of progress along a fixed course â€
 
 Pass `minimumPercent` so a bar reads as "started" even when the real percentage is at or near zero â€” the bar fills to whichever is larger, `percent` or `minimumPercent`.
 
+<StoryEmbed file="ProgressBar.stories.tsx" story="WithLabel" height="4rem" />
+
 ### Adding a pattern background
 
 Pass a component from `@skillsoft/gamut-patterns` to `pattern` for a textured background instead of a flat fill.
 
-<StoryEmbed file="ProgressBar.stories.tsx" story="XL" height="6rem" />
+<StoryEmbed
+  file="ProgressBar.stories.tsx"
+  story="FlatWithPattern"
+  height="6rem"
+/>
 
 ### Sitting flush against a Card
 
