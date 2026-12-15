@@ -97,7 +97,7 @@ export const Card: Story = {
             <ListCol size="xl">
               <FlexBox
                 alignItems="center"
-                bg="palePink"
+                bg="surface-sunken"
                 flexDirection="column"
                 height="8rem"
                 justifyContent="center"
@@ -158,7 +158,7 @@ export const NormalSpacingGuide: Story = {
             <ListCol size="lg" type="header">
               <FlexBox column>
                 <Text
-                  color="text-disabled"
+                  color="text-subtle"
                   textTransform="uppercase"
                   variant="p-small"
                 >
@@ -170,7 +170,7 @@ export const NormalSpacingGuide: Story = {
             <ListCol fill size="md">
               <FlexBox column>
                 <Text
-                  color="text-disabled"
+                  color="text-subtle"
                   textTransform="uppercase"
                   variant="p-small"
                 >
@@ -181,7 +181,7 @@ export const NormalSpacingGuide: Story = {
             </ListCol>
             <ListCol fill size="sm">
               <Text
-                color="text-disabled"
+                color="text-subtle"
                 lineHeight="title"
                 mt={4}
                 variant="p-small"
@@ -192,7 +192,7 @@ export const NormalSpacingGuide: Story = {
             </ListCol>
             <ListCol fill size="sm">
               <Text
-                color="text-disabled"
+                color="text-subtle"
                 lineHeight="title"
                 mt={4}
                 variant="p-small"
@@ -203,7 +203,7 @@ export const NormalSpacingGuide: Story = {
             </ListCol>
             <ListCol fill size="sm">
               <Text
-                color="text-disabled"
+                color="text-subtle"
                 lineHeight="title"
                 mt={4}
                 variant="p-small"
@@ -237,7 +237,7 @@ export const CondensedSpacingGuide: Story = {
             </ListCol>
             <ListCol size="lg">
               <Text
-                color="text-disabled"
+                color="text-subtle"
                 truncate="ellipsis"
                 truncateLines={1}
                 variant="p-small"
@@ -247,7 +247,7 @@ export const CondensedSpacingGuide: Story = {
             </ListCol>
             <ListCol fill size="lg">
               <Text
-                color="text-disabled"
+                color="text-subtle"
                 truncate="ellipsis"
                 truncateLines={1}
                 variant="p-small"
@@ -256,19 +256,19 @@ export const CondensedSpacingGuide: Story = {
               </Text>
             </ListCol>
             <ListCol size="sm">
-              <Text color="text-disabled" lineHeight="title" variant="p-small">
+              <Text color="text-subtle" lineHeight="title" variant="p-small">
                 <StreakIcon mr={8} verticalAlign="bottom" />
                 87%
               </Text>
             </ListCol>
             <ListCol size="sm">
-              <Text color="text-disabled" lineHeight="title" variant="p-small">
+              <Text color="text-subtle" lineHeight="title" variant="p-small">
                 <TrophyIcon mr={8} verticalAlign="bottom" />
                 48%
               </Text>
             </ListCol>
             <ListCol size="sm">
-              <Text color="text-disabled" lineHeight="title" variant="p-small">
+              <Text color="text-subtle" lineHeight="title" variant="p-small">
                 <StarIcon mr={8} verticalAlign="bottom" />
                 66%
               </Text>
@@ -297,9 +297,31 @@ export const CondensedSpacingGuide: Story = {
   },
 };
 
+/*
+ * An empty list fills with a dot pattern. Put the message on a
+ * `surface-current` card above it, as DataTable's own empty state does.
+ */
 export const Empty: Story = {
   args: {
-    emptyMessage: <Text>No crew members found</Text>,
+    height: 200,
+    emptyMessage: (
+      <FlexBox
+        as="tbody"
+        bg="surface-current"
+        left="calc(50% - 160px)"
+        p={32}
+        position="sticky"
+        top="calc(50% - 44px)"
+        width="320px"
+        zIndex={1}
+      >
+        <FlexBox as="tr" center width="100%">
+          <th>
+            <Text>No crew members found</Text>
+          </th>
+        </FlexBox>
+      </FlexBox>
+    ),
   },
   render: (args) => <List {...args} />,
   play: async ({ canvas }) => {
@@ -483,7 +505,7 @@ export const DisableContainerQuery: Story = {
         <Text mb={8} variant="title-sm">
           Default (Container Queries Enabled)
         </Text>
-        <Box border={1} borderColor="border-tertiary" maxWidth="400px" p={16}>
+        <Box border={1} borderColor="border-subtle" maxWidth="400px" p={16}>
           <List spacing="condensed" variant="table">
             {rows.slice(0, 2).map(({ name, ship }) => (
               <ListRow key={name}>
@@ -498,7 +520,7 @@ export const DisableContainerQuery: Story = {
             ))}
           </List>
         </Box>
-        <Text color="text-secondary" mt={8} variant="p-small">
+        <Text color="text-subtle" mt={8} variant="p-small">
           Container queries apply responsive behavior based on the List&apos;s
           container width
         </Text>
@@ -507,7 +529,7 @@ export const DisableContainerQuery: Story = {
         <Text mb={8} variant="title-sm">
           With Container Queries Disabled
         </Text>
-        <Box border={1} borderColor="border-tertiary" maxWidth="400px" p={16}>
+        <Box border={1} borderColor="border-subtle" maxWidth="400px" p={16}>
           <List disableContainerQuery spacing="condensed" variant="table">
             {rows.slice(0, 2).map(({ name, ship }) => (
               <ListRow key={name}>
@@ -522,7 +544,7 @@ export const DisableContainerQuery: Story = {
             ))}
           </List>
         </Box>
-        <Text color="text-secondary" mt={8} variant="p-small">
+        <Text color="text-subtle" mt={8} variant="p-small">
           Built in responsive behavior is disabled - custom responsive behavior
           is required
         </Text>

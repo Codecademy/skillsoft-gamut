@@ -42,7 +42,7 @@ export const RadialProgress: React.FC<RadialProgressProps> = ({
   strokeLinecap = 'round',
   strokeWidth = 10,
   progressOutlineSize,
-  progressOutlineColor = theme.colors['background-current'],
+  progressOutlineColor = theme.colors['surface-current'],
   baseColor,
   ...props
 }) => {
