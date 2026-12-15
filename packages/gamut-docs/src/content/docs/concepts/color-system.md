@@ -268,19 +268,19 @@ yarn add -D @skillsoft/gamut-system
 Write the brand. Only `name` and `hues.primary` are required:
 
 ```ts
-// src/theme/acme.theme.ts
+// src/theme/genericTheme.theme.ts
 import { defineTheme } from '@skillsoft/gamut-system';
 
 export default defineTheme({
-  name: 'acme',
+  name: 'genericTheme',
   hues: { primary: '#0A5CFF', accent: '#FFB000' },
 });
 ```
 
-Generate it, and check in the `src/theme/acme/` folder it writes:
+Generate it, and check in the `src/theme/genericTheme/` folder it writes:
 
 ```sh
-gamut-system build src/theme/acme.theme.ts
+gamut-system build src/theme/genericTheme.theme.ts
 ```
 
 Build the theme from the generated values, and pass it to `GamutProvider` like any other theme:
@@ -293,21 +293,21 @@ import {
   softElevation,
 } from '@skillsoft/gamut-styles';
 
-import * as values from './acme/values';
+import * as values from './genericTheme/values';
 
-export const acmeTheme = buildTheme(values, {
-  name: 'acme',
+export const genericTheme = buildTheme(values, {
+  name: 'genericTheme',
   fontFamily: percipioFontFamily,
   fontWeight: fontWeightMediumTitle,
   elevation: softElevation,
 });
 ```
 
-Every brand has the same palette keys and the same 45 roles, so `acmeTheme` has the same type as Gamut's themes. System props, `css()`, `variant()` and `states()` stay typed, and `bg="surface-raisd"` fails to compile. `defineTheme` is typed too, so a misspelled slot or role fails.
+Every brand has the same palette keys and the same 45 roles, so `genericTheme` has the same type as Gamut's themes. System props, `css()`, `variant()` and `states()` stay typed, and `bg="surface-raisd"` fails to compile. `defineTheme` is typed too, so a misspelled slot or role fails.
 
 A brand that fails a check isn't written, and the error names the check, its worst value and where. Pick another hue, or pin the color with an override, and run the build again.
 
-To keep the files current, run `gamut-system build src/theme/acme.theme.ts --watch` next to your dev server, and the same command with `--check` in CI. `--check` writes nothing and fails when the files are out of date, including after an upgrade of `@skillsoft/gamut-system`. Keep `@skillsoft/gamut-system` on the same version as `@skillsoft/gamut-styles`.
+To keep the files current, run `gamut-system build src/theme/genericTheme.theme.ts --watch` next to your dev server, and the same command with `--check` in CI. `--check` writes nothing and fails when the files are out of date, including after an upgrade of `@skillsoft/gamut-system`. Keep `@skillsoft/gamut-system` on the same version as `@skillsoft/gamut-styles`.
 
 ## Compared with the old color system
 

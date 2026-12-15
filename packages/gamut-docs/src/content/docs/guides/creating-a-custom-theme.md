@@ -27,11 +27,11 @@ yarn add -D @skillsoft/gamut-system
 Only `name` and `hues.primary` are required:
 
 ```ts
-// src/theme/acme.theme.ts
+// src/theme/genericTheme.theme.ts
 import { defineTheme } from '@skillsoft/gamut-system';
 
 export default defineTheme({
-  name: 'acme',
+  name: 'genericTheme',
   hues: { primary: '#0A5CFF', accent: '#FFB000' },
 });
 ```
@@ -47,7 +47,7 @@ import { defineTheme, gamutThemeInput } from '@skillsoft/gamut-system';
 
 export default defineTheme({
   ...gamutThemeInput,
-  name: 'acme',
+  name: 'genericTheme',
   hues: { ...gamutThemeInput.hues, primary: '#0A5CFF' },
 });
 ```
@@ -73,10 +73,10 @@ overrides: {
 ## 3. Generate the files
 
 ```sh
-gamut-system build src/theme/acme.theme.ts
+gamut-system build src/theme/genericTheme.theme.ts
 ```
 
-This writes `src/theme/acme/`:
+This writes `src/theme/genericTheme/`:
 
 | File                                                           | What it is                                                                        |
 | -------------------------------------------------------------- | --------------------------------------------------------------------------------- |
@@ -89,7 +89,7 @@ Check the folder in, like any generated source.
 A brand that fails a contrast check isn't written. The error names the check, its worst value and where:
 
 ```
-refusing to generate "acme"; failed checks:
+refusing to generate "genericTheme"; failed checks:
   text-inverse ≥ 4.5:1: 1.04 at light: action-primary
   action-primary ≥ 3:1: 1.04 at light: surface-sunken
 ```
@@ -103,9 +103,9 @@ Add the build to your scripts:
 ```json title="package.json"
 {
   "scripts": {
-    "brand": "gamut-system build src/theme/acme.theme.ts",
-    "brand:watch": "gamut-system build src/theme/acme.theme.ts --watch",
-    "brand:check": "gamut-system build src/theme/acme.theme.ts --check"
+    "brand": "gamut-system build src/theme/genericTheme.theme.ts",
+    "brand:watch": "gamut-system build src/theme/genericTheme.theme.ts --watch",
+    "brand:check": "gamut-system build src/theme/genericTheme.theme.ts --check"
   }
 }
 ```
@@ -125,10 +125,10 @@ import {
   softElevation,
 } from '@skillsoft/gamut-styles';
 
-import * as values from './acme/values';
+import * as values from './genericTheme/values';
 
-export const acmeTheme = buildTheme(values, {
-  name: 'acme',
+export const genericTheme = buildTheme(values, {
+  name: 'genericTheme',
   fontFamily: percipioFontFamily,
   fontWeight: fontWeightMediumTitle,
   elevation: softElevation,
@@ -150,7 +150,7 @@ Shadow colors come from the brand's `shadow-key` and `shadow-ambient` roles, so 
 Pass the theme to `GamutProvider`. It puts the brand's CSS on the page, so the app loads nothing else:
 
 ```tsx
-<GamutProvider theme={acmeTheme}>
+<GamutProvider theme={genericTheme}>
   <App />
 </GamutProvider>
 ```
@@ -168,7 +168,7 @@ declare module '@emotion/react' {
 
 `<Box bg="surface-raised" />` then compiles, and `<Box bg="surface-raisd" />` doesn't.
 
-A page without React loads the generated `acme/tokens.css` instead.
+A page without React loads the generated `genericTheme/tokens.css` instead.
 
 ## Previewing in Gamut's Storybook
 
@@ -178,13 +178,13 @@ To preview a brand against real components in Gamut's own Storybook, add its the
 // packages/.storybook/theming/GamutThemeProvider.tsx
 const themeMap = {
   // ...Gamut's themes
-  acme: acmeTheme,
+  genericTheme: genericTheme,
 } as const;
 ```
 
 ```ts
 // packages/.storybook/preview.ts, under globalTypes.theme.toolbar.items
-{ value: 'acme', title: 'Acme' },
+{ value: 'genericTheme', title: 'GenericTheme' },
 ```
 
 ## Best practices
