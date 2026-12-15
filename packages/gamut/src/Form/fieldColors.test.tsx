@@ -3,12 +3,12 @@ import { getByText, render } from '@testing-library/react';
 import type * as React from 'react';
 import { describe, expect, it } from 'vitest';
 
-import { DatePicker, DatePickerInput } from '../../DatePicker';
-import { FormGroupDescription } from '../elements/FormGroupDescription';
-import { Checkbox } from '../inputs/Checkbox';
-import { Input } from '../inputs/Input';
-import { Select } from '../inputs/Select';
-import { TextArea } from '../inputs/TextArea';
+import { DatePicker, DatePickerInput } from '../DatePicker';
+import { FormGroupDescription } from './elements/FormGroupDescription';
+import { Checkbox } from './inputs/Checkbox';
+import { Input } from './inputs/Input';
+import { Select } from './inputs/Select';
+import { TextArea } from './inputs/TextArea';
 
 const renderIn = (ui: React.ReactElement) =>
   render(

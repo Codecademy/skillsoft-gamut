@@ -1,29 +1,10 @@
 import { ThemeProvider, useTheme } from '@emotion/react';
 import { render } from '@testing-library/react';
-import { setupRtl as setupRtlBase } from 'component-test-setup';
-import overArgs from 'lodash/overArgs';
-import type * as React from 'react';
 import { describe, expect, it } from 'vitest';
 
 import { Background } from './Background';
+import { setupRtl } from './testUtils';
 import { gamutTheme as theme } from './themes';
-
-function withThemeProvider<Props>(
-  WrappedComponent: React.ComponentType<Props>
-) {
-  const WithBoundaryComponent: React.FC<Props> = (props) => (
-    <ThemeProvider theme={theme}>
-      <WrappedComponent {...props} />
-    </ThemeProvider>
-  );
-
-  return WithBoundaryComponent;
-}
-
-const setupRtl = overArgs(
-  setupRtlBase,
-  withThemeProvider
-) as typeof setupRtlBase;
 
 const renderView = setupRtl(Background, {
   children: <div data-testid="content" />,

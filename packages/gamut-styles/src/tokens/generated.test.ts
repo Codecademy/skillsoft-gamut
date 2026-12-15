@@ -3,7 +3,7 @@ import { dirname, join } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { colorThemes, tokensCss } from '..';
+import { colorThemes, tokensCss } from '.';
 
 /*
   The generated folders are what @skillsoft/gamut-system writes for gamut's
@@ -16,7 +16,7 @@ describe('generated tokens', () => {
       process.execPath,
       [
         join(dirname(require.resolve('jiti/package.json')), 'lib/jiti-cli.mjs'),
-        join(__dirname, '../../../scripts/build-tokens.ts'),
+        join(__dirname, '../../scripts/build-tokens.ts'),
         '--check',
       ],
       { encoding: 'utf8' }
