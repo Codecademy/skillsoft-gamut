@@ -31,6 +31,11 @@ export type ProgressBarProps = {
    * Pattern component to use as a background.
    */
   pattern?: React.ComponentType<PatternProps>;
+
+  /**
+   * Colour of the bar.
+   */
+  variant?: 'default' | 'blue' | 'yellow';
 };
 
 const progressBarFlatVariants = variant({
@@ -95,16 +100,32 @@ const progressBarBackgroundOverride = variant({
   },
 });
 
-const progressBarBar = css({
-  alignItems: 'center',
-  height: '100%',
-  display: 'flex',
-  transition: 'width 0.5s',
-  position: 'relative',
-  /* Clips the bar's copy of the label to the bar. */
-  overflow: 'hidden',
-  bg: 'text-default',
-  textColor: 'text-inverse',
+const progressBarForegroundVariants = variant({
+  defaultVariant: 'default',
+  base: {
+    alignItems: 'center',
+    height: '100%',
+    display: 'flex',
+    transition: 'width 0.5s',
+    position: 'relative',
+    /* Clips the bar's copy of the label to the bar. */
+    overflow: 'hidden',
+  },
+  /* Every bar is `text-default`, blue and yellow included. */
+  variants: {
+    blue: {
+      bg: 'text-default',
+      textColor: 'text-inverse',
+    },
+    yellow: {
+      bg: 'text-default',
+      textColor: 'text-inverse',
+    },
+    default: {
+      bg: 'text-default',
+      textColor: 'text-inverse',
+    },
+  },
 });
 
 type ProgressBarElementProps = Pick<ProgressBarProps, 'size' | 'flat'>;
@@ -120,7 +141,7 @@ const ProgressBarWrapper = styled.div<ProgressBarElementWrapperProps>`
   ${progressBarFlatVariants};
 `;
 
-const Bar = styled(Box)(progressBarBar);
+const Bar = styled(Box)(progressBarForegroundVariants);
 
 const DisplayedPercent = styled.span`
   font-weight: bold;
@@ -154,6 +175,7 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
   percent,
   pattern: Pattern,
   size = 'sm',
+  variant,
 }) => {
   const id = React.useId();
   const width = `${Math.max(minimumPercent, percent)}%`;
@@ -178,6 +200,7 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
         borderRadiusBottomRight={flat ? 'none' : 'inherit'}
         borderRadiusTopRight={flat ? 'none' : 'inherit'}
         data-testid="progress-bar-bar"
+        variant={variant}
         width={width}
       >
         {showLabel && (
