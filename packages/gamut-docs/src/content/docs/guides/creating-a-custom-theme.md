@@ -5,7 +5,7 @@ description: Build your own brand with @skillsoft/gamut-system and turn it into 
 
 ## When to reach for this
 
-Most apps should [choose an existing theme](/guides/theming-your-app/). Build your own only when a product needs its own colors, for example to white-label Gamut for a customer.
+Most apps should [choose an existing theme](/guides/theming-your-app/). Build your own only when a product needs its own colors, for example to brand Gamut in a customer's brand colors.
 
 A custom theme has two parts:
 
@@ -78,11 +78,11 @@ gamut-system build src/theme/genericTheme.theme.ts
 
 This writes `src/theme/genericTheme/`:
 
-| File                                                           | What it is                                                                        |
-| -------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| `values.ts`                                                    | The palette, roles and the brand's CSS as typed constants, for `buildTheme` |
-| `tokens.css`                                                   | The brand's `--color-*` and `--gradient-*` custom properties, and nothing else    |
-| `palette.tokens.json`, `light.tokens.json`, `dark.tokens.json` | DTCG JSON for Figma and other design tools                                        |
+| File                                                           | What it is                                                                     |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| `values.ts`                                                    | The palette, roles and the brand's CSS as typed constants, for `buildTheme`    |
+| `tokens.css`                                                   | The brand's `--color-*` and `--gradient-*` custom properties, and nothing else |
+| `palette.tokens.json`, `light.tokens.json`, `dark.tokens.json` | DTCG JSON for Figma and other design tools                                     |
 
 Check the folder in, like any generated source.
 
@@ -135,13 +135,13 @@ export const genericTheme = buildTheme(values, {
 });
 ```
 
-| Option        | What it sets                                                                                                      |
-| ------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `name`        | The theme's name                                                                                                  |
-| `fontFamily`  | Every font family key Gamut uses. `percipioFontFamily` is Skillsoft's                                             |
-| `fontWeight`  | Every font weight key, including `title`. `fontWeightMediumTitle` sets titles to 500                              |
+| Option        | What it sets                                                                                             |
+| ------------- | -------------------------------------------------------------------------------------------------------- |
+| `name`        | The theme's name                                                                                         |
+| `fontFamily`  | Every font family key Gamut uses. `percipioFontFamily` is Skillsoft's                                    |
+| `fontWeight`  | Every font weight key, including `title`. `fontWeightMediumTitle` sets titles to 500                     |
 | `elevation`   | How shadows are drawn. `softElevation` is the soft shadow; `offsetElevation` is Codecademy's hard offset |
-| `borderRadii` | Optional. Defaults to Gamut's radii                                                                               |
+| `borderRadii` | Optional. Defaults to Gamut's radii                                                                      |
 
 Shadow colors come from the brand's `shadow-key` and `shadow-ambient` roles, so an elevation works with any brand.
 

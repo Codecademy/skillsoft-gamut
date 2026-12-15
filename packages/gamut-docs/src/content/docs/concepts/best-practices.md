@@ -16,7 +16,7 @@ import styled from '@emotion/styled';
 // A single value
 const Box = styled.div(css({ p: 4 }));
 
-// A semantic color, not a raw one
+// A role-based color, not a raw one
 const OtherCoolThing = styled.div(css({ color: 'action-primary', p: 4 }));
 ```
 

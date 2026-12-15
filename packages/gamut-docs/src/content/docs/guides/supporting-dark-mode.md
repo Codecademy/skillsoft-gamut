@@ -48,4 +48,4 @@ Reach for these only when you need the mode value itself, not just correctly the
 
 ## Checking your work
 
-Toggle color mode with Storybook's Color Mode selector while reviewing a component or page. A component built entirely from roles and system props should need no other changes to read correctly in both modes. If something looks wrong in one mode only, it's usually a palette color or a raw value that should have been a role. A palette color, such as `palette-neutral-light-100`, is the same in every mode, so it doesn't change when the mode does.
+Toggle color mode with Storybook's Color Mode selector while reviewing a component or page, for example on the [Card](https://gamut.codecademy.com/?path=/docs/containers-card--docs) story. A component built entirely from roles and system props should need no other changes to read correctly in both modes. If something looks wrong in one mode only, it's usually a palette color or a raw value that should have been a role. A palette color, such as `palette-neutral-light-100`, is the same in every mode, so it doesn't change when the mode does.
