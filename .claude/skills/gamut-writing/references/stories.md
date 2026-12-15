@@ -23,7 +23,7 @@ Every story does three jobs at once: it is a live example on the docs site, a Vi
 `Default` is the component's playground. It is the first story in the file, the docs page's `## Playground` embeds it, and every control on it changes what renders.
 
 - The render spreads `{...args}` onto the component. Anything the render sets after the spread, or hardcodes in place of an arg, silently overrides its control. ConnectedForm once spread `connectedFormProps` after `args`, and the `defaultValues` and `validationRules` controls did nothing.
-- A control you click works. A `Toggle` or `Checkbox` keeps local state synced to its arg, as Checkbox `Default` does, so clicking it toggles. `useArgs` doesn't re-render in the Vitest runner, so use local state instead.
+- Clicking the rendered component changes it, as it would in an app. A `Toggle` or `Checkbox` keeps local state synced to its arg, as Checkbox `Default` does, so clicking it in the canvas toggles it. `useArgs` doesn't re-render in the Vitest runner, so use local state instead.
 - A missing control means docgen inferred the prop's type wrong. Fix the type at the source: redeclare the prop on a Gamut type (as `disabled` was added to `BaseInputProps` and `ButtonBaseProps` so the propFilter keeps it), or fix the union. A non-boolean control is never fixed by putting the prop's default into `args`, and a boolean needs no arg at all, since **Set boolean** gives a working toggle.
 
 ## Which stories to write
@@ -74,17 +74,42 @@ export const Default: Story = {
 };
 ```
 
-- Share play helpers, data, and `fn()` mocks between stories. Keep the markup the reader came to see in each story.
-- A render that calls hooks is a named function expression, `render: function ConnectedFormStory(args) {...}`. The name is what lets the rules-of-hooks lint pass, so this is the one place a story uses `function` over an arrow.
+A component defined inside `render` hides the example the same way. In an args story, Show code prints `<DismissibleContent />`. Where it prints the source, the reader still has to unwrap an extra component before pasting:
+
+```tsx
+// ❌ An inner component just to call hooks
+export const Dismissible: Story = {
+  render: () => {
+    const DismissibleContent = () => {
+      const [isVisible, setIsVisible] = useState(true);
+      return <Alert onClose={() => setIsVisible(false)}>Saved</Alert>;
+    };
+    return <DismissibleContent />;
+  },
+};
+```
+
+```tsx
+// ✅ Hooks called directly in a named render
+export const Dismissible: Story = {
+  render: function DismissibleAlert() {
+    const [isVisible, setIsVisible] = useState(true);
+    return <Alert onClose={() => setIsVisible(false)}>Saved</Alert>;
+  },
+};
+```
+
+- A render that calls hooks is a named function expression, `render: function DismissibleAlert() {...}`, with the hooks called directly in it. The name is what lets the rules-of-hooks lint pass, so this is the one place a story uses `function` over an arrow. It replaces an inner component written only so hooks could run.
+- Share play helpers, data, `fn()` mocks, and scaffolding the reader doesn't need to see, such as a long list of rows, between stories. Anything that renders the component being documented, along with the markup and state wiring around it, stays inline in each story, even when that repeats. A `render` on `meta` that every story shares is fine, such as the trigger and overlay in `gamut-repo-testing`'s Dialog example: it's still inline markup, and Show code prints it. The rule is against defining a component to hold the example.
 - Styled components (`Box`, `FlexBox`, `GridBox`, anything made with `styled()`) go in a story-level `render`, never in `args`, including nested `children` and arrays like `views`. Their `__emotion_real` property makes control inference log "We've detected a cycle in arg".
 
 ## Args or render
 
-| Goes in `args`                                                    | Goes in `render`                                                       |
-| ----------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Anything a reader should change from the controls panel           | Non-serializable values: functions with logic, refs, styled components |
-| `fn()` handlers, set in `meta.args` so they reset between stories | Hooks and local state                                                  |
-| The values that make this story what it is                        | Surrounding layout or structure the example needs to make sense        |
+| Goes in `args`                                                     | Goes in `render`                                                       |
+| ------------------------------------------------------------------ | ---------------------------------------------------------------------- |
+| Anything a reader should change from the controls panel            | Non-serializable values: functions with logic, refs, styled components |
+| `fn()` handlers, usually in `meta.args` so every story shares them | Hooks and local state                                                  |
+| The values that make this story what it is                         | Surrounding layout or structure the example needs to make sense        |
 
 - Prefer `args` alone for a simple variation, and add a `render` only when the example needs surrounding markup, state, or layout.
 - A story sets only the args that make it what it is. The rest come from `meta.args`.
@@ -101,7 +126,7 @@ Docgen infers most controls and the props table's Type and Default columns from 
 - a type docgen gets right that Storybook has no control for, such as `string | number` (`control: 'text'`, as on SelectDropdown `inputWidth`);
 - a deep-controls path (see the next section).
 
-Restating a union docgen already infers (`variant`, `size`) is noise; check the Docs tab's props table before adding one. `packages/.storybook/main.ts` sets `shouldExtractLiteralValuesFromEnum`, so unions typed through a named alias infer too. When one still shows as an object, look at why docgen misses it before writing options by hand.
+Restating a union docgen already infers (`variant`, `size`) is noise; check the props table on the component's Storybook Docs page before adding one. `packages/.storybook/main.ts` sets `shouldExtractLiteralValuesFromEnum`, so unions typed through a named alias infer too. When one still shows as an object, look at why docgen misses it before writing options by hand.
 
 Every argType you add sets both table summaries:
 

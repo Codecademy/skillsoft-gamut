@@ -23,7 +23,19 @@ A page added under a `components/` category appears in the sidebar automatically
 
 ## Pages and stories
 
-The page holds the written documentation and the prose around each example. The examples themselves are stories, in the component's `.stories.tsx` beside its source, and the page shows them with `<StoryEmbed>`. The page never retypes a variation or a props table that a story already shows, and prose lives on the page rather than in the story file. Storybook stays the source of truth for reference content.
+The page holds the written documentation and the prose around each example. The examples themselves are stories, and the page shows them with [`StoryEmbed`](#storyembed-show-a-story-on-the-page). The page never retypes a variation or a props table that a story already shows, and prose lives on the page rather than in the story file. Storybook stays the source of truth for reference content.
+
+A component's stories live in one `<Component>.stories.tsx` beside its source, not in `packages/gamut-docs`:
+
+```text
+packages/gamut/src/Badge/
+  index.tsx
+  Badge.stories.tsx   ← the page embeds stories from here
+packages/gamut-docs/src/content/docs/components/status/
+  badge.mdx
+```
+
+Storybook picks up every `*.stories.tsx` under `packages/gamut/src`, `gamut-styles/src`, `gamut-icons/src`, `gamut-illustrations/src`, and `gamut-patterns/src` (the `stories` list in `packages/.storybook/main.ts`). A stories file anywhere else, including in `gamut-docs`, never reaches Storybook, so nothing can embed it. For a package's first stories file, and for file naming and paths, follow `gamut-repo-testing`'s File layout section. For what goes in the file, read [`stories.md`](./stories.md).
 
 Storybook also generates a docs page for each story group from the component's props and JSDoc (`tags: ['autodocs']` in `packages/.storybook/preview.ts`). There is no Storybook `.mdx` file to write, so accurate prop JSDoc is what drives that page. See `docs-in-code.md`.
 
@@ -113,32 +125,63 @@ The Figma URL must include a `node-id` for the frame. If there is no frame yet, 
 
 ## Embeds and asides
 
-| Element      | Import                                                   | Use                                                                   |
-| ------------ | -------------------------------------------------------- | --------------------------------------------------------------------- |
-| `StoryEmbed` | `import StoryEmbed from '~/components/StoryEmbed.astro'` | A live story canvas; takes `file`, `story`, and optional `height`     |
-| `StoryLink`  | `import StoryLink from '~/components/StoryLink.astro'`   | A text link to one story; takes `file` and `story`, like `StoryEmbed` |
-| `FigmaEmbed` | `import FigmaEmbed from '~/components/FigmaEmbed.astro'` | An anatomy diagram; takes a Figma `url` with `node-id`                |
-| `Aside`      | `import { Aside } from '@astrojs/starlight/components'`  | A tip or caveat worth interrupting for                                |
+| Element      | Import                                                   | Use                                                    |
+| ------------ | -------------------------------------------------------- | ------------------------------------------------------ |
+| `StoryEmbed` | `import StoryEmbed from '~/components/StoryEmbed.astro'` | Show a story's live canvas on the page                 |
+| `StoryLink`  | `import StoryLink from '~/components/StoryLink.astro'`   | Link from prose to a story in Storybook                |
+| `FigmaEmbed` | `import FigmaEmbed from '~/components/FigmaEmbed.astro'` | An anatomy diagram; takes a Figma `url` with `node-id` |
+| `Aside`      | `import { Aside } from '@astrojs/starlight/components'`  | A tip or caveat worth interrupting for                 |
+
+Components work only in `.mdx` pages. In `.md` pages, which cannot import them, use Starlight's `:::tip` or `:::caution` blocks instead of `Aside`, and a page that needs a story embed or link has to be `.mdx`.
+
+### `StoryEmbed`: show a story on the page
 
 ```mdx
 <StoryEmbed file="Badge.stories.tsx" story="Secondary" height="4rem" />
 ```
 
-`file` is the end of the stories file's path; add parent folders when the file name alone is ambiguous, such as `GridForm/Buttons.stories.tsx`. `story` is the story's export name, exactly as written in the source. The embed looks up the Storybook id from Storybook's index, so it survives a change to the meta's `title`. A wrong `file` or `story` fails the docs build with the available export names. Link to a story from prose with `StoryLink` rather than a hardcoded Storybook URL, which breaks when the story's title moves.
+| Prop     | Required    | Value                                                                                                                                                                    |
+| -------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `file`   | Yes         | The end of the stories file's path. The file name alone works when it's unique (`Badge.stories.tsx`); add parent folders when it isn't (`GridForm/Buttons.stories.tsx`). |
+| `story`  | Yes         | The story's export name exactly as written in the source (`Secondary`, `WithCloseButton`), not its display name or its Storybook id.                                     |
+| `height` | No, `10rem` | The iframe's height as a CSS length. Set it to fit the story's content, and leave room for an overlay or menu the story opens.                                           |
 
-When a story a page embeds is removed or renamed, update the page in the same change. For a removed single-value story, describe the values in a sentence of prose instead of embedding each one. For a story that now shows several values side by side, put the embed under a heading that names what it shows.
+It renders the story's canvas in an iframe, with an **Open full story in Storybook →** link below it to the component's Storybook Docs page. The embed looks up the Storybook id from `file` and `story` in Storybook's index, so it keeps working when the meta's `title` changes. Never write a Storybook id or `iframe.html` URL by hand.
 
-In `.md` pages, which cannot import components, use Starlight's `:::tip` or `:::caution` blocks instead of `Aside`.
+### `StoryLink`: link to a story from prose
+
+```mdx
+See <StoryLink file="Text.stories.tsx" story="Variants">Text's `Variants` story</StoryLink> in Storybook.
+```
+
+It takes the same `file` and `story` as `StoryEmbed`. The link text goes between the tags; name what the reader will see there. It opens the story in Storybook (`?path=/story/<id>`), not a docs page, so use it when a story is worth pointing at but not worth embedding. For a link to another docs page, use a Markdown link (see [Linking](#linking)).
+
+### When an embed doesn't resolve
+
+Both components look up the id when the page renders, which for a built site is at build time. A `file` that matches no stories file, matches more than one, or has no export named `story` fails the docs build (and errors the page in dev), and the error lists the export names in that file. In local development they read Storybook's dev server at `localhost:6006`, and the iframes load from it, so start it with `yarn nx run storybook:dev`. With the dev server down, the lookup reads the last `yarn nx run storybook:build-storybook` output instead, and the embeds render blank; with no build either, the lookup fails.
+
+When a story a page embeds or links to is removed or renamed, update the page in the same change. For a removed single-value story, describe the values in a sentence of prose instead of embedding each one. For a story that now shows several values side by side, put the embed under a heading that names what it shows.
 
 ## Linking
 
-**Internal**: a root-relative Markdown link to the page's path on the docs site.
+Pick the link by where it goes:
+
+| Target                         | Use                                                  |
+| ------------------------------ | ---------------------------------------------------- |
+| Another page on the docs site  | A root-relative Markdown link                        |
+| A story in Storybook           | [`StoryLink`](#storylink-link-to-a-story-from-prose) |
+| Anything outside the docs site | A plain Markdown link                                |
+
+**Another docs page**: link to the page's path on the docs site, with a leading and trailing slash.
 
 ```markdown
 [ColorMode](/concepts/color-modes/)
+[Checkbox](/components/inputs-and-forms/checkbox/)
 ```
 
-Open the target file to confirm the path rather than guessing it. Paths follow the folders under `src/content/docs/`, lowercased.
+The path is the file's path under `src/content/docs/`, lowercased, without the extension: `components/actions/Buttons/fill-button.mdx` is `/components/actions/buttons/fill-button/`. A category's `index` page is the folder path (`/components/actions/buttons/`). Open the target file to confirm the path rather than guessing it. A broken internal link doesn't fail the build, so check each one.
+
+**A story**: use `StoryLink`, never a hardcoded Storybook URL, which breaks when the story's title moves.
 
 **External**: plain Markdown links.
 

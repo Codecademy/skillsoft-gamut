@@ -1,11 +1,13 @@
 ---
 name: gamut-repo-testing
-description: Use this skill when writing, fixing, or migrating tests inside this repo — deciding whether a case belongs in a story `play` or a unit test, writing `play` functions, moving a `*.test.tsx` into stories, or placing test and story files.
+description: Use this skill when writing, fixing, or migrating tests in any package of this repo — deciding whether a case belongs in a story `play` or a unit test, writing `play` functions, moving a `*.test.tsx` into stories, or creating and placing any `*.test.*` or `*.stories.tsx` file, including for styles, the color system, and tooling.
 ---
 
 # Gamut Repo Testing
 
 How tests are written inside skillsoft-gamut. Stories run as tests in a real browser through Storybook's `addon-vitest`, with an axe a11y check after each story. Unit tests run in the same root `vitest.config.ts` workspace: the `jsdom` project for component, hook, and style packages, and the `node` project for Node tooling (ESLint rules, codemods, CLIs).
+
+Every test and story file sits beside the file it tests, in every package. Don't create a `__tests__/` folder; see [File layout](#file-layout).
 
 For `setupRtl`, harnesses, and `MockGamutProvider`, read the shipped [`gamut-testing`](../../../packages/gamut-agent-tools/skills/gamut-testing/SKILL.md) skill. That one is written for apps that consume Gamut. This one covers the conventions for Gamut's own tests.
 
@@ -60,18 +62,24 @@ If the story's name needs "and", it's two stories. A failing `play` stops at its
 
 ## File layout
 
-Co-locate everything next to the component source:
+Co-locate every test and story next to the file it covers, in every package:
 
 ```text
 packages/gamut/src/Modals/
   Dialog.tsx
   Dialog.stories.tsx
   Dialog.test.tsx
+packages/gamut-system/src/
+  generate.ts
+  generate.test.ts
 ```
 
-- Name tests `<Component>.test.tsx` and stories `<Component>.stories.tsx`, beside the source, never in a `__tests__/` folder.
+- Name a test after the file it tests, beside it: `Dialog.tsx` → `Dialog.test.tsx`, `generate.ts` → `generate.test.ts`, `ConnectedForm/utils.tsx` → `ConnectedForm/utils.test.tsx`. Name stories `<Component>.stories.tsx`.
+- A test of a contract that spans several files goes beside the module that owns the contract, named after it. For the Gamut theme's tokens, that's `gamut-styles/src/themes/gamut.test.ts` next to `themes/gamut.ts`.
+- Never create a `__tests__/` folder, including in a new package. A co-located test shows up next to the code it covers, and it moves or is deleted along with it.
+- Before writing a unit test at all, check [Where a test goes](#where-a-test-goes-play-or-unit-test). A component's behavior goes in a story `play`, and color, spacing, or CSS assertions get no test.
 - Import with relative paths (`./Dialog`, `../Box`). A self-import of `@skillsoft/gamut` from inside the package fails the `import-paths` lint rule. Import argTypes and blocks from `~storybook/*`.
-- Put example components and data the stories need inside the `.stories.tsx` file. A separate helper file gets swept into the library build.
+- Put shared data and scaffolding the stories need inside the `.stories.tsx` file. A separate helper file gets swept into the library build. The markup that renders the component being documented stays inline in each story, never in a shared example component; see [`stories.md`](../gamut-writing/references/stories.md#show-code-render-examples-inline).
 - A package that gains its first co-located story needs `**/*.stories.{ts,tsx,js,jsx}` in its `tsconfig.lib.json` `exclude`, and a `directory` entry in `packages/.storybook/main.ts`.
 - Keep story file paths to letters, digits, `-`, and `_`. A space or `&` in a folder name hangs Vitest browser mode at module load, before `testTimeout` can catch it. A `title` can still use them (`'Inputs & forms/Radio'`).
 
@@ -109,7 +117,7 @@ import { FillButton } from '../Button';
 import { Dialog } from './Dialog';
 
 const meta: Meta<typeof Dialog> = {
-  title: 'Molecules/Modals/Dialog',
+  title: 'Overlays/Dialog',
   component: Dialog,
   args: {
     title: 'Delete file',
@@ -192,7 +200,7 @@ A story's `play` replaces the meta's `play` rather than composing with it. When 
 
 ### File order
 
-Imports, then `meta`, `export default meta`, and `type Story`, then helpers (play helpers, example components, data), then stories. Anything `meta` references while it is evaluated (such as `play: openDialog`) stays above `meta`, because `const` isn't hoisted.
+Imports, then `meta`, `export default meta`, and `type Story`, then helpers (play helpers, data, `fn()` mocks, and scaffolding), then stories. Anything `meta` references while it is evaluated (such as `play: openDialog`) stays above `meta`, because `const` isn't hoisted.
 
 ### Args and render
 
@@ -254,9 +262,11 @@ Run these from the repo root on Node 22.22.2. Vitest's story globs and eslint's 
 | ------------------------------------------------------ | ----------------------------------------------------------- |
 | Stories, filtered by path                              | `yarn test:stories <path filter>`                           |
 | Stories, watch mode                                    | `yarn test:stories:watch <path filter>`                     |
-| Unit tests, filtered by path                           | `yarn vitest run --project=jsdom <path filter>` (or `node`) |
-| Unit tests, watch mode                                 | `yarn test:watch <path filter>`                             |
+| Unit tests (`jsdom` and `node`), filtered by path      | `yarn test:unit <path filter>`                              |
+| Unit tests, one project                                | `yarn vitest run --project=jsdom <path filter>` (or `node`) |
+| Unit tests, watch mode                                 | `yarn vitest --project=jsdom <path filter>`                 |
 | Every test, building each package's dependencies first | `yarn test`                                                 |
+| Rerun a package's whole `test` target on every change  | `yarn test:watch` (no path filter)                          |
 | Lint the files you touched                             | `node_modules/.bin/eslint <files>`                          |
 
 Unit tests load other packages in this repo from their built `dist`, not their source: a test in `packages/gamut` that imports `@skillsoft/gamut-styles` gets `packages/gamut-styles/dist`. `yarn test` first builds the packages each tested package depends on (plus `gamut-icons` and `gamut-patterns`); a filtered `yarn vitest run` does not. After editing a package that another package imports, build it (`yarn nx build <package>`) or run `yarn test` before trusting a filtered run.

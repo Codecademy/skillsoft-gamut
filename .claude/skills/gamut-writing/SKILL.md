@@ -53,7 +53,7 @@ Documentation is derived, not invented. Read the real artifacts first:
 | Accessibility considerations             | The implementation — verify focus handling, roles, and keyboard behavior rather than asserting them       |
 | The header's **Figma** link              | An existing doc for a sibling component, or ask the user                                                  |
 
-Never invent a Figma URL, a prop, a variant name, a story id, or an accessibility guarantee. When a value is not determinable from the repo, write `TODO:` with what is needed and tell the user in your summary. A placeholder costs the team one minute; a plausible-looking fabricated Figma node id or a prop that does not exist costs a debugging session and quietly erodes trust in every other page.
+Never invent a Figma URL, a prop, a variant name, a story file or export name, or an accessibility guarantee. When a value is not determinable from the repo, write `TODO:` with what is needed and tell the user in your summary. A placeholder costs the team one minute; a plausible-looking fabricated Figma node id or a prop that does not exist costs a debugging session and quietly erodes trust in every other page.
 
 If the component already has an `.mdx` file, read it before editing. Match its established terms rather than introducing synonyms.
 
@@ -108,7 +108,7 @@ The single most useful test from that pass, if you remember nothing else: **if a
 Check your own output against this list:
 
 1. Every prop, variant, and story export you named exists in the source. Re-grep the ones you are least sure about.
-2. Every `<StoryEmbed>` names a real stories file and export (the docs build fails on a miss), and every internal link matches a real page path.
+2. Every `<StoryEmbed>` and `<StoryLink>` names a real stories file and export (the docs build fails on a miss), and every internal link matches a real page path.
 3. No fabricated Figma URL. Unresolved values are marked `TODO:` and surfaced in your summary.
 4. Headings are sentence case, start at `##`, and skip no levels.
 5. Code identifiers are in backticks; the component name is never pluralized.
