@@ -98,9 +98,9 @@ const Page = () => (
 );
 ```
 
-### `background-current` CSS variable
+### `surface-current` CSS variable
 
-When `<Background>` is rendered, it sets a `background-current` CSS variable on the theme. Use this to reference an ancestor's background color (e.g. for simulating transparency or masking content).
+When `<Background>` is rendered, it sets a `surface-current` CSS variable on the theme. Use this to reference an ancestor's background color (e.g. for simulating transparency or masking content).
 
 ## Color mode hooks
 

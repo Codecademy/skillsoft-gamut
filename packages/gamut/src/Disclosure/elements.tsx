@@ -21,7 +21,7 @@ const disclosureWrapperVariants = variant({
       bg: 'background-selected',
     },
     transparent: {
-      bg: 'background-current',
+      bg: 'surface-current',
     },
   },
 });
