@@ -4,6 +4,7 @@ description: A binary or indeterminate selection control.
 ---
 
 import StoryEmbed from '~/components/StoryEmbed.astro';
+import StoryLink from '~/components/StoryLink.astro';
 
 **Status:** Current · [Figma](https://www.figma.com/file/ReGfRNillGABAj5SlITalN/%F0%9F%93%90-Gamut?node-id=1189%3A0) · [Source](https://github.com/Codecademy/gamut/blob/main/packages/gamut/src/Form/inputs/Checkbox.tsx)
 
@@ -31,12 +32,13 @@ Drive `checked` from your own state and update it in `onChange`.
 
 #### Custom checkbox
 
-<StoryEmbed id="atoms-forminputs-checkbox--custom-checkbox" height="6rem" />
+<StoryEmbed file="Checkbox.stories.tsx" story="CustomCheckbox" height="6rem" />
 
 #### Controlled checkbox
 
 <StoryEmbed
-  id="atoms-forminputs-checkbox--controlled-checkbox"
+  file="Checkbox.stories.tsx"
+  story="ControlledCheckbox"
   height="12rem"
 />
 
@@ -44,14 +46,19 @@ Drive `checked` from your own state and update it in `onChange`.
 
 Compute the parent's `checked`/`indeterminate` from its children's state — `checked` when all children are checked, `indeterminate` when some are, neither when none are:
 
-<StoryEmbed id="atoms-forminputs-checkbox--nested-checkboxes" height="14rem" />
+<StoryEmbed
+  file="Checkbox.stories.tsx"
+  story="NestedCheckboxes"
+  height="14rem"
+/>
 
 ### Labels as ReactNodes
 
 A `ReactNode` label (for example, one containing a link) needs `aria-label`, and — if the link itself needs to be independently reachable by screen readers — `dontAriaHideLabel`, since the visible label text is `aria-hidden` by default:
 
 <StoryEmbed
-  id="atoms-forminputs-checkbox--labels-as-react-nodes"
+  file="Checkbox.stories.tsx"
+  story="LabelsAsReactNodes"
   height="10rem"
 />
 
@@ -59,13 +66,13 @@ A `ReactNode` label (for example, one containing a link) needs `aria-label`, and
 
 Pass `infotip` to render an `InfoTip` next to the label — it's auto-labeled by the checkbox's own label unless you override with `ariaLabel`/`ariaLabelledby`:
 
-<StoryEmbed id="atoms-forminputs-checkbox--info-tip" height="6rem" />
+<StoryEmbed file="Checkbox.stories.tsx" story="InfoTip" height="6rem" />
 
 ### Wrapping a multiline label
 
 A long label wraps onto additional lines rather than truncating or overflowing its container:
 
-<StoryEmbed id="atoms-forminputs-checkbox--multiline" height="8rem" />
+<StoryEmbed file="Checkbox.stories.tsx" story="Multiline" height="8rem" />
 
 ## Prop Reference
 
@@ -73,24 +80,25 @@ A long label wraps onto additional lines rather than truncating or overflowing i
 
 #### Unchecked
 
-<StoryEmbed id="atoms-forminputs-checkbox--unchecked" height="4rem" />
+<StoryEmbed file="Checkbox.stories.tsx" story="Unchecked" height="4rem" />
 
 #### Checked
 
-<StoryEmbed id="atoms-forminputs-checkbox--checked" height="4rem" />
+<StoryEmbed file="Checkbox.stories.tsx" story="Checked" height="4rem" />
 
 #### Indeterminate
 
-<StoryEmbed id="atoms-forminputs-checkbox--indeterminate" height="4rem" />
+<StoryEmbed file="Checkbox.stories.tsx" story="Indeterminate" height="4rem" />
 
 #### Disabled
 
-<StoryEmbed id="atoms-forminputs-checkbox--disabled" height="4rem" />
+<StoryEmbed file="Checkbox.stories.tsx" story="Disabled" height="4rem" />
 
 #### Checked and disabled
 
 <StoryEmbed
-  id="atoms-forminputs-checkbox--checked-and-disabled"
+  file="Checkbox.stories.tsx"
+  story="CheckedAndDisabled"
   height="4rem"
 />
 
@@ -98,4 +106,6 @@ A long label wraps onto additional lines rather than truncating or overflowing i
 
 `spacing="tight"` has a dedicated story; the default (`"base"`) is shown in every example above.
 
-- [Tight](https://gamut.codecademy.com/?path=/story/atoms-forminputs-checkbox--spacing-tight)
+- <StoryLink file="Checkbox.stories.tsx" story="SpacingTight">
+    Tight
+  </StoryLink>

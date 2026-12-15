@@ -17,6 +17,13 @@
     },
     "build": {
       "executor": "nx:run-commands",
+      "dependsOn": ["^build", "storybook:build-storybook"],
+      "inputs": [
+        "production",
+        "^production",
+        { "dependentTasksOutputFiles": "**/index.json" },
+        { "env": "CI" }
+      ],
       "outputs": ["{projectRoot}/dist"],
       "options": {
         "cwd": "packages/gamut-docs",
@@ -32,19 +39,11 @@
       }
     },
     "full-site": {
-      "executor": "@nx/storybook:build",
+      "executor": "nx:run-commands",
       "dependsOn": ["build"],
-      "inputs": [
-        {
-          "input": "default",
-          "projects": ["storybook"]
-        },
-        "^production"
-      ],
-      "outputs": ["{projectRoot}/dist"],
+      "cache": false,
       "options": {
-        "outputDir": "packages/gamut-docs/dist/storybook",
-        "configDir": "packages/.storybook"
+        "command": "rm -rf packages/gamut-docs/dist/storybook && cp -R dist/storybook/styleguide packages/gamut-docs/dist/storybook"
       }
     }
   }

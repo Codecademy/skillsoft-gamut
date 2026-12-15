@@ -27,7 +27,11 @@ Use `ProgressBar` to indicate a known amount of progress along a fixed course â€
 
 Pass `minimumPercent` so a bar reads as "started" even when the real percentage is at or near zero â€” the bar fills to whichever is larger, `percent` or `minimumPercent`:
 
-<StoryEmbed id="atoms-progressbar--minimum-percent" height="6rem" />
+<StoryEmbed
+  file="ProgressBar.stories.tsx"
+  story="MinimumPercent"
+  height="6rem"
+/>
 
 ### Adding a pattern background
 
@@ -36,14 +40,16 @@ Pass a component from `@skillsoft/gamut-patterns` to `pattern` for a textured ba
 #### Regular
 
 <StoryEmbed
-  id="atoms-progressbar--pattern-background-stripes-regular"
+  file="ProgressBar.stories.tsx"
+  story="PatternBackgroundStripesRegular"
   height="8rem"
 />
 
 #### Dense
 
 <StoryEmbed
-  id="atoms-progressbar--pattern-background-stripes-dense"
+  file="ProgressBar.stories.tsx"
+  story="PatternBackgroundStripesDense"
   height="6rem"
 />
 
@@ -53,11 +59,11 @@ Pass `flat="flat-top"` or `"flat-bottom"` to square off the matching edge, so th
 
 #### Flat top
 
-<StoryEmbed id="atoms-progressbar--flat-top" height="8rem" />
+<StoryEmbed file="ProgressBar.stories.tsx" story="FlatTop" height="8rem" />
 
 #### Flat bottom
 
-<StoryEmbed id="atoms-progressbar--flat-bottom" height="8rem" />
+<StoryEmbed file="ProgressBar.stories.tsx" story="FlatBottom" height="8rem" />
 
 ## Prop Reference
 
@@ -67,16 +73,16 @@ Only `lg` and `xl` show the percentage as text.
 
 #### Small
 
-<StoryEmbed id="atoms-progressbar--small" height="4rem" />
+<StoryEmbed file="ProgressBar.stories.tsx" story="Small" height="4rem" />
 
 #### Medium
 
-<StoryEmbed id="atoms-progressbar--medium" height="4rem" />
+<StoryEmbed file="ProgressBar.stories.tsx" story="Medium" height="4rem" />
 
 #### Large
 
-<StoryEmbed id="atoms-progressbar--large" height="6rem" />
+<StoryEmbed file="ProgressBar.stories.tsx" story="Large" height="6rem" />
 
 #### XL
 
-<StoryEmbed id="atoms-progressbar--xl" height="8rem" />
+<StoryEmbed file="ProgressBar.stories.tsx" story="XL" height="8rem" />
