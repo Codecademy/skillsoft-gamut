@@ -16,9 +16,9 @@ as static CSS, so the colors don't depend on Emotion.
 | Import                                                            | What                                                                                                                                             |
 | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `@skillsoft/gamut-styles/tokens`                                  | TS constants: `palette`, `roles`, `gradients`, `contentModes`, `brand` (OKLCH + sRGB per token)                                                  |
-| `@skillsoft/gamut-styles/tokens/gamut.css`                              | `--color-*` and `--gradient-*` custom properties. Palette on `:root`; roles on `:root, [data-color-mode="light"]` and `[data-color-mode="dark"]` |
+| `@skillsoft/gamut-styles/tokens/gamut.css`                        | `--color-*` and `--gradient-*` custom properties. Palette on `:root`; roles on `:root, [data-color-mode="light"]` and `[data-color-mode="dark"]` |
 | `@skillsoft/gamut-styles/tokens/{palette,light,dark}.tokens.json` | Color tokens in the DTCG shape: `{ colorSpace: "oklch", components, alpha, hex }`                                                                |
-| `gamutTheme` (main entry)                                     | The default Emotion theme, built on the roles. Gamut components are typed against it                                                             |
+| `gamutTheme` (main entry)                                         | The default Emotion theme, built on the roles. Gamut components are typed against it                                                             |
 
 ### Tokens in the browser
 

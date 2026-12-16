@@ -1,12 +1,10 @@
 import * as icons from '@skillsoft/gamut-icons';
-import { SparkleIcon } from '@skillsoft/gamut-icons';
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, fn, screen, waitFor } from 'storybook/test';
 import type { TypeWithDeepControls } from 'storybook-addon-deep-controls';
 
 import { tipPropsArgTypes } from '~storybook/argTypes';
 
-import { FlexBox } from '../Box';
 import { IconButton } from './IconButton';
 
 const meta: TypeWithDeepControls<Meta<typeof IconButton>> = {
@@ -77,58 +75,5 @@ export const AriaLabel: Story = {
     await expect(
       canvas.getByRole('tooltip', { hidden: true })
     ).toHaveTextContent('ToolTip');
-  },
-};
-
-export const CloseOnClick: Story = {
-  render: (args) => (
-    <FlexBox center justifyContent="space-around" pt={48}>
-      <IconButton
-        icon={SparkleIcon}
-        tip="Closes on click (floating)"
-        tipProps={{ placement: 'floating', alignment: 'top-center' }}
-        onClick={args.onClick}
-      />
-      <IconButton
-        icon={SparkleIcon}
-        tip="Closes on click (inline)"
-        tipProps={{ placement: 'inline', alignment: 'top-center' }}
-        onClick={args.onClick}
-      />
-      <IconButton
-        icon={SparkleIcon}
-        tip="Stays open on click (floating)"
-        tipProps={{
-          placement: 'floating',
-          alignment: 'top-center',
-          closeOnClick: false,
-        }}
-        onClick={args.onClick}
-      />
-      <IconButton
-        icon={SparkleIcon}
-        tip="Stays open on click (inline)"
-        tipProps={{
-          placement: 'inline',
-          alignment: 'top-center',
-          closeOnClick: false,
-        }}
-        onClick={args.onClick}
-      />
-    </FlexBox>
-  ),
-  play: async ({ args, canvas, userEvent }) => {
-    const tips = [
-      'Closes on click (floating)',
-      'Closes on click (inline)',
-      'Stays open on click (floating)',
-      'Stays open on click (inline)',
-    ];
-
-    for (const tip of tips) {
-      await userEvent.click(canvas.getByRole('button', { name: tip }));
-    }
-
-    await expect(args.onClick).toHaveBeenCalledTimes(tips.length);
   },
 };

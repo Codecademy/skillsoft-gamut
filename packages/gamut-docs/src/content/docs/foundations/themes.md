@@ -9,9 +9,9 @@ Every Emotion component in Gamut has typed access to the current theme's tokens,
 
 Each theme is one brand of the [color system](/concepts/color-system/), plus that brand's fonts, font weights and shadows:
 
-| Theme                     | Brand                | For                                                             |
-| ------------------------- | -------------------- | --------------------------------------------------------------- |
-| `gamutTheme`          | `gamut`          | The default. Replaces `percipioTheme` and `lxStudioTheme`        |
+| Theme             | Brand        | For                                                                                                       |
+| ----------------- | ------------ | --------------------------------------------------------------------------------------------------------- |
+| `gamutTheme`      | `gamut`      | The default. Replaces `percipioTheme` and `lxStudioTheme`                                                 |
 | `codecademyTheme` | `codecademy` | Codecademy's product, rebuilt from the Core theme. Replaces `coreTheme`, `adminTheme` and `platformTheme` |
 
 `GamutProvider` uses `gamutTheme` when you don't pass one. Every theme has the same palette keys and the same roles, so they all share one type, `GamutTheme`, and a component that type-checks against one works on all of them.

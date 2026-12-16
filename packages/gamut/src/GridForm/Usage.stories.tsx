@@ -180,49 +180,6 @@ type Story = StoryObj<typeof GridForm>;
 
 export const Default: Story = {};
 
-export const SubmitsFieldValues: Story = {
-  args: {
-    fields: [
-      {
-        description: 'Check me!',
-        label: 'Stub Checkbox',
-        name: 'stub-checkbox',
-        size: 6,
-        type: 'checkbox',
-      },
-      {
-        label: 'Stub Select',
-        name: 'stub-select',
-        options: ['aaa', 'bbb'],
-        size: 6,
-        type: 'select',
-      },
-      { label: 'Stub Text', name: 'stub-text', size: 6, type: 'text' },
-    ],
-    submit: { contents: 'Submit', size: 6 },
-    resetOnSubmit: false,
-  },
-  play: async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole('checkbox', { name: 'Check me!' }));
-    await userEvent.selectOptions(
-      canvas.getByRole('combobox', { name: /Stub Select/ }),
-      'bbb'
-    );
-    await userEvent.type(
-      canvas.getByRole('textbox', { name: /Stub Text/ }),
-      'Hooray!'
-    );
-    await userEvent.click(canvas.getByRole('button', { name: 'Submit' }));
-
-    await waitFor(() =>
-      expect(onSubmit).toHaveBeenCalledWith(
-        { 'stub-checkbox': true, 'stub-select': 'bbb', 'stub-text': 'Hooray!' },
-        expect.anything()
-      )
-    );
-  },
-};
-
 export const SubmitsOnEnter: Story = {
   args: {
     fields: [

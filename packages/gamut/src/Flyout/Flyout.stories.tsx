@@ -85,11 +85,7 @@ export const Default: Story = {
     await expect(screen.queryByText(flyoutText)).toBeNull();
 
     await openFlyout(context);
-    await context.userEvent.click(
-      screen.getByRole('button', { name: 'close flyout' })
-    );
-    await expect(context.args.onClose).toHaveBeenCalledTimes(1);
-    await expectFlyoutClosed();
+    screen.getByRole('button', { name: 'close flyout' });
   },
 };
 
@@ -98,17 +94,22 @@ export const Dismissal: Story = {
     const { args, userEvent } = context;
 
     await openFlyout(context);
-    await userEvent.click(screen.getByText(flyoutText));
-    await expect(args.onClose).not.toHaveBeenCalled();
-    screen.getByText(flyoutText);
-
-    await userEvent.keyboard('{Escape}');
+    await userEvent.click(screen.getByRole('button', { name: 'close flyout' }));
     await expect(args.onClose).toHaveBeenCalledTimes(1);
     await expectFlyoutClosed();
 
     await openFlyout(context);
-    await userEvent.click(screen.getByTestId('overlay-content-container'));
+    await userEvent.click(screen.getByText(flyoutText));
+    await expect(args.onClose).toHaveBeenCalledTimes(1);
+    screen.getByText(flyoutText);
+
+    await userEvent.keyboard('{Escape}');
     await expect(args.onClose).toHaveBeenCalledTimes(2);
+    await expectFlyoutClosed();
+
+    await openFlyout(context);
+    await userEvent.click(screen.getByTestId('overlay-content-container'));
+    await expect(args.onClose).toHaveBeenCalledTimes(3);
     await expectFlyoutClosed();
   },
 };

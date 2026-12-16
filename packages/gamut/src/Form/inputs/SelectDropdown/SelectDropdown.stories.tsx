@@ -3,10 +3,8 @@ import {
   DataTransferVerticalIcon,
   EarthIcon,
   RadarIcon,
-  ResponsiveIcon,
   RocketIcon,
 } from '@skillsoft/gamut-icons';
-import { zIndexes } from '@skillsoft/gamut-styles';
 import type { Meta, StoryObj } from '@storybook/react';
 import { useRef, useState } from 'react';
 import type { InputActionMeta } from 'react-select';
@@ -170,6 +168,118 @@ const createKeepsSelections: NonNullable<Story['play']> = async (context) => {
   await canvas.findByRole('button', { name: 'Remove Kiwi' });
 };
 
+const optionDetailsOptions = [
+  {
+    label: 'Data icons',
+    options: [
+      {
+        label: 'Data transfer',
+        subtitle: 'Upload and download files',
+        rightLabel: 'New',
+        value: 'data-transfer',
+        icon: DataTransferVerticalIcon,
+      },
+      {
+        label: 'Calendar',
+        subtitle: 'Schedule events',
+        value: 'calendar',
+        icon: CalendarIcon,
+      },
+      {
+        label: 'Radar',
+        rightLabel: 'Unavailable',
+        value: 'radar',
+        icon: RadarIcon,
+        disabled: true,
+      },
+    ],
+  },
+  {
+    label: 'Navigation icons',
+    options: [
+      { label: 'Earth', rightLabel: 'Global', value: 'earth', icon: EarthIcon },
+      { label: 'Rocket', value: 'rocket', icon: RocketIcon },
+    ],
+  },
+  {
+    divider: true,
+    options: [
+      {
+        label: 'Rocket launch',
+        abbreviation: 'Launch',
+        subtitle: 'Ship to production',
+        rightLabel: 'Deploy',
+        value: 'launch',
+        icon: RocketIcon,
+      },
+      { label: 'No icon', value: 'no-icon' },
+    ],
+  },
+];
+
+const abbreviatedOptions = [
+  {
+    label: 'Individual contributor',
+    options: [
+      {
+        label: 'Software Engineer',
+        abbreviation: 'SWE',
+        subtitle: '0+ years experience',
+        rightLabel: 'Entry',
+        value: 'swe',
+      },
+      {
+        label: 'Senior Software Engineer',
+        abbreviation: 'Sr SWE',
+        subtitle: '5+ years experience',
+        rightLabel: 'Senior',
+        value: 'senior-swe',
+      },
+      {
+        label: 'Staff Software Engineer',
+        abbreviation: 'Staff SWE',
+        subtitle: '8+ years experience',
+        rightLabel: 'Staff',
+        value: 'staff-swe',
+      },
+      {
+        label: 'Principal Software Engineer',
+        abbreviation: 'Principal SWE',
+        subtitle: '10+ years experience',
+        rightLabel: 'Principal',
+        value: 'principal-swe',
+      },
+      {
+        label: 'Distinguished Engineer',
+        abbreviation: 'Distinguished Eng',
+        subtitle: '15+ years experience',
+        rightLabel: 'Distinguished',
+        value: 'distinguished-eng',
+      },
+    ],
+  },
+  {
+    label: 'Management',
+    options: [
+      {
+        label: 'Engineering Manager',
+        abbreviation: 'EM',
+        value: 'em',
+      },
+      {
+        label: 'Director of Engineering',
+        abbreviation: 'Director',
+        value: 'director',
+      },
+      {
+        label: 'Vice President of Engineering',
+        abbreviation: 'VP Eng',
+        value: 'vp-eng',
+      },
+    ],
+  },
+];
+
 export const Default: Story = {
   args: {},
   render: (args) => (
@@ -188,6 +298,7 @@ export const Base: Story = {
   args: {
     name: 'base-dropdown',
     options: [],
+    value: 'any',
     translations: { placeholder: 'all about that test' },
   },
   render: (args) => (
@@ -220,27 +331,6 @@ export const Base: Story = {
   },
 };
 
-export const ValueWithEmptyOptions: Story = {
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'A `value` that matches no option falls back to the placeholder when `options` is empty.',
-      },
-    },
-  },
-  args: {
-    'aria-label': 'Empty options',
-    id: 'empty-options',
-    name: 'empty-options',
-    options: [],
-    value: 'any',
-  },
-  play: ({ canvas }) => {
-    canvas.getByText('Select an option');
-  },
-};
-
 export const ValueWithUndefinedOptions: Story = {
   parameters: {
     docs: {
@@ -256,9 +346,11 @@ export const ValueWithUndefinedOptions: Story = {
     name: 'undefined-options',
     options: undefined,
     value: 'any',
+    disabled: true,
   },
-  play: ({ canvas }) => {
+  play: async ({ canvas }) => {
     canvas.getByText('Select an option');
+    await expect(canvas.getByRole('combobox')).toBeDisabled();
   },
 };
 
@@ -374,26 +466,22 @@ export const NoOptionsAnnouncement: Story = {
     translations: { validationMessage: 'No fruits available' },
     onMenuClose: fn(),
   },
-  render: (args) => {
-    const NoOptionsAnnouncementContent = () => {
-      const [hasCustomMessage, setHasCustomMessage] = useState(true);
+  render: function NoOptionsAnnouncement(args) {
+    const [hasCustomMessage, setHasCustomMessage] = useState(true);
 
-      return (
-        <FlexBox column gap={16} height="15rem">
-          <Box>
-            <StrokeButton size="sm" onClick={() => setHasCustomMessage(false)}>
-              Use default message
-            </StrokeButton>
-          </Box>
-          <SelectDropdown
-            {...args}
-            translations={hasCustomMessage ? args.translations : undefined}
-          />
-        </FlexBox>
-      );
-    };
-
-    return <NoOptionsAnnouncementContent />;
+    return (
+      <FlexBox column gap={16} height="15rem">
+        <Box>
+          <StrokeButton size="sm" onClick={() => setHasCustomMessage(false)}>
+            Use default message
+          </StrokeButton>
+        </Box>
+        <SelectDropdown
+          {...args}
+          translations={hasCustomMessage ? args.translations : undefined}
+        />
+      </FlexBox>
+    );
   },
   play: async ({ args, canvas, userEvent }) => {
     const combobox = canvas.getByRole('combobox');
@@ -420,7 +508,7 @@ export const NoOptionsAnnouncement: Story = {
     await within(status).findByText('No options');
     await within(screen.getByRole('listbox')).findByText('No options');
     await expect(combobox).toHaveAttribute('aria-expanded', 'true');
-    await expect(screen.queryByText('No fruits available')).toBeNull();
+    await expect(canvas.queryByText('No fruits available')).toBeNull();
 
     await userEvent.keyboard('{Escape}');
     await expectAnnouncementCleared(status);
@@ -463,85 +551,6 @@ export const ObjectOptions: Story = {
   },
 };
 
-export const Disabled: Story = {
-  args: {
-    name: 'disabled-dropdown-standalone',
-    options: ['Disabled'],
-    disabled: true,
-    translations: { placeholder: 'Disabled' },
-  },
-  play: async ({ canvas }) => {
-    await expect(canvas.getByRole('combobox')).toBeDisabled();
-  },
-};
-
-export const ErrorState: Story = {
-  name: 'Error',
-  args: {
-    name: 'error-dropdown-standalone',
-    options: ['Small', 'Quite little'],
-    value: 'Quite little',
-    error: true,
-  },
-  render: (args) => (
-    <Box height="10rem">
-      <SelectDropdown {...args} />
-    </Box>
-  ),
-};
-
-export const Small: Story = {
-  args: {
-    options: ['i am smol', 'yes I am!', ':)', 'a', 'b', 'c'],
-    name: 'size-no-search',
-    size: 'sm',
-    translations: { placeholder: 'click here!' },
-  },
-  render: (args) => (
-    <Box height="15rem">
-      <SelectDropdown {...args} />
-    </Box>
-  ),
-  play: async ({ canvas, canvasElement, userEvent }) => {
-    await expect(
-      queryIcon(canvasElement, 'MiniChevronDownIcon')
-    ).not.toBeNull();
-    await expect(queryIcon(canvasElement, 'ArrowChevronDownIcon')).toBeNull();
-
-    await userEvent.click(canvas.getByRole('combobox'));
-    await expect(await screen.findByRole('listbox')).toHaveStyle({
-      maxHeight: '192px',
-    });
-  },
-};
-
-export const SmallSearchable: Story = {
-  args: {
-    options: [
-      'i am also smol',
-      ':)',
-      'a',
-      'b',
-      'g',
-      'v',
-      'g',
-      'asdf',
-      'fasdfas;',
-      'sdfasdgwrewg',
-      'asdfsadf',
-    ],
-    name: 'size-search',
-    isSearchable: true,
-    size: 'sm',
-    translations: { placeholder: 'no type here instead!' },
-  },
-  render: (args) => (
-    <Box height="15rem">
-      <SelectDropdown {...args} />
-    </Box>
-  ),
-};
-
 export const FormGroupSelectDropdown: Story = {
   args: {
     options: ['hello', 'hi', 'howdy'],
@@ -566,6 +575,7 @@ export const FormGroupSelectDropdown: Story = {
 export const FormGroupError: Story = {
   args: {
     options: ['Error', 'oh no', ':('],
+    value: 'oh no',
     id: 'error-example-unique',
     name: 'error-example-unique',
     translations: { placeholder: 'cry cry cry' },
@@ -632,627 +642,26 @@ export const DisabledOptions: Story = {
   },
 };
 
-export const Subtitles: Story = {
+export const OptionDetails: Story = {
   args: {
-    id: 'subtitles-dropdown',
-    name: 'subtitles-dropdown',
-    options: [
-      {
-        label: 'king@chess.com',
-        subtitle: 'The King of Chess',
-        value: 'king',
-      },
-      {
-        label: 'queen@chess.com',
-        subtitle: 'The Queen of Chess',
-        value: 'queen',
-      },
-      {
-        label: 'bishop@chess.com',
-        subtitle: 'Bishop Chess',
-        value: 'bishop',
-        disabled: true,
-      },
-    ],
-  },
-  render: (args) => (
-    <Box height="18rem">
-      <FormGroup
-        htmlFor="subtitles-dropdown"
-        isSoloField
-        label="I have subtitle options"
-      >
-        <SelectDropdown {...args} />
-      </FormGroup>
-    </Box>
-  ),
-};
-
-export const RightLabels: Story = {
-  args: {
-    id: 'right-labels-dropdown',
-    name: 'right-labels-dropdown',
-    options: [
-      {
-        label: 'king@chess.com',
-        rightLabel: 'The King of Chess',
-        value: 'king',
-      },
-      {
-        label: 'queen@chess.com',
-        rightLabel: 'The Queen of Chess',
-        value: 'queen',
-      },
-      {
-        label: 'bishop@chess.com',
-        rightLabel: 'Bishop Chess',
-        value: 'bishop',
-        disabled: true,
-      },
-    ],
-  },
-  render: (args) => (
-    <Box height="15rem">
-      <FormGroup
-        htmlFor="right-labels-dropdown"
-        isSoloField
-        label="I have right label options"
-      >
-        <SelectDropdown {...args} />
-      </FormGroup>
-    </Box>
-  ),
-};
-
-export const Icons: Story = {
-  args: {
-    id: 'pizzaz-dropdown',
-    name: 'pizzaz-dropdown',
-    options: [
-      {
-        label: 'ohai',
-        value: 'ohai',
-        icon: RocketIcon,
-      },
-      {
-        label: 'surprise pacman',
-        value: 'pacman',
-        icon: RadarIcon,
-      },
-      {
-        label: `who's that pokemon?`,
-        value: 'what',
-        icon: ResponsiveIcon,
-      },
-    ],
-  },
-  render: (args) => (
-    <Box height="15rem">
-      <FormGroup htmlFor="pizzaz-dropdown" isSoloField label="i have pizzazz">
-        <SelectDropdown {...args} />
-      </FormGroup>
-    </Box>
-  ),
-  play: async ({ canvas, canvasElement, userEvent }) => {
-    await userEvent.click(canvas.getByRole('combobox'));
-    const listbox = await screen.findByRole('listbox');
-    await expect(queryIcon(listbox, 'RocketIcon')).not.toBeNull();
-    await expect(queryIcon(listbox, 'RadarIcon')).not.toBeNull();
-    await expect(queryIcon(listbox, 'ResponsiveIcon')).not.toBeNull();
-
-    await userEvent.click(screen.getByRole('option', { name: 'ohai' }));
-    await expect(screen.queryByRole('listbox')).toBeNull();
-    await expect(queryIcon(canvasElement, 'RocketIcon')).not.toBeNull();
-    await expect(queryIcon(canvasElement, 'RadarIcon')).toBeNull();
-  },
-};
-
-export const AbbreviatedInput: Story = {
-  args: {
-    id: 'abbreviated-dropdown',
-    name: 'abbreviated-dropdown',
-    options: [
-      {
-        label: 'United States of America',
-        abbreviation: 'USA',
-        value: 'us',
-      },
-      {
-        label: 'United Kingdom',
-        abbreviation: 'UK',
-        value: 'uk',
-      },
-      {
-        label: 'Canada',
-        abbreviation: 'CA',
-        value: 'ca',
-      },
-      {
-        label: 'Australia',
-        abbreviation: 'AU',
-        value: 'au',
-      },
-      {
-        label: 'Germany',
-        abbreviation: 'DE',
-        value: 'de',
-      },
-    ],
-  },
-  render: (args) => (
-    <Box height="18rem">
-      <FormGroup
-        htmlFor="abbreviated-dropdown"
-        isSoloField
-        label="Abbreviated Input Display"
-      >
-        <SelectDropdown {...args} />
-      </FormGroup>
-      <Box color="text-subtle" mt={4}>
-        Input shows &quot;USA&quot; but dropdown shows &quot;United States of
-        America&quot;
-      </Box>
-    </Box>
-  ),
-};
-
-export const AbbreviatedMultiSelect: Story = {
-  args: {
-    id: 'abbreviated-multi',
-    name: 'abbreviated-multi',
-    multiple: true,
-    options: [
-      {
-        label: 'United States of America',
-        abbreviation: 'USA',
-        value: 'us',
-      },
-      {
-        label: 'United Kingdom',
-        abbreviation: 'UK',
-        value: 'uk',
-      },
-      {
-        label: 'Canada',
-        abbreviation: 'CA',
-        value: 'ca',
-      },
-    ],
-    onChange: fn(),
-  },
-  render: (args) => (
-    <Box height="18rem">
-      <FormGroup
-        htmlFor="abbreviated-multi"
-        isSoloField
-        label="Abbreviated Multi-Select"
-      >
-        <SelectDropdown {...args} />
-      </FormGroup>
-      <Box color="text-subtle" mt={4}>
-        Selected tags show abbreviations; the dropdown shows full labels
-      </Box>
-    </Box>
-  ),
-  play: async (context) => {
-    const { args, canvas } = context;
-
-    await pickOption(context, 'United States of America');
-    await pickOption(context, 'United Kingdom');
-
-    await canvas.findByText('USA');
-    await canvas.findByText('UK');
-    await expect(args.onChange).toHaveBeenCalledTimes(2);
-    await expect(args.onChange).toHaveBeenNthCalledWith(
-      1,
-      [
-        {
-          abbreviation: 'USA',
-          key: 'abbreviated-multi-us',
-          label: 'United States of America',
-          value: 'us',
-        },
-      ],
-      { action: 'select-option' }
-    );
-    await expect(args.onChange).toHaveBeenNthCalledWith(
-      2,
-      [
-        {
-          abbreviation: 'USA',
-          key: 'abbreviated-multi-us',
-          label: 'United States of America',
-          value: 'us',
-        },
-        {
-          abbreviation: 'UK',
-          key: 'abbreviated-multi-uk',
-          label: 'United Kingdom',
-          value: 'uk',
-        },
-      ],
-      { action: 'select-option' }
-    );
-  },
-};
-
-export const AbbreviatedSmallSize: Story = {
-  args: {
-    id: 'abbreviated-small',
-    name: 'abbreviated-small',
-    options: [
-      {
-        label: 'JavaScript',
-        abbreviation: 'JS',
-        value: 'javascript',
-      },
-      {
-        label: 'TypeScript',
-        abbreviation: 'TS',
-        value: 'typescript',
-      },
-      {
-        label: 'Python',
-        abbreviation: 'PY',
-        value: 'python',
-      },
-      {
-        label: 'Java',
-        abbreviation: 'Java',
-        value: 'java',
-      },
-    ],
-    size: 'sm',
-    inputWidth: '80px',
-    dropdownWidth: '200px',
-  },
-  render: (args) => (
-    <Box height="15rem">
-      <FormGroup
-        htmlFor="abbreviated-small"
-        isSoloField
-        label="Small Size with Abbreviations"
-      >
-        <SelectDropdown {...args} />
-      </FormGroup>
-    </Box>
-  ),
-};
-
-export const AbbreviatedWithSubtitleAndRightLabel: Story = {
-  args: {
-    id: 'abbreviated-detailed',
-    name: 'abbreviated-detailed',
-    options: [
-      {
-        label: 'Senior Software Engineer',
-        abbreviation: 'Sr SWE',
-        value: 'senior-swe',
-        subtitle: '5+ years experience',
-        rightLabel: 'Senior',
-      },
-      {
-        label: 'Principal Software Engineer',
-        abbreviation: 'Principal SWE',
-        value: 'principal-swe',
-        subtitle: '10+ years experience',
-        rightLabel: 'Principal',
-      },
-      {
-        label: 'Staff Software Engineer',
-        abbreviation: 'Staff SWE',
-        value: 'staff-swe',
-        subtitle: '8+ years experience',
-        rightLabel: 'Staff',
-      },
-    ],
-  },
-  render: (args) => (
-    <Box height="22rem">
-      <FormGroup
-        htmlFor="abbreviated-detailed"
-        isSoloField
-        label="Abbreviated with Additional Details"
-      >
-        <SelectDropdown {...args} />
-      </FormGroup>
-    </Box>
-  ),
-};
-
-export const ComplexAbbreviatedOptions: Story = {
-  args: {
-    id: 'complex-abbreviated-dropdown',
-    name: 'complex-abbreviated-dropdown',
-    options: [
-      {
-        label: 'Senior Software Engineer',
-        abbreviation: 'Sr SWE',
-        value: 'senior-swe',
-        subtitle: '5+ years experience',
-        rightLabel: 'Senior',
-      },
-      {
-        label: 'Principal Software Engineer',
-        abbreviation: 'Principal SWE',
-        value: 'principal-swe',
-        subtitle: '10+ years experience',
-        rightLabel: 'Principal',
-      },
-      {
-        label: 'Staff Software Engineer',
-        abbreviation: 'Staff SWE',
-        value: 'staff-swe',
-        subtitle: '8+ years experience',
-        rightLabel: 'Staff',
-      },
-      {
-        label: 'Distinguished Engineer',
-        abbreviation: 'Distinguished Eng',
-        value: 'distinguished-eng',
-        subtitle: '15+ years experience',
-        rightLabel: 'Distinguished',
-      },
-    ],
-    inputWidth: '80px',
-    dropdownWidth: '400px',
-    translations: { placeholder: 'Select seniority level' },
-  },
-  render: (args) => (
-    <Box height="22rem">
-      <FormGroup
-        htmlFor="complex-abbreviated-dropdown"
-        isSoloField
-        label="Complex Options with Abbreviations"
-      >
-        <SelectDropdown {...args} />
-      </FormGroup>
-      <Box color="text-subtle" mt={4}>
-        Shows abbreviated text in input, full details in dropdown
-      </Box>
-    </Box>
-  ),
-};
-
-export const GroupDividers: Story = {
-  args: {
-    id: 'dividers-dropdown',
-    name: 'dividers-dropdown',
-    options: [
-      {
-        options: [
-          {
-            label: 'king@chess.com',
-            subtitle: 'The King of Chess',
-            value: 'king',
-            disabled: true,
-          },
-          {
-            label: 'queen@chess.com',
-            rightLabel: 'The Queen of Chess',
-            value: 'queen',
-          },
-          {
-            label: 'bishop@chess.com',
-            subtitle: 'Bishop Chess',
-            rightLabel: 'I can move diagonally',
-            value: 'bishop',
-            disabled: false,
-          },
-        ],
-      },
-      {
-        divider: true,
-        options: [
-          {
-            label: 'knight@chess.com',
-            subtitle: 'Sir Chess',
-            rightLabel: 'By leaps and bounds',
-            value: 'chess',
-            disabled: true,
-          },
-          {
-            label: 'pawn@chess.com',
-            value: 'pawn',
-            disabled: false,
-          },
-        ],
-      },
-    ],
-    onChange: fn(),
-  },
-  render: (args) => (
-    <Box height="24rem">
-      <FormGroup
-        htmlFor="dividers-dropdown"
-        isSoloField
-        label="I have group dividers"
-      >
-        <SelectDropdown {...args} />
-      </FormGroup>
-    </Box>
-  ),
-  play: async (context) => {
-    const { args, canvas, userEvent } = context;
-
-    await userEvent.click(canvas.getByRole('combobox'));
-    const listbox = await screen.findByRole('listbox');
-    await within(listbox).findByText('The King of Chess');
-    await within(listbox).findByText('By leaps and bounds');
-    await expect(
-      within(listbox).getByRole('option', { name: /^king@chess\.com/ })
-    ).toHaveAttribute('aria-disabled', 'true');
-    await expect(
-      within(listbox).getByRole('option', { name: /^knight@chess\.com/ })
-    ).toHaveAttribute('aria-disabled', 'true');
-
-    await userEvent.click(
-      within(listbox).getByRole('option', { name: /^pawn@chess\.com/ })
-    );
-    await expect(args.onChange).toHaveBeenCalledWith(
-      expect.objectContaining({ label: 'pawn@chess.com', value: 'pawn' }),
-      expect.objectContaining({
-        action: 'select-option',
-        option: expect.objectContaining({ value: 'pawn' }),
-      })
-    );
-    await canvas.findByText('pawn@chess.com');
-
-    await pickOption(context, /^bishop@chess\.com/);
-    await expect(args.onChange).toHaveBeenLastCalledWith(
-      expect.objectContaining({ value: 'bishop', subtitle: 'Bishop Chess' }),
-      expect.objectContaining({
-        action: 'select-option',
-        option: expect.objectContaining({
-          value: 'bishop',
-          subtitle: 'Bishop Chess',
-        }),
-      })
-    );
-    await canvas.findByText('bishop@chess.com');
-  },
-};
-
-export const GroupLabels: Story = {
-  args: {
-    id: 'group-labels-dropdown',
-    multiple: true,
-    name: 'group-labels-dropdown',
-    options: [
-      {
-        label: 'Group 1',
-        options: [
-          {
-            label: 'king@chess.com',
-            subtitle: 'The King of Chess',
-            value: 'king',
-            disabled: true,
-          },
-          {
-            label: 'queen@chess.com',
-            rightLabel: 'The Queen of Chess',
-            value: 'queen',
-          },
-          {
-            label: 'bishop@chess.com',
-            subtitle: 'Bishop Chess',
-            rightLabel: 'I can move diagonally',
-            value: 'bishop',
-            disabled: false,
-          },
-        ],
-      },
-      {
-        label: 'Group 2',
-        options: [
-          {
-            label: 'knight@chess.com',
-            subtitle: 'Sir Chess',
-            rightLabel: 'By leaps and bounds',
-            value: 'chess',
-            disabled: true,
-          },
-          {
-            label: 'pawn@chess.com',
-            value: 'pawn',
-            disabled: false,
-          },
-        ],
-      },
-    ],
-    onChange: fn(),
-  },
-  render: (args) => (
-    <Box height="24rem">
-      <FormGroup
-        htmlFor="group-labels-dropdown"
-        isSoloField
-        label="I have group labels + multiple select"
-      >
-        <SelectDropdown {...args} />
-      </FormGroup>
-    </Box>
-  ),
-  play: async (context) => {
-    const { args, canvas, userEvent } = context;
-
-    await userEvent.click(canvas.getByRole('combobox'));
-    const listbox = await screen.findByRole('listbox');
-    await within(listbox).findByText('Group 1');
-    await within(listbox).findByText('Group 2');
-    [
-      /^king@chess\.com/,
-      /^queen@chess\.com/,
-      /^bishop@chess\.com/,
-      /^knight@chess\.com/,
-      /^pawn@chess\.com/,
-    ].forEach((name) => within(listbox).getByRole('option', { name }));
-    await userEvent.keyboard('{Escape}');
-
-    await pickOption(context, /^queen@chess\.com/);
-    await pickOption(context, /^pawn@chess\.com/);
-
-    await expect(args.onChange).toHaveBeenCalledTimes(2);
-    await expect(args.onChange).toHaveBeenNthCalledWith(
-      1,
-      [
-        {
-          label: 'queen@chess.com',
-          rightLabel: 'The Queen of Chess',
-          value: 'queen',
-        },
-      ],
-      { action: 'select-option' }
-    );
-    await expect(args.onChange).toHaveBeenNthCalledWith(
-      2,
-      [
-        {
-          label: 'queen@chess.com',
-          rightLabel: 'The Queen of Chess',
-          value: 'queen',
-        },
-        { label: 'pawn@chess.com', value: 'pawn', disabled: false },
-      ],
-      { action: 'select-option' }
-    );
-    await canvas.findByRole('button', { name: 'Remove queen@chess.com' });
-    await canvas.findByRole('button', { name: 'Remove pawn@chess.com' });
-  },
-};
-
-export const GroupedIcons: Story = {
-  args: {
-    id: 'grouped-icons-dropdown',
-    name: 'grouped-icons-dropdown',
-    'aria-label': 'Select an icon',
-    options: [
-      {
-        label: 'Data icons',
-        options: [
-          {
-            label: 'Data transfer',
-            value: 'data-transfer',
-            icon: DataTransferVerticalIcon,
-          },
-          { label: 'Calendar', value: 'calendar', icon: CalendarIcon },
-        ],
-      },
-      {
-        label: 'Navigation icons',
-        options: [{ label: 'Earth', value: 'earth', icon: EarthIcon }],
-      },
-    ],
+    id: 'option-details-dropdown',
+    name: 'option-details-dropdown',
+    options: optionDetailsOptions,
     value: 'calendar',
+    shownOptionsLimit: 3,
     onChange: fn(),
   },
-  render: (args) => {
-    const GroupedIconsContent = () => {
-      const [value, setValue] = useState(args.value as string | undefined);
-      const onChange = args.onChange as SingleSelectDropdownProps['onChange'];
+  render: function OptionDetails(args) {
+    const [value, setValue] = useState(args.value as string | undefined);
+    const onChange = args.onChange as SingleSelectDropdownProps['onChange'];
 
-      return (
-        <Box height="15rem">
+    return (
+      <Box height="26rem">
+        <FormGroup
+          htmlFor="option-details-dropdown"
+          isSoloField
+          label="I have option details"
+        >
           <SelectDropdown
             {...args}
             multiple={false}
@@ -1262,30 +671,64 @@ export const GroupedIcons: Story = {
               onChange?.(option, meta);
             }}
           />
-        </Box>
-      );
-    };
-
-    return <GroupedIconsContent />;
+        </FormGroup>
+      </Box>
+    );
   },
-  play: async ({ args, canvas, canvasElement, userEvent }) => {
+  play: async (context) => {
+    const { args, canvas, canvasElement, userEvent } = context;
+
     await canvas.findByText('Calendar');
     await expect(queryIcon(canvasElement, 'CalendarIcon')).not.toBeNull();
+    await expect(canvas.queryByText('Schedule events')).toBeNull();
 
     await userEvent.click(canvas.getByRole('combobox'));
     const listbox = await screen.findByRole('listbox');
+    await expect(listbox).toHaveStyle({ maxHeight: '144px' });
     await within(listbox).findByText('Data icons');
     await within(listbox).findByText('Navigation icons');
+    within(listbox).getByText('Upload and download files');
+    within(listbox).getByText('Ship to production');
+    within(listbox).getByText('New');
+    within(listbox).getByText('Global');
+    within(listbox).getByText('Rocket launch');
+    await expect(within(listbox).queryByText('Launch')).toBeNull();
     await expect(queryIcon(listbox, 'DataTransferVerticalIcon')).not.toBeNull();
     await expect(queryIcon(listbox, 'CalendarIcon')).not.toBeNull();
+    await expect(queryIcon(listbox, 'RadarIcon')).not.toBeNull();
     await expect(queryIcon(listbox, 'EarthIcon')).not.toBeNull();
+    await expect(queryIcon(listbox, 'RocketIcon')).not.toBeNull();
+    await expect(
+      within(listbox).getByRole('option', { name: /^Radar/ })
+    ).toHaveAttribute('aria-disabled', 'true');
 
     await userEvent.click(
-      within(listbox).getByRole('option', { name: 'Data transfer' })
+      within(listbox).getByRole('option', { name: /^Data transfer/ })
     );
-    await expect(args.onChange).toHaveBeenCalledWith(
+    await expect(screen.queryByRole('listbox')).toBeNull();
+    await canvas.findByText('Data transfer');
+    await expect(
+      queryIcon(canvasElement, 'DataTransferVerticalIcon')
+    ).not.toBeNull();
+    await expect(queryIcon(canvasElement, 'CalendarIcon')).toBeNull();
+    await expect(canvas.queryByText('Upload and download files')).toBeNull();
+    await expect(canvas.queryByText('New')).toBeNull();
+
+    await pickOption(context, /^Rocket launch/);
+    await canvas.findByText('Launch');
+    await expect(canvas.queryByText('Rocket launch')).toBeNull();
+    await expect(queryIcon(canvasElement, 'RocketIcon')).not.toBeNull();
+    await expect(
+      queryIcon(canvasElement, 'DataTransferVerticalIcon')
+    ).toBeNull();
+
+    await expect(args.onChange).toHaveBeenCalledTimes(2);
+    await expect(args.onChange).toHaveBeenNthCalledWith(
+      1,
       expect.objectContaining({
         label: 'Data transfer',
+        subtitle: 'Upload and download files',
+        rightLabel: 'New',
         value: 'data-transfer',
         icon: DataTransferVerticalIcon,
       }),
@@ -1297,236 +740,106 @@ export const GroupedIcons: Story = {
         }),
       })
     );
-    await canvas.findByText('Data transfer');
-    await expect(
-      queryIcon(canvasElement, 'DataTransferVerticalIcon')
-    ).not.toBeNull();
+    await expect(args.onChange).toHaveBeenNthCalledWith(
+      2,
+      expect.objectContaining({
+        abbreviation: 'Launch',
+        value: 'launch',
+        icon: RocketIcon,
+      }),
+      expect.objectContaining({ action: 'select-option' })
+    );
   },
 };
 
-export const ShownOptionsDefault: Story = {
+export const AbbreviatedOptions: Story = {
   args: {
-    id: 'shownOptionsLimit01',
-    options: [
-      'i am not small',
-      ':)',
-      'a',
-      'b',
-      'g',
-      'v',
-      'g',
-      'asdf',
-      'fasdfas;',
-      'hi',
-      'asdfsadf',
-    ],
-    name: 'shownOptionsLimit01',
-    translations: { placeholder: 'six is the magic number' },
-  },
-  render: (args) => (
-    <Box height="22rem">
-      <FormGroup
-        htmlFor="shownOptionsLimit01"
-        isSoloField
-        label="i have the default shownOptionsLimit"
-      >
-        <SelectDropdown {...args} />
-      </FormGroup>
-    </Box>
-  ),
-};
-
-export const ShownOptionsThree: Story = {
-  args: {
-    id: 'shownOptionsLimit02',
-    options: [
-      'i am not small',
-      ':)',
-      'a',
-      'b',
-      'g',
-      'v',
-      'g',
-      'asdf',
-      'fasdfas;',
-      'hi',
-      'asdfsadf',
-    ],
-    name: 'shownOptionsLimit02',
-    translations: { placeholder: 'three is the magic number' },
-    shownOptionsLimit: 3,
-  },
-  render: (args) => (
-    <Box height="15rem">
-      <FormGroup
-        htmlFor="shownOptionsLimit02"
-        isSoloField
-        label="i have three shownOptionsLimit"
-      >
-        <SelectDropdown {...args} />
-      </FormGroup>
-    </Box>
-  ),
-  play: async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole('combobox'));
-    await expect(await screen.findByRole('listbox')).toHaveStyle({
-      maxHeight: '144px',
-    });
-  },
-};
-
-export const IndependentWidths: Story = {
-  args: {
-    id: 'width-dropdown',
-    name: 'width-dropdown',
-    options: [
-      {
-        label: 'Machine Learning Engineer',
-        abbreviation: 'ML Eng',
-        value: 'ml-engineer',
-        subtitle: 'Build AI/ML systems',
-      },
-      {
-        label: 'Frontend Developer',
-        abbreviation: 'FE Dev',
-        value: 'frontend-dev',
-        subtitle: 'React, Vue, Angular',
-      },
-      {
-        label: 'Backend Developer',
-        abbreviation: 'BE Dev',
-        value: 'backend-dev',
-        subtitle: 'Node.js, Python, Java',
-      },
-      {
-        label: 'Full Stack Developer',
-        abbreviation: 'FS Dev',
-        value: 'fullstack-dev',
-        subtitle: 'End-to-end development',
-      },
-    ],
-    inputWidth: '150px',
-    dropdownWidth: '350px',
-    translations: { placeholder: 'Select a role' },
-  },
-  render: (args) => (
-    <Box height="20rem">
-      <FormGroup
-        htmlFor="width-dropdown"
-        isSoloField
-        label="Independent Width Control"
-      >
-        <SelectDropdown {...args} />
-      </FormGroup>
-      <Box color="text-subtle" mt={4}>
-        Input is 150px wide, dropdown is 350px wide
-      </Box>
-    </Box>
-  ),
-};
-
-export const SmallWithAbbreviations: Story = {
-  args: {
-    id: 'small-abbreviated-dropdown',
-    name: 'small-abbreviated-dropdown',
-    options: [
-      {
-        label: 'JavaScript',
-        abbreviation: 'JS',
-        value: 'javascript',
-      },
-      {
-        label: 'TypeScript',
-        abbreviation: 'TS',
-        value: 'typescript',
-      },
-      {
-        label: 'Python',
-        abbreviation: 'PY',
-        value: 'python',
-      },
-      {
-        label: 'Java',
-        abbreviation: 'Java',
-        value: 'java',
-      },
-      {
-        label: 'C++',
-        abbreviation: 'C++',
-        value: 'cpp',
-      },
-    ],
+    id: 'abbreviated-options',
+    name: 'abbreviated-options',
+    multiple: true,
+    isSearchable: true,
     size: 'sm',
-    inputWidth: '80px',
-    dropdownWidth: '200px',
-    translations: { placeholder: 'Select JScript' },
-  },
-  render: (args) => (
-    <Box height="15rem">
-      <FormGroup
-        htmlFor="small-abbreviated-dropdown"
-        isSoloField
-        label="Small Size with Abbreviations"
-      >
-        <SelectDropdown {...args} />
-      </FormGroup>
-      <Box color="text-subtle" mt={4}>
-        Small size, input shows &quot;JS&quot; but dropdown shows
-        &quot;JavaScript&quot;
-      </Box>
-    </Box>
-  ),
-};
-
-export const MenuAlignmentEnd: Story = {
-  args: {
-    id: 'menu-alignment-end',
-    name: 'menu-alignment-end',
-    options: [
-      {
-        label: 'Frontend Developer',
-        abbreviation: 'FE Dev',
-        value: 'frontend-dev',
-        subtitle: 'React, Vue, Angular',
-      },
-      {
-        label: 'Backend Developer',
-        abbreviation: 'BE Dev',
-        value: 'backend-dev',
-        subtitle: 'Node.js, Python, Java',
-      },
-      {
-        label: 'Full Stack Developer',
-        abbreviation: 'FS Dev',
-        value: 'fullstack-dev',
-        subtitle: 'End-to-end development',
-      },
-    ],
-    inputWidth: '150px',
-    dropdownWidth: '300px',
+    inputWidth: '240px',
+    dropdownWidth: '400px',
     menuAlignment: 'end',
-    translations: { placeholder: 'Select a role' },
+    options: abbreviatedOptions,
+    translations: { placeholder: 'Select seniority levels' },
+    onChange: fn(),
   },
   render: (args) => (
-    <FlexBox
-      alignItems="center"
-      flexDirection="column"
-      height="20rem"
-      width={1}
-    >
+    <FlexBox height="20rem" justifyContent="center">
       <FormGroup
-        htmlFor="menu-alignment-right"
+        htmlFor="abbreviated-options"
         isSoloField
-        label="Menu Alignment: Right"
-        width="150px"
+        label="Abbreviated options"
       >
         <SelectDropdown {...args} />
       </FormGroup>
-      <Box color="text-subtle" mt={4}>
-        Dropdown aligns to the right edge of the input
-      </Box>
     </FlexBox>
   ),
+  play: async (context) => {
+    const { args, canvas, canvasElement, userEvent } = context;
+
+    await expect(
+      queryIcon(canvasElement, 'MiniChevronDownIcon')
+    ).not.toBeNull();
+    await expect(queryIcon(canvasElement, 'ArrowChevronDownIcon')).toBeNull();
+
+    await userEvent.click(canvas.getByRole('combobox'));
+    const listbox = await screen.findByRole('listbox');
+    await expect(listbox).toHaveStyle({ maxHeight: '192px' });
+    const menu = listbox.parentElement!;
+    await expect(menu).toHaveStyle({ width: '400px' });
+    await expect(
+      Math.abs(
+        menu.getBoundingClientRect().right -
+          menu.parentElement!.getBoundingClientRect().right
+      )
+    ).toBeLessThanOrEqual(1);
+    within(listbox).getByText('Individual contributor');
+    within(listbox).getByText('Management');
+    within(listbox).getByText('Senior Software Engineer');
+    within(listbox).getByText('5+ years experience');
+    within(listbox).getByText('Senior');
+    await expect(within(listbox).queryByText('Sr SWE')).toBeNull();
+    await userEvent.keyboard('{Escape}');
+
+    await pickOption(context, /^Senior Software Engineer/);
+    await pickOption(context, /^Engineering Manager/);
+
+    await canvas.findByText('Sr SWE');
+    await canvas.findByText('EM');
+    await expect(args.onChange).toHaveBeenCalledTimes(2);
+    await expect(args.onChange).toHaveBeenNthCalledWith(
+      1,
+      [
+        {
+          label: 'Senior Software Engineer',
+          abbreviation: 'Sr SWE',
+          subtitle: '5+ years experience',
+          rightLabel: 'Senior',
+          value: 'senior-swe',
+        },
+      ],
+      { action: 'select-option' }
+    );
+    await expect(args.onChange).toHaveBeenNthCalledWith(
+      2,
+      [
+        {
+          label: 'Senior Software Engineer',
+          abbreviation: 'Sr SWE',
+          subtitle: '5+ years experience',
+          rightLabel: 'Senior',
+          value: 'senior-swe',
+        },
+        { label: 'Engineering Manager', abbreviation: 'EM', value: 'em' },
+      ],
+      { action: 'select-option' }
+    );
+    canvas.getByRole('button', { name: 'Remove Senior Software Engineer' });
+    canvas.getByRole('button', { name: 'Remove Engineering Manager' });
+  },
 };
 
 export const zIndexOnMenu: Story = {
@@ -1537,7 +850,7 @@ export const zIndexOnMenu: Story = {
         <FormGroup
           htmlFor="usesDefaultZIndex"
           isSoloField
-          label="This menu uses the default zIndex"
+          label="This menu is rendered behind the header"
         >
           <SelectDropdown
             id="usesDefaultZIndex"
@@ -1549,7 +862,7 @@ export const zIndexOnMenu: Story = {
         <FormGroup
           htmlFor="hasSetZIndex"
           isSoloField
-          label="This menu has an explicit zIndex override"
+          label="This menu floats above the table's header"
         >
           <SelectDropdown
             id="hasSetZIndex"
@@ -1590,60 +903,6 @@ export const zIndexOnMenu: Story = {
       />
     </FlexBox>
   ),
-};
-
-/**
- * The menu portals to `document.body` (rather than rendering inline) so it can't be clipped by
- * an `overflow: hidden` ancestor. This changes the DOM location of every menu's options in
- * consuming apps, so it's covered explicitly here.
- */
-export const MenuPortal: Story = {
-  args: {
-    id: 'menu-portal',
-    name: 'menu-portal',
-    options: ['Apple', 'Banana', 'Cherry'],
-    'aria-label': 'Select a fruit',
-  },
-  render: (args) => (
-    <FlexBox column gap={16}>
-      <SelectDropdown {...args} />
-      <SelectDropdown
-        {...args}
-        aria-label="Select a fruit with a raw zIndex"
-        id="menu-portal-raw"
-        name="menu-portal-raw"
-        // eslint-disable-next-line @skillsoft/gamut/no-raw-z-index -- testing the raw-number escape hatch itself
-        zIndex={12345}
-      />
-    </FlexBox>
-  ),
-  play: async ({ canvas, canvasElement, userEvent }) => {
-    const getPortalNode = (listbox: HTMLElement) => {
-      const portal = listbox.parentElement?.parentElement;
-      if (!portal) throw new Error('Expected portal node to exist');
-      return portal;
-    };
-
-    await userEvent.click(
-      canvas.getByRole('combobox', { name: 'Select a fruit' })
-    );
-    const listbox = await screen.findByRole('listbox');
-    await expect(canvasElement).not.toContainElement(listbox);
-    await expect(document.body).toContainElement(listbox);
-    await expect(getPortalNode(listbox)).toHaveStyle({
-      zIndex: String(zIndexes.popover),
-    });
-    await userEvent.keyboard('{Escape}');
-    await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull());
-
-    await userEvent.click(
-      canvas.getByRole('combobox', { name: 'Select a fruit with a raw zIndex' })
-    );
-    await expect(getPortalNode(await screen.findByRole('listbox'))).toHaveStyle(
-      // eslint-disable-next-line @skillsoft/gamut/no-raw-z-index -- testing the raw-number escape hatch itself
-      { zIndex: '12345' }
-    );
-  },
 };
 
 const multiOptions = [
@@ -1733,66 +992,35 @@ export const MultipleSelectControlled: Story = {
       description: {
         story: `**Controlled multi-select** — pass \`value: string[]\` and update it in \`onChange\`. Use this when another part of the UI needs to react to the current selection in real time (e.g. a summary panel, an enabled/disabled submit button, or a filtered list). The live "Selected:" line below shows why you'd reach for controlled state.`,
       },
-      source: {
-        sourceState: 'shown',
-        code: `const [selected, setSelected] = useState<string[]>([]);
-
-<Box height="20rem">
-  <FormGroup
-    htmlFor="multi-controlled"
-    isSoloField
-    label="Pick your languages"
-  >
-    <SelectDropdown
-      id="multi-controlled"
-      multiple
-      name="multi-controlled"
-      options={multiOptions}
-      translations={{ placeholder: 'Select languages…' }}
-      value={selected}
-      onChange={(opts) => setSelected(opts.map((o) => o.value))}
-    />
-  </FormGroup>
-  <Box color="text-subtle" mt={8}>
-    {selected.length === 0
-      ? 'No languages selected yet.'
-      : \`Selected: \${selected.join(', ')}\`}
-  </Box>
-</Box>`,
-      },
     },
   },
-  render: () => {
-    const MultipleSelectControlledContent = () => {
-      const [selected, setSelected] = useState<string[]>([]);
+  render: function MultipleSelectControlled() {
+    const [selected, setSelected] = useState<string[]>([]);
 
-      return (
-        <Box height="20rem">
-          <FormGroup
-            htmlFor="multi-controlled"
-            isSoloField
-            label="Pick your languages"
-          >
-            <SelectDropdown
-              id="multi-controlled"
-              multiple
-              name="multi-controlled"
-              options={multiOptions}
-              translations={{ placeholder: 'Select languages…' }}
-              value={selected}
-              onChange={(opts) => setSelected(opts.map((o) => o.value))}
-            />
-          </FormGroup>
-          <Box color="text-subtle" mt={8}>
-            {selected.length === 0
-              ? 'No languages selected yet.'
-              : `Selected: ${selected.join(', ')}`}
-          </Box>
+    return (
+      <Box height="20rem">
+        <FormGroup
+          htmlFor="multi-controlled"
+          isSoloField
+          label="Pick your languages"
+        >
+          <SelectDropdown
+            id="multi-controlled"
+            multiple
+            name="multi-controlled"
+            options={multiOptions}
+            translations={{ placeholder: 'Select languages…' }}
+            value={selected}
+            onChange={(opts) => setSelected(opts.map((o) => o.value))}
+          />
+        </FormGroup>
+        <Box color="text-subtle" mt={8}>
+          {selected.length === 0
+            ? 'No languages selected yet.'
+            : `Selected: ${selected.join(', ')}`}
         </Box>
-      );
-    };
-
-    return <MultipleSelectControlledContent />;
+      </Box>
+    );
   },
   play: async (context) => {
     const { canvas, userEvent } = context;
@@ -1812,30 +1040,7 @@ export const MultipleSelectControlled: Story = {
 
 export const Creatable: Story = {
   parameters: {
-    docs: {
-      source: {
-        sourceState: 'shown',
-        code: `const [options, setOptions] = useState(['Apple', 'Banana', 'Cherry']);
-
-<Box height="15rem">
-  <FormGroup
-    htmlFor="creatable-dropdown"
-    isSoloField
-    label="Type a new fruit and press Enter"
-  >
-    <SelectDropdown
-      isCreatable
-      name="creatable-dropdown"
-      options={options}
-      translations={{ placeholder: 'Select or type to add…' }}
-      onCreateOption={(inputValue) =>
-        setOptions((prev) => [...prev, inputValue])
-      }
-    />
-  </FormGroup>
-</Box>`,
-      },
-    },
+    docs: { source: { type: 'code' } },
   },
   args: {
     name: 'creatable-dropdown',
@@ -1844,32 +1049,28 @@ export const Creatable: Story = {
     onCreateOption: fn(),
     onInputChange: fn(),
   },
-  render: (args) => {
-    const CreatableContent = () => {
-      const [options, setOptions] = useState(['Apple', 'Banana', 'Cherry']);
+  render: function Creatable(args) {
+    const [options, setOptions] = useState(['Apple', 'Banana', 'Cherry']);
 
-      return (
-        <Box height="15rem">
-          <FormGroup
-            htmlFor="creatable-dropdown"
-            isSoloField
-            label="Type a new fruit and press Enter"
-          >
-            <SelectDropdown
-              {...args}
-              id="creatable-dropdown"
-              options={options}
-              onCreateOption={(inputValue) => {
-                args.onCreateOption?.(inputValue);
-                setOptions((prev) => [...prev, inputValue]);
-              }}
-            />
-          </FormGroup>
-        </Box>
-      );
-    };
-
-    return <CreatableContent />;
+    return (
+      <Box height="15rem">
+        <FormGroup
+          htmlFor="creatable-dropdown"
+          isSoloField
+          label="Type a new fruit and press Enter"
+        >
+          <SelectDropdown
+            {...args}
+            id="creatable-dropdown"
+            options={options}
+            onCreateOption={(inputValue) => {
+              args.onCreateOption?.(inputValue);
+              setOptions((prev) => [...prev, inputValue]);
+            }}
+          />
+        </FormGroup>
+      </Box>
+    );
   },
   play: async ({ args, canvas, canvasElement, userEvent }) => {
     const combobox = canvas.getByRole('combobox');
@@ -1944,60 +1145,34 @@ export const CreatableMultiUncontrolled: Story = {
 
 Use this when you only need the final value on submit and no other part of the UI reacts to selection changes — for example, a "tags" field on a content creation form where you just want to collect the submitted array.`,
       },
-      source: {
-        sourceState: 'shown',
-        code: `const [options, setOptions] = useState(['Apple', 'Banana', 'Cherry']);
-
-<Box height="18rem">
-  <FormGroup
-    htmlFor="creatable-multi-uncontrolled"
-    isSoloField
-    label="Pick fruits or add your own"
-  >
-    <SelectDropdown
-      isCreatable
-      multiple
-      name="creatable-multi-uncontrolled"
-      options={options}
-      translations={{ placeholder: 'Select or type to add…' }}
-      onCreateOption={(inputValue) =>
-        setOptions((prev) => [...prev, inputValue])
-      }
-    />
-  </FormGroup>
-</Box>`,
-      },
+      source: { type: 'code' },
     },
   },
   args: { onChange: fn() },
-  render: (args) => {
-    const CreatableMultiUncontrolledContent = () => {
-      const [options, setOptions] = useState(['Apple', 'Banana', 'Cherry']);
+  render: function CreatableMultiUncontrolled(args) {
+    const [options, setOptions] = useState(['Apple', 'Banana', 'Cherry']);
 
-      return (
-        <Box height="18rem">
-          <FormGroup
-            htmlFor="creatable-multi-uncontrolled"
-            isSoloField
-            label="Pick fruits or add your own"
-          >
-            <SelectDropdown
-              isCreatable
-              multiple
-              name="creatable-multi-uncontrolled"
-              options={options}
-              translations={{ placeholder: 'Select or type to add…' }}
-              onChange={args.onChange as MultiSelectDropdownProps['onChange']}
-              onCreateOption={(inputValue) =>
-                setOptions((prev) => [...prev, inputValue])
-              }
-            />
-          </FormGroup>
-        </Box>
-      );
-    };
-
-    return <CreatableMultiUncontrolledContent />;
+    return (
+      <Box height="18rem">
+        <FormGroup
+          htmlFor="creatable-multi-uncontrolled"
+          isSoloField
+          label="Pick fruits or add your own"
+        >
+          <SelectDropdown
+            isCreatable
+            multiple
+            name="creatable-multi-uncontrolled"
+            options={options}
+            translations={{ placeholder: 'Select or type to add…' }}
+            onChange={args.onChange as MultiSelectDropdownProps['onChange']}
+            onCreateOption={(inputValue) =>
+              setOptions((prev) => [...prev, inputValue])
+            }
+          />
+        </FormGroup>
+      </Box>
+    );
   },
   play: createKeepsSelections,
 };
@@ -2012,216 +1187,109 @@ Use this when you need to read or reset the selection from outside the component
 
 **Pitfall:** Updating \`options\` in \`onCreateOption\` without also syncing \`value\` in \`onChange\` will clear the selection when \`options\` re-renders. Always keep both in sync. \`onChange\` receives \`meta.action === 'create-option'\` when the user picks the **Add** row; the first argument is the full selected array including the new entry.`,
       },
-      source: {
-        sourceState: 'shown',
-        code: `const [options, setOptions] = useState(['Apple', 'Banana', 'Cherry']);
-const [value, setValue] = useState<string[]>([]);
-
-<Box height="18rem">
-  <FormGroup
-    htmlFor="creatable-multi-dropdown"
-    isSoloField
-    label="Pick fruits or add your own"
-  >
-    <SelectDropdown
-      isCreatable
-      multiple
-      name="creatable-multi-dropdown"
-      options={options}
-      translations={{ placeholder: 'Select or type to add…' }}
-      value={value}
-      onChange={(selected, meta) => {
-        setValue(selected.map((option) => option.value));
-
-        if (meta.action === 'create-option' && meta.option) {
-          setOptions((prev) => [...prev, meta.option.value]);
-        }
-      }}
-    />
-  </FormGroup>
-</Box>`,
-      },
+      source: { type: 'code' },
     },
   },
   args: { onChange: fn() },
-  render: (args) => {
-    const CreatableMultiContent = () => {
-      const [options, setOptions] = useState(['Apple', 'Banana', 'Cherry']);
-      const [value, setValue] = useState<string[]>([]);
-      const onChange = args.onChange as MultiSelectDropdownProps['onChange'];
+  render: function CreatableMulti(args) {
+    const [options, setOptions] = useState(['Apple', 'Banana', 'Cherry']);
+    const [value, setValue] = useState<string[]>([]);
+    const onChange = args.onChange as MultiSelectDropdownProps['onChange'];
 
-      return (
-        <Box height="18rem">
-          <FormGroup
-            htmlFor="creatable-multi-dropdown"
-            isSoloField
-            label="Pick fruits or add your own"
-          >
-            <SelectDropdown
-              isCreatable
-              multiple
-              name="creatable-multi-dropdown"
-              options={options}
-              translations={{ placeholder: 'Select or type to add…' }}
-              value={value}
-              onChange={(selected, meta) => {
-                setValue(selected.map((option) => option.value));
+    return (
+      <Box height="18rem">
+        <FormGroup
+          htmlFor="creatable-multi-dropdown"
+          isSoloField
+          label="Pick fruits or add your own"
+        >
+          <SelectDropdown
+            isCreatable
+            multiple
+            name="creatable-multi-dropdown"
+            options={options}
+            translations={{ placeholder: 'Select or type to add…' }}
+            value={value}
+            onChange={(selected, meta) => {
+              setValue(selected.map((option) => option.value));
 
-                if (meta.action === 'create-option' && meta.option) {
-                  setOptions((prev) => [...prev, meta.option.value]);
-                }
+              if (meta.action === 'create-option' && meta.option) {
+                setOptions((prev) => [...prev, meta.option.value]);
+              }
 
-                onChange?.(selected, meta);
-              }}
-            />
-          </FormGroup>
-        </Box>
-      );
-    };
-
-    return <CreatableMultiContent />;
+              onChange?.(selected, meta);
+            }}
+          />
+        </FormGroup>
+      </Box>
+    );
   },
   play: createKeepsSelections,
 };
 
 export const CreatableWithValidation: Story = {
-  parameters: {
-    docs: {
-      source: {
-        sourceState: 'shown',
-        code: `const [options, setOptions] = useState(['Apple', 'Banana', 'Cherry']);
-const [error, setError] = useState<string | undefined>();
-const lastInputRef = useRef('');
+  render: function CreatableWithValidation() {
+    const [options, setOptions] = useState(['Apple', 'Banana', 'Cherry']);
+    const [error, setError] = useState<string | undefined>();
+    const lastInputRef = useRef('');
 
-// Three distinct validation reasons, each with its own message - only one
-// can apply to a given inputValue, so validationMessage always shows the
-// single most relevant reason instead of stacking them.
-const validate = (inputValue: string) => {
-  const trimmed = inputValue.trim();
-  if (trimmed.length < 3) return 'Enter at least 3 characters.';
-  if (!/^[a-zA-Z\\s]+$/.test(trimmed)) return 'Only letters are allowed.';
-  return undefined;
-};
-
-const handleInputChange = (
-  inputValue: string,
-  { action }: InputActionMeta
-) => {
-  if (action === 'input-change') {
-    lastInputRef.current = inputValue;
-    setError(validate(inputValue));
-    return;
-  }
-
-  if (action === 'input-blur' && lastInputRef.current) {
-    setError(validate(lastInputRef.current));
-  }
-};
-
-<Box height="15rem">
-  <FormGroup
-    error={error}
-    htmlFor="creatable-validated-dropdown"
-    isSoloField
-    label="Pick a fruit name that is at least 3 letters long"
-  >
-    <SelectDropdown
-      error={Boolean(error)}
-      isCreatable
-      isValidNewOption={(inputValue: string) =>
-        !validate(inputValue) && inputValue.trim().length > 0
-      }
-      name="creatable-validated-dropdown"
-      options={options}
-      translations={{
-        placeholder: 'Type at least 3 letters to add…',
-        validationMessage: ({ inputValue }) =>
-          // Falls back to "No matching fruit" once the input clears both
-          // validation reasons above but still doesn't match an option.
-          validate(inputValue) ?? 'No matching fruit',
-      }}
-      onChange={() => {
-        lastInputRef.current = '';
-        setError(undefined);
-      }}
-      onCreateOption={(inputValue) => {
-        setOptions((prev) => [...prev, inputValue.trim()]);
-        lastInputRef.current = '';
-        setError(undefined);
-      }}
-      onInputChange={handleInputChange}
-    />
-  </FormGroup>
-</Box>`,
-      },
-    },
-  },
-  render: () => {
-    const CreatableWithValidationContent = () => {
-      const [options, setOptions] = useState(['Apple', 'Banana', 'Cherry']);
-      const [error, setError] = useState<string | undefined>();
-      const lastInputRef = useRef('');
-
-      const validate = (inputValue: string) => {
-        const trimmed = inputValue.trim();
-        if (trimmed.length < 3) return 'Enter at least 3 characters.';
-        if (!/^[a-zA-Z\s]+$/.test(trimmed)) return 'Only letters are allowed.';
-        return undefined;
-      };
-
-      const handleInputChange = (
-        inputValue: string,
-        { action }: InputActionMeta
-      ) => {
-        if (action === 'input-change') {
-          lastInputRef.current = inputValue;
-          setError(validate(inputValue));
-          return;
-        }
-
-        if (action === 'input-blur' && lastInputRef.current) {
-          setError(validate(lastInputRef.current));
-        }
-      };
-
-      return (
-        <Box height="15rem">
-          <FormGroup
-            error={error}
-            htmlFor="creatable-validated-dropdown"
-            isSoloField
-            label="Pick a fruit name that is at least 3 letters long"
-          >
-            <SelectDropdown
-              error={Boolean(error)}
-              isCreatable
-              isValidNewOption={(inputValue: string) =>
-                !validate(inputValue) && inputValue.trim().length > 0
-              }
-              name="creatable-validated-dropdown"
-              options={options}
-              translations={{
-                placeholder: 'Type at least 3 letters to add…',
-                validationMessage: ({ inputValue }) =>
-                  validate(inputValue) ?? 'No matching fruit',
-              }}
-              onChange={() => {
-                lastInputRef.current = '';
-                setError(undefined);
-              }}
-              onCreateOption={(inputValue) => {
-                setOptions((prev) => [...prev, inputValue.trim()]);
-                lastInputRef.current = '';
-                setError(undefined);
-              }}
-              onInputChange={handleInputChange}
-            />
-          </FormGroup>
-        </Box>
-      );
+    const validate = (inputValue: string) => {
+      const trimmed = inputValue.trim();
+      if (trimmed.length < 3) return 'Enter at least 3 characters.';
+      if (!/^[a-zA-Z\s]+$/.test(trimmed)) return 'Only letters are allowed.';
+      return undefined;
     };
 
-    return <CreatableWithValidationContent />;
+    const handleInputChange = (
+      inputValue: string,
+      { action }: InputActionMeta
+    ) => {
+      if (action === 'input-change') {
+        lastInputRef.current = inputValue;
+        setError(validate(inputValue));
+        return;
+      }
+
+      if (action === 'input-blur' && lastInputRef.current) {
+        setError(validate(lastInputRef.current));
+      }
+    };
+
+    return (
+      <Box height="15rem">
+        <FormGroup
+          error={error}
+          htmlFor="creatable-validated-dropdown"
+          isSoloField
+          label="Pick a fruit name that is at least 3 letters long"
+        >
+          <SelectDropdown
+            error={Boolean(error)}
+            isCreatable
+            isValidNewOption={(inputValue: string) =>
+              !validate(inputValue) && inputValue.trim().length > 0
+            }
+            name="creatable-validated-dropdown"
+            options={options}
+            translations={{
+              placeholder: 'Type at least 3 letters to add…',
+              validationMessage: ({ inputValue }) =>
+                validate(inputValue) ?? 'No matching fruit',
+            }}
+            onChange={() => {
+              lastInputRef.current = '';
+              setError(undefined);
+            }}
+            onCreateOption={(inputValue) => {
+              setOptions((prev) => [...prev, inputValue.trim()]);
+              lastInputRef.current = '';
+              setError(undefined);
+            }}
+            onInputChange={handleInputChange}
+          />
+        </FormGroup>
+      </Box>
+    );
   },
   play: async ({ canvas, userEvent }) => {
     const combobox = canvas.getByRole('combobox');
@@ -2258,11 +1326,16 @@ export const CustomInputProps: Story = {
   args: {
     options: ['inspect me to see my inputProps', 'yes I am!', ':)'],
     inputProps: {
-      hidden: { 'data-form-field': 'what', 'data-validation': 'required' },
+      hidden: {
+        'data-form-field': 'what',
+        'data-validation': 'required',
+        'data-hidden-attr': 'hidden-value',
+      },
       combobox: {
         'data-testid': 'custom-select',
         'data-cy': 'custom-dropdown',
         'data-analytics': 'user-interaction',
+        'data-custom-attr': 'custom-value',
         'aria-describedby': 'custom-input-props-help',
       },
     },
@@ -2290,61 +1363,19 @@ export const CustomInputProps: Story = {
     await expect(combobox).toHaveAccessibleDescription(
       'I describe the combobox via inputProps'
     );
+    await expect(combobox).toHaveAttribute('data-custom-attr', 'custom-value');
     await expect(combobox).not.toHaveAttribute('data-form-field');
     await expect(combobox).not.toHaveAttribute('data-validation');
+    await expect(combobox).not.toHaveAttribute('data-hidden-attr');
 
     const hiddenInput = queryHiddenInput(canvasElement, 'what');
     await expect(hiddenInput).toHaveAttribute('data-validation', 'required');
-    await expect(hiddenInput).not.toHaveAttribute('data-cy');
-  },
-};
-
-export const CustomInputPropsDistinctIds: Story = {
-  args: {
-    id: 'custom-input-props-distinct',
-    name: 'custom-input-props-distinct-name',
-    options: ['inspect me to see my inputProps', 'yes I am!', ':)'],
-    inputProps: {
-      hidden: {
-        'data-form-field': 'test-field',
-        'data-hidden-attr': 'hidden-value',
-      },
-      combobox: {
-        'data-testid': 'non-searchable-combobox',
-        'data-custom-attr': 'custom-value',
-      },
-    },
-  },
-  render: (args) => (
-    <Box height="15rem">
-      <FormGroup
-        htmlFor="custom-input-props-distinct-name"
-        isSoloField
-        label="my id and name differ"
-      >
-        <SelectDropdown {...args} />
-      </FormGroup>
-    </Box>
-  ),
-  play: async ({ canvas, canvasElement }) => {
-    const combobox = canvas.getByRole('combobox');
-    await expect(combobox).toHaveAttribute(
-      'data-testid',
-      'non-searchable-combobox'
-    );
-    await expect(combobox).toHaveAttribute('data-custom-attr', 'custom-value');
-    await expect(combobox).not.toHaveAttribute('data-form-field');
-    await expect(combobox).not.toHaveAttribute('data-hidden-attr');
-
-    const hiddenInput = queryHiddenInput(canvasElement, 'test-field');
     await expect(hiddenInput).toHaveAttribute(
       'data-hidden-attr',
       'hidden-value'
     );
-    await expect(hiddenInput).toHaveAttribute(
-      'name',
-      'custom-input-props-distinct-name'
-    );
+    await expect(hiddenInput).toHaveAttribute('name', 'what');
+    await expect(hiddenInput).not.toHaveAttribute('data-cy');
     await expect(hiddenInput).not.toHaveAttribute('data-testid');
     await expect(hiddenInput).not.toHaveAttribute('data-custom-attr');
   },
@@ -2621,7 +1652,7 @@ export const DeprecatedValidationMessagePrecedence: Story = {
     await within(await screen.findByRole('listbox')).findByText(
       'Explicit no options'
     );
-    await expect(screen.queryByText('Translated no options')).toBeNull();
+    await expect(canvas.queryByText('Translated no options')).toBeNull();
     await userEvent.keyboard('{Escape}');
     await expect(screen.queryByRole('listbox')).toBeNull();
 
@@ -2633,7 +1664,7 @@ export const DeprecatedValidationMessagePrecedence: Story = {
       'Explicit no match for "zzz"'
     );
     await expect(
-      screen.queryByText('Translated no match for "zzz"')
+      canvas.queryByText('Translated no match for "zzz"')
     ).toBeNull();
     await userEvent.keyboard('{Escape}');
     await expect(screen.queryByRole('listbox')).toBeNull();

@@ -42,9 +42,7 @@ Pass `selectedKey` and `onSelectionChange` to drive the active tab from your own
 
 ### Adding a status badge to a tab
 
-Compose a `Badge` into a `Tab`'s children to flag new or updated content:
-
-<StoryEmbed file="Tabs.stories.tsx" story="WithBadge" height="8rem" />
+Compose a `Badge` into a `Tab`'s children to flag new or updated content, like the first tab in [Disabling tabs](#disabling-tabs).
 
 ### Tab-styled link navigation
 
@@ -64,20 +62,12 @@ Pass `shouldForceMount` to a `TabPanel` to keep it in the DOM, still visually hi
 
 <StoryEmbed file="Tabs.stories.tsx" story="ForceMount" height="12rem" />
 
-## Prop Reference
-
-### Variant
-
-#### Standard
-
-<StoryEmbed file="Tabs.stories.tsx" story="Default" height="8rem" />
-
-#### Block
-
-<StoryEmbed file="Tabs.stories.tsx" story="BlockVariant" height="8rem" />
-
-### Disabled
+### Disabling tabs
 
 Disable an individual tab with `isDisabled` on the `Tab`, or disable several at once with `disabledKeys` on `Tabs`:
 
 <StoryEmbed file="Tabs.stories.tsx" story="Disabled" height="8rem" />
+
+## Playground
+
+<StoryEmbed file="Tabs.stories.tsx" story="Default" height="8rem" />

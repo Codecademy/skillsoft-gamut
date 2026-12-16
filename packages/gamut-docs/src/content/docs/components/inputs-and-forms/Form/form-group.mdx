@@ -26,36 +26,8 @@ Use `FormGroup` to pair a form field with a label, an optional description, and 
 
 ### Adding an InfoTip
 
-Pass `infotip` to render an `InfoTip` next to the label. It's auto-labeled by the field's `label` unless you pass `infotip.ariaLabel`/`ariaLabelledby`.
+Pass `infotip` to render an `InfoTip` next to the label. It's auto-labeled by the field's `label` unless you pass `infotip.ariaLabel`/`ariaLabelledby`. The `InfoTip` is low emphasis by default.
 
-#### Low emphasis
+## Playground
 
-<StoryEmbed
-  file="FormGroup.stories.tsx"
-  story="LowEmphasisInfoTip"
-  height="8rem"
-/>
-
-#### High emphasis
-
-<StoryEmbed
-  file="FormGroup.stories.tsx"
-  story="HighEmphasisInfoTip"
-  height="8rem"
-/>
-
-## Prop Reference
-
-### State
-
-#### Default
-
-<StoryEmbed file="FormGroup.stories.tsx" story="DefaultState" height="10rem" />
-
-#### Error
-
-<StoryEmbed file="FormGroup.stories.tsx" story="ErrorState" height="10rem" />
-
-#### Valid
-
-<StoryEmbed file="FormGroup.stories.tsx" story="Valid" height="10rem" />
+<StoryEmbed file="FormGroup.stories.tsx" story="Default" height="10rem" />

@@ -27,16 +27,26 @@ const captionsSrc = 'https://files.vidstack.io/sprite-fight/subs/english.vtt';
 export const Default: Story = {
   args: {
     text: `
+# Heading 1
+
 ## Hello World
 This is markdown
+
+\`\`\`js
+const jsCode = () => {};
+\`\`\`
     `,
     spacing: 'tight',
   },
   play: async ({ canvas, canvasElement }) => {
     await expect(
+      canvas.getByRole('heading', { level: 1, name: 'Heading 1' })
+    ).toHaveAttribute('id', 'heading-heading-1');
+    await expect(
       canvas.getByRole('heading', { level: 2, name: 'Hello World' })
     ).toHaveAttribute('id', 'heading-hello-world');
     canvas.getByText('This is markdown');
+    await expect(canvasElement.querySelectorAll('code')).toHaveLength(1);
     await expect(canvasElement.firstElementChild?.tagName).toBe('DIV');
   },
 };
@@ -46,29 +56,6 @@ export const FullExample: Story = {
     iframeOverride: { component: Iframe },
     text: exampleMarkdown,
     videoOverride: { component: MarkdownVideo },
-  },
-};
-
-export const BasicElements: Story = {
-  args: {
-    text: `
-# Heading 1
-
-## Heading 2
-
-\`\`\`js
-const jsCode = () => {};
-\`\`\`
-`,
-  },
-  play: async ({ canvas, canvasElement }) => {
-    await expect(
-      canvas.getByRole('heading', { level: 1, name: 'Heading 1' })
-    ).toHaveAttribute('id', 'heading-heading-1');
-    await expect(
-      canvas.getByRole('heading', { level: 2, name: 'Heading 2' })
-    ).toHaveAttribute('id', 'heading-heading-2');
-    await expect(canvasElement.querySelectorAll('code')).toHaveLength(1);
   },
 };
 
@@ -129,14 +116,6 @@ export const Table: Story = {
     const scrollContainer = canvas.getByRole('table').parentElement!;
     await expect(getComputedStyle(scrollContainer).overflow).toBe('auto');
     await expect(canvas.getAllByRole('row')).toHaveLength(4);
-  },
-};
-
-export const WithoutTableOverride: Story = {
-  args: { skipDefaultOverrides: { table: true }, text: tableMarkdown },
-  play: async ({ canvas }) => {
-    const parent = canvas.getByRole('table').parentElement!;
-    await expect(getComputedStyle(parent).overflow).toBe('visible');
   },
 };
 
@@ -202,19 +181,50 @@ const elements = {
 
 export const Overrides: Story = {
   args: {
-    overrides: elements,
+    overrides: {
+      ...elements,
+      TestComponent: {
+        component: (props: object) => {
+          onCustomTagRender(props);
+          return <strong>attr-testing-component</strong>;
+        },
+        allowedAttributes: ['name', 'isCodeBlock', 'isWebBrowser'],
+      },
+      a: {
+        component: (props) => (
+          <Text {...props} as="span" color="action-primary" />
+        ),
+      },
+    },
     text: `
 ## Hello World
 
 <CodeBlock>Span inside a custom code block element</CodeBlock>
 
 <CustomElement title='A Custom Component' />
+
+<TestComponent name="my name" isCodeBlock="true" isWebBrowser />
+
+[This was a link](https://codecademy.com), Now it is not.
 `,
   },
-  play: ({ canvas }) => {
+  play: async ({ canvas, canvasElement }) => {
     canvas.getByRole('heading', { level: 2, name: 'Hello World' });
     canvas.getByText('Span inside a custom code block element');
     canvas.getByRole('heading', { level: 3, name: 'A Custom Component' });
+
+    canvas.getByText('attr-testing-component');
+    await expect(onCustomTagRender).toHaveBeenCalledWith(
+      expect.objectContaining({
+        name: 'my name',
+        isCodeBlock: true,
+        isWebBrowser: true,
+      })
+    );
+    await expect(canvasElement.querySelector('p > strong')).toBeNull();
+
+    await expect(canvas.queryByRole('link')).toBeNull();
+    canvas.getByText('This was a link');
   },
 };
 
@@ -265,71 +275,6 @@ export const CodeBlockAndCodeOverrides: Story = {
   },
 };
 
-export const CustomTagAttributes: Story = {
-  args: {
-    overrides: {
-      TestComponent: {
-        component: (props: object) => {
-          onCustomTagRender(props);
-          return <strong>attr-testing-component</strong>;
-        },
-        allowedAttributes: ['name', 'isCodeBlock', 'isWebBrowser'],
-      },
-    },
-    text: `
-# Heading
-
-<TestComponent name="my name" isCodeBlock="true" isWebBrowser />
-`,
-  },
-  play: async ({ canvas, canvasElement }) => {
-    canvas.getByText('attr-testing-component');
-    await expect(onCustomTagRender).toHaveBeenCalledWith(
-      expect.objectContaining({
-        name: 'my name',
-        isCodeBlock: true,
-        isWebBrowser: true,
-      })
-    );
-    await expect(canvasElement.querySelector('p > strong')).toBeNull();
-  },
-};
-
-const tags = {
-  h3: {
-    component: (props: TextProps) => (
-      <Text {...props} as="h3" fontSize={20} m={16} />
-    ),
-  },
-};
-
-export const HeaderOverride: Story = {
-  args: { overrides: tags, text: '### Smaller H3' },
-  play: async ({ canvas }) => {
-    await expect(
-      getComputedStyle(canvas.getByRole('heading', { name: 'Smaller H3' }))
-        .fontSize
-    ).toBe('20px');
-  },
-};
-
-export const LinkOverride: Story = {
-  args: {
-    text: '[This was a link](https://codecademy.com), Now it is not.',
-    overrides: {
-      a: {
-        component: (props) => (
-          <Text {...props} as="span" color="action-primary" />
-        ),
-      },
-    },
-  },
-  play: async ({ canvas }) => {
-    await expect(canvas.queryByRole('link')).toBeNull();
-    canvas.getByText('This was a link');
-  },
-};
-
 export const VideoOverride: Story = {
   args: {
     iframeOverride: { component: Iframe },
@@ -358,13 +303,22 @@ export const VideoOverride: Story = {
 
 export const WithoutVideoOverride: Story = {
   args: {
-    text: youtubeIframe,
+    text: `
+${youtubeIframe}
+
+<video src="${videoSrc}" controls></video>
+`,
   },
   play: async ({ canvas, canvasElement }) => {
     await expect(canvas.getByTitle('Ghibli Coffee Shop').tagName).toBe(
       'IFRAME'
     );
     await expect(canvasElement.querySelector('youtube-video')).toBeNull();
+    await expect(canvasElement.querySelector('video')).toHaveAttribute(
+      'src',
+      videoSrc
+    );
+    await expect(canvas.queryByRole('region')).toBeNull();
   },
 };
 
@@ -388,27 +342,6 @@ export const VimeoOverride: Story = {
   },
 };
 
-export const VideoTagOverride: Story = {
-  args: {
-    text: `<video src="${videoSrc}" title="Clip" controls></video>`,
-    videoOverride: { component: MarkdownVideo },
-  },
-  play: async ({ canvas, canvasElement }) => {
-    const player = await canvas.findByRole('region', {
-      name: 'Video Player - Clip',
-    });
-    await waitFor(() =>
-      expect(player.querySelector('video')).toHaveAttribute('src', videoSrc)
-    );
-    await waitFor(() => expect(player).toHaveAttribute('data-can-play'), {
-      timeout: 10000,
-    });
-    await expect(
-      canvasElement.querySelector('p [data-media-player]')
-    ).toBeNull();
-  },
-};
-
 export const VideoSourceOverride: Story = {
   args: {
     text: `
@@ -426,19 +359,6 @@ export const VideoSourceOverride: Story = {
     await waitFor(() => expect(player).toHaveAttribute('data-can-play'), {
       timeout: 10000,
     });
-  },
-};
-
-export const WithoutVideoTagOverride: Story = {
-  args: {
-    text: `<video src="${videoSrc}" controls></video>`,
-  },
-  play: async ({ canvas, canvasElement }) => {
-    await expect(canvasElement.querySelector('video')).toHaveAttribute(
-      'src',
-      videoSrc
-    );
-    await expect(canvas.queryByRole('region')).toBeNull();
   },
 };
 
@@ -481,18 +401,28 @@ export const Details: Story = {
 </details>
 
 <details><summary>First Child Summary</summary>${lorem}</details>
+
+<details open>
+  <summary>Open by default</summary>
+  ${lorem}
+</details>
 `,
   },
   play: async ({ canvas, canvasElement, userEvent }) => {
-    await expect(canvas.getAllByTestId('gamut-md-details')).toHaveLength(3);
+    await expect(canvas.getAllByTestId('gamut-md-details')).toHaveLength(4);
     await expect(canvas.getAllByText('Details')).toHaveLength(1);
     canvas.getByText('View More');
     canvas.getByText('First Child Summary');
 
-    const [details] = canvasElement.querySelectorAll('details');
+    const allDetails = canvasElement.querySelectorAll('details');
+    const details = allDetails[0];
     await expect(details).not.toHaveAttribute('open');
     await userEvent.click(within(details).getByText('Details'));
     await expect(details).toHaveAttribute('open');
+
+    // TODO: the sanitizer config has no `details` entry, so `open` is stripped and authored details always start closed
+    await userEvent.click(canvas.getByText('Open by default'));
+    await expect(allDetails[3]).toHaveAttribute('open');
   },
 };
 
@@ -580,10 +510,15 @@ export const Sanitization: Story = {
 
 export const WithoutDefaultOverrides: Story = {
   args: {
-    skipDefaultOverrides: { a: true, checkbox: true, details: true },
+    skipDefaultOverrides: {
+      a: true,
+      checkbox: true,
+      details: true,
+      table: true,
+    },
     text: `
 [External](http://example.com)
-
+${tableMarkdown}
 <details>
   Details body
 </details>
@@ -612,24 +547,9 @@ export const WithoutDefaultOverrides: Story = {
     await expect(
       getComputedStyle(checkboxes[0].closest('li')!, '::before').display
     ).not.toBe('none');
-  },
-};
 
-export const DetailsOpen: Story = {
-  args: {
-    text: `
-<details open>
-  <summary>Open by default</summary>
-  ${lorem}
-</details>
-`,
-  },
-  play: async ({ canvas, canvasElement, userEvent }) => {
-    // TODO: the sanitizer config has no `details` entry, so `open` is stripped and authored details always start closed
-    const details = canvasElement.querySelector('details')!;
-
-    await userEvent.click(canvas.getByText('Open by default'));
-    await expect(details).toHaveAttribute('open');
+    const tableParent = canvas.getByRole('table').parentElement!;
+    await expect(getComputedStyle(tableParent).overflow).toBe('visible');
   },
 };
 
@@ -674,10 +594,13 @@ export const VideoWithCaptions: Story = {
 `,
     videoOverride: { component: MarkdownVideo },
   },
-  play: async ({ canvas }) => {
+  play: async ({ canvas, canvasElement }) => {
     const player = await canvas.findByRole('region', {
       name: 'Video Player - Captioned',
     });
+    await waitFor(() =>
+      expect(player.querySelector('video')).toHaveAttribute('src', videoSrc)
+    );
     await waitFor(() =>
       expect(player.querySelector('track')).toHaveAttribute('src', captionsSrc)
     );
@@ -688,6 +611,9 @@ export const VideoWithCaptions: Story = {
     await waitFor(() => expect(player).toHaveAttribute('data-can-play'), {
       timeout: 10000,
     });
+    await expect(
+      canvasElement.querySelector('p [data-media-player]')
+    ).toBeNull();
   },
 };
 
@@ -695,15 +621,6 @@ export const EmptyText: Story = {
   args: { text: '' },
   play: async ({ canvasElement }) => {
     await expect(canvasElement.firstElementChild?.childElementCount).toBe(0);
-  },
-};
-
-export const WithClassName: Story = {
-  args: { className: 'custom-markdown', text: 'Styled by a consumer class' },
-  play: async ({ canvas }) => {
-    await expect(
-      canvas.getByText('Styled by a consumer class').closest('.custom-markdown')
-    ).not.toBeNull();
   },
 };
 

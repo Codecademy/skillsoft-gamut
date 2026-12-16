@@ -82,6 +82,7 @@ export const ChapterSize: Story = {
     chapterSize: 3,
     totalPages: 10,
     type: 'basic',
+    variant: 'text',
   },
   play: async ({ canvas, userEvent }) => {
     canvas.getByRole('button', { name: 'Page 1' });
@@ -156,21 +157,6 @@ export const IncludeSkipToButtons: Story = {
     await waitFor(() =>
       expect(canvas.queryByLabelText(/Jump forward /)).toBeNull()
     );
-  },
-};
-
-export const Stroke: Story = {
-  args: {
-    chapterSize: 5,
-    totalPages: 18,
-  },
-};
-
-export const Text: Story = {
-  args: {
-    chapterSize: 5,
-    totalPages: 20,
-    variant: 'text',
   },
 };
 

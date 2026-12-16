@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { gradientCssVars, toDtcgMode, toDtcgPalette } from '../emit';
-import { validateMigration } from '../migration';
-import { ROLE_TOKENS, ROLES } from '../roles';
-import { createColorSystem } from '../system';
-import { codecademyThemeInput } from '../themes/codecademy';
-import { gamutThemeInput } from '../themes/gamut';
-import { validate } from '../validate';
+import { gradientCssVars, toDtcgMode, toDtcgPalette } from './emit';
+import { validateMigration } from './migration';
+import { ROLE_TOKENS, ROLES } from './roles';
+import { createColorSystem } from './system';
+import { codecademyThemeInput } from './themes/codecademy';
+import { gamutThemeInput } from './themes/gamut';
+import { validate } from './validate';
 
 /*
   Generating a theme's files, tokens.css round-trip included, is covered end

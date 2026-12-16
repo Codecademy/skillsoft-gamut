@@ -1,14 +1,8 @@
-import {
-  MiniArrowLeftIcon,
-  MiniArrowRightIcon,
-  MiniDeleteIcon,
-  MiniRibbonIcon,
-  SearchIcon,
-} from '@skillsoft/gamut-icons';
+import { MiniDeleteIcon, SearchIcon } from '@skillsoft/gamut-icons';
 import { ColorMode } from '@skillsoft/gamut-styles';
 import type { Meta, StoryObj } from '@storybook/react';
 
-import { Box, FlexBox, GridBox } from '../Box';
+import { Box, GridBox } from '../Box';
 import { FillButton } from './FillButton';
 import { IconButton } from './IconButton';
 import { buttonVariants } from './shared';
@@ -23,31 +17,6 @@ const meta: Meta<typeof FillButton> = {
 
 export default meta;
 type Story = StoryObj<typeof FillButton>;
-
-export const InlineIcons: Story = {
-  render: () => (
-    <FlexBox gap={16} row>
-      <FillButton icon={MiniArrowLeftIcon} maxWidth="fit-content">
-        FillButton
-      </FillButton>
-      <StrokeButton icon={MiniRibbonIcon} maxWidth="fit-content">
-        Leading icon
-      </StrokeButton>
-      <TextButton
-        icon={MiniArrowRightIcon}
-        iconPosition="end"
-        maxWidth="fit-content"
-      >
-        TextButton
-      </TextButton>
-    </FlexBox>
-  ),
-  play: ({ canvas }) => {
-    canvas.getByRole('button', { name: 'FillButton' });
-    canvas.getByRole('button', { name: 'Leading icon' });
-    canvas.getByRole('button', { name: 'TextButton' });
-  },
-};
 
 const buttonScaleItems = [
   { name: 'FillButton', Component: FillButton },
@@ -96,6 +65,7 @@ const ButtonScale = ({ mode }: { mode: 'dark' | 'light' }) => {
         grid.push(
           <Component
             icon={MiniDeleteIcon}
+            iconPosition={name === 'TextButton' ? 'end' : 'start'}
             key={key}
             mode={mode}
             size={size}

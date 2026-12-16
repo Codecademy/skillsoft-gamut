@@ -114,78 +114,6 @@ export const Default: Story = {
   },
 };
 
-export const Beak: Story = {
-  args: { beak: 'start', position: 'below' },
-  play: async (context) => {
-    await openPopover(context);
-    screen.getByTestId('popover-beak');
-  },
-};
-
-export const BeakCentered: Story = {
-  args: { beak: 'center' },
-};
-
-export const Above: Story = {
-  args: { beak: 'center', position: 'above' },
-};
-
-export const Below: Story = {
-  args: { beak: 'center', position: 'below' },
-};
-
-export const CenterStart: Story = {
-  args: { align: 'start', beak: 'center', position: 'center' },
-};
-
-export const CenterEnd: Story = {
-  args: { align: 'end', beak: 'center', position: 'center' },
-};
-
-export const PopoverCheckerDense: Story = {
-  args: { pattern: patterns.CheckerDense, position: 'below' },
-  globals: { theme: 'codecademy' },
-  play: async (context) => {
-    await openPopover(context);
-    screen.getByTestId('popover-pattern');
-  },
-};
-
-export const PopoverPatternGamut: Story = {
-  args: { pattern: patterns.CheckerDense, position: 'below' },
-  globals: { theme: 'gamut' },
-  play: async (context) => {
-    await openPopover(context);
-    screen.getByText('Hooray!');
-    await expect(screen.queryByTestId('popover-pattern')).toBeNull();
-  },
-};
-
-export const PopoverCheckerLoose: Story = {
-  args: { pattern: patterns.CheckerLoose, position: 'below' },
-  globals: { theme: 'codecademy' },
-};
-
-export const PopoverCheckerRegular: Story = {
-  args: { pattern: patterns.CheckerRegular, position: 'below' },
-  globals: { theme: 'codecademy' },
-};
-
-export const PopoverDiagonalADense: Story = {
-  args: { pattern: patterns.DiagonalADense, position: 'below' },
-  globals: { theme: 'codecademy' },
-};
-
-export const PopoverDiagonalALoose: Story = {
-  args: { pattern: patterns.DiagonalALoose, position: 'below' },
-  globals: { theme: 'codecademy' },
-};
-
-export const PopoverDiagonalARegular: Story = {
-  args: { pattern: patterns.DiagonalARegular, position: 'below' },
-  globals: { theme: 'codecademy' },
-};
-
 export const WithoutFocus: Story = {
   render: function PopoverWithoutFocus(args) {
     const [open, setOpen] = useState(false);
@@ -219,24 +147,13 @@ export const WithoutFocus: Story = {
   },
 };
 
-export const Animation: Story = {
-  args: { animation: 'fade' },
-  render: WithoutFocus.render,
-};
-
-export const Variant: Story = {
-  args: {
-    align: 'center',
-    beak: 'start',
-    position: 'above',
-    variant: 'secondary',
-  },
-};
-
 export const PositionBelowStart: Story = {
+  args: { beak: 'start', pattern: patterns.CheckerDense },
   decorators: [centered],
   play: async (context) => {
     await openPopover(context);
+    screen.getByTestId('popover-beak');
+    await expect(screen.queryByTestId('popover-pattern')).toBeNull();
     await waitFor(async () => {
       const target = getTargetRect(context.canvas);
       const popover = getPopoverRect();
@@ -251,10 +168,12 @@ export const PositionBelowStart: Story = {
 };
 
 export const PositionAboveEnd: Story = {
-  args: { position: 'above', align: 'end' },
+  args: { position: 'above', align: 'end', pattern: patterns.CheckerDense },
   decorators: [centered],
+  globals: { theme: 'codecademy' },
   play: async (context) => {
     await openPopover(context);
+    screen.getByTestId('popover-pattern');
     await waitFor(async () => {
       const target = getTargetRect(context.canvas);
       const popover = getPopoverRect();
@@ -264,26 +183,16 @@ export const PositionAboveEnd: Story = {
   },
 };
 
-export const VerticalOffset: Story = {
-  args: { verticalOffset: 29 },
+export const Offsets: Story = {
+  args: { verticalOffset: 29, horizontalOffset: 30 },
   decorators: [centered],
   play: async (context) => {
     await openPopover(context);
     await waitFor(async () => {
       const target = getTargetRect(context.canvas);
-      await toBeWithin1px(getPopoverRect().top, target.bottom + 29);
-    });
-  },
-};
-
-export const HorizontalOffset: Story = {
-  args: { horizontalOffset: 30 },
-  decorators: [centered],
-  play: async (context) => {
-    await openPopover(context);
-    await waitFor(async () => {
-      const target = getTargetRect(context.canvas);
-      await toBeWithin1px(getPopoverRect().left, target.left - 30);
+      const popover = getPopoverRect();
+      await toBeWithin1px(popover.top, target.bottom + 29);
+      await toBeWithin1px(popover.left, target.left - 30);
     });
   },
 };

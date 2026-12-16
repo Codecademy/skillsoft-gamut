@@ -243,10 +243,7 @@ Write `bg="surface-raised"`, not `bg="palette-neutral-light-100"`. A palette col
 A React app gets the colors from `GamutProvider`. Pass the theme for your brand:
 
 ```tsx
-import {
-  GamutProvider,
-  codecademyTheme,
-} from '@skillsoft/gamut-styles';
+import { GamutProvider, codecademyTheme } from '@skillsoft/gamut-styles';
 
 export const App = ({ children }) => (
   <GamutProvider theme={codecademyTheme}>{children}</GamutProvider>
@@ -290,7 +287,6 @@ import {
   buildTheme,
   fontWeightMediumTitle,
   percipioFontFamily,
-  softElevation,
 } from '@skillsoft/gamut-styles';
 
 import * as values from './genericTheme/values';
@@ -299,7 +295,6 @@ export const genericTheme = buildTheme(values, {
   name: 'genericTheme',
   fontFamily: percipioFontFamily,
   fontWeight: fontWeightMediumTitle,
-  elevation: softElevation,
 });
 ```
 
@@ -328,7 +323,7 @@ To keep the files current, run `gamut-system build src/theme/genericTheme.theme.
 | `Background`      | Contrast math on every render                           | A table decided at build time                                       |
 | Accessibility     | Colors picked by hand and never checked                 | Every role pairing and 204 component pairings checked at build time |
 | Names             | Ambiguous: `background` is both the page and a card     | One job each: `surface-default`, `surface-raised`                   |
-| New brand         | A hand-written theme and alias table                    | A few hues and `gamut-system build`, checked automatically           |
+| New brand         | A hand-written theme and alias table                    | A few hues and `gamut-system build`, checked automatically          |
 | Who can read it   | JavaScript only                                         | CSS, DTCG JSON and TypeScript from one source                       |
 | Color space       | Hex, tuned by hand per step                             | OKLCH with fixed lightness per grade, hex alongside in the JSON     |
 

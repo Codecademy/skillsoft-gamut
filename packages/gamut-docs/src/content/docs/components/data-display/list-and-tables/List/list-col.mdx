@@ -42,9 +42,7 @@ Pass `fill` on one or more columns in a row to have them grow and consume whatev
 
 ### End-aligning content
 
-Pass `justify="end"`. Avoid mixing start- and end-justified columns within the same list — it makes scanning harder:
-
-<StoryEmbed file="ListCol.stories.tsx" story="Justification" height="8rem" />
+Pass `justify="end"`, as the [Playground](#playground) does. Avoid mixing start- and end-justified columns within the same list — it makes scanning harder.
 
 ### Pinning a column while scrolling
 
@@ -52,7 +50,7 @@ When the parent `List` has `scrollable`, its `type="header"` column stays pinned
 
 <StoryEmbed
   file="ListCol.stories.tsx"
-  story="HorizontalScrolling"
+  story="HorizontalScrollingInContainer"
   height="20rem"
 />
 
@@ -61,27 +59,11 @@ When the parent `List` has `scrollable`, its `type="header"` column stays pinned
 Place `columnHeader` `ListCol`s directly inside `TableHeader`, and pair them with `type="header"`/plain body cells in each `ListRow` below:
 
 <StoryEmbed
-  file="ListCol.stories.tsx"
-  story="HeaderColumnCells"
+  file="TableHeader.stories.tsx"
+  story="WithTableHeader"
   height="16rem"
 />
 
-## Prop Reference
-
-### Column type
-
-Responsive stacking reorders cells by role — header, content, and control — shown here as a labeled diagram:
-
-<StoryEmbed
-  file="ListCol.stories.tsx"
-  story="ResponsiveAnatomy"
-  height="12rem"
-/>
-
-Below `rowBreakpoint`, columns stack according to that same role, shown here combined with `List as="ol"`:
-
-<StoryEmbed file="ListCol.stories.tsx" story="Responsive" height="12rem" />
-
-### Playground
+## Playground
 
 <StoryEmbed file="ListCol.stories.tsx" story="Playground" height="16rem" />
