@@ -17,14 +17,14 @@ export enum InteractiveSelectors {
   HOVER = '&:hover',
   ACTIVE = '&:active',
   FOCUS = '&:focus',
-  DISABLED = "[disabled], &:disabled, &[aria-disabled='true']",
-  FOCUS_VISIBLE = ' &:focus-visible',
+  DISABLED = "&[disabled], &:disabled, &[aria-disabled='true']",
+  FOCUS_VISIBLE = '&:focus-visible',
   OUTLINE = '&:before',
   OUTLINE_FOCUS_VISIBLE = '&:focus-visible:before',
   SHADOW = '&:after',
   SHADOW_HOVER = '&:hover:after',
   SHADOW_ACTIVE = '&:active:after',
-  SHADOW_DISABLED = "[disabled]:after, &:disabled:after, &[aria-disabled='true']:after",
+  SHADOW_DISABLED = "&[disabled]:after, &:disabled:after, &[aria-disabled='true']:after",
 }
 
 export enum Selectors {
