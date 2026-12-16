@@ -3,11 +3,6 @@ import path from 'node:path';
 
 import { walk } from './leftovers';
 
-/*
-  Whether the source under a directory imports gamut, under either scope or
-  any of its subpaths. A worker in a repo that also has a gamut app never
-  imports it, and warnings about gamut's behaviour don't apply there.
-*/
 const SOURCE = /\.(m?[jt]sx?|c[jt]s|mdx?)$/;
 const GAMUT_SPECIFIER = /['"`](?:@codecademy|@skillsoft)\/gamut[\w./-]*['"`]/;
 
@@ -27,32 +22,52 @@ const usesVideoIn = (source: string) => {
   return false;
 };
 
-const containsGamut = (dir: string, test: (source: string) => boolean) => {
-  for (const file of walk(dir)) {
-    if (!SOURCE.test(file)) continue;
-    if (test(fs.readFileSync(file, 'utf8'))) return true;
+/*
+  The directories whose source, at any depth, passes `test`. Each roots' files
+  are read once: a matching file marks its own directory and every ancestor.
+  Checking each directory's subtree on its own re-read every file once per
+  ancestor directory.
+*/
+const directoriesContaining = (
+  roots: string[],
+  test: (source: string) => boolean
+) => {
+  const hits = new Set<string>();
+  for (const root of roots) {
+    const files = fs.statSync(root).isDirectory() ? walk(root) : [root];
+    for (const file of files) {
+      if (!SOURCE.test(file) || !test(fs.readFileSync(file, 'utf8'))) continue;
+      for (
+        let dir = path.dirname(file);
+        !hits.has(dir);
+        dir = path.dirname(dir)
+      ) {
+        hits.add(dir);
+      }
+    }
   }
-  return false;
+  return hits;
 };
 
-const memoizedPer = (test: (source: string) => boolean) => {
-  const seen = new Map<string, boolean>();
+/*
+  The check runs on first use and is shared by every file after that. A file
+  answers true when the source under its directory passes `test`.
+*/
+const usageIn = (roots: string[], test: (source: string) => boolean) => {
+  let dirs: Set<string> | undefined;
   return (file: string) => {
-    const dir = path.dirname(file);
-    let known = seen.get(dir);
-    if (known === undefined) {
-      known = containsGamut(dir, test);
-      seen.set(dir, known);
-    }
-    return known;
+    dirs ??= directoriesContaining(roots, test);
+    return dirs.has(path.dirname(file));
   };
 };
 
-export const videoUsage = () => memoizedPer(usesVideoIn);
+/* Whether the source under a file's directory imports a gamut Video name. */
+export const videoUsage = (roots: string[]) => usageIn(roots, usesVideoIn);
 
 /*
-  One check per run: each directory is walked once, however many files in
-  it ask. The CLI makes one of these and hands each file a closure over it.
+  Whether the source under a file's directory imports gamut, under either
+  scope or any subpath. A worker in a repo that also has a gamut app never
+  imports it, and warnings about gamut's behaviour don't apply there.
 */
-export const gamutUsage = () =>
-  memoizedPer((source) => GAMUT_SPECIFIER.test(source));
+export const gamutUsage = (roots: string[]) =>
+  usageIn(roots, (source) => GAMUT_SPECIFIER.test(source));

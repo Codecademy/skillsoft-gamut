@@ -1,5 +1,5 @@
 import type { Manifest } from './manifest';
-import { findPackageRanges } from './package-ranges';
+import { listedPackages } from './package-ranges';
 
 /*
   --target sets the version every new @skillsoft package is pinned to in
@@ -59,8 +59,10 @@ export const withTarget = (
   True when package.json under the paths lists a package this preset renames
   or removes, so the run would add pinned @skillsoft entries.
 */
-export const needsTarget = (roots: string[], manifest: Manifest) =>
-  [
+export const needsTarget = (roots: string[], manifest: Manifest) => {
+  const listed = listedPackages(roots);
+  return [
     ...Object.keys(manifest.packages ?? {}),
     ...Object.keys(manifest.removedPackages ?? {}),
-  ].some((pkg) => findPackageRanges(roots, pkg).length > 0);
+  ].some((pkg) => listed.has(pkg));
+};

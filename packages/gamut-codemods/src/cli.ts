@@ -87,8 +87,14 @@ const runFileMigrations = (
   );
   let changed = 0;
   const manifest = withTarget(preset.manifest, opts.target);
-  const usesGamut = gamutUsage();
-  const usesVideo = videoUsage();
+  const usesGamut = gamutUsage(opts.paths);
+  const usesVideo = videoUsage(opts.paths);
+  const j = jscodeshift.withParser('tsx');
+  const sourceMigrations = activeSourceMigrations(
+    preset.migrations,
+    opts.only,
+    opts.skip
+  );
 
   for (const root of opts.paths) {
     const files = fs.statSync(root).isDirectory() ? walk(root) : [root];
@@ -101,13 +107,9 @@ const runFileMigrations = (
         const transformSource = (code: string) =>
           preset.mentions(code)
             ? runSourceMigrations({
-                j: jscodeshift.withParser('tsx'),
+                j,
                 source: code,
-                migrations: activeSourceMigrations(
-                  preset.migrations,
-                  opts.only,
-                  opts.skip
-                ),
+                migrations: sourceMigrations,
                 manifest: preset.manifest,
                 warnFor: (name) => (_node, message) =>
                   console.log(`[${name}] ${file} ${message}`),

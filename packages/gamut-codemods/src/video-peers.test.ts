@@ -1,7 +1,8 @@
-import { describe, expect, it } from 'vitest';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+
+import { describe, expect, it } from 'vitest';
 
 import { videoUsage } from './lib/gamut-imports';
 import { packageJson } from './migrations/package-json';
@@ -17,7 +18,7 @@ const dirWith = (files: Record<string, string>) => {
 
 const uses = (files: Record<string, string>) => {
   const dir = dirWith(files);
-  return videoUsage()(path.join(dir, 'package.json'));
+  return videoUsage([dir])(path.join(dir, 'package.json'));
 };
 
 describe('video usage', () => {

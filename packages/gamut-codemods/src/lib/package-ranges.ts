@@ -8,26 +8,24 @@ const FIELDS = [
   'devDependencies',
   'peerDependencies',
   'optionalDependencies',
-];
+] as const;
 
-const rangesIn = (file: string, pkg: string) => {
+type Deps = Partial<Record<(typeof FIELDS)[number], Record<string, string>>>;
+
+const readDeps = (file: string): Deps => {
   try {
-    const json = JSON.parse(fs.readFileSync(file, 'utf8')) as Record<
-      string,
-      Record<string, string> | undefined
-    >;
-    return FIELDS.flatMap((field) => json[field]?.[pkg] ?? []);
+    return JSON.parse(fs.readFileSync(file, 'utf8')) as Deps;
   } catch {
-    return [];
+    return {};
   }
 };
 
 /*
-  Every range `pkg` is listed at in the package.json files under the roots,
-  plus the nearest one above each root up to the git root (running on a
-  subfolder of a monorepo still depends on the root package.json).
+  Every package.json under the roots, plus the nearest one above each root up
+  to the git root (running on a subfolder of a monorepo still depends on the
+  root package.json).
 */
-export const findPackageRanges = (roots: string[], pkg: string) => {
+const packageJsonFiles = (roots: string[]) => {
   const files = new Set<string>();
   for (const root of roots) {
     const isDir = fs.statSync(root).isDirectory();
@@ -48,5 +46,27 @@ export const findPackageRanges = (roots: string[], pkg: string) => {
       if (path.basename(file) === 'package.json') files.add(file);
     }
   }
-  return [...files].flatMap((file) => rangesIn(file, pkg));
+  return [...files];
+};
+
+/* Every range `pkg` is listed at in the package.json files for the roots. */
+export const findPackageRanges = (roots: string[], pkg: string) =>
+  packageJsonFiles(roots).flatMap((file) => {
+    const deps = readDeps(file);
+    return FIELDS.flatMap((field) => deps[field]?.[pkg] ?? []);
+  });
+
+/*
+  Every package name listed in those package.json files. One walk and one read
+  per file, however many names a caller checks against the result.
+*/
+export const listedPackages = (roots: string[]) => {
+  const names = new Set<string>();
+  for (const file of packageJsonFiles(roots)) {
+    const deps = readDeps(file);
+    for (const field of FIELDS) {
+      for (const name of Object.keys(deps[field] ?? {})) names.add(name);
+    }
+  }
+  return names;
 };
