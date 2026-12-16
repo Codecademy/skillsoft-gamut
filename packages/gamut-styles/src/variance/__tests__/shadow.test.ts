@@ -17,8 +17,9 @@ describe('boxShadow', () => {
     expect(system.shadow({ boxShadow: 'none', theme })).toEqual({
       boxShadow: 'none',
     });
-    expect(
-      system.shadow({ boxShadow: '0 0 4px rgba(0, 0, 0, 0.15)', theme })
-    ).toEqual({ boxShadow: '0 0 4px rgba(0, 0, 0, 0.15)' });
+    const rawShadow = '0 0 4px rgba(0, 0, 0, 0.15)';
+    expect(system.shadow({ boxShadow: rawShadow, theme })).toEqual({
+      boxShadow: rawShadow,
+    });
   });
 });
