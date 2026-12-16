@@ -1,43 +1,41 @@
-# Component docs: doc pages and `.stories.tsx` files
+# Component docs: the docs site
 
-Conventions for the two files that document a Gamut component, plus the overview pages that index a category of them.
+Conventions for component pages on the docs site (`packages/gamut-docs`), plus the overview pages that index a category of them. For the `.stories.tsx` files these pages embed, read [`stories.md`](./stories.md).
 
 ## Contents
 
-- [Where files go](#where-files-go)
-- [The two-file split](#the-two-file-split)
+- [Where pages go](#where-pages-go)
+- [Pages and stories](#pages-and-stories)
 - [Frontmatter and header](#frontmatter-and-header)
 - [Section backbone for a component page](#section-backbone-for-a-component-page)
 - [Writing each section](#writing-each-section)
 - [Embeds and asides](#embeds-and-asides)
 - [Linking](#linking)
-- [Story files (`.stories.tsx`)](#story-files-storiestsx)
 - [Overview pages](#overview-pages)
-- [Editor snippets](#editor-snippets)
 
-## Where files go
+## Where pages go
 
-A component's two files live in different packages:
+A component page lives at `packages/gamut-docs/src/content/docs/components/<category>/<component-name>.mdx`, named in kebab case (`radial-progress.mdx`).
 
-| File       | Path                                                                              |
-| ---------- | --------------------------------------------------------------------------------- |
-| Doc page   | `packages/gamut-docs/src/content/docs/components/<category>/<component-name>.mdx` |
-| Story file | `packages/<package>/src/<ComponentName>/<ComponentName>.stories.tsx`              |
-
-Doc page categories group components by what they do, not by atomic-design tier: `actions`, `containers`, `data-display`, `feedback`, `inputs-and-forms`, `media-and-assets`, `navigation`, `overlays`, `status`, `typography`, `utilities`. A component family can get its own folder inside a category, such as `actions/Buttons/`.
-
-**Naming:** doc pages use kebab case (`radial-progress.mdx`). Story files use the component's `PascalCase` name (`RadialProgress.stories.tsx`).
+Categories group components by what they do, not by atomic-design tier: `actions`, `containers`, `data-display`, `feedback`, `inputs-and-forms`, `media-and-assets`, `navigation`, `overlays`, `status`, `typography`, `utilities`. A component family can get its own folder inside a category, such as `actions/Buttons/`.
 
 A page added under a `components/` category appears in the sidebar automatically. A page added under `guides/` needs its slug added to the `Guides` section of `packages/gamut-docs/astro.config.mjs`.
 
-## The two-file split
+## Pages and stories
 
-| File           | Holds                                                                     |
-| -------------- | ------------------------------------------------------------------------- |
-| `.stories.tsx` | The working examples: every rendered variation, in Component Story Format |
-| `.mdx`         | The written documentation and the prose around each example               |
+The page holds the written documentation and the prose around each example. The examples themselves are stories, and the page shows them with [`StoryEmbed`](#storyembed-show-a-story-on-the-page). The page never retypes a variation or a props table that a story already shows, and prose lives on the page rather than in the story file. Storybook stays the source of truth for reference content.
 
-The doc page shows stories with `<StoryEmbed>`. Prose never lives in the story file, and the doc page never retypes a variation or a props table that a story already shows. Storybook stays the source of truth for reference content.
+A component's stories live in one `<Component>.stories.tsx` beside its source, not in `packages/gamut-docs`:
+
+```text
+packages/gamut/src/Badge/
+  index.tsx
+  Badge.stories.tsx   ← the page embeds stories from here
+packages/gamut-docs/src/content/docs/components/status/
+  badge.mdx
+```
+
+Storybook picks up every `*.stories.tsx` under `packages/gamut/src`, `gamut-styles/src`, `gamut-icons/src`, `gamut-illustrations/src`, and `gamut-patterns/src` (the `stories` list in `packages/.storybook/main.ts`). A stories file anywhere else, including in `gamut-docs`, never reaches Storybook, so nothing can embed it. For a package's first stories file, and for file naming and paths, follow `gamut-repo-testing`'s File layout section. For what goes in the file, read [`stories.md`](./stories.md).
 
 Storybook also generates a docs page for each story group from the component's props and JSDoc (`tags: ['autodocs']` in `packages/.storybook/preview.ts`). There is no Storybook `.mdx` file to write, so accurate prop JSDoc is what drives that page. See `docs-in-code.md`.
 
@@ -127,30 +125,63 @@ The Figma URL must include a `node-id` for the frame. If there is no frame yet, 
 
 ## Embeds and asides
 
-| Element      | Import                                                   | Use                                                                   |
-| ------------ | -------------------------------------------------------- | --------------------------------------------------------------------- |
-| `StoryEmbed` | `import StoryEmbed from '~/components/StoryEmbed.astro'` | A live story canvas; takes `file`, `story`, and optional `height`     |
-| `StoryLink`  | `import StoryLink from '~/components/StoryLink.astro'`   | A text link to one story; takes `file` and `story`, like `StoryEmbed` |
-| `FigmaEmbed` | `import FigmaEmbed from '~/components/FigmaEmbed.astro'` | An anatomy diagram; takes a Figma `url` with `node-id`                |
-| `Aside`      | `import { Aside } from '@astrojs/starlight/components'`  | A tip or caveat worth interrupting for                                |
+| Element      | Import                                                   | Use                                                    |
+| ------------ | -------------------------------------------------------- | ------------------------------------------------------ |
+| `StoryEmbed` | `import StoryEmbed from '~/components/StoryEmbed.astro'` | Show a story's live canvas on the page                 |
+| `StoryLink`  | `import StoryLink from '~/components/StoryLink.astro'`   | Link from prose to a story in Storybook                |
+| `FigmaEmbed` | `import FigmaEmbed from '~/components/FigmaEmbed.astro'` | An anatomy diagram; takes a Figma `url` with `node-id` |
+| `Aside`      | `import { Aside } from '@astrojs/starlight/components'`  | A tip or caveat worth interrupting for                 |
+
+Components work only in `.mdx` pages. In `.md` pages, which cannot import them, use Starlight's `:::tip` or `:::caution` blocks instead of `Aside`, and a page that needs a story embed or link has to be `.mdx`.
+
+### `StoryEmbed`: show a story on the page
 
 ```mdx
 <StoryEmbed file="Badge.stories.tsx" story="Secondary" height="4rem" />
 ```
 
-`file` is the end of the stories file's path; add parent folders when the file name alone is ambiguous, such as `GridForm/Buttons.stories.tsx`. `story` is the story's export name, exactly as written in the source. The embed looks up the Storybook id from Storybook's index, so it survives a change to the meta's `title`. A wrong `file` or `story` fails the docs build with the available export names. Link to a story from prose with `StoryLink` rather than a hardcoded Storybook URL, which breaks when the story's title moves.
+| Prop     | Required    | Value                                                                                                                                                                    |
+| -------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `file`   | Yes         | The end of the stories file's path. The file name alone works when it's unique (`Badge.stories.tsx`); add parent folders when it isn't (`GridForm/Buttons.stories.tsx`). |
+| `story`  | Yes         | The story's export name exactly as written in the source (`Secondary`, `WithCloseButton`), not its display name or its Storybook id.                                     |
+| `height` | No, `10rem` | The iframe's height as a CSS length. Set it to fit the story's content, and leave room for an overlay or menu the story opens.                                           |
 
-In `.md` pages, which cannot import components, use Starlight's `:::tip` or `:::caution` blocks instead of `Aside`.
+It renders the story's canvas in an iframe, with an **Open full story in Storybook →** link below it to the component's Storybook Docs page. The embed looks up the Storybook id from `file` and `story` in Storybook's index, so it keeps working when the meta's `title` changes. Never write a Storybook id or `iframe.html` URL by hand.
+
+### `StoryLink`: link to a story from prose
+
+```mdx
+See <StoryLink file="Text.stories.tsx" story="Variants">Text's `Variants` story</StoryLink> in Storybook.
+```
+
+It takes the same `file` and `story` as `StoryEmbed`. The link text goes between the tags; name what the reader will see there. It opens the story in Storybook (`?path=/story/<id>`), not a docs page, so use it when a story is worth pointing at but not worth embedding. For a link to another docs page, use a Markdown link (see [Linking](#linking)).
+
+### When an embed doesn't resolve
+
+Both components look up the id when the page renders, which for a built site is at build time. A `file` that matches no stories file, matches more than one, or has no export named `story` fails the docs build (and errors the page in dev), and the error lists the export names in that file. In local development they read Storybook's dev server at `localhost:6006`, and the iframes load from it, so start it with `yarn nx run storybook:dev`. With the dev server down, the lookup reads the last `yarn nx run storybook:build-storybook` output instead, and the embeds render blank; with no build either, the lookup fails.
+
+When a story a page embeds or links to is removed or renamed, update the page in the same change. For a removed single-value story, describe the values in a sentence of prose instead of embedding each one. For a story that now shows several values side by side, put the embed under a heading that names what it shows.
 
 ## Linking
 
-**Internal**: a root-relative Markdown link to the page's path on the docs site.
+Pick the link by where it goes:
+
+| Target                         | Use                                                  |
+| ------------------------------ | ---------------------------------------------------- |
+| Another page on the docs site  | A root-relative Markdown link                        |
+| A story in Storybook           | [`StoryLink`](#storylink-link-to-a-story-from-prose) |
+| Anything outside the docs site | A plain Markdown link                                |
+
+**Another docs page**: link to the page's path on the docs site, with a leading and trailing slash.
 
 ```markdown
 [ColorMode](/concepts/color-modes/)
+[Checkbox](/components/inputs-and-forms/checkbox/)
 ```
 
-Open the target file to confirm the path rather than guessing it. Paths follow the folders under `src/content/docs/`, lowercased.
+The path is the file's path under `src/content/docs/`, lowercased, without the extension: `components/actions/Buttons/fill-button.mdx` is `/components/actions/buttons/fill-button/`. A category's `index` page is the folder path (`/components/actions/buttons/`). Open the target file to confirm the path rather than guessing it. A broken internal link doesn't fail the build, so check each one.
+
+**A story**: use `StoryLink`, never a hardcoded Storybook URL, which breaks when the story's title moves.
 
 **External**: plain Markdown links.
 
@@ -158,75 +189,8 @@ Open the target file to confirm the path rather than guessing it. Paths follow t
 [GitHub Repository](https://github.com/Codecademy/skillsoft-gamut)
 ```
 
-## Story files (`.stories.tsx`)
-
-Stories follow Storybook's [Component Story Format](https://storybook.js.org/docs/api/csf) and its [TypeScript guidance](https://storybook.js.org/docs/writing-stories/typescript). One story per variation or behavior.
-
-```tsx
-import type { Meta, StoryObj } from '@storybook/react';
-
-import { Badge } from './Badge';
-
-const meta: Meta<typeof Badge> = {
-  title: 'Status/Badge',
-  component: Badge,
-  args: {
-    variant: 'primary',
-  },
-};
-
-export default meta;
-type Story = StoryObj<typeof Badge>;
-
-export const Default: Story = {
-  args: {
-    children: 'New',
-  },
-};
-
-export const Secondary: Story = {
-  args: {
-    children: 'Beta',
-    variant: 'secondary',
-  },
-};
-```
-
-Set `title` to the doc page's category and component name, in sentence case (`'Inputs & forms/Radio'`), so the Storybook sidebar matches the docs site. Import the component with a relative path, not from `@skillsoft/gamut`.
-
-**Use concrete values.** Never `foo`, `bar`, or `isBar`. Pick values from a setting the component would really appear in: a boolean is `isModalOpen`, a badge says `Beta`, a label says **Save changes**. Placeholder names make a reader translate before they can evaluate, and they make the copied snippet worse.
-
-**Keep each story self-contained.** This is the rule that most often gets broken, and the reason is not obvious: when a reader clicks **Show code**, Storybook prints the story's source, and it does not follow abstractions. A story that renders a wrapper component shows the reader the wrapper, not the code they need. Repetition across stories is the correct trade: every story should be copy-pasteable into a project as-is.
-
-```tsx
-// ❌ Show code prints <InfoTipExample {...args} /> — useless to the reader
-export const Default: Story = {
-  render: (args) => <InfoTipExample {...args} />,
-};
-```
-
-```tsx
-// ✅ Show code prints the actual usage
-export const Default: Story = {
-  render: (args) => (
-    <FlexBox center m={24} py={64}>
-      <Text mr={4}>Some text that needs info</Text>
-      <InfoTip {...args} />
-    </FlexBox>
-  ),
-};
-```
-
-Prefer `args` alone for simple variations, and add `render` only when the example needs surrounding markup or layout to make sense.
-
-Doc pages embed stories by export name, so name them after the behavior they show: `Secondary`, `SmallSizeWithIcon`, `WithCloseButton`, `Dismissible`. Renaming an export breaks every `StoryEmbed` that points at it, so search `packages/gamut-docs` for `story="<OldName>"` first.
-
 ## Overview pages
 
 When a category folder holds more than one component, its `index.md` (or `index.mdx`) is the landing page, an entry point rather than detailed documentation. Give it `sidebar: { label: Overview }` in frontmatter; `components/navigation/index.md` is a reference.
 
 Write a short overview of what the category contains and how the components relate, order the list by importance or usage frequency, and stop there.
-
-## Editor snippets
-
-`.vscode/stories.code-snippets` provides a `component-story` scaffold for the `.stories.tsx` skeleton. Mention it to a human who is writing stories by hand. The template in this reference reflects the same structure, so there is no need to expand the snippet when writing files directly.

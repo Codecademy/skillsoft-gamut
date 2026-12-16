@@ -23,7 +23,6 @@ export default meta;
 type Story = StoryObj<typeof IconButton>;
 
 export const Default: Story = {
-  parameters: { docs: { source: { type: 'code' } } },
   render: function FloatingMenuExample() {
     const [isOpen, setIsOpen] = useState(false);
     const [isConfirmOpen, setIsConfirmOpen] = useState(false);
