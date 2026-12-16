@@ -11,6 +11,7 @@ import { walk } from './lib/leftovers';
 import { activeSourceMigrations, runSourceMigrations } from './lib/run-source';
 import { needsTarget, parseTarget, withTarget } from './lib/target';
 import type { FileMigration, Preset } from './lib/types';
+import { groupWarnings, type Located } from './lib/warnings';
 import { getPreset, presets } from './presets';
 import type { RecordedWarning } from './transform';
 
@@ -137,28 +138,34 @@ const runFileMigrations = (
 
 /* Prints the warnings each worker recorded, grouped by file and sorted by line. */
 const printWarnings = (dir: string) => {
-  const files = fs.readdirSync(dir).map((key) => ({
-    file: decodeURIComponent(key),
-    warnings: fs
+  const warnings: Located[] = fs.readdirSync(dir).flatMap((key) => {
+    const file = decodeURIComponent(key);
+    return fs
       .readFileSync(path.join(dir, key), 'utf8')
       .split('\n')
       .filter(Boolean)
-      .map((line) => JSON.parse(line) as RecordedWarning),
-  }));
-  const total = files.reduce((sum, f) => sum + f.warnings.length, 0);
-  heading(`warnings (${total})`);
-  files
-    .sort((a, b) => a.file.localeCompare(b.file))
-    .forEach(({ file, warnings }) => {
-      console.log(file);
-      warnings
-        .sort((a, b) => (a.line ?? 0) - (b.line ?? 0))
-        .forEach((w) =>
-          console.log(
-            `  ${w.line ? `:${w.line} ` : ''}[${w.migration}] ${w.message}`
-          )
-        );
-    });
+      .map((line) => ({ ...(JSON.parse(line) as RecordedWarning), file }));
+  });
+  const groups = groupWarnings(warnings);
+  heading(`warnings (${warnings.length}, ${groups.length} kinds)`);
+  for (const group of groups) {
+    const places = group.count === 1 ? 'place' : 'places';
+    console.log(
+      `[${group.migration}] ${group.template} (${group.count} ${places})`
+    );
+    for (const { file, places: here } of group.files) {
+      const where = here
+        .map(
+          ({ line, names }) =>
+            `${line ? `:${line}` : ''}${names ? ` ${names}` : ''}`
+        )
+        .join(', ');
+      // One place fits on the file's line; several go on an indented line below it.
+      console.log(
+        here.length === 1 ? `  ${file} ${where}` : `  ${file}\n    ${where}`
+      );
+    }
+  }
 };
 
 /*
