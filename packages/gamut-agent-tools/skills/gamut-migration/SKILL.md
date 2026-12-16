@@ -23,14 +23,15 @@ Sources of truth, in order:
 
 ## Workflow (every preset)
 
-1. **Check the starting state.** Run `git status`. The codemod refuses to write into uncommitted changes unless it gets `--force`. If the tree is dirty, ask the user to commit or stash first. Don't add `--force` on your own.
-2. **Preview.** Run `npx @skillsoft/gamut-codemods <preset> . --dry`. It prints every file it would change and its warnings, and writes nothing. Run this before a real run.
-3. **Run it,** once the user confirms the preview: `npx @skillsoft/gamut-codemods <preset> .`. Run `scope-swap` before `color-roles`. Options:
+1. **Ask which version to migrate to.** Ask the user for the `@skillsoft/*` version: a published range such as `^0.0.1`, or `pr:<n>` for a pkg.pr.new preview of a pull request. Don't pick one yourself. Pass it as `--target=<version>` on the preview and on the run. A real run that adds `@skillsoft` packages to package.json refuses to write without it.
+2. **Check the starting state.** Run `git status`. The codemod refuses to write into uncommitted changes unless it gets `--force`. If the tree is dirty, ask the user to commit or stash first. Don't add `--force` on your own.
+3. **Preview.** Run `npx @skillsoft/gamut-codemods <preset> . --dry --target=<version>`. It prints every file it would change and its warnings, and writes nothing. Run this before a real run.
+4. **Run it,** once the user confirms the preview: `npx @skillsoft/gamut-codemods <preset> . --target=<version>`. Run `scope-swap` before `color-roles`. Options:
    - `--only=a,b` runs a subset of a preset's migrations, by name.
    - `--no-report` skips the leftovers report.
    - To undo a run, `git checkout .`. That only restores the original state if the tree was clean before the run.
-4. **Triage the output in this order.** Warnings first, because some change runtime behavior. Then leftovers and comments. Then next steps.
-5. **Verify.** Reinstall with `yarn`, run the formatter, then type-check, lint, test, and build. If the app uses Module Federation, test the host and its remotes together.
+5. **Triage the output in this order.** Warnings first, because some change runtime behavior. Then leftovers and comments. Then next steps.
+6. **Verify.** Reinstall with `yarn`, run the formatter, then type-check, lint, test, and build. If the app uses Module Federation, test the host and its remotes together.
 
 If the codemod has already run, ask the user to paste the warnings and the leftovers list. If they can't, find the old names yourself (for `scope-swap`). Exclude lockfiles and build output:
 

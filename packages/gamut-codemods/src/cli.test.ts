@@ -159,7 +159,9 @@ describe('main: full run', () => {
         "module.exports = { moduleNameMapper: { '^@codecademy/gamut/(.*)$': '<rootDir>/x/$1' } };\n",
     });
 
-    expect(await main(['scope-swap', dir, '--force'])).toBe(0);
+    expect(await main(['scope-swap', dir, '--force', '--target=^0.0.1'])).toBe(
+      0
+    );
 
     expect(read(dir, 'src/Post.tsx')).toContain("from '@skillsoft/gamut'");
     expect(read(dir, 'docs/story.mdx')).toContain("'@skillsoft/gamut'");
@@ -240,7 +242,13 @@ describe('main: full run', () => {
       }),
     });
     expect(
-      await main(['scope-swap', dir, '--force', '--only=package-json'])
+      await main([
+        'scope-swap',
+        dir,
+        '--force',
+        '--only=package-json',
+        '--target=^0.0.1',
+      ])
     ).toBe(0);
     expect(read(dir, 'src/Post.tsx')).toBe(POST);
     expect(read(dir, 'package.json')).toContain('"@skillsoft/gamut"');
@@ -333,6 +341,62 @@ describe('parseArgs', () => {
 
   it('rejects unknown flags', () => {
     expect(() => parseArgs(['scope-swap', 'a', '--drry'])).toThrow(/--drry/);
+  });
+});
+
+describe('main: --target', () => {
+  const PACKAGE = JSON.stringify({
+    dependencies: { '@codecademy/gamut': '^73.0.0' },
+  });
+
+  it('reads the version from --target', () => {
+    expect(parseArgs(['scope-swap', 'a', '--target=pr:53'])).toEqual(
+      expect.objectContaining({ target: 'pr:53' })
+    );
+  });
+
+  it('refuses a real run that adds packages without a --target', async () => {
+    const dir = project({ 'package.json': PACKAGE });
+    expect(await main(['scope-swap', dir, '--force'])).toBe(1);
+    expect(errors.join('\n')).toMatch(/no --target was given/);
+    expect(read(dir, 'package.json')).toBe(PACKAGE);
+  });
+
+  it('shows the default pin on a dry run without a --target', async () => {
+    const dir = project({ 'package.json': PACKAGE });
+    expect(await main(['scope-swap', dir, '--dry'])).toBe(0);
+    expect(output()).toMatch(/Dry run: new packages are shown/);
+    expect(read(dir, 'package.json')).toBe(PACKAGE);
+  });
+
+  it('pins new packages to a pkg.pr.new preview with pr:<n>', async () => {
+    const dir = project({ 'package.json': PACKAGE });
+    expect(
+      await main([
+        'scope-swap',
+        dir,
+        '--force',
+        '--only=package-json',
+        '--target=pr:53',
+      ])
+    ).toBe(0);
+    expect(read(dir, 'package.json')).toContain(
+      '"@skillsoft/gamut": "https://pkg.pr.new/@skillsoft/gamut@53"'
+    );
+  });
+
+  it('pins new packages to the range it is given', async () => {
+    const dir = project({ 'package.json': PACKAGE });
+    expect(
+      await main([
+        'scope-swap',
+        dir,
+        '--force',
+        '--only=package-json',
+        '--target=0.0.2',
+      ])
+    ).toBe(0);
+    expect(read(dir, 'package.json')).toContain('"@skillsoft/gamut": "0.0.2"');
   });
 });
 

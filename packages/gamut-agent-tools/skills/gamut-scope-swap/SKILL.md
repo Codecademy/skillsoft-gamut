@@ -58,7 +58,7 @@ Migrations match the old `@codecademy` names, so running a newer build over a re
 - **Directives under a flat config.** Older builds rewrote `gamut/` directives to `@skillsoft/gamut/` even when the flat config registers the plugin as `gamut`. Change them back. Lint doesn't always flag this, because a directive that names an unknown rule just stops suppressing anything. Current builds list these in the leftovers, with a note, unless a config registers the plugin as `'@skillsoft/gamut'`.
 - **Duplicate imports.** Older `deep-imports` builds added a second `import … from '@skillsoft/gamut'` next to the existing one. `eslint --fix` merges them (`import/no-duplicates`).
 - **`<Markdown>` iframes and videos.** Current builds skip `markdown-video-overrides` when the repo is already on upstream 74.0.0 or newer, because those apps already pass the overrides where they want them. On an older upstream release, add them as described under `markdown-video-overrides` above.
-- **`esmExternals: false` and newer-than-source versions.** Run `npx @skillsoft/gamut-codemods scope-swap . --dry` with the current build. Report-only migrations like `next-config`, `tsconfig-dom`, and `package-json` still warn.
+- **`esmExternals: false` and newer-than-source versions.** Run `npx @skillsoft/gamut-codemods scope-swap . --dry --target=<version>` with the current build. Report-only migrations like `next-config`, `tsconfig-dom`, and `package-json` still warn.
 
 ## Next steps
 
@@ -68,7 +68,7 @@ After the migrations finish:
 2. Run the formatter and lint autofix (`prettier --write`, then `eslint --fix`). Split imports from `moved-exports` come out in recast's style, and `@skillsoft` sorts differently from `@codecademy`, so import-order rules like `simple-import-sort` fail until you do.
 3. Type-check, run tests, and build.
 4. If the app uses Module Federation, run the host and every remote together.
-5. If the app depends on preview builds, point every `@skillsoft/*` package at the same preview (including `@skillsoft/eslint-plugin-gamut`) and pin them all with `resolutions`. The codemod README has the exact JSON. Published releases don't need it.
+5. If the app depends on preview builds, `--target=pr:<n>` pins every `@skillsoft/*` package (including `@skillsoft/eslint-plugin-gamut`) to the same preview. Pin them all with `resolutions` too. The codemod README has the exact JSON. Published releases don't need it.
 
 ## Common failures
 

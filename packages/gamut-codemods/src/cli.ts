@@ -9,6 +9,7 @@ import { gamutUsage, videoUsage } from './lib/gamut-imports';
 import { dirtyTreeReason } from './lib/git';
 import { walk } from './lib/leftovers';
 import { activeSourceMigrations, runSourceMigrations } from './lib/run-source';
+import { needsTarget, parseTarget, withTarget } from './lib/target';
 import type { FileMigration, Preset } from './lib/types';
 import { getPreset, presets } from './presets';
 import type { RecordedWarning } from './transform';
@@ -30,6 +31,8 @@ Options:
   --dry         Don't write anything; show what would change
   --force       Run even if the target has uncommitted changes
   --only=a,b    Run only these migrations
+  --target=v    Version to pin new @skillsoft packages to: a range, or pr:<n>
+                for a pkg.pr.new preview. Required for a real run that adds them
   --no-report   Skip the leftovers report`;
 
 interface Options {
@@ -38,6 +41,7 @@ interface Options {
   dry: boolean;
   force: boolean;
   only?: string;
+  target?: string;
   /* Filled in by the CLI from each migration's skipReason, not a flag. */
   skip?: string;
   report: boolean;
@@ -60,7 +64,9 @@ export const parseArgs = (argv: string[]): Options | 'help' | 'list' => {
     else if (arg === '--force') opts.force = true;
     else if (arg === '--no-report') opts.report = false;
     else if (arg.startsWith('--only=')) opts.only = arg.slice('--only='.length);
-    else if (arg.startsWith('--')) throw new Error(`unknown option ${arg}`);
+    else if (arg.startsWith('--target=')) {
+      opts.target = parseTarget(arg.slice('--target='.length));
+    } else if (arg.startsWith('--')) throw new Error(`unknown option ${arg}`);
     else opts.paths.push(path.resolve(arg));
   }
   return opts;
@@ -80,6 +86,7 @@ const runFileMigrations = (
       m.kind === 'file' && (!only || only.has(m.name)) && !skip.has(m.name)
   );
   let changed = 0;
+  const manifest = withTarget(preset.manifest, opts.target);
   const usesGamut = gamutUsage();
   const usesVideo = videoUsage();
 
@@ -109,7 +116,7 @@ const runFileMigrations = (
             : code;
         const next = migration.run({
           source,
-          manifest: preset.manifest,
+          manifest,
           warn,
           note,
           usesGamut: () => usesGamut(file),
@@ -209,6 +216,18 @@ export const main = async (argv: string[]) => {
       );
       return 1;
     }
+  }
+
+  if (!opts.target && needsTarget(opts.paths, preset.manifest)) {
+    const message =
+      'This run adds @skillsoft packages to package.json, and no --target was given. Ask the user which version to migrate to, then re-run with --target=<range> or --target=pr:<n>.';
+    if (!opts.dry) {
+      console.error(message);
+      return 1;
+    }
+    console.log(
+      `[package-json] ${message} Dry run: new packages are shown at the manifest default.`
+    );
   }
 
   const notes = new Set<string>();
