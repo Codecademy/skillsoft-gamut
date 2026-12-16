@@ -25,7 +25,7 @@ Sources of truth, in order:
 
 1. **Check the starting state.** Run `git status`. The codemod refuses to write into uncommitted changes unless it gets `--force`. If the tree is dirty, ask the user to commit or stash first. Don't add `--force` on your own.
 2. **Preview.** Run `npx @skillsoft/gamut-codemods <preset> . --dry`. It prints every file it would change and its warnings, and writes nothing. Run this before a real run.
-3. **Run it.** Once the preview has run and the tree is clean, run `npx @skillsoft/gamut-codemods <preset> .` yourself. Don't wait for a go-ahead. Run `scope-swap` before `color-roles`. Options:
+3. **Run it,** once the user confirms the preview: `npx @skillsoft/gamut-codemods <preset> .`. Run `scope-swap` before `color-roles`. Options:
    - `--only=a,b` runs a subset of a preset's migrations, by name.
    - `--no-report` skips the leftovers report.
    - To undo a run, `git checkout .`. That only restores the original state if the tree was clean before the run.
