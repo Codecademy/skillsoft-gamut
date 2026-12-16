@@ -3,8 +3,9 @@ import { states, variant } from '@skillsoft/gamut-styles';
 import type { StyleProps } from '@skillsoft/variance';
 
 import { ButtonBase } from '../ButtonBase';
+import { InteractiveSelectors } from '../ButtonBase/ButtonBase';
 import type { TabElementStyleProps } from './props';
-import { tabElementBaseProps, TabSelectors } from './props';
+import { tabElementBaseProps } from './props';
 
 export interface TabButtonProps
   extends StyleProps<typeof tabVariants>,
@@ -21,7 +22,7 @@ const tabSelectedStyles = {
 } as const;
 
 const focusVisibleStyles = {
-  [TabSelectors.FOCUS_VISIBLE + TabSelectors.BEFORE]: {
+  [InteractiveSelectors.OUTLINE_FOCUS_VISIBLE]: {
     content: '""',
     border: 2,
     borderColor: 'action-primary',
@@ -47,7 +48,7 @@ export const tabVariants = variant({
     font: 'inherit',
     cursor: 'pointer',
     zIndex: 1,
-    [TabSelectors.DISABLED]: {
+    [InteractiveSelectors.DISABLED]: {
       opacity: 0.25,
       cursor: 'not-allowed',
     },
@@ -68,10 +69,10 @@ export const tabVariants = variant({
       fontWeight: 400,
       pt: 12,
       pb: 11 as 12, // border + padding = 12px
-      [TabSelectors.HOVER]: {
+      [InteractiveSelectors.HOVER]: {
         bg: 'state-hover',
       },
-      [TabSelectors.SELECTED]: {
+      '&[data-selected]': {
         ...tabSelectedStyles,
         fontWeight: 'bold',
       },
@@ -80,7 +81,7 @@ export const tabVariants = variant({
       fontWeight: 'normal',
       fontSize: 14,
       py: 12,
-      [TabSelectors.SELECTED]: {
+      '&[data-selected]': {
         bg: 'surface-raised',
         fontWeight: 'bold',
       },

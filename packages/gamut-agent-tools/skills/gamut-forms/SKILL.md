@@ -41,7 +41,7 @@ For typical product forms, prefer `GridForm` (declarative `fields`, `LayoutGrid`
 
 ### Visually-hidden-input pattern
 
-The real `<input type="radio">` (`RadioInput`) is styled with `screenReaderOnly` from `@skillsoft/gamut-styles` — it stays in the accessibility tree and keeps native keyboard/focus/change behavior, but is visually hidden. The circle indicator the user sees is rendered on the sibling `RadioLabel`'s `::before` (outer ring) and `::after` (fill dot) pseudo-elements, driven by CSS sibling selectors keyed to the hidden input's `:checked`, `:hover`, and `:focus` state (`InputSelectors.CHECKED_AFTER`, `HOVER_FOCUS_BEFORE`, etc.).
+The real `<input type="radio">` (`RadioInput`) is styled with `screenReaderOnly` from `@skillsoft/gamut-styles` — it stays in the accessibility tree and keeps native keyboard/focus/change behavior, but is visually hidden. The circle indicator the user sees is rendered on the sibling `RadioLabel`'s `::before` (outer ring) and `::after` (fill dot) pseudo-elements, driven by CSS sibling selectors keyed to the hidden input's `:checked`, `:hover`, and `:focus` state (`RadioSelectors.CHECKED_AFTER`, `HOVER_FOCUS_BEFORE`, etc., in `Radio/styles.ts`).
 
 Do not rebuild this with a `className`/inline-`style` override or a separate decorative `<span>` — that duplicates state the hidden input already owns and drifts out of sync on focus/hover/checked. If a design needs a different indicator look, change `Form/inputs/Radio/styles.ts`, not the call site.
 

@@ -1,10 +1,7 @@
 import { system, theme, transitionConcat } from '@skillsoft/gamut-styles';
 
-import {
-  formBaseStyles,
-  formFieldBaseDisabledStyles,
-  InputSelectors,
-} from '../../styles';
+import { InteractiveSelectors } from '../../../ButtonBase/ButtonBase';
+import { formBaseStyles, formFieldBaseDisabledStyles } from '../../styles';
 
 export const checkboxLabel = system.css({
   display: 'flex',
@@ -52,7 +49,7 @@ export const checkboxElement = system.css({
     'slow',
     'ease-in-out'
   ),
-  [InputSelectors.HOVER]: {
+  [InteractiveSelectors.HOVER]: {
     outline: `2px solid   ${theme.colors['action-primary']}`,
     outlineOffset: '2px',
   },
@@ -79,7 +76,7 @@ export const checkboxElementStates = system.states({
   },
   disabled: {
     color: 'action-disabled',
-    [InputSelectors.HOVER]: {
+    [InteractiveSelectors.HOVER]: {
       outline: 'none',
     },
     /* On the disabled fill the mark is a knockout, like a disabled button label. */
@@ -96,7 +93,7 @@ export const checkboxElementStates = system.states({
 });
 
 export const checkboxInput = system.css({
-  [InputSelectors.FOCUS_LABEL_DIV_CHILD]: {
+  '&:focus + label > div': {
     outline: `2px solid ${theme.colors['action-primary']}`,
     outlineOffset: '2px',
   },
