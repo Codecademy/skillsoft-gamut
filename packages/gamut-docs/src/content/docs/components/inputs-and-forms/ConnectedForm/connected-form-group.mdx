@@ -36,17 +36,7 @@ import StoryEmbed from '~/components/StoryEmbed.astro';
 
 ### Adding an InfoTip
 
-Pass `infotip` for a tip next to the label — it's auto-labeled by a string `label`, or you can override with `ariaLabel`/`ariaLabelledby` when the label is a `ReactNode`.
-
-#### Auto-labeled
-
-<StoryEmbed
-  file="ConnectedFormGroup.stories.tsx"
-  story="InfoTipAutoLabelling"
-  height="8rem"
-/>
-
-#### ReactNode label
+Pass `infotip` for a tip next to the label — it's auto-labeled by a string `label`, or you can override with `ariaLabel`/`ariaLabelledby` when the label is a `ReactNode`:
 
 <StoryEmbed
   file="ConnectedFormGroup.stories.tsx"
@@ -54,14 +44,10 @@ Pass `infotip` for a tip next to the label — it's auto-labeled by a string `la
   height="14rem"
 />
 
-## Prop Reference
-
-### State
-
-A `ConnectedFormGroup` can be `default`, `error` (via `customError`), or `disabled`:
+## Playground
 
 <StoryEmbed
   file="ConnectedFormGroup.stories.tsx"
-  story="States"
+  story="Default"
   height="10rem"
 />

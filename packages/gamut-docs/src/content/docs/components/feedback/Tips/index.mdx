@@ -16,6 +16,8 @@ Tips share one underlying mechanism — each chooses between the same inline and
 
 All three share a `placement` prop (`'inline'` default, or `'floating'`), a `narrow` prop that forces the tip to its narrowest width for tight or edge-of-page spaces, and, inline only, an `inheritDims` prop and a `zIndex` override.
 
+Alignment is a shared concept — a tip positions itself relative to whatever triggers it — but the exact values differ by component: `ToolTip` aligns to a side (`top-center`, `bottom-center`, `start-center`, `end-center`), while `InfoTip` and `PreviewTip` align to a corner (`top-start`, `top-end`, `bottom-start`, `bottom-end`). See <StoryLink file="ToolTip.stories.tsx" story="HorizontalAlignmentsRtl">ToolTip's RTL alignment story</StoryLink> for how alignment adapts under RTL layouts.
+
 ## Usage examples
 
 The patterns below are shared, close to verbatim, across the Tips family — per the documentation template, they're written once here rather than repeated on every sibling page.
@@ -30,10 +32,4 @@ The same prop works the same way on <StoryLink file="InfoTip.stories.tsx" story=
 
 ### Overriding stacking order
 
-Inline tips accept `zIndex` to control stacking against surrounding content that has its own explicit `zIndex`:
-
-<StoryEmbed file="InfoTip.stories.tsx" story="ZIndex" height="12rem" />
-
-## Prop Reference
-
-Alignment is a shared concept — a tip positions itself relative to whatever triggers it — but the exact values differ by component: `ToolTip` aligns to a side (`top-center`, `bottom-center`, `start-center`, `end-center`), while `InfoTip` and `PreviewTip` align to a corner (`top-start`, `top-end`, `bottom-start`, `bottom-end`). See each component's own Prop Reference section for its alignment story, and <StoryLink file="ToolTip.stories.tsx" story="HorizontalAlignments">ToolTip's horizontal alignment story</StoryLink> for how alignment adapts under RTL layouts.
+Inline tips accept `zIndex` to control stacking against surrounding content that has its own explicit `zIndex`.

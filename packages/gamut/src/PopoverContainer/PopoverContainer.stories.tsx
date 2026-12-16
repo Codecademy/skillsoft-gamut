@@ -39,7 +39,7 @@ const meta: Meta<typeof PopoverContainer> = {
           >
             <Background
               alignItems="center"
-              bg="surface-raised"
+              bg="viz-2"
               dimensions="100px"
               display="flex"
               flexDirection="column"
@@ -101,7 +101,7 @@ export const Alignment: Story = {
               >
                 <Background
                   alignItems="center"
-                  bg="surface-raised"
+                  bg="viz-2"
                   dimensions="100px"
                   display="flex"
                   flexDirection="column"
@@ -153,7 +153,7 @@ export const InvertAxis: Story = {
                 >
                   <Background
                     alignItems="center"
-                    bg="surface-raised"
+                    bg="viz-2"
                     dimensions="100px"
                     display="flex"
                     flexDirection="column"

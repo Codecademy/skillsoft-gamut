@@ -5,7 +5,6 @@ description: Single-date or range selection with a segmented date field, calenda
 
 import FigmaEmbed from '~/components/FigmaEmbed.astro';
 import StoryEmbed from '~/components/StoryEmbed.astro';
-import StoryLink from '~/components/StoryLink.astro';
 
 **Status:** Updating · [Figma](https://www.figma.com/design/ReGfRNillGABAj5SlITalN/%F0%9F%93%90-Gamut?node-id=127461-42132) · [Source](https://github.com/Codecademy/gamut/blob/main/packages/gamut/src/DatePicker/DatePicker.tsx)
 
@@ -37,7 +36,7 @@ Use `DatePicker` to let a reader select a single date or a date range, either by
 
 ### Building a single date picker
 
-<StoryEmbed file="DatePicker.stories.tsx" story="SingleDate" height="26rem" />
+<StoryEmbed file="DatePicker.stories.tsx" story="Default" height="26rem" />
 
 ### Building a range picker
 
@@ -119,57 +118,13 @@ Pass `children` to skip the default layout entirely — `DatePicker` still provi
 
 ### Localizing
 
-`locale` drives segment order, month/weekday names, and date `aria-label`s via `Intl` APIs. `translations` overrides the UI strings (button labels, quick-action text, validation messages) directly.
-
-#### Locale
-
-<StoryEmbed file="DatePicker.stories.tsx" story="Locale" height="22rem" />
-
-#### Custom translations
+`locale` drives segment order, month/weekday names, and date `aria-label`s via `Intl` APIs. `translations` overrides the UI strings (button labels, quick-action text, validation messages) directly:
 
 <StoryEmbed file="DatePicker.stories.tsx" story="Translations" height="26rem" />
 
-## Prop Reference
-
-### Mode
-
-Covered above under Patterns — [single](#building-a-single-date-picker) and [range](#building-a-range-picker).
-
-### Placement
-
-`placement="inline"` (used throughout this page) renders the calendar in normal layout flow; `placement="floating"` escapes via a portal:
-
-<StoryEmbed
-  file="DatePicker.stories.tsx"
-  story="FloatingPlacement"
-  height="26rem"
-/>
-
-### Input size
-
-`inputSize="sm"` (the default is `"md"`) reduces the date input's padding:
-
-<StoryEmbed file="DatePicker.stories.tsx" story="RangeSmall" height="24rem" />
-
 ### Quick actions
 
-Default (single: Yesterday/Today/Tomorrow; range: Last 7/30/90 days), disabled (`quickActions={null}`), and custom (`CalendarQuickAction[]`) are each their own story, for both modes.
-
-#### Single, default
-
-<StoryEmbed
-  file="DatePicker.stories.tsx"
-  story="SingleDefaultQuickActions"
-  height="24rem"
-/>
-
-#### Range, default
-
-<StoryEmbed
-  file="DatePicker.stories.tsx"
-  story="RangeDefaultQuickActions"
-  height="26rem"
-/>
+The calendar shows quick actions by default: Yesterday, Today, and Tomorrow for a single date, or Last 7, 30, and 90 days for a range. Pass your own `CalendarQuickAction[]` to `quickActions` to customize them, or `quickActions={null}` to remove them.
 
 #### Single, custom
 
@@ -187,12 +142,25 @@ Default (single: Yesterday/Today/Tomorrow; range: Last 7/30/90 days), disabled (
   height="26rem"
 />
 
-- <StoryLink file="DatePicker.stories.tsx" story="SingleNoQuickActions">
-    Single, no quick actions
-  </StoryLink>
-- <StoryLink file="DatePicker.stories.tsx" story="RangeNoQuickActions">
-    Range, no quick actions
-  </StoryLink>
+#### Single, no quick actions
+
+<StoryEmbed
+  file="DatePicker.stories.tsx"
+  story="SingleNoQuickActions"
+  height="24rem"
+/>
+
+#### Range, no quick actions
+
+<StoryEmbed
+  file="DatePicker.stories.tsx"
+  story="RangeNoQuickActions"
+  height="26rem"
+/>
+
+## Playground
+
+<StoryEmbed file="DatePicker.stories.tsx" story="Default" height="26rem" />
 
 ## Accessibility considerations
 

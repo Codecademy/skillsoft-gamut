@@ -30,108 +30,12 @@ Use `Popover` for interactive floating content anchored to a target element — 
 
 ## Usage examples
 
-### Animating on open
-
-Pass `animation="fade"`:
-
-<StoryEmbed file="Popover.stories.tsx" story="Animation" height="10rem" />
-
 ### Handling content with no focusable element
 
 When a popover's content has nothing to focus, the popover itself becomes the fallback focus target — so opening it never throws a focus-trap error:
 
 <StoryEmbed file="Popover.stories.tsx" story="WithoutFocus" height="10rem" />
 
-## Prop Reference
-
-### Position
-
-`position` (`'above'`, `'below'`, or `'center'`) and `align` (`'start'`, `'end'`, or `'center'`) together place the popover relative to `targetRef`.
-
-#### Above
-
-<StoryEmbed file="Popover.stories.tsx" story="Above" height="10rem" />
-
-#### Below
-
-<StoryEmbed file="Popover.stories.tsx" story="Below" height="10rem" />
-
-#### Center, aligned start
-
-<StoryEmbed file="Popover.stories.tsx" story="CenterStart" height="10rem" />
-
-#### Center, aligned end
-
-<StoryEmbed file="Popover.stories.tsx" story="CenterEnd" height="10rem" />
-
-### Beak
-
-#### Pinned to a corner
-
-<StoryEmbed file="Popover.stories.tsx" story="Beak" height="10rem" />
-
-#### Centered
-
-<StoryEmbed file="Popover.stories.tsx" story="BeakCentered" height="8rem" />
-
-### Pattern background
-
-#### Checker, dense
-
-<StoryEmbed
-  file="Popover.stories.tsx"
-  story="PopoverCheckerDense"
-  height="10rem"
-/>
-
-#### Checker, loose
-
-<StoryEmbed
-  file="Popover.stories.tsx"
-  story="PopoverCheckerLoose"
-  height="10rem"
-/>
-
-#### Checker, regular
-
-<StoryEmbed
-  file="Popover.stories.tsx"
-  story="PopoverCheckerRegular"
-  height="10rem"
-/>
-
-#### Diagonal, dense
-
-<StoryEmbed
-  file="Popover.stories.tsx"
-  story="PopoverDiagonalADense"
-  height="10rem"
-/>
-
-#### Diagonal, loose
-
-<StoryEmbed
-  file="Popover.stories.tsx"
-  story="PopoverDiagonalALoose"
-  height="10rem"
-/>
-
-#### Diagonal, regular
-
-<StoryEmbed
-  file="Popover.stories.tsx"
-  story="PopoverDiagonalARegular"
-  height="10rem"
-/>
-
-### Variant
-
-#### Primary (default)
+## Playground
 
 <StoryEmbed file="Popover.stories.tsx" story="Default" height="10rem" />
-
-#### Secondary
-
-A smaller, tooltip-like style: a smaller beak and padding, with different colors in each ColorMode.
-
-<StoryEmbed file="Popover.stories.tsx" story="Variant" height="10rem" />
