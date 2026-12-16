@@ -24,23 +24,11 @@ Use `Toast` for low-priority, often decorative or celebratory feedback — for e
 
 ## Usage examples
 
-### Custom icons
+### Custom icons and rich content
 
-`icon` accepts a URL, rendered as a background image, or any other `ReactNode`, centered in a 64×64 circle automatically. A custom `ReactNode` icon must be sized to fit that circle itself:
+`icon` accepts a URL, rendered as a background image, or any other `ReactNode`, centered in a 64×64 circle automatically. A custom `ReactNode` icon must be sized to fit that circle itself. You can also compose an icon or an `Anchor` directly into `title` or `children`:
 
-<StoryEmbed file="Toast.stories.tsx" story="Icons" height="10rem" />
-
-### Rich content in the title or body
-
-Compose an icon or an `Anchor` directly into `title` or `children`.
-
-#### Icon in the title
-
-<StoryEmbed file="Toast.stories.tsx" story="ContentIcon" height="8rem" />
-
-#### Anchor in the body
-
-<StoryEmbed file="Toast.stories.tsx" story="ContentLink" height="8rem" />
+<StoryEmbed file="Toaster.stories.tsx" story="Default" height="20rem" />
 
 ## Playground
 

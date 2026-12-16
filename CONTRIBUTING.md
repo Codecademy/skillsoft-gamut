@@ -7,12 +7,14 @@ Run `corepack enable` once, then `yarn install`.
 
 Useful scripts:
 
-| Script        | What it does                     |
-| ------------- | -------------------------------- |
-| `yarn build`  | Build every package              |
-| `yarn test`   | Build, then run unit tests       |
-| `yarn lint`   | ESLint over the repo             |
-| `yarn format` | Fix lint and formatting in place |
+| Script                            | What it does                                                           |
+| --------------------------------- | ---------------------------------------------------------------------- |
+| `yarn build`                      | Build every package                                                    |
+| `yarn test`                       | Build each package's dependencies, then run its unit and story tests   |
+| `yarn test:stories <path filter>` | Run stories as browser tests (`play` functions and a11y checks)        |
+| `yarn test:unit <path filter>`    | Run unit tests only, without building (uses each package's last build) |
+| `yarn lint`                       | ESLint over the repo                                                   |
+| `yarn format`                     | Fix lint and formatting in place                                       |
 
 ## Changesets
 

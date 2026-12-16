@@ -93,7 +93,7 @@ export const Default: Story = {
 
 ### Writing the component doc page
 
-A component's written documentation lives on this site, not in Storybook. Add `packages/gamut-docs/src/content/docs/components/<category>/<component-name>.mdx`, kebab-case, under whichever [category](/components/) the component belongs to. See [Using this site](/getting-started/using-this-site/) for the five-part structure every component page follows — Header, Usage, Anatomy, Usage examples, and Playground or Prop Reference.
+A component's written documentation lives on this site, not in Storybook. Add `packages/gamut-docs/src/content/docs/components/<category>/<component-name>.mdx`, kebab-case, under whichever [category](/components/) the component belongs to. See [Using this site](/getting-started/using-this-site/) for the five-part structure every component page follows — Header, Usage, Anatomy, Usage examples, and Playground.
 
 A few things specific to writing one of these pages:
 

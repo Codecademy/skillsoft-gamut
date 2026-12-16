@@ -9,11 +9,10 @@ Implementation source of truth: `packages/gamut-styles/src/variables/typography.
 
 ## Scope by theme
 
-| Themes                | `fontFamily.base`                        | `fontFamily.accent`                       | `fontWeight.title` |
-| --------------------- | ---------------------------------------- | ----------------------------------------- | ------------------ |
-| Codecademy | Apercu stack | Suisse + Apercu stack | 700 |
-| Percipio              | Skillsoft Text                           | Skillsoft Sans; `monospace` → Roboto Mono | 500                |
-
+| Themes     | `fontFamily.base` | `fontFamily.accent`                       | `fontWeight.title` |
+| ---------- | ----------------- | ----------------------------------------- | ------------------ |
+| Codecademy | Apercu stack      | Suisse + Apercu stack                     | 700                |
+| Percipio   | Skillsoft Text    | Skillsoft Sans; `monospace` → Roboto Mono | 500                |
 
 Licensing: Apercu is licensed for Codecademy surfaces only; Skillsoft products use the Percipio stack.
 
@@ -23,8 +22,8 @@ Use `fontWeight="title"` for headlines / emphasis roles — never hardcode `700`
 
 | Token   | Codecademy | Percipio |
 | ------- | ---------- | -------- |
-| `base`  | 400                     | 400                  |
-| `title` | 700                     | 500                  |
+| `base`  | 400        | 400      |
+| `title` | 700        | 500      |
 
 Headlines, CTAs, and buttons should use `fontWeight="title"` so Percipio gets 500, Codecademy gets 700. Literal `700` breaks Skillsoft branding on those themes.
 

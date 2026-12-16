@@ -32,11 +32,11 @@ gamut-system build src/theme/acme.theme.ts
 
 That writes `src/theme/acme/`:
 
-| File                                                           | What it is                                                                                                     |
-| -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `values.ts`                                                    | The palette, roles, content modes and the theme's CSS as typed constants. `buildTheme` takes this module |
-| `tokens.css`                                                   | `--color-*` and `--gradient-*` custom properties for this theme only, starting on `:root` in its initial mode  |
-| `palette.tokens.json`, `light.tokens.json`, `dark.tokens.json` | DTCG 2025.10 for Figma and other tools. Each color is OKLCH with its hex alongside                             |
+| File                                                           | What it is                                                                                                    |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `values.ts`                                                    | The palette, roles, content modes and the theme's CSS as typed constants. `buildTheme` takes this module      |
+| `tokens.css`                                                   | `--color-*` and `--gradient-*` custom properties for this theme only, starting on `:root` in its initial mode |
+| `palette.tokens.json`, `light.tokens.json`, `dark.tokens.json` | DTCG 2025.10 for Figma and other tools. Each color is OKLCH with its hex alongside                            |
 
 Check the files in, like any generated source. Then build the theme from them:
 
@@ -96,7 +96,7 @@ declare module '@emotion/react' {
 
 | Field         | What it does                                                                                                                                                                |
 | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `name`        | Becomes `data-gamut-theme` and the output folder's name. Letters, digits and `_`, starting with a letter                                                                          |
+| `name`        | Becomes `data-gamut-theme` and the output folder's name. Letters, digits and `_`, starting with a letter                                                                    |
 | `hues`        | A hue in degrees or a color to take the hue from, per slot: `primary` (required), `neutral-light`, `neutral-dark`, `accent`, `accent-alt`, `danger`, `warning`, `success`   |
 | `initialMode` | `'light'` (default) or `'dark'`: the mode `tokens.css` puts on `:root` and the theme starts in                                                                              |
 | `overrides`   | Exact colors the generator wouldn't produce: a pinned palette rung, a role pointed at another palette color in one mode, or a gradient moved to another slot. Still checked |
@@ -139,14 +139,14 @@ Pick another hue, or pin the color with an override, and build again. Color-blin
 
 The CLI is a thin layer over these, for build scripts that generate several themes:
 
-| Export                                                                                      | What it does                                                                |
-| ------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| `defineTheme(theme)`                                                                        | Types a theme and returns it                                                |
-| `generateTheme(theme)`                                                                      | Checks the theme and returns its files as strings; throws `ThemeCheckError` |
-| `writeTheme(theme, dir)`                                                                    | Writes the files that changed; returns their paths                          |
-| `staleFiles(theme, dir)`                                                                    | The files in `dir` that are missing or out of date                          |
-| `createColorSystem(theme)`, `validate(system)`                                              | The generator and its checks, for tooling that wants the numbers            |
-| `gamutThemeInput`, `codecademyThemeInput` | gamut's own themes                                                          |
+| Export                                         | What it does                                                                |
+| ---------------------------------------------- | --------------------------------------------------------------------------- |
+| `defineTheme(theme)`                           | Types a theme and returns it                                                |
+| `generateTheme(theme)`                         | Checks the theme and returns its files as strings; throws `ThemeCheckError` |
+| `writeTheme(theme, dir)`                       | Writes the files that changed; returns their paths                          |
+| `staleFiles(theme, dir)`                       | The files in `dir` that are missing or out of date                          |
+| `createColorSystem(theme)`, `validate(system)` | The generator and its checks, for tooling that wants the numbers            |
+| `gamutThemeInput`, `codecademyThemeInput`      | gamut's own themes                                                          |
 
 `@skillsoft/gamut-styles`' `build:tokens` script uses `writeTheme` for gamut's two themes.
 

@@ -46,14 +46,6 @@ const columns = [
   ...new Array(12).fill({ size: 1 }),
 ];
 
-const gapColumns = [
-  { size: 12 },
-  ...new Array(2).fill({ size: 6 }),
-  ...new Array(3).fill({ size: 4 }),
-];
-
-const rowColumns = new Array(12).fill({ size: 3 });
-
 const offsetColumns = [
   { offset: 2, size: 4 },
   { size: 2 },
@@ -101,23 +93,6 @@ export const Default: Story = {
   render: (args) => (
     <LayoutGrid {...args}>
       {renderColumnChildren(columns, 'rowspan')}
-    </LayoutGrid>
-  ),
-};
-
-export const GridGap: Story = {
-  render: (args) => (
-    <LayoutGrid {...args}>
-      {renderColumnChildren(gapColumns, 'grid-gap')}
-    </LayoutGrid>
-  ),
-};
-
-export const RowHeight: Story = {
-  args: { rowHeight: '75' },
-  render: (args) => (
-    <LayoutGrid {...args}>
-      {renderColumnChildren(rowColumns, 'row-height')}
     </LayoutGrid>
   ),
 };

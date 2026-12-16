@@ -113,41 +113,15 @@ Pass `inputProps.hidden` to render a native `<input type="hidden">` with the sel
   height="10rem"
 />
 
-## Prop Reference
+### Adding detail to options
 
-### Option content
-
-`icon`, `subtitle`, `rightLabel`, and `abbreviation` can each be added to an option to enrich how it renders.
-
-#### Icon
-
-<StoryEmbed file="SelectDropdown.stories.tsx" story="Icons" height="10rem" />
-
-#### Subtitle
+`icon`, `subtitle`, `rightLabel`, and `abbreviation` can each be added to an option to enrich how it renders. `abbreviation` replaces the full label in the input once the option is selected:
 
 <StoryEmbed
   file="SelectDropdown.stories.tsx"
-  story="Subtitles"
-  height="10rem"
+  story="OptionDetails"
+  height="28rem"
 />
-
-#### Right label
-
-<StoryEmbed
-  file="SelectDropdown.stories.tsx"
-  story="RightLabels"
-  height="10rem"
-/>
-
-#### Abbreviation
-
-<StoryEmbed
-  file="SelectDropdown.stories.tsx"
-  story="AbbreviatedInput"
-  height="10rem"
-/>
-
-#### Disabled option
 
 Set `disabled` on an individual option to keep it visible but unselectable:
 
@@ -157,92 +131,10 @@ Set `disabled` on an individual option to keep it visible but unselectable:
   height="10rem"
 />
 
-### Grouped options
+### Grouping options
 
-#### Dividers
+Nest options in groups. Give a group a `label` to title it, or set `divider` to separate it from the group above with a line. Options inside a group take the same `icon`, `subtitle`, and other content as ungrouped ones. The [option details example](#adding-detail-to-options) shows labeled groups and a divider.
 
-<StoryEmbed
-  file="SelectDropdown.stories.tsx"
-  story="GroupDividers"
-  height="10rem"
-/>
+## Playground
 
-#### Labels
-
-<StoryEmbed
-  file="SelectDropdown.stories.tsx"
-  story="GroupLabels"
-  height="10rem"
-/>
-
-### Layout & positioning
-
-`inputWidth`/`dropdownWidth` size the input and menu independently, and `menuAlignment="end"` aligns the menu to the input's end edge instead of its start.
-
-#### Independent widths
-
-<StoryEmbed
-  file="SelectDropdown.stories.tsx"
-  story="IndependentWidths"
-  height="10rem"
-/>
-
-#### Menu alignment
-
-<StoryEmbed
-  file="SelectDropdown.stories.tsx"
-  story="MenuAlignmentEnd"
-  height="10rem"
-/>
-
-#### Shown options limit
-
-`shownOptionsLimit` controls how many options are visible before the menu scrolls — the default and maximum is `6`:
-
-<StoryEmbed
-  file="SelectDropdown.stories.tsx"
-  story="ShownOptionsThree"
-  height="14rem"
-/>
-
-#### Z-index
-
-`zIndex` (default `auto`) raises the dropdown above other positioned elements, like a sticky table header:
-
-<StoryEmbed
-  file="SelectDropdown.stories.tsx"
-  story="zIndexOnMenu"
-  height="14rem"
-/>
-
-### Size
-
-#### Base
-
-<StoryEmbed file="SelectDropdown.stories.tsx" story="Base" height="8rem" />
-
-#### Small
-
-<StoryEmbed file="SelectDropdown.stories.tsx" story="Small" height="8rem" />
-
-### State
-
-#### Searchable
-
-<StoryEmbed
-  file="SelectDropdown.stories.tsx"
-  story="Searchable"
-  height="8rem"
-/>
-
-#### Disabled
-
-<StoryEmbed file="SelectDropdown.stories.tsx" story="Disabled" height="8rem" />
-
-#### Error
-
-<StoryEmbed
-  file="SelectDropdown.stories.tsx"
-  story="ErrorState"
-  height="8rem"
-/>
+<StoryEmbed file="SelectDropdown.stories.tsx" story="Default" height="10rem" />

@@ -32,12 +32,6 @@ Use `Dialog` for a structured confirmation prompt with two options — for examp
 
 ## Usage examples
 
-### Confirming a destructive action
-
-Pass `variant="danger"` for a destructive confirm action, paired with a `cancelCta` as the safe way out:
-
-<StoryEmbed file="Dialog.stories.tsx" story="Danger" height="12rem" />
-
 ### Customizing the close button
 
 The same `closeButtonProps` shape as [Modal](/components/overlays/modal/#customizing-the-close-button):
@@ -48,24 +42,16 @@ The same `closeButtonProps` shape as [Modal](/components/overlays/modal/#customi
   height="14rem"
 />
 
-### Replacing the close button entirely
-
-<StoryEmbed file="Dialog.stories.tsx" story="CustomClose" height="14rem" />
-
 ### Managing focus
 
 <StoryEmbed file="Dialog.stories.tsx" story="FocusManagement" height="14rem" />
 
-### Responding to ColorMode
+### Confirming a destructive action
 
-<StoryEmbed file="Dialog.stories.tsx" story="DarkMode" height="12rem" />
+Use the `danger` variant when the confirm action is destructive, and pair it with a `cancelCta` as the safe way out. Pass `closeButtonProps={{ hidden: true }}` to hide the built-in close button when the CTAs should be the only controls:
 
-## Prop Reference
+<StoryEmbed file="Dialog.stories.tsx" story="Danger" height="14rem" />
 
-### Variant
-
-#### Primary (default)
+## Playground
 
 <StoryEmbed file="Dialog.stories.tsx" story="Default" height="12rem" />
-
-`danger` is covered above, under [confirming a destructive action](#confirming-a-destructive-action).

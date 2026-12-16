@@ -85,7 +85,7 @@ export const IconAnchor: Story = {
 };
 
 export const Modes: Story = {
-  args: { icon: undefined },
+  args: { icon: icons.MiniStarIcon },
   render: (args) => (
     <LayoutGrid>
       {(['light', 'dark'] as const).map((mode) => (
@@ -117,11 +117,6 @@ export const Modes: Story = {
       ))}
     </LayoutGrid>
   ),
-};
-
-export const IconModes: Story = {
-  args: { icon: icons.MiniStarIcon },
-  render: Modes.render,
 };
 
 export const PolymorphicAnchor: Story = {
