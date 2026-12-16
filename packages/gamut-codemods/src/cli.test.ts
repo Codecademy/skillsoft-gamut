@@ -350,8 +350,16 @@ describe('main: --target', () => {
   });
 
   it('reads the version from --target', () => {
-    expect(parseArgs(['scope-swap', 'a', '--target=pr:53'])).toEqual(
-      expect.objectContaining({ target: 'pr:53' })
+    expect(
+      parseArgs([
+        'scope-swap',
+        'a',
+        '--target=commit:2141c94e20ffb9ecf7bb4e3a6aabf1be3b281c69',
+      ])
+    ).toEqual(
+      expect.objectContaining({
+        target: 'commit:2141c94e20ffb9ecf7bb4e3a6aabf1be3b281c69',
+      })
     );
   });
 
@@ -369,7 +377,7 @@ describe('main: --target', () => {
     expect(read(dir, 'package.json')).toBe(PACKAGE);
   });
 
-  it('pins new packages to a pkg.pr.new preview with pr:<n>', async () => {
+  it('pins new packages to a pkg.pr.new preview with commit:<sha>', async () => {
     const dir = project({ 'package.json': PACKAGE });
     expect(
       await main([
@@ -377,11 +385,11 @@ describe('main: --target', () => {
         dir,
         '--force',
         '--only=package-json',
-        '--target=pr:53',
+        '--target=commit:2141c94e20ffb9ecf7bb4e3a6aabf1be3b281c69',
       ])
     ).toBe(0);
     expect(read(dir, 'package.json')).toContain(
-      '"@skillsoft/gamut": "https://pkg.pr.new/Codecademy/skillsoft-gamut/@skillsoft/gamut@53.tgz"'
+      '"@skillsoft/gamut": "https://pkg.pr.new/Codecademy/skillsoft-gamut/@skillsoft/gamut@2141c94e20ffb9ecf7bb4e3a6aabf1be3b281c69"'
     );
   });
 

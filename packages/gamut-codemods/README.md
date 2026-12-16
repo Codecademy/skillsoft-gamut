@@ -42,7 +42,7 @@ Not covered, so check these by hand: values in object literals (such as DataList
 
 Start from a clean working tree. The codemod won't write into uncommitted changes (pass `--force` to override), so `git checkout .` always undoes a run.
 
-Pass `--target` with the version to pin the new `@skillsoft/*` packages to: a range such as `^0.0.1`, or `pr:<n>` for the pkg.pr.new preview of a pull request. A real run that adds them refuses to write without it. Without `--target`, a dry run shows the manifest's default pin.
+Pass `--target` with the version to pin the new `@skillsoft/*` packages to: a range such as `^0.0.1`, or `commit:<sha>` for the pkg.pr.new preview of a commit (see [Trying it against a preview build](#trying-it-against-a-preview-build)). A real run that adds them refuses to write without it. Without `--target`, a dry run shows the manifest's default pin.
 
 ```sh
 # Preview without writing anything
@@ -52,7 +52,7 @@ npx @skillsoft/gamut-codemods scope-swap . --dry --target=^0.0.1
 npx @skillsoft/gamut-codemods scope-swap . --target=^0.0.1
 
 # Run it against a preview build
-npx @skillsoft/gamut-codemods scope-swap . --target=pr:53
+npx @skillsoft/gamut-codemods scope-swap . --target=commit:2141c94e20ffb9ecf7bb4e3a6aabf1be3b281c69
 
 # Run only some migrations
 npx @skillsoft/gamut-codemods scope-swap . --target=^0.0.1 --only=moved-exports,scope-rename
@@ -68,18 +68,12 @@ A run ends with three things:
 
 Every skillsoft-gamut pull request publishes installable previews through pkg.pr.new. To test a migration against one:
 
-1. Run the codemod with `--target=pr:<n>`, and it pins each `@skillsoft/*` package to its preview URL. To set them by hand instead, add them to your root `package.json` first, pointed at the preview URLs. The codemod keeps any `@skillsoft/*` entry that's already there.
-2. Preview packages point at each other through commit-pinned URLs, so without help yarn installs a second copy of `gamut-styles`, `variance`, and so on under `@skillsoft/gamut/node_modules`. Pin every `@skillsoft/*` package you use with `resolutions`:
+1. Get the PR head's full commit SHA: `gh pr view <n> --json headRefOid --jq .headRefOid`.
+2. Run the codemod with `--target=commit:<sha>`. It pins each `@skillsoft/*` package to `https://pkg.pr.new/Codecademy/skillsoft-gamut/<pkg>@<sha>`, the same URL the previews use for each other, so yarn installs one copy of each package. The codemod keeps any `@skillsoft/*` entry that's already there, so you can still pin by hand if you need to.
 
-   ```json
-   "resolutions": {
-     "@skillsoft/gamut": "https://pkg.pr.new/Codecademy/skillsoft-gamut/@skillsoft/gamut@<pr>.tgz",
-     "@skillsoft/gamut-styles": "https://pkg.pr.new/Codecademy/skillsoft-gamut/@skillsoft/gamut-styles@<pr>.tgz",
-     "@skillsoft/variance": "https://pkg.pr.new/Codecademy/skillsoft-gamut/@skillsoft/variance@<pr>.tgz"
-   }
-   ```
+Don't pin the PR-number tarball (`@<pr>.tgz`). Its URL is a different string from the one the previews depend on, so yarn installs a second copy of `gamut-styles`, `variance`, and the rest under `@skillsoft/gamut/node_modules`. The codemod rejects `pr:<n>` for this reason.
 
-   Published releases don't need this. The packages share one version through the changesets `fixed` group, so their dependencies on each other line up.
+Published releases don't need any of this. The packages share one version through the changesets `fixed` group, so their dependencies on each other line up.
 
 3. Commit, then run the codemod (or pass `--force`).
 

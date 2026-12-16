@@ -31,7 +31,7 @@ Options:
   --dry         Don't write anything; show what would change
   --force       Run even if the target has uncommitted changes
   --only=a,b    Run only these migrations
-  --target=v    Version to pin new @skillsoft packages to: a range, or pr:<n>
+  --target=v    Version to pin new @skillsoft packages to: a range, or commit:<sha>
                 for a pkg.pr.new preview. Required for a real run that adds them
   --no-report   Skip the leftovers report`;
 
@@ -220,7 +220,7 @@ export const main = async (argv: string[]) => {
 
   if (!opts.target && needsTarget(opts.paths, preset.manifest)) {
     const message =
-      'This run adds @skillsoft packages to package.json, and no --target was given. Ask the user which version to migrate to, then re-run with --target=<range> or --target=pr:<n>.';
+      'This run adds @skillsoft packages to package.json, and no --target was given. Ask the user which version to migrate to, then re-run with --target=<range> or --target=commit:<sha>.';
     if (!opts.dry) {
       console.error(message);
       return 1;

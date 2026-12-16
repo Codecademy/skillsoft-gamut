@@ -23,7 +23,7 @@ Sources of truth, in order:
 
 ## Workflow (every preset)
 
-1. **Ask which version to migrate to.** Ask the user for the `@skillsoft/*` version: a published range such as `^0.0.1`, or `pr:<n>` for a pkg.pr.new preview of a pull request. Don't pick one yourself. Pass it as `--target=<version>` on the preview and on the run. A real run that adds `@skillsoft` packages to package.json refuses to write without it.
+1. **Ask which version to migrate to.** Ask the user for the `@skillsoft/*` version: a published range such as `^0.0.1`, or `commit:<sha>` for a pkg.pr.new preview, where `<sha>` is the full head commit of the PR (`gh pr view <n> --json headRefOid --jq .headRefOid`). Don't pick one yourself. Don't use a PR-number tarball: it installs duplicate packages. Pass it as `--target=<version>` on the preview and on the run. A real run that adds `@skillsoft` packages to package.json refuses to write without it.
 2. **Check the starting state.** Run `git status`. The codemod refuses to write into uncommitted changes unless it gets `--force`. If the tree is dirty, ask the user to commit or stash first. Don't add `--force` on your own.
 3. **Preview.** Run `npx @skillsoft/gamut-codemods <preset> . --dry --target=<version>`. It prints every file it would change and its warnings, and writes nothing. Run this before a real run.
 4. **Run it,** once the user confirms the preview: `npx @skillsoft/gamut-codemods <preset> . --target=<version>`. Run `scope-swap` before `color-roles`. Options:

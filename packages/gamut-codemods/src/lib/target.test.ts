@@ -22,13 +22,16 @@ describe('parseTarget', () => {
     expect(parseTarget(' 0.0.2 ')).toBe('0.0.2');
   });
 
-  it('accepts pr:<n> for a preview', () => {
-    expect(parseTarget('pr:53')).toBe('pr:53');
+  it('accepts commit:<sha> for a preview', () => {
+    expect(parseTarget('commit:2141c94e20ffb9ecf7bb4e3a6aabf1be3b281c69')).toBe(
+      'commit:2141c94e20ffb9ecf7bb4e3a6aabf1be3b281c69'
+    );
   });
 
-  it('rejects an empty value and a non-numeric PR', () => {
+  it('rejects an empty value and a commit that is not a full SHA', () => {
     expect(() => parseTarget('  ')).toThrow(/needs a version/);
-    expect(() => parseTarget('pr:abc')).toThrow(/pr:<n>/);
+    expect(() => parseTarget('commit:2141c94')).toThrow(/40-character/);
+    expect(() => parseTarget('pr:53')).toThrow(/commit:<sha>/);
   });
 });
 
@@ -45,11 +48,14 @@ describe('withTarget', () => {
   });
 
   it('points every new package at its pkg.pr.new preview', () => {
-    expect(withTarget(manifest, 'pr:53').targetVersions).toEqual({
+    expect(
+      withTarget(manifest, 'commit:2141c94e20ffb9ecf7bb4e3a6aabf1be3b281c69')
+        .targetVersions
+    ).toEqual({
       '@skillsoft/gamut':
-        'https://pkg.pr.new/Codecademy/skillsoft-gamut/@skillsoft/gamut@53.tgz',
+        'https://pkg.pr.new/Codecademy/skillsoft-gamut/@skillsoft/gamut@2141c94e20ffb9ecf7bb4e3a6aabf1be3b281c69',
       '@skillsoft/variance':
-        'https://pkg.pr.new/Codecademy/skillsoft-gamut/@skillsoft/variance@53.tgz',
+        'https://pkg.pr.new/Codecademy/skillsoft-gamut/@skillsoft/variance@2141c94e20ffb9ecf7bb4e3a6aabf1be3b281c69',
     });
   });
 });
