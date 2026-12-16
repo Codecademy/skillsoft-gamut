@@ -11,7 +11,7 @@ export const PR_PREFIX = 'pr:';
 const PR_TARGET = /^pr:\d+$/;
 
 export const previewUrl = (pkg: string, pr: string) =>
-  `https://pkg.pr.new/${pkg}@${pr}`;
+  `https://pkg.pr.new/Codecademy/skillsoft-gamut/${pkg}@${pr}.tgz`;
 
 export const parseTarget = (raw: string): string => {
   const target = raw.trim();

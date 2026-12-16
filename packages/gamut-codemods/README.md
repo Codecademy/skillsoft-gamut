@@ -73,9 +73,9 @@ Every skillsoft-gamut pull request publishes installable previews through pkg.pr
 
    ```json
    "resolutions": {
-     "@skillsoft/gamut": "https://pkg.pr.new/@skillsoft/gamut@<pr>",
-     "@skillsoft/gamut-styles": "https://pkg.pr.new/@skillsoft/gamut-styles@<pr>",
-     "@skillsoft/variance": "https://pkg.pr.new/@skillsoft/variance@<pr>"
+     "@skillsoft/gamut": "https://pkg.pr.new/Codecademy/skillsoft-gamut/@skillsoft/gamut@<pr>.tgz",
+     "@skillsoft/gamut-styles": "https://pkg.pr.new/Codecademy/skillsoft-gamut/@skillsoft/gamut-styles@<pr>.tgz",
+     "@skillsoft/variance": "https://pkg.pr.new/Codecademy/skillsoft-gamut/@skillsoft/variance@<pr>.tgz"
    }
    ```
 

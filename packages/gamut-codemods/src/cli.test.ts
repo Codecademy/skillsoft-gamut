@@ -381,7 +381,7 @@ describe('main: --target', () => {
       ])
     ).toBe(0);
     expect(read(dir, 'package.json')).toContain(
-      '"@skillsoft/gamut": "https://pkg.pr.new/@skillsoft/gamut@53"'
+      '"@skillsoft/gamut": "https://pkg.pr.new/Codecademy/skillsoft-gamut/@skillsoft/gamut@53.tgz"'
     );
   });
 

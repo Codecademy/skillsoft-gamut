@@ -46,8 +46,10 @@ describe('withTarget', () => {
 
   it('points every new package at its pkg.pr.new preview', () => {
     expect(withTarget(manifest, 'pr:53').targetVersions).toEqual({
-      '@skillsoft/gamut': 'https://pkg.pr.new/@skillsoft/gamut@53',
-      '@skillsoft/variance': 'https://pkg.pr.new/@skillsoft/variance@53',
+      '@skillsoft/gamut':
+        'https://pkg.pr.new/Codecademy/skillsoft-gamut/@skillsoft/gamut@53.tgz',
+      '@skillsoft/variance':
+        'https://pkg.pr.new/Codecademy/skillsoft-gamut/@skillsoft/variance@53.tgz',
     });
   });
 });
