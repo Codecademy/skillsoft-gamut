@@ -43,10 +43,10 @@ const App = () => (
 
 ## Available themes
 
-| Theme     | Used for                                                   | Import from `@skillsoft/gamut-styles` |
-| --------- | ---------------------------------------------------------- | -------------------------------------- |
-| Core      | Codecademy default                                         | `gamutTheme` or `theme` (default)       |
-| Percipio  | Skillsoft Percipio platform                                | `percipioTheme`                        |
+| Theme    | Used for                    | Import from `@skillsoft/gamut-styles` |
+| -------- | --------------------------- | ------------------------------------- |
+| Core     | Codecademy default          | `gamutTheme` or `theme` (default)     |
+| Percipio | Skillsoft Percipio platform | `percipioTheme`                       |
 
 ## TypeScript (`theme.d.ts`)
 
@@ -69,7 +69,7 @@ Use the theme interface that matches your provider:
 
 | `GamutProvider` `theme` prop | Import for `Theme extends …` |
 | ---------------------------- | ---------------------------- |
-| `theme` or `gamutTheme`       | `CoreTheme`                  |
+| `theme` or `gamutTheme`      | `CoreTheme`                  |
 | `percipioTheme`              | `PercipioTheme`              |
 
 Example when the app uses Percipio:

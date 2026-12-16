@@ -25,7 +25,7 @@ Every component page follows the same section order, so once you know the patter
 2. **Usage** — when to reach for this component, including a "When NOT to use" list that names the alternative.
 3. **Anatomy** — a labeled diagram of the component's parts (skipped for non-visual utilities).
 4. **Usage examples** — goal-first recipes that need real wiring (state, callbacks, composition), skipped for components with no state to wire up.
-5. **Playground or Prop Reference** — a live, embedded Storybook example. If no prop drives a genuinely different look, it's a single **Playground** heading; as soon as a prop does (`variant`, `size`, `state`, and the like), it becomes **Prop Reference** instead, broken into one subheading per prop, each showing every value that prop can take.
+5. **Playground** — a live, embedded Storybook example. Open it in Storybook to try every prop value with its controls.
 
 Sections 2–4 are explanation and how-to material; section 5 is reference, and always lives in Storybook rather than being retyped here — the embed is the source of truth. If you're deciding whether to use the component at all, start at Usage; if you just need to see what a prop looks like, skip straight to the bottom.
 

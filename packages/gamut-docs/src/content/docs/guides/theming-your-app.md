@@ -14,10 +14,7 @@ See [Themes](/foundations/themes/) for the themes Gamut ships (Skillsoft and Cod
 Pass the theme to `GamutProvider` (covered in [Installation](/getting-started/installation/)). It puts the theme's values on Emotion's context and its brand's colors on the page:
 
 ```tsx
-import {
-  GamutProvider,
-  codecademyTheme,
-} from '@skillsoft/gamut-styles';
+import { GamutProvider, codecademyTheme } from '@skillsoft/gamut-styles';
 
 export const App = ({ children }) => (
   <GamutProvider theme={codecademyTheme}>{children}</GamutProvider>

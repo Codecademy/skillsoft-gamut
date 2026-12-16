@@ -25,23 +25,37 @@ Use `Input` to handle `text`, `number`, and `file` input types within forms.
 
 ## Usage examples
 
+### Accepting a number
+
+Set `type="number"` for numeric entry. The browser renders it as a spinbutton:
+
+<StoryEmbed file="Input.stories.tsx" story="Number" height="6rem" />
+
+### Uploading a file
+
+Set `type="file"` to render a file picker:
+
+<StoryEmbed file="Input.stories.tsx" story="File" height="6rem" />
+
 ### Pairing with FormGroup
 
 Give `FormGroup` an `htmlFor` and `Input` the matching `id` for an accessible label — `FormGroup` styles the error state to match too.
 
 #### Default
 
-<StoryEmbed file="Input.stories.tsx" story="FormGroupDefault" height="8rem" />
+<StoryEmbed file="Input.stories.tsx" story="WithinFormGroup" height="8rem" />
 
 #### Error
 
-<StoryEmbed file="Input.stories.tsx" story="FormGroupError" height="10rem" />
+<StoryEmbed
+  file="Input.stories.tsx"
+  story="WithinFormGroupError"
+  height="10rem"
+/>
 
 ### Adding a custom icon
 
-Pass `icon` (any `gamut-icons` component) to render it inside the field:
-
-<StoryEmbed file="Input.stories.tsx" story="CustomIcon" height="6rem" />
+Pass `icon` (any `gamut-icons` component) to render it inside the field, as the [FormGroup example](#pairing-with-formgroup) does.
 
 ### Styling an iframe as an Input
 
@@ -70,60 +84,6 @@ export const CustomFormGroup: React.FC<{
 );
 ```
 
-## Prop Reference
-
-### Type
-
-#### Text
+## Playground
 
 <StoryEmbed file="Input.stories.tsx" story="Default" height="6rem" />
-
-#### Number
-
-<StoryEmbed file="Input.stories.tsx" story="Number" height="6rem" />
-
-#### File
-
-<StoryEmbed file="Input.stories.tsx" story="File" height="6rem" />
-
-### State
-
-#### Error
-
-<StoryEmbed file="Input.stories.tsx" story="Error" height="6rem" />
-
-#### Validated
-
-<StoryEmbed file="Input.stories.tsx" story="Validated" height="6rem" />
-
-#### Disabled
-
-<StoryEmbed file="Input.stories.tsx" story="Disabled" height="6rem" />
-
-#### Placeholder
-
-<StoryEmbed file="Input.stories.tsx" story="Placeholder" height="6rem" />
-
-### Size
-
-`size="sm"` reduces padding for a more compact field, across every type and state:
-
-#### Text
-
-<StoryEmbed file="Input.stories.tsx" story="TextSmall" height="6rem" />
-
-#### Text, error
-
-<StoryEmbed file="Input.stories.tsx" story="TextSmallError" height="6rem" />
-
-#### Number
-
-<StoryEmbed file="Input.stories.tsx" story="NumberSmall" height="6rem" />
-
-#### File
-
-<StoryEmbed file="Input.stories.tsx" story="FileSmall" height="6rem" />
-
-#### Disabled
-
-<StoryEmbed file="Input.stories.tsx" story="DisabledSmall" height="6rem" />

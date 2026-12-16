@@ -29,7 +29,7 @@ Use `ToolTip` to add a short, plain-text hint that appears on hovering or focusi
 
 `IconButton`'s required `tip` prop wires a `ToolTip` automatically. If no `aria-label` is given, `tip`'s value becomes the accessible name; `tipProps` adjusts its alignment and placement:
 
-<StoryEmbed file="ToolTip.stories.tsx" story="WithIconButton" height="10rem" />
+<StoryEmbed file="IconButton.stories.tsx" story="Default" height="10rem" />
 
 ### Disabled controls
 
@@ -47,24 +47,8 @@ Pass `closeOnClick={false}` to keep the tip open after a click — useful for a 
 
 Wrap `ToolTip` directly around any interactive element, not just `IconButton`, wiring `id` and `aria-describedby` yourself:
 
-<StoryEmbed
-  file="ToolTip.stories.tsx"
-  story="InteractiveElement"
-  height="14rem"
-/>
+<StoryEmbed file="ToolTip.stories.tsx" story="Default" height="10rem" />
 
-## Prop Reference
+## Playground
 
-### Alignment
-
-`alignment` accepts `top-center` (default), `bottom-center`, `start-center`, or `end-center`:
-
-<StoryEmbed file="ToolTip.stories.tsx" story="Alignments" height="16rem" />
-
-Under RTL layouts, `start-center`/`end-center` mirror to follow reading direction:
-
-<StoryEmbed
-  file="ToolTip.stories.tsx"
-  story="HorizontalAlignments"
-  height="16rem"
-/>
+<StoryEmbed file="ToolTip.stories.tsx" story="Default" height="16rem" />

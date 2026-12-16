@@ -9,4 +9,4 @@ Text rendering.
 
 - [Text](/components/typography/text/)
 
- Most other typography concerns (scale, weight, family) are tokens, not components — see [Foundations](/foundations/) and [Typography](/foundations/typography/) guidance.
+Most other typography concerns (scale, weight, family) are tokens, not components — see [Foundations](/foundations/) and [Typography](/foundations/typography/) guidance.

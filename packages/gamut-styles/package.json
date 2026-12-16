@@ -12,6 +12,12 @@
     "lodash": "^4.17.23",
     "polished": "^4.1.2"
   },
+  "devDependencies": {
+    "@skillsoft/gamut-system": "workspace:*",
+    "@types/culori": "^4",
+    "culori": "^4.0.2",
+    "jiti": "2.4.2"
+  },
   "exports": {
     "./package.json": "./package.json",
     ".": {
@@ -54,11 +60,5 @@
   "sideEffects": [
     "**/*.css"
   ],
-  "types": "dist/index.d.ts",
-  "devDependencies": {
-    "@skillsoft/gamut-system": "workspace:*",
-    "@types/culori": "^4",
-    "culori": "^4.0.2",
-    "jiti": "2.4.2"
-  }
+  "types": "dist/index.d.ts"
 }

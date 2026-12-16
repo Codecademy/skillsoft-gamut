@@ -33,13 +33,7 @@ There's no story dedicated to this pattern specifically — set `href` in any bu
 
 ### Leading or trailing icon
 
-`FillButton`, `StrokeButton`, and `TextButton` accept `icon` (from the mini icon set, for legibility at button sizes) and `iconPosition` to align it to either side of the label:
-
-<StoryEmbed
-  file="ButtonExamples.stories.tsx"
-  story="InlineIcons"
-  height="8rem"
-/>
+`FillButton`, `StrokeButton`, and `TextButton` accept `icon` (from the mini icon set, for legibility at button sizes) and `iconPosition` to align it to either side of the label. The [light and dark mode example](#using-buttons-together-in-light-and-dark-mode) shows leading icons on `FillButton` and `StrokeButton` and trailing icons on `TextButton`.
 
 `CTAButton` doesn't support an icon. `IconButton` is icon-only, so there's no separate label to position an icon against — see its own page for how it handles icons.
 
@@ -66,7 +60,3 @@ When several buttons from this family appear together (as in a form or toolbar),
   story="ButtonsDarkMode"
   height="30rem"
 />
-
-## Prop Reference
-
-`variant` has no story of its own. The light- and dark-mode scales above render every variant at every size, and each button's default story has a `variant` Control (see each button's own Prop Reference section).
