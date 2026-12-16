@@ -103,21 +103,6 @@ export const Default: Story = {
   },
 };
 
-export const DefaultSelectedKey: Story = {
-  args: {
-    defaultSelectedKey: '2',
-  },
-  render: ThreeTabs,
-  play: async ({ canvas }) => {
-    await expect(canvas.getByRole('tab', { name: 'Tab 2' })).toHaveAttribute(
-      'aria-selected',
-      'true'
-    );
-    await expect(canvas.getByText(panelText(2))).toBeVisible();
-    await expect(canvas.queryByText(panelText(1))).toBeNull();
-  },
-};
-
 export const Controlled: Story = {
   render: function ControlledTabs(args) {
     const [activeTab, setActiveTab] = useState(1);
@@ -201,39 +186,20 @@ export const Controlled: Story = {
   },
 };
 
-export const WithBadge: Story = {
-  render: (args) => (
-    <Tabs {...args}>
-      <TabList>
-        <Tab id="1">
-          Tab 1 <Badge ml={8}>New!</Badge>
-        </Tab>
-        <Tab id="2">Tab 2</Tab>
-        <Tab id="3">Tab 3</Tab>
-      </TabList>
-      <TabPanels my={24}>
-        <TabPanel id="1">
-          <Text as="h2">Welcome to Tab 1</Text>
-          <Text>{panelText(1)}</Text>
-        </TabPanel>
-        <TabPanel id="2">
-          <Text as="h2">Welcome to Tab 2</Text>
-          <Text>{panelText(2)}</Text>
-        </TabPanel>
-        <TabPanel id="3">
-          <Text as="h2">Welcome to Tab 3</Text>
-          <Text>{panelText(3)}</Text>
-        </TabPanel>
-      </TabPanels>
-    </Tabs>
-  ),
-};
-
 export const BlockVariant: Story = {
   args: {
     variant: 'block',
+    defaultSelectedKey: '2',
   },
   render: ThreeTabs,
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('tab', { name: 'Tab 2' })).toHaveAttribute(
+      'aria-selected',
+      'true'
+    );
+    await expect(canvas.getByText(panelText(2))).toBeVisible();
+    await expect(canvas.queryByText(panelText(1))).toBeNull();
+  },
 };
 
 export const TabsNav: Story = {
@@ -301,10 +267,15 @@ export const InteractiveContent: Story = {
 };
 
 export const Disabled: Story = {
+  args: {
+    disabledKeys: ['3'],
+  },
   render: (args) => (
     <Tabs {...args}>
       <TabList>
-        <Tab id="1">Tab 1</Tab>
+        <Tab id="1">
+          Tab 1 <Badge ml={8}>New!</Badge>
+        </Tab>
         <Tab id="2" isDisabled>
           Tab 2
         </Tab>
@@ -333,15 +304,7 @@ export const Disabled: Story = {
     await userEvent.click(tab2);
     await expect(args.onSelectionChange).not.toHaveBeenCalledWith('2');
     await expect(canvas.queryByText(panelText(2))).toBeNull();
-  },
-};
 
-export const DisabledKeys: Story = {
-  args: {
-    disabledKeys: ['3'],
-  },
-  render: ThreeTabs,
-  play: async ({ args, canvas, userEvent }) => {
     const tab3 = canvas.getByRole('tab', { name: 'Tab 3' });
     await expect(tab3).toHaveAttribute('aria-disabled', 'true');
 

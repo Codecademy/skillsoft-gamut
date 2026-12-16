@@ -122,7 +122,6 @@ import {
   buildTheme,
   fontWeightMediumTitle,
   percipioFontFamily,
-  softElevation,
 } from '@skillsoft/gamut-styles';
 
 import * as values from './genericTheme/values';
@@ -131,19 +130,18 @@ export const genericTheme = buildTheme(values, {
   name: 'genericTheme',
   fontFamily: percipioFontFamily,
   fontWeight: fontWeightMediumTitle,
-  elevation: softElevation,
 });
 ```
 
-| Option        | What it sets                                                                                             |
-| ------------- | -------------------------------------------------------------------------------------------------------- |
-| `name`        | The theme's name                                                                                         |
-| `fontFamily`  | Every font family key Gamut uses. `percipioFontFamily` is Skillsoft's                                    |
-| `fontWeight`  | Every font weight key, including `title`. `fontWeightMediumTitle` sets titles to 500                     |
-| `elevation`   | How shadows are drawn. `softElevation` is the soft shadow; `offsetElevation` is Codecademy's hard offset |
-| `borderRadii` | Optional. Defaults to Gamut's radii                                                                      |
+| Option        | What it sets                                                                                                             |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `name`        | The theme's name                                                                                                         |
+| `fontFamily`  | Every font family key Gamut uses. `percipioFontFamily` is Skillsoft's                                                    |
+| `fontWeight`  | Every font weight key, including `title`. `fontWeightMediumTitle` sets titles to 500                                     |
+| `depth`       | Optional. The shadow for each depth. Defaults to `softDepth`, the soft shadow; `offsetDepth` is Codecademy's hard offset |
+| `borderRadii` | Optional. Defaults to Gamut's radii                                                                                      |
 
-Shadow colors come from the brand's `shadow-key` and `shadow-ambient` roles, so an elevation works with any brand.
+Shadow colors come from the brand's `shadow-key` and `shadow-ambient` roles, so the depth scale works with any brand.
 
 ## 6. Use it
 

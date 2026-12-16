@@ -63,6 +63,8 @@ export const WithTableHeader: ListCompositionStory = {
     for (const name of ['Name', 'Role', 'Ship']) {
       canvas.getByRole('columnheader', { name });
     }
+    await expect(canvas.getByText('Jean Luc Picard').tagName).toBe('TH');
+    await expect(canvas.getByText('Captain').tagName).toBe('TD');
     await expect(canvas.getByText('Name').closest('thead')).toHaveStyle({
       position: 'sticky',
     });

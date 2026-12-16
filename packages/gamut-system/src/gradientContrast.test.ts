@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { worstGradientContrast } from '../gradientContrast';
-import { MODES } from '../roles';
-import { createColorSystem } from '../system';
-import { THEME_INPUTS } from '../themes';
+import { worstGradientContrast } from './gradientContrast';
+import { MODES } from './roles';
+import { createColorSystem } from './system';
+import { THEME_INPUTS } from './themes';
 
 /* Alert's message is text-default over the gradient fills (variants.tsx). */
 describe('text over gradient fills', () => {

@@ -26,89 +26,44 @@ export const Default: Story = {
   play: async ({ canvas }) => {
     canvas.getByRole('figure');
     canvas.getByText('Progress: 50%');
+    await expect(canvas.queryByText('50%')).toBeNull();
     await expect(canvas.queryByRole('img', { hidden: true })).toBeNull();
   },
 };
 
-export const Small: Story = {
-  args: {
-    size: 'sm',
-    percent: 25,
-  },
-};
-
-export const Medium: Story = {
-  args: {
-    size: 'md',
-    percent: 50,
-  },
-};
-
-export const Large: Story = {
+export const WithLabel: Story = {
   args: {
     size: 'lg',
-    percent: 75,
+    percent: 1,
+    minimumPercent: 10,
   },
   play: async ({ canvas }) => {
-    canvas.getByText('Progress: 75%');
+    canvas.getByText('Progress: 1%');
     // Two copies of the label (track and bar), both decorative: the screen
     // reader value comes from the visually hidden "Progress" label.
-    const copies = canvas.getAllByText('75%');
+    const copies = canvas.getAllByText('1%');
     await expect(copies).toHaveLength(2);
     for (const copy of copies) {
       await expect(copy.closest('[aria-hidden="true"]')).not.toBeNull();
     }
+
+    const track = canvas.getByRole('figure').getBoundingClientRect().width;
+    const bar = canvas
+      .getByTestId('progress-bar-bar')
+      .getBoundingClientRect().width;
+    await expect(bar / track).toBeCloseTo(0.1, 2);
   },
 };
 
-export const XL: Story = {
+export const FlatWithPattern: Story = {
   args: {
     size: 'xl',
-    percent: 100,
-  },
-};
-
-export const MinimumPercent: Story = {
-  args: {
-    percent: 1,
-    minimumPercent: 10,
-  },
-};
-
-export const PatternBackgroundStripesRegular: Story = {
-  args: {
-    size: 'lg',
-    pattern: patterns.DiagonalARegular,
-    percent: 50,
-  },
-};
-
-export const PatternBackgroundStripesDense: Story = {
-  args: {
-    size: 'md',
-    pattern: patterns.DiagonalADense,
     percent: 33,
+    pattern: patterns.DiagonalADense,
+    flat: 'flat-bottom',
   },
   play: ({ canvas }) => {
     canvas.getByRole('img', { hidden: true });
     canvas.getByTitle('Diagonal A Dense');
-  },
-};
-
-export const FlatTop: Story = {
-  args: {
-    flat: 'flat-top',
-    size: 'xl',
-    pattern: patterns.DiagonalADense,
-    percent: 33,
-  },
-};
-
-export const FlatBottom: Story = {
-  args: {
-    flat: 'flat-bottom',
-    size: 'xl',
-    pattern: patterns.DiagonalADense,
-    percent: 33,
   },
 };

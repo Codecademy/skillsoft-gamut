@@ -1,4 +1,3 @@
-import * as patterns from '@skillsoft/gamut-patterns';
 import type { Meta, StoryObj } from '@storybook/react';
 import { useEffect, useState } from 'react';
 import { expect, screen, waitFor } from 'storybook/test';
@@ -82,16 +81,5 @@ export const Delay: Story = {
     await expect(screen.queryByText(popoverText)).toBeNull();
 
     await screen.findByText(popoverText, undefined, { timeout: 2000 });
-  },
-};
-
-export const Customized: Story = {
-  args: {
-    popoverProps: {
-      beak: 'start',
-      outline: true,
-      pattern: patterns.CheckerDense,
-      position: 'above',
-    },
   },
 };

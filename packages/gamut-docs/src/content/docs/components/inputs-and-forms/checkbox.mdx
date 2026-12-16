@@ -4,7 +4,6 @@ description: A binary or indeterminate selection control.
 ---
 
 import StoryEmbed from '~/components/StoryEmbed.astro';
-import StoryLink from '~/components/StoryLink.astro';
 
 **Status:** Current · [Figma](https://www.figma.com/file/ReGfRNillGABAj5SlITalN/%F0%9F%93%90-Gamut?node-id=1189%3A0) · [Source](https://github.com/Codecademy/gamut/blob/main/packages/gamut/src/Form/inputs/Checkbox.tsx)
 
@@ -30,17 +29,7 @@ Use `Checkbox` to handle boolean values within forms.
 
 Drive `checked` from your own state and update it in `onChange`.
 
-#### Custom checkbox
-
-<StoryEmbed file="Checkbox.stories.tsx" story="CustomCheckbox" height="6rem" />
-
-#### Controlled checkbox
-
-<StoryEmbed
-  file="Checkbox.stories.tsx"
-  story="ControlledCheckbox"
-  height="12rem"
-/>
+<StoryEmbed file="Checkbox.stories.tsx" story="Default" height="6rem" />
 
 ### Building a parent/child indeterminate group
 
@@ -70,42 +59,8 @@ Pass `infotip` to render an `InfoTip` next to the label — it's auto-labeled by
 
 ### Wrapping a multiline label
 
-A long label wraps onto additional lines rather than truncating or overflowing its container:
+Set `multiline` for a long label, such as a terms-and-conditions disclaimer. The label wraps onto additional lines at a smaller text size.
 
-<StoryEmbed file="Checkbox.stories.tsx" story="Multiline" height="8rem" />
+## Playground
 
-## Prop Reference
-
-### State
-
-#### Unchecked
-
-<StoryEmbed file="Checkbox.stories.tsx" story="Unchecked" height="4rem" />
-
-#### Checked
-
-<StoryEmbed file="Checkbox.stories.tsx" story="Checked" height="4rem" />
-
-#### Indeterminate
-
-<StoryEmbed file="Checkbox.stories.tsx" story="Indeterminate" height="4rem" />
-
-#### Disabled
-
-<StoryEmbed file="Checkbox.stories.tsx" story="Disabled" height="4rem" />
-
-#### Checked and disabled
-
-<StoryEmbed
-  file="Checkbox.stories.tsx"
-  story="CheckedAndDisabled"
-  height="4rem"
-/>
-
-### Spacing
-
-`spacing="tight"` has a dedicated story; the default (`"base"`) is shown in every example above.
-
-- <StoryLink file="Checkbox.stories.tsx" story="SpacingTight">
-    Tight
-  </StoryLink>
+<StoryEmbed file="Checkbox.stories.tsx" story="Default" height="4rem" />

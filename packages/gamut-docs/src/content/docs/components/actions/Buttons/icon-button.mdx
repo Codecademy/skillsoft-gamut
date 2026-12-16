@@ -44,9 +44,7 @@ The full button spec — variants, sizes, and states — in the Gamut Figma file
 
 ### Keeping the tooltip open after a click
 
-By default, an `IconButton`'s tooltip closes immediately on click and only reappears once the cursor leaves and re-enters. To keep it open — useful when the click doesn't immediately confirm the action some other way — pass `tipProps={{ closeOnClick: false }}`. The first two buttons below close on click; the last two stay open:
-
-<StoryEmbed file="IconButton.stories.tsx" story="CloseOnClick" height="14rem" />
+By default, an `IconButton`'s tooltip closes immediately on click and only reappears once the cursor leaves and re-enters. To keep it open — useful when the click doesn't immediately confirm the action some other way — pass `tipProps={{ closeOnClick: false }}`, which sets [ToolTip's `closeOnClick`](/components/feedback/tips/tooltip/#keeping-a-tip-open-through-a-click).
 
 ### Explaining why it's disabled
 

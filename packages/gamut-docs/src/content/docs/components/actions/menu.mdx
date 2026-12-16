@@ -53,7 +53,7 @@ For a menu of links, wrap it in a `<nav>` element instead of setting `role` on `
 
 If `Menu` isn't given `role="menu"` and isn't wrapped in a `<nav>`, it renders as a plain `<ul>` with no ARIA role, and its `MenuItem` children render as plain `<li>` — reach for this only when the list isn't semantically a menu or navigation at all:
 
-<StoryEmbed file="Menu.stories.tsx" story="NoRoleMenu" height="16rem" />
+<StoryEmbed file="Menu.stories.tsx" story="Default" height="16rem" />
 
 ### Building a floating menu
 
@@ -71,32 +71,8 @@ Give every icon-only `MenuItem` a `label` — it becomes the item's `ToolTip` te
 
 Use `MenuSeparator` to divide a longer menu into sections:
 
-#### Popover
+<StoryEmbed file="Menu.stories.tsx" story="NestedMenuNoRole" height="16rem" />
 
-<StoryEmbed
-  file="Menu.stories.tsx"
-  story="PopoverMenuSeparator"
-  height="16rem"
-/>
+## Playground
 
-#### Fixed
-
-<StoryEmbed file="Menu.stories.tsx" story="FixedMenuSeparator" height="16rem" />
-
-## Prop Reference
-
-### Variants
-
-#### Popover
-
-<StoryEmbed file="Menu.stories.tsx" story="Popover" height="16rem" />
-#### Fixed
-<StoryEmbed file="Menu.stories.tsx" story="Fixed" height="16rem" />
-
-### Spacing
-
-#### Condensed (Popover)
-
-<StoryEmbed file="Menu.stories.tsx" story="PopoverCondensed" height="16rem" />
-#### Condensed (Fixed)
-<StoryEmbed file="Menu.stories.tsx" story="FixedCondensed" height="16rem" />
+<StoryEmbed file="Menu.stories.tsx" story="Default" height="16rem" />

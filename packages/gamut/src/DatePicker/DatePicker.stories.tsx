@@ -182,12 +182,6 @@ const addDays = (date: Date, days: number) =>
 
 export const Default: Story = {
   decorators: tallCanvas,
-};
-
-export const SingleDate: Story = {
-  args: { mode: 'single', placement: 'inline' },
-  argTypes: fixedMode,
-  decorators: tallCanvas,
   play: async ({ canvas, canvasElement, userEvent }) => {
     canvas.getByText('Date');
     const group = canvas.getByRole('group');
@@ -346,23 +340,6 @@ export const WithInitialDateRange: Story = {
   },
 };
 
-export const FloatingPlacement: Story = {
-  args: { mode: 'range', placement: 'floating' },
-  argTypes: fixedMode,
-  play: async ({ canvas, canvasElement, userEvent }) => {
-    await userEvent.click(canvas.getAllByRole('group')[0]);
-    const dialog = await screen.findByRole('dialog');
-    await expect(canvasElement.contains(dialog)).toBe(false);
-
-    await clickOutside(canvasElement, userEvent);
-  },
-};
-
-export const RangeSmall: Story = {
-  args: { mode: 'range', inputSize: 'sm', placement: 'floating' },
-  argTypes: fixedMode,
-};
-
 export const SingleDefaultQuickActions: Story = {
   args: { mode: 'single', placement: 'floating' },
   argTypes: fixedMode,
@@ -402,6 +379,7 @@ export const RangeDefaultQuickActions: Story = {
   play: async ({ canvas, canvasElement, userEvent }) => {
     await userEvent.click(canvas.getAllByRole('group')[0]);
     const dialog = await screen.findByRole('dialog');
+    await expect(canvasElement.contains(dialog)).toBe(false);
     within(dialog).getByRole('button', { name: 'Last 30 days' });
     within(dialog).getByRole('button', { name: 'Last 90 days' });
 
@@ -581,16 +559,6 @@ export const RangeDisabledWeekends: Story = {
   argTypes: fixedMode,
 };
 
-export const Locale: Story = {
-  args: { mode: 'single', locale: 'de-DE', placement: 'floating' },
-  argTypes: fixedMode,
-  play: async ({ canvas }) => {
-    await expect(
-      canvas.getAllByRole('spinbutton').map((segment) => segment.ariaLabel)
-    ).toEqual(['day', 'month', 'year']);
-  },
-};
-
 export const Translations: Story = {
   args: {
     mode: 'range',
@@ -620,6 +588,11 @@ export const Translations: Story = {
   play: async ({ canvas, userEvent }) => {
     canvas.getByText('Fecha de inicio');
     canvas.getByText('Fecha de fin');
+    await expect(
+      within(canvas.getAllByRole('group')[0])
+        .getAllByRole('spinbutton')
+        .map((segment) => segment.ariaLabel)
+    ).toEqual(['day', 'month', 'year']);
     await expect(
       canvas.getAllByRole('button', { name: 'Abrir calendario' })
     ).toHaveLength(2);

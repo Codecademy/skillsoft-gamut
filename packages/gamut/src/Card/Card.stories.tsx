@@ -1,5 +1,6 @@
 import { ColorMode } from '@skillsoft/gamut-styles';
 import type { Meta, StoryObj } from '@storybook/react';
+import { expect, waitFor } from 'storybook/test';
 
 import { Anchor } from '../Anchor';
 import { Box, FlexBox } from '../Box';
@@ -76,8 +77,8 @@ export const Outline: Story = {
             </Card>
           </Box>
           <Box flexGrow={1}>
-            <Card outline variant="brand">
-              Brand with outline, light mode
+            <Card borderRadius="xl" outline variant="brand">
+              Brand with outline and an &apos;xl&apos; borderRadius, light mode
             </Card>
           </Box>
         </FlexBox>
@@ -141,44 +142,20 @@ export const IsInteractive: Story = {
       </ColorMode>
     </FlexBox>
   ),
-  play: ({ canvas }) => {
-    canvas.getByText('Default and isInteractive, light mode');
-    canvas.getByText('Brand and isInteractive, dark mode');
+  play: async ({ canvas, userEvent }) => {
+    const cards = [
+      canvas.getByText('Default and isInteractive, light mode'),
+      canvas.getByText('Brand and isInteractive, light mode'),
+    ];
+
+    for (const card of cards) {
+      const { boxShadow } = getComputedStyle(card);
+
+      await userEvent.hover(card);
+      await waitFor(() =>
+        expect(getComputedStyle(card).boxShadow).not.toBe(boxShadow)
+      );
+      await userEvent.unhover(card);
+    }
   },
-};
-
-export const Dynamic: Story = {
-  render: () => (
-    <FlexBox row>
-      <ColorMode
-        bg="surface-default"
-        border={1}
-        flexGrow={1}
-        mode="light"
-        p={32}
-      >
-        <Card>Lookie here, a default variant in light mode!</Card>
-      </ColorMode>
-      <ColorMode bg="surface-default" flexGrow={1} mode="dark" p={32}>
-        <Card>Lookie here, a default variant in dark mode!</Card>
-      </ColorMode>
-    </FlexBox>
-  ),
-};
-
-export const BorderRadius: Story = {
-  render: () => (
-    <FlexBox border={1} gap={16} p={24}>
-      <Box flexGrow={1}>
-        <Card borderRadius="sm" isInteractive outline variant="brand">
-          Brand, isInteractive, outline, and borderRadius is &apos;sm&apos;
-        </Card>
-      </Box>
-      <Box flexGrow={1}>
-        <Card borderRadius="xl" outline>
-          Default, outline, and borderRadius is &apos;xl&apos;
-        </Card>
-      </Box>
-    </FlexBox>
-  ),
 };

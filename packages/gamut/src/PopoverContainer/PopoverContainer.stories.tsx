@@ -39,7 +39,7 @@ const meta: Meta<typeof PopoverContainer> = {
           >
             <Background
               alignItems="center"
-              bg="surface-raised"
+              bg="viz-2"
               dimensions="100px"
               display="flex"
               flexDirection="column"
@@ -101,7 +101,7 @@ export const Alignment: Story = {
               >
                 <Background
                   alignItems="center"
-                  bg="surface-raised"
+                  bg="viz-2"
                   dimensions="100px"
                   display="flex"
                   flexDirection="column"
@@ -153,7 +153,7 @@ export const InvertAxis: Story = {
                 >
                   <Background
                     alignItems="center"
-                    bg="surface-raised"
+                    bg="viz-2"
                     dimensions="100px"
                     display="flex"
                     flexDirection="column"
@@ -169,109 +169,6 @@ export const InvertAxis: Story = {
                 </PopoverContainer>
               );
             });
-          })}
-          <FlexBox
-            alignItems="center"
-            border={1}
-            dimensions="200px"
-            justifyContent="center"
-            ref={target}
-          >
-            Transform Axis
-          </FlexBox>
-        </FlexBox>
-      </FlexBox>
-    );
-  },
-};
-
-export const Offset: Story = {
-  render: function OffsetDemo(args) {
-    const target = useRef<HTMLDivElement>(null);
-
-    return (
-      <FlexBox minHeight="480px" position="relative" width={1}>
-        <FlexBox center flex={1}>
-          {[...SINGLE_DIRECTIONS, ...MULTI_DIRECTIONS].map((alignment) => {
-            return (
-              <PopoverContainer
-                alignment={alignment}
-                focusOnProps={{ autoFocus: false }}
-                inline={args.inline}
-                isOpen
-                key={`${alignment}-20`}
-                offset={20}
-                targetRef={target}
-              >
-                <Background
-                  alignItems="center"
-                  bg="surface-raised"
-                  dimensions="100px"
-                  display="flex"
-                  flexDirection="column"
-                  justifyContent="center"
-                >
-                  <Text as="p" variant="p-small">
-                    {alignment}
-                  </Text>
-                  <Text as="p" variant="p-small">
-                    20px
-                  </Text>
-                </Background>
-              </PopoverContainer>
-            );
-          })}
-          <FlexBox
-            alignItems="center"
-            border={1}
-            dimensions="200px"
-            justifyContent="center"
-            ref={target}
-          >
-            Transform Axis
-          </FlexBox>
-        </FlexBox>
-      </FlexBox>
-    );
-  },
-};
-
-export const XAndY: Story = {
-  render: function XAndYDemo(args) {
-    const target = useRef<HTMLDivElement>(null);
-
-    return (
-      <FlexBox minHeight="480px" position="relative" width={1}>
-        <FlexBox center flex={1}>
-          {[...SINGLE_DIRECTIONS, ...MULTI_DIRECTIONS].map((alignment) => {
-            return (
-              <PopoverContainer
-                alignment={alignment}
-                focusOnProps={{ autoFocus: false }}
-                inline={args.inline}
-                isOpen
-                key={`${alignment}-0-0`}
-                targetRef={target}
-                x={0}
-                y={0}
-              >
-                <Background
-                  alignItems="center"
-                  bg="surface-raised"
-                  dimensions="100px"
-                  display="flex"
-                  flexDirection="column"
-                  justifyContent="center"
-                >
-                  <Text as="p" variant="p-small">
-                    {alignment}
-                  </Text>
-                  <Text as="p" variant="p-small">
-                    0px / 0px
-                  </Text>
-                </Background>
-              </PopoverContainer>
-            );
           })}
           <FlexBox
             alignItems="center"

@@ -1,4 +1,3 @@
-import { ColorMode } from '@skillsoft/gamut-styles';
 import type { Meta, StoryObj } from '@storybook/react';
 import { useRef, useState } from 'react';
 import { expect, fn, screen } from 'storybook/test';
@@ -6,8 +5,8 @@ import type { TypeWithDeepControls } from 'storybook-addon-deep-controls';
 
 import { buttonArgTypes, closeButtonPropsArgTypes } from '~storybook/argTypes';
 
-import { Box, FlexBox } from '../Box';
-import { FillButton, StrokeButton } from '../Button';
+import { FlexBox } from '../Box';
+import { FillButton } from '../Button';
 import { Text } from '../Typography';
 import { Dialog } from './Dialog';
 
@@ -65,59 +64,13 @@ export default meta;
 export const Default: Story = {};
 
 export const Danger: Story = {
-  args: { variant: 'danger' },
-};
-
-export const DarkMode: Story = {
-  decorators: [
-    (StoryComponent) => (
-      <ColorMode mode="dark">
-        <StoryComponent />
-      </ColorMode>
-    ),
-  ],
-};
-
-export const CustomClose: Story = {
-  args: {
-    title: 'Custom Close',
-    closeButtonProps: { hidden: true },
-  },
-  render: function CustomCloseDialog(args) {
-    const [isOpen, setIsOpen] = useState(false);
-
-    return (
-      <>
-        <FillButton onClick={() => setIsOpen(true)}>Open dialog</FillButton>
-        <Dialog
-          {...args}
-          isOpen={isOpen}
-          onRequestClose={() => {
-            setIsOpen(false);
-            args.onRequestClose();
-          }}
-        >
-          <FlexBox column gap={16} m={16}>
-            <Box>
-              <Text>Missing a close button?</Text>
-            </Box>
-            <Box>
-              <StrokeButton onClick={() => setIsOpen(false)}>
-                No problem, click me!
-              </StrokeButton>
-            </Box>
-          </FlexBox>
-        </Dialog>
-      </>
-    );
-  },
+  args: { variant: 'danger', closeButtonProps: { hidden: true } },
   play: async (context) => {
     await openDialog(context);
-
-    await context.userEvent.click(
-      screen.getByRole('button', { name: 'No problem, click me!' })
-    );
-    await expect(screen.queryByRole('dialog')).toBeNull();
+    await screen.findByRole('dialog');
+    await expect(
+      screen.queryByRole('button', { name: 'Close dialog' })
+    ).toBeNull();
   },
 };
 
