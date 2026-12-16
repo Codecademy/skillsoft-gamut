@@ -54,8 +54,10 @@ Every pull request publishes installable preview packages through pkg.pr.new.
 A bot comments with the install commands:
 
 ```bash
-yarn add https://pkg.pr.new/@skillsoft/gamut@<pr-number>
+yarn add https://pkg.pr.new/Codecademy/skillsoft-gamut/@skillsoft/gamut@<commit-sha>
 ```
+
+Use the commit URL from the bot's comment, not a PR number. Previews of one commit share package URLs, so they install one copy of each package. A PR-number URL installs a second copy of each package next to them.
 
 Previews never reach npm and they expire, so don't commit one to a lockfile on a long-lived branch.
 
