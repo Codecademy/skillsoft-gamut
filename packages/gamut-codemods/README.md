@@ -14,7 +14,7 @@ Each preset is one upgrade. Run them in order if you're more than one behind.
 
 `npx @skillsoft/gamut-codemods list` shows every preset and the migrations inside it.
 
-The `gamut-migration` agent skill in [`@skillsoft/gamut-agent-tools`](../gamut-agent-tools/README.md) covers every preset: what each one reports, what it leaves for a person, and how to check the result. Read it alongside the preset's section here.
+The `gamut-migration` agent skill in [`@skillsoft/gamut-agent-tools`](../gamut-agent-tools/README.md) runs the steps every preset shares. Presets with a skill have one for what they report and what they leave for a person: `gamut-scope-swap` and `gamut-color-roles`. Read it alongside the preset's section here. `size-and-alignment` has no skill yet.
 
 ## Running size-and-alignment
 
@@ -200,7 +200,7 @@ Two rules hold it together:
 
 Create `src/presets/<name>/` with a manifest and an `index.ts`, register it in `src/presets/index.ts`, and reuse migrations from `src/migrations`.
 
-Then document it in the `gamut-migration` skill (`packages/gamut-agent-tools/skills/gamut-migration/SKILL.md`): a row in its Presets table and a `## Preset: <name>` section. Add the same preset to the table at the top of this README. The skill's "Adding a preset" section lists what to cover.
+Then document it: add a `gamut-<name>` skill under `packages/gamut-agent-tools/skills/`, and a row for it in the Presets table of the `gamut-migration` skill (`packages/gamut-agent-tools/skills/gamut-migration/SKILL.md`). Add the same preset to the table at the top of this README. The `gamut-migration` skill's "Adding a preset" section lists what to cover.
 
 ### recast gotchas already hit
 

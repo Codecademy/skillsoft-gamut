@@ -13,7 +13,7 @@ Add a `color-roles` preset that moves Gamut color names onto the color system's 
 - Card, ProgressBar and Tabs variants that changed are renamed, removed or commented.
 - The source run skips build output and caches (`.next`, `.nx`, `coverage`, `tmp`).
 - Moving an app to a different theme than the codemod picks can surface new type errors, because the themes' spacing scales differ.
-- Adds the `gamut-migration` agent skill, which covers every codemod preset and replaces `gamut-scope-swap`.
+- Adds the `gamut-migration` agent skill, which runs the steps every codemod preset shares and points to the preset's skill. Adds `gamut-color-roles`, the skill for this preset. `gamut-scope-swap` is unchanged except for the links to its own files.
 - `backdrop` is renamed `shadow-scrim`, in code and in `--color-backdrop` CSS variables.
 - `theme` imported from `@skillsoft/gamut-styles` (it was `coreTheme`) becomes `codecademyTheme` under the same local name, so the look stays Codecademy's. A warning says how to get the Skillsoft look.
 - `lxStudioBorderRadii`, `lxStudioColors` and `lxStudioPalette` get a warning: nothing replaces them.
