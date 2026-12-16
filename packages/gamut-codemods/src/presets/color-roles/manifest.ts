@@ -1,5 +1,5 @@
-import { aliases, oldPalette, roles } from './aliases';
 import { added } from './added';
+import { aliases, oldPalette, roles } from './aliases';
 import { retired } from './retired';
 
 /*

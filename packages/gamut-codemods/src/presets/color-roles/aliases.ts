@@ -2,9 +2,9 @@ import type { ColorAlias, ColorRolesManifest } from './manifest';
 
 /*
   Generated from design's migration map: @skillsoft/gamut-system
-  src/migration.ts (TOKEN_MAP). Regenerate when design's map changes
-  (~/z_team/everest/color-tokens/codemod/gen-manifest.ts); don't edit rows by
-  hand.
+  src/migration.ts (TOKEN_MAP), rename, merge, split and retire rows only.
+  Regenerate with scripts/gen-color-roles.ts in gamut-codemods; don't edit
+  rows by hand.
 */
 export const aliases: Record<string, ColorAlias> = {
   text: {
@@ -225,8 +225,8 @@ export const roles: ColorRolesManifest['roles'] = [
 
 /*
   Every palette name the old themes define (core, admin, platform, percipio,
-  lxStudio) that isn't an alias, from main's built themes. No role replaces
-  them by name; design maps them per component.
+  lxStudio) that isn't an alias, from old-palette.json. No role replaces them
+  by name; design maps them per component.
 */
 export const oldPalette: ColorRolesManifest['oldPalette'] = [
   'beige',

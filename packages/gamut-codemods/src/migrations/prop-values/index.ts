@@ -96,8 +96,9 @@ const declarationNote = (path: ASTPath, name: string) => {
   if (binding.parent?.node.type.startsWith('Import')) {
     return `${name} is imported`;
   }
-  const loc = (binding.node as { loc?: { start: { line: number } } | null })
-    .loc;
+  const { loc } = binding.node as {
+    loc?: { start: { line: number } } | null;
+  };
   return loc
     ? `${name} is declared at line ${loc.start.line}`
     : `${name} is declared in this file`;
@@ -140,7 +141,7 @@ const attributeEdits = (
     edits.push({ start: name.start, end: name.end, text: change.rename });
   }
 
-  const values = change.values;
+  const { values } = change;
   if (!values || !attr.value) return edits;
 
   if (isStringLiteral(attr.value)) {

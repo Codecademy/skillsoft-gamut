@@ -41,6 +41,7 @@ const simulateRunner = async (
 ) => {
   const api = {
     jscodeshift: jscodeshift.withParser('tsx'),
+    // eslint-disable-next-line no-console -- the runner under test prints its reports
     report: (message: string) => console.log(message),
     stats: () => {},
   };

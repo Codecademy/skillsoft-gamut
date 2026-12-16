@@ -4,9 +4,9 @@ import type { Leftover } from '../../lib/leftovers';
 import { walk } from '../../lib/leftovers';
 import type { Preset } from '../../lib/types';
 import { colorRoles } from '../../migrations/color-roles';
+import { pluginFlags } from '../../migrations/color-roles-plugin-flags';
 import { colorRolesStylesheets } from '../../migrations/color-roles-stylesheets';
 import { colorRolesThemes } from '../../migrations/color-roles-themes';
-import { pluginFlags } from '../../migrations/color-roles-plugin-flags';
 import type { ColorRolesManifest } from './manifest';
 import { manifest } from './manifest';
 

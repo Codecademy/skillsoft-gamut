@@ -187,6 +187,17 @@ Two rules hold it together:
 
 `manifest.test.ts` type-checks every export a manifest points at against the built packages, so a row can't promise an export that doesn't exist.
 
+### Regenerating the color-roles data
+
+`src/presets/color-roles/aliases.ts` is generated from design's migration map, `packages/gamut-system/src/migration.ts` (`TOKEN_MAP`) and `src/roles.ts` (`ROLES`). Its rename, merge, split and retire rows become aliases. Regenerate it when the map changes:
+
+```sh
+../../node_modules/.bin/jiti scripts/gen-color-roles.ts
+npx prettier --write src/presets/color-roles/aliases.ts
+```
+
+Don't edit `aliases.ts` by hand. `old-palette.json` is a one-time snapshot of the old themes' palette names. Those themes are gone from gamut-styles, so the generator can't rebuild it. `components.ts`, `decisions.ts`, `added.ts` and `retired.ts` are hand-written.
+
 ### Adding a migration
 
 1. Create `src/migrations/<name>/index.ts` exporting an `AstMigration`, `SpliceMigration`, or `FileMigration` (see `src/lib/types.ts`).

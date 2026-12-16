@@ -763,7 +763,7 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
         }
         if (removing) {
           /* Take the whitespace in front with it, so no gap is left. */
-          let start = attr.start;
+          let { start } = attr;
           while (start > 0 && /\s/.test(source[start - 1])) start -= 1;
           edits.push({
             start,

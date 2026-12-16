@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
+import { added } from './presets/color-roles/added';
 import { aliases } from './presets/color-roles/aliases';
 import { isAutomatic, manifest } from './presets/color-roles/manifest';
-import { added } from './presets/color-roles/added';
 import { retired } from './presets/color-roles/retired';
 
 /*
