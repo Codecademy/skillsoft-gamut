@@ -43,7 +43,8 @@ export const withTarget = (
   manifest: Manifest,
   target: string | undefined
 ): Manifest => {
-  if (!target) return manifest;
+  /* A preset with no package versions (color-roles) has nothing to pin. */
+  if (!target || !('targetVersions' in manifest)) return manifest;
   const pinned = Object.fromEntries(
     Object.keys(manifest.targetVersions).map((pkg) => [
       pkg,

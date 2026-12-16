@@ -12,23 +12,42 @@ const SUBCOMMAND = /\bgamut\s+plugin\s+(?:install|update)\b/;
 /* A value ends at whitespace or at the quote, backtick or bracket around it. */
 const THEME_FLAG = /\s--theme(?:=|\s+)(?:"[^"]*"|'[^']*'|[^\s"'`)\]}]+)/g;
 const FORCE_FLAG = /\s--force(?=[\s"'`)\]}]|$)/g;
+/*
+  The subcommand's arguments: up to a separator (&&, ||, ;, |, &) or a quote
+  or backtick that closes the string holding the command. A quoted --theme
+  value is taken whole, so its quotes don't end the arguments early.
+*/
+const ARGUMENTS =
+  /^(?:\s--theme(?:=|\s+)(?:"[^"]*"|'[^']*'|[^\s"'`)\]}]+)|[^&|;\n"'`])*/;
 const SOURCE = /\.(m?[jt]sx?|c[jt]s|css|scss|less)$/;
 
+/* Each subcommand on the line gets its own arguments, bounded as above. */
+const COMMANDS = new RegExp(SUBCOMMAND.source, 'g');
+
 const fixLine = (line: string, warn: (message: string) => void): string => {
-  const match = SUBCOMMAND.exec(line);
-  if (!match) return line;
-  const head = line.slice(0, match.index + match[0].length);
-  const tail = line.slice(head.length);
-  const theme = [...tail.matchAll(THEME_FLAG)].map((m) => m[0].trim());
-  const fixed = tail.replace(THEME_FLAG, '').replace(FORCE_FLAG, '');
-  if (theme.length > 0) {
-    warn(
-      `\`${theme.join(
-        ' '
-      )}\` removed from \`gamut plugin\`: it no longer takes --theme, because gamut ships no DESIGN.md files. Check the command still installs what the team needs.`
-    );
+  const commands = COMMANDS;
+  commands.lastIndex = 0;
+  let out = '';
+  let copied = 0;
+  let match: RegExpExecArray | null;
+  while ((match = commands.exec(line))) {
+    const argsStart = match.index + match[0].length;
+    const args = ARGUMENTS.exec(line.slice(argsStart))?.[0] ?? '';
+    const argsEnd = argsStart + args.length;
+    const theme = [...args.matchAll(THEME_FLAG)].map((m) => m[0].trim());
+    const fixed = args.replace(THEME_FLAG, '').replace(FORCE_FLAG, '');
+    if (theme.length > 0) {
+      warn(
+        `\`${theme.join(
+          ' '
+        )}\` removed from \`gamut plugin\`: it no longer takes --theme, because gamut ships no DESIGN.md files. Check the command still installs what the team needs.`
+      );
+    }
+    out += line.slice(copied, argsStart) + fixed;
+    copied = argsEnd;
+    commands.lastIndex = argsEnd;
   }
-  return head + fixed;
+  return out + line.slice(copied);
 };
 
 export const pluginFlags: FileMigration<ColorRolesManifest> = {

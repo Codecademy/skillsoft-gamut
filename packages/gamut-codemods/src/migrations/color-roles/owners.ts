@@ -45,10 +45,20 @@ interface Node {
   [key: string]: any;
 }
 
+/* The scope a name is used in: `lookup` gives the scope that declares it. */
+type Scope = { lookup(name: string): { isGlobal?: boolean } | null } | null;
+
 interface Path {
   node: unknown;
   parent?: Path | null;
+  scope?: Scope;
 }
+
+/* A name declared in a function or block here, not at the top of the file. */
+const shadowed = (scope: Scope | undefined, name: string) => {
+  const declared = scope?.lookup(name);
+  return !!declared && !declared.isGlobal;
+};
 
 const isRelative = (source: string) => /^(\.|\/|~\/|@\/)/.test(source);
 
@@ -116,8 +126,15 @@ export const owners = (j: JSCodeshift, root: Collection) => {
   });
 
   /* In JSX a lowercase name is an HTML or SVG element. */
-  const byName = (name: string, depth = 0, jsx = false): Owner => {
+  const byName = (
+    name: string,
+    depth = 0,
+    jsx = false,
+    scope?: Scope
+  ): Owner => {
     if (jsx && /^[a-z]/.test(name)) return OTHER;
+    /* A local binding of this name hides any import of it. */
+    if (shadowed(scope, name)) return LOCAL;
     const imp = imports.get(name);
     if (imp) {
       if (GAMUT_MODULE.test(imp.source)) {
@@ -130,19 +147,19 @@ export const owners = (j: JSCodeshift, root: Collection) => {
     return LOCAL;
   };
 
-  const byExpr = (e: Node, depth = 0, jsx = false): Owner => {
+  const byExpr = (e: Node, depth = 0, jsx = false, scope?: Scope): Owner => {
     switch (e.type) {
       case 'Identifier':
-        return byName(e.name, depth, jsx);
+        return byName(e.name, depth, jsx, scope);
       case 'JSXIdentifier':
-        return byName(e.name, depth, true);
+        return byName(e.name, depth, true, scope);
       case 'StringLiteral':
       case 'Literal':
         return OTHER;
       case 'MemberExpression':
       case 'JSXMemberExpression': {
         /* `Gamut.Box` off a namespace import, or `GridForm.Field`. */
-        const object = byExpr(e.object, depth, jsx);
+        const object = byExpr(e.object, depth, jsx, scope);
         if (object.kind !== 'gamut') return object;
         const imp =
           e.object.type === 'Identifier' || e.object.type === 'JSXIdentifier'
@@ -157,8 +174,9 @@ export const owners = (j: JSCodeshift, root: Collection) => {
     }
   };
 
-  /* The owner of a JSX element, from its opening element. */
-  const ofElement = (opening: Node): Owner => byExpr(opening.name, 0, true);
+  /* The owner of a JSX element, from its opening element's path. */
+  const ofElement = (opening: Path): Owner =>
+    byExpr((opening.node as Node).name, 0, true, opening.scope);
 
   /* Props whose objects are raw CSS, whatever the component. */
   const CSS_PROPS = new Set(['style', 'css', 'sx']);
@@ -178,12 +196,12 @@ export const owners = (j: JSCodeshift, root: Collection) => {
         (n.type === 'CallExpression' || n.type === 'OptionalCallExpression') &&
         n.callee !== child
       ) {
-        return byExpr(n.callee);
+        return byExpr(n.callee, 0, false, parent.scope);
       }
       if (n.type === 'JSXAttribute') {
         if (CSS_PROPS.has(n.name?.name)) return OTHER;
-        const opening = parent.parent?.node as Node | undefined;
-        return opening?.type === 'JSXOpeningElement'
+        const opening = parent.parent;
+        return opening && (opening.node as Node).type === 'JSXOpeningElement'
           ? ofElement(opening)
           : OTHER;
       }

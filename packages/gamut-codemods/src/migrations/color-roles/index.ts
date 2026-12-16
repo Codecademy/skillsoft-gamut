@@ -322,7 +322,7 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
         case 'TypeCastExpression':
           collect(expr.expression, where, markAt);
           return;
-        case 'TemplateLiteral':
+        case 'TemplateLiteral': {
           if (expr.expressions.length > 0) {
             warn(
               expr,
@@ -332,8 +332,34 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
               )}). The codemod can't map it; check each value it can take.`
             );
             note('color-roles:runtime');
+            return;
           }
+          /* No interpolations: the one quasi is the whole name. */
+          const { raw, cooked } = expr.quasis[0].value;
+          if (typeof cooked !== 'string') return;
+          if (cooked !== raw) {
+            warn(
+              expr,
+              `color name written with escape sequences (${source.slice(
+                expr.start,
+                expr.end
+              )}). The codemod doesn't map it; check it by hand.`
+            );
+            return;
+          }
+          visit(
+            expr,
+            cooked,
+            (role) => ({
+              start: expr.start + 1,
+              end: expr.end - 1,
+              text: role,
+            }),
+            markAt ?? expr.start,
+            where
+          );
           return;
+        }
         default:
       }
     };
@@ -513,9 +539,10 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
       if (attr.name?.type !== 'JSXIdentifier' || !props.has(attr.name.name)) {
         return;
       }
-      const opening = p.parent?.node as Node | undefined;
-      if (opening?.type !== 'JSXOpeningElement') return;
-      const owner = ofElement(opening);
+      const openingPath = p.parent;
+      const opening = openingPath?.node as Node | undefined;
+      if (opening?.type !== 'JSXOpeningElement' || !openingPath) return;
+      const owner = ofElement(openingPath);
       if (owner.kind === 'other') return;
       outside = owner.kind === 'local' && !GAMUT_ONLY_KEYS.has(attr.name.name);
       const { value } = attr;
@@ -638,6 +665,16 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
       for (const hit of findOldVars(raw, manifest)) {
         const at = node.start + hit.at;
         /*
+          Inside a `${…}` the hit belongs to the expression, which the literal
+          visitor for that string (or nested template) handles on its own.
+        */
+        if (
+          node.type === 'TemplateLiteral' &&
+          node.expressions.some((e: Node) => at >= e.start && at < e.end)
+        ) {
+          continue;
+        }
+        /*
           The property is in the literal (`color: var(--color-red)`), or the
           literal is only the `var(` and its key says (`{ color: 'var(…)' }`).
         */
@@ -697,7 +734,7 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
     */
     root.find(j.JSXOpeningElement).forEach((p) => {
       const el = p.node as unknown as Node;
-      const owner = ofElement(el);
+      const owner = ofElement(p);
       if (owner.kind !== 'gamut') return;
       const notice = COMPONENT_NOTES[owner.component];
       if (notice) note(notice);

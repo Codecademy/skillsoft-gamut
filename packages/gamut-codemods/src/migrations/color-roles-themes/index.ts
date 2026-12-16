@@ -215,6 +215,24 @@ export const colorRolesThemes: SpliceMigration<ColorRolesManifest> = {
         .map((s) => s.local?.name)
     );
 
+    /*
+      Every name the file uses outside the gamut-styles imports. A new name
+      already in use here (a local `codecademyTheme`, a parameter of that
+      name) would clash with the import or capture the renamed references,
+      so that import keeps the old name as an alias instead.
+    */
+    let usedNames: Set<string> | null = null;
+    const isUsed = (name: string) => {
+      if (!usedNames) {
+        usedNames = new Set<string>();
+        root.find(j.Identifier).forEach((p) => {
+          const id = p.node as unknown as Node;
+          if (!inImports(id)) usedNames?.add(id.name);
+        });
+      }
+      return usedNames.has(name);
+    };
+
     for (const decl of imports) {
       const specs: Node[] = decl.specifiers ?? [];
       const dropped = new Set<Node>();
@@ -253,8 +271,10 @@ export const colorRolesThemes: SpliceMigration<ColorRolesManifest> = {
           note('color-roles:platform-dark');
         }
         const aliased = spec.local?.name !== name;
-        if (!aliased) local.set(name, to);
-        const binds = finalName(spec);
+        /* A collision keeps the old name as the local, so nothing else moves. */
+        const collides = !aliased && isUsed(to) && !bound.has(to);
+        if (!aliased && !collides) local.set(name, to);
+        const binds = aliased ? finalName(spec) : collides ? name : to;
         if (bound.has(binds)) {
           dropped.add(spec);
           continue;
@@ -263,7 +283,11 @@ export const colorRolesThemes: SpliceMigration<ColorRolesManifest> = {
         /* An earlier run's comment on `CoreTheme`, which this run resolves. */
         const stale = staleMark(source, spec.start, name);
         if (stale) push({ ...stale, text: '' });
-        push({ start: spec.imported.start, end: spec.imported.end, text: to });
+        push({
+          start: spec.imported.start,
+          end: spec.imported.end,
+          text: collides ? `${to} as ${name}` : to,
+        });
       }
       if (dropped.size === 0) continue;
       const kept = specs.filter((s) => !dropped.has(s));

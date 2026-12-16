@@ -40,6 +40,14 @@ describe('withTarget', () => {
     expect(withTarget(manifest, undefined)).toBe(manifest);
   });
 
+  it('returns a manifest with no package versions unchanged', () => {
+    const noVersions = {
+      packages: {},
+      removedPackages: {},
+    } as unknown as Manifest;
+    expect(withTarget(noVersions, '^0.0.1')).toBe(noVersions);
+  });
+
   it('pins every new package to a range', () => {
     expect(withTarget(manifest, '0.0.2').targetVersions).toEqual({
       '@skillsoft/gamut': '0.0.2',
