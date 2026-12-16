@@ -50,14 +50,20 @@ const RENAMES: Record<string, string> = Object.fromEntries(
 
 const GAMUT_STYLES = /(^|\/)gamut-styles$/;
 
-/* Removed with lxStudioTheme. No role or token replaces them. */
-const LX_EXPORTS = new Set([
-  'lxStudioBorderRadii',
-  'lxStudioColors',
-  'lxStudioPalette',
-]);
-const LX_EXPORT_MESSAGE =
-  'Removed with lxStudioTheme, and no color-system role or token replaces it. Move the value into the app that uses it.';
+/*
+  Removed with lxStudioTheme. Each points at its gamutTheme equivalent: the
+  border radii gamutTheme is built on, and the color roles that replace the
+  palette. Border tokens are a later change (GMT-1829).
+*/
+const LX_EXPORT_MESSAGES: Record<string, string> = {
+  lxStudioBorderRadii:
+    'Removed with lxStudioTheme. Use `borderRadii` from @skillsoft/gamut-styles instead: gamutTheme is built on it. Its values differ from lxStudio’s, so check the radii on screen. Dedicated border tokens are coming (GMT-1829).',
+  lxStudioColors:
+    'Removed with lxStudioTheme. Use the gamutTheme color role that plays the same part here (the roles are on the color-roles aliases list); there is no one-to-one token.',
+  lxStudioPalette:
+    'Removed with lxStudioTheme. Use the gamutTheme color role that plays the same part here (the roles are on the color-roles aliases list); there is no one-to-one token.',
+};
+const LX_EXPORTS = new Set(Object.keys(LX_EXPORT_MESSAGES));
 const THEME_EXPORT_MESSAGE =
   '`theme` was coreTheme. It is now gamutTheme, which would change the look, so this imports codecademyTheme, which keeps the Codecademy look. For the Skillsoft look, import gamutTheme instead.';
 
@@ -221,7 +227,7 @@ export const colorRolesThemes: SpliceMigration<ColorRolesManifest> = {
           continue;
         }
         if (LX_EXPORTS.has(name)) {
-          warn(spec, `${name}: ${LX_EXPORT_MESSAGE}`);
+          warn(spec, `${name}: ${LX_EXPORT_MESSAGES[name]}`);
           note('color-roles:removed-exports');
           continue;
         }

@@ -68,7 +68,7 @@ export const colorRolesPreset: Preset<ColorRolesManifest> = {
     'color-roles:theme-export':
       '`theme` was the Core theme, so it now imports `codecademyTheme` under the same name. Where the app should have the Skillsoft look, import `gamutTheme` instead.',
     'color-roles:removed-exports':
-      'lxStudioBorderRadii, lxStudioColors and lxStudioPalette were removed with lxStudioTheme, and nothing replaces them. The warnings say where each is used.',
+      'lxStudioBorderRadii, lxStudioColors and lxStudioPalette were removed with lxStudioTheme. Each warning names its gamutTheme equivalent: `borderRadii` for the radii, and a color role for the colors. The warnings say where each is used.',
     'color-roles:lookups':
       "A color name is read from an object the codemod can't tell is Gamut's theme. If it is, the name has to change; the warnings say where.",
     'color-roles:plugin-flags':
