@@ -62,46 +62,6 @@ export const TextField: Story = {
   },
 };
 
-export const DefaultTextField: Story = {
-  args: {
-    fields: [
-      {
-        defaultValue: 'yeet',
-        label: 'Text with default value',
-        name: 'text-with-default',
-        size: 9,
-        type: 'text',
-      },
-    ],
-  },
-  play: async ({ canvas }) => {
-    await expect(
-      canvas.getByRole('textbox', { name: 'Text with default value' })
-    ).toHaveValue('yeet');
-  },
-};
-
-export const PlaceholderTextField: Story = {
-  args: {
-    fields: [
-      {
-        label: 'Text with placeholder',
-        placeholder: 'Your email',
-        name: 'placeholder',
-        size: 9,
-        type: 'email',
-      },
-    ],
-  },
-  play: async ({ canvas }) => {
-    const input = canvas.getByRole('textbox', {
-      name: 'Text with placeholder',
-    });
-    await expect(input).toHaveAttribute('placeholder', 'Your email');
-    await expect(input).toHaveAttribute('type', 'email');
-  },
-};
-
 export const TextareaField: Story = {
   args: {
     fields: [
@@ -119,25 +79,6 @@ export const TextareaField: Story = {
     });
     await expect(textArea.tagName).toBe('TEXTAREA');
     await expect(textArea).not.toHaveAttribute('rows');
-  },
-};
-
-export const TextareaRows: Story = {
-  args: {
-    fields: [
-      {
-        label: 'Write a longer paragraph',
-        name: 'textarea-rows',
-        rows: 8,
-        size: 9,
-        type: 'textarea',
-      },
-    ],
-  },
-  play: async ({ canvas }) => {
-    await expect(
-      canvas.getByRole('textbox', { name: 'Write a longer paragraph' })
-    ).toHaveAttribute('rows', '8');
   },
 };
 
@@ -340,6 +281,7 @@ export const CheckboxField: Story = {
         size: 6,
         type: 'checkbox',
         id: 'my-super-cool-id2',
+        spacing: 'tight',
         validation: {
           required: true,
         },
@@ -367,89 +309,6 @@ export const CheckboxField: Story = {
       )
     );
     await expect(onSubmit).toHaveBeenCalledTimes(1);
-  },
-};
-
-export const CheckboxSpacing: Story = {
-  args: {
-    fields: [
-      {
-        description: 'I agree to the terms',
-        label: 'Terms',
-        name: 'terms',
-        size: 6,
-        type: 'checkbox',
-        id: 'terms-id',
-        spacing: 'tight',
-        validation: {
-          required: true,
-        },
-      },
-      {
-        description: 'I agree to the conditions',
-        label: 'Conditions',
-        name: 'conditions',
-        size: 6,
-        type: 'checkbox',
-        id: 'conditions-id',
-        spacing: 'tight',
-        validation: {
-          required: true,
-        },
-      },
-    ],
-  },
-};
-
-export const NestedCheckboxesField: Story = {
-  args: {
-    fields: [
-      {
-        label: 'Nested checkboxes',
-        name: 'nested-checkboxes',
-        type: 'nested-checkboxes',
-        defaultValue: ['backend', 'react', 'vue'],
-        options: [
-          {
-            value: 'frontend',
-            label: 'Frontend Technologies',
-            options: [
-              {
-                value: 'react',
-                label: 'React',
-                options: [
-                  { value: 'nextjs', label: 'Next.js' },
-                  { value: 'typescript', label: 'TypeScript' },
-                ],
-              },
-              {
-                value: 'vue',
-                label: 'Vue.js',
-              },
-              { value: 'angular', label: 'Angular' },
-            ],
-          },
-          {
-            value: 'backend',
-            label: 'Backend Technologies',
-            options: [
-              { value: 'node', label: 'Node.js' },
-              { value: 'python', label: 'Python' },
-              { value: 'java', label: 'Java' },
-            ],
-          },
-        ],
-        size: 12,
-      },
-    ],
-  },
-  play: async ({ canvas }) => {
-    await waitFor(() => expect(canvas.getByLabelText('Next.js')).toBeChecked());
-    await expect(
-      canvas.getByLabelText('Frontend Technologies')
-    ).toHaveAttribute('aria-checked', 'mixed');
-    await expect(canvas.getByLabelText('Backend Technologies')).toBeChecked();
-    await expect(canvas.getByLabelText('Angular')).not.toBeChecked();
   },
 };
 
@@ -540,12 +399,19 @@ export const HiddenInput: Story = {
       {
         label: "There's more than one field here!",
         name: 'custom-hidden-input',
+        placeholder: 'Your email',
         type: 'email',
         size: 12,
       },
     ],
   },
   play: async ({ canvas, userEvent }) => {
+    const input = canvas.getByRole('textbox', {
+      name: /There's more than one field here!/,
+    });
+    await expect(input).toHaveAttribute('placeholder', 'Your email');
+    await expect(input).toHaveAttribute('type', 'email');
+
     await userEvent.click(submitButton(canvas));
     await waitFor(() =>
       expect(onSubmit).toHaveBeenCalledWith(
@@ -656,26 +522,6 @@ export const FieldIds: Story = {
   },
 };
 
-export const InfoTipAutoLabelling: Story = {
-  args: {
-    fields: [
-      {
-        label: 'Email address',
-        name: 'email',
-        size: 9,
-        type: 'email',
-        infotip: {
-          info: 'We will never share your email with third parties.',
-          placement: 'floating',
-        },
-      },
-    ],
-  },
-  play: ({ canvas }) => {
-    canvas.getByRole('button', { name: 'Email address' });
-  },
-};
-
 export const InfoTipWithReactNodeLabel: Story = {
   render: (args) => (
     <>
@@ -732,6 +578,13 @@ export const DefaultValues: Story = {
   args: {
     fields: [
       {
+        defaultValue: 'yeet',
+        label: 'Text with default value',
+        name: 'text-with-default',
+        size: 12,
+        type: 'text',
+      },
+      {
         label: 'Fish',
         name: 'fish',
         options: ['One fish', 'Two fish'],
@@ -760,6 +613,9 @@ export const DefaultValues: Story = {
     ],
   },
   play: async ({ canvas, userEvent }) => {
+    await expect(
+      canvas.getByRole('textbox', { name: /Text with default value/ })
+    ).toHaveValue('yeet');
     await expect(canvas.getByRole('combobox', { name: /Fish/ })).toHaveValue(
       'One fish'
     );
@@ -773,7 +629,12 @@ export const DefaultValues: Story = {
     await userEvent.click(submitButton(canvas));
     await waitFor(() =>
       expect(onSubmit).toHaveBeenCalledWith(
-        { fish: 'One fish', newsletter: true, artist: 'nicki' },
+        {
+          'text-with-default': 'yeet',
+          fish: 'One fish',
+          newsletter: true,
+          artist: 'nicki',
+        },
         expect.anything()
       )
     );

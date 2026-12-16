@@ -255,6 +255,7 @@ export const Youtube: Story = {
   args: {
     videoUrl: youtubeUrl,
     videoTitle: youtubeTitle,
+    textTracks: [chapters],
   },
   play: async ({ canvas, canvasElement }) => {
     await waitFor(() =>
@@ -339,23 +340,6 @@ export const YoutubeWithoutPlayerEmbed: Story = {
       name: `Video Player - ${youtubeTitle}`,
     });
     await expect(canvasElement.querySelector('youtube-video')).toBeNull();
-  },
-};
-
-export const YoutubeWithChapters: Story = {
-  args: {
-    videoUrl: youtubeUrl,
-    videoTitle: youtubeTitle,
-    textTracks: [chapters],
-  },
-  play: async ({ canvas, canvasElement }) => {
-    await waitFor(() =>
-      expect(canvasElement.querySelector('youtube-video')).toHaveAttribute(
-        'src',
-        youtubeUrl
-      )
-    );
-    await expect(canvas.queryByRole('region')).toBeNull();
   },
 };
 

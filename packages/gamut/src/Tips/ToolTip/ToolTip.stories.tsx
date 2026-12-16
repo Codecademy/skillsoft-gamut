@@ -1,5 +1,4 @@
 import {
-  ArrowRightIcon,
   DeleteIcon,
   SmileyStarEyesIcon,
   SparkleIcon,
@@ -20,13 +19,6 @@ const meta: Meta<typeof ToolTip> = {
 
 export default meta;
 type Story = StoryObj<typeof ToolTip>;
-
-const alignments = [
-  'top-center',
-  'bottom-center',
-  'start-center',
-  'end-center',
-] as const;
 
 const onTipTargetClick = fn();
 
@@ -74,41 +66,6 @@ export const Default: Story = {
     await userEvent.click(canvas.getByRole('button', { name: 'Click me' }));
     await expect(onTipTargetClick).toHaveBeenCalled();
   },
-};
-
-export const Alignments: Story = {
-  render: () => (
-    <FlexBox justifyContent="space-around" m={24} width="95%">
-      {alignments.map((alignment) => {
-        return (
-          <IconButton
-            icon={SparkleIcon}
-            key={alignment}
-            tip={alignment}
-            tipProps={{ alignment }}
-          />
-        );
-      })}
-    </FlexBox>
-  ),
-};
-
-export const WithIconButton: Story = {
-  render: () => (
-    <FlexBox justifyContent="space-around" m={24} width="95%">
-      <IconButton
-        icon={SparkleIcon}
-        tip="Wonder at the majesty of the universe"
-        tipProps={{ alignment: 'start-center' }}
-      />
-      <IconButton
-        icon={ArrowRightIcon}
-        tip="Next Prompt"
-        tipProps={{ alignment: 'bottom-center' }}
-        variant="secondary"
-      />
-    </FlexBox>
-  ),
 };
 
 export const Floating: Story = {
@@ -165,38 +122,6 @@ export const Floating: Story = {
   },
 };
 
-export const InteractiveElement: Story = {
-  render: () => (
-    <FlexBox center justifyContent="space-around">
-      <ToolTip id="stroke-button-ex" info="And here's a tooltip">
-        <StrokeButton aria-describedby="stroke-button-ex">
-          I&apos;ve got my own text
-        </StrokeButton>
-      </ToolTip>
-      <ToolTip
-        alignment="start-center"
-        id="floating-ex-lc"
-        info="Tooltip for a FillButton"
-        placement="floating"
-      >
-        <FillButton aria-describedby="floating-ex-lc" icon={StudyBookIcon}>
-          Left center
-        </FillButton>
-      </ToolTip>
-      <ToolTip
-        alignment="end-center"
-        id="floating-ex-rc"
-        info="Tooltip for a FillButton"
-        placement="floating"
-      >
-        <FillButton aria-describedby="floating-ex-rc" icon={StudyBookIcon}>
-          Right center
-        </FillButton>
-      </ToolTip>
-    </FlexBox>
-  ),
-};
-
 export const Disabled: Story = {
   render: () => (
     <FlexBox center m={24}>
@@ -231,6 +156,7 @@ export const CloseOnClick: Story = {
         <StrokeButton aria-describedby="coc-floating">Floating</StrokeButton>
       </ToolTip>
       <ToolTip
+        alignment="bottom-center"
         id="coc-inline"
         info="Closes on click (inline)"
         placement="inline"
@@ -300,7 +226,9 @@ export const CloseOnClick: Story = {
   },
 };
 
-export const HorizontalAlignments: Story = {
+export const HorizontalAlignmentsRtl: Story = {
+  tags: ['!autodocs'],
+  globals: { direction: 'rtl' },
   render: () => (
     <FlexBox justifyContent="space-around" width="95%">
       <IconButton
@@ -325,12 +253,6 @@ export const HorizontalAlignments: Story = {
       />
     </FlexBox>
   ),
-};
-
-export const HorizontalAlignmentsRtl: Story = {
-  ...HorizontalAlignments,
-  tags: ['!autodocs'],
-  globals: { direction: 'rtl' },
   play: async ({ canvas, userEvent }) => {
     const button = canvas.getByRole('button', { name: 'Floating (Leading)' });
     await userEvent.hover(button);

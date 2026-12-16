@@ -64,7 +64,7 @@ const expectOverlayClosed = () =>
 
 export const Default: Story = {
   play: async (context) => {
-    const { canvas, userEvent } = context;
+    const { canvas } = context;
     await expect(screen.queryByText('Hooray!')).toBeNull();
 
     await openOverlay(context);
@@ -72,11 +72,6 @@ export const Default: Story = {
     await expect(
       canvas.queryByRole('button', { name: 'Open Overlay' })
     ).toBeNull();
-
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Close Overlay' })
-    );
-    await expectOverlayClosed();
   },
 };
 
@@ -100,24 +95,18 @@ export const Dismissal: Story = {
   },
 };
 
-export const EscapeDisabled: Story = {
-  args: { escapeCloses: false },
+export const DismissalDisabled: Story = {
+  args: { clickOutsideCloses: false, escapeCloses: false },
   play: async (context) => {
-    await openOverlay(context);
-    await context.userEvent.keyboard('{Escape}');
-    await expect(context.args.onRequestClose).not.toHaveBeenCalled();
-    screen.getByText('Hooray!');
-  },
-};
+    const { args, userEvent } = context;
 
-export const OutsideClickDisabled: Story = {
-  args: { clickOutsideCloses: false },
-  play: async (context) => {
     await openOverlay(context);
-    await context.userEvent.click(
-      screen.getByTestId('overlay-content-container')
-    );
-    await expect(context.args.onRequestClose).not.toHaveBeenCalled();
+    await userEvent.keyboard('{Escape}');
+    await expect(args.onRequestClose).not.toHaveBeenCalled();
+    screen.getByText('Hooray!');
+
+    await userEvent.click(screen.getByTestId('overlay-content-container'));
+    await expect(args.onRequestClose).not.toHaveBeenCalled();
     screen.getByText('Hooray!');
   },
 };

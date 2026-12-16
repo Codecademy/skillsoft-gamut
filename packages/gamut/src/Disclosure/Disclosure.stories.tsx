@@ -23,9 +23,6 @@ const withSurfaceBackground: Decorator = (StoryComponent) => (
   </Background>
 );
 
-const loremBody =
-  'Lorem ipsum dolor sit amet consectetur. Ut consectetur adipiscing a donec sed volutpat. Tempor risus rhoncus quisque vel sit mattis. Accumsan vel posuere tortor sit mattis augue congue sit.';
-
 export const Default: Story = {
   args: {
     heading: 'All the options',
@@ -37,17 +34,26 @@ export const Default: Story = {
         sapiente recusandae iusto.
       </Text>
     ),
-    overline: 'overline is text-secondary and fontFamily: accent',
-    subheading: 'subheading is text-secondary',
+    overline: 'Overline',
+    subheading: 'Subheading',
     ctaText: 'Optional button - must include a callback!',
     ctaCallback: fn(),
     hasPanelBg: true,
     initiallyExpanded: true,
   },
   play: async ({ args, canvas, userEvent }) => {
-    await expect(
-      canvas.getByRole('button', { name: /All the options/ })
-    ).toHaveAttribute('aria-expanded', 'true');
+    const button = canvas.getByRole('button', { name: /All the options/ });
+    await expect(button).toHaveAttribute('aria-expanded', 'true');
+    canvas.getByText(/Quis tempore voluptatum/);
+
+    await userEvent.click(button);
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
+    await waitFor(() =>
+      expect(canvas.queryByText(/Quis tempore voluptatum/)).toBeNull()
+    );
+
+    await userEvent.click(button);
+    await expect(button).toHaveAttribute('aria-expanded', 'true');
     canvas.getByText(/Quis tempore voluptatum/);
 
     await userEvent.click(
@@ -59,18 +65,12 @@ export const Default: Story = {
   },
 };
 
-export const DefaultBackground: Story = {
+export const Subtle: Story = {
   args: {
-    body: 'Uses `surface-raised`',
-    heading: 'default',
-  },
-  decorators: [withSurfaceBackground],
-};
-
-export const SubtleBgBordered: Story = {
-  args: {
-    body: 'Uses `surface-sunken`. For this example there is a `<Background>` set to `"surface-default"`.',
+    body: 'Uses `surface-sunken`, with `hasBorder` set to false. For this example there is a `<Background>` set to `"surface-default"`.',
+    hasBorder: false,
     heading: 'subtle',
+    spacing: 'condensed',
     variant: 'subtle',
   },
   decorators: [withSurfaceBackground],
@@ -80,52 +80,8 @@ export const Transparent: Story = {
   args: {
     body: 'Notice the border and it uses `surface-current` to inherit the existing background color.',
     heading: 'transparent',
+    spacing: 'compact',
     variant: 'transparent',
   },
   decorators: [withSurfaceBackground],
-};
-
-export const HasBorder: Story = {
-  args: {
-    body: 'This is a `default` variant without a border.',
-    hasBorder: false,
-    heading: 'hasBorder (set to false)',
-  },
-  decorators: [withSurfaceBackground],
-};
-
-export const Normal: Story = {
-  args: {
-    heading: 'Normal',
-    body: loremBody,
-  },
-  play: async ({ canvas, userEvent }) => {
-    const button = canvas.getByRole('button', { name: 'Normal' });
-    await expect(button).toHaveAttribute('aria-expanded', 'false');
-    await expect(canvas.queryByText(loremBody)).toBeNull();
-
-    await userEvent.click(button);
-    await expect(button).toHaveAttribute('aria-expanded', 'true');
-    canvas.getByText(loremBody);
-
-    await userEvent.click(button);
-    await expect(button).toHaveAttribute('aria-expanded', 'false');
-    await waitFor(() => expect(canvas.queryByText(loremBody)).toBeNull());
-  },
-};
-
-export const Condensed: Story = {
-  args: {
-    heading: 'Condensed spacing',
-    body: loremBody,
-    spacing: 'condensed',
-  },
-};
-
-export const Compact: Story = {
-  args: {
-    heading: 'Compact spacing',
-    body: loremBody,
-    spacing: 'compact',
-  },
 };
