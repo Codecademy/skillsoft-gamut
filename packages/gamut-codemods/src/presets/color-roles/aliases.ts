@@ -167,6 +167,26 @@ export const aliases: Record<string, ColorAlias> = {
     to: ['border-default', 'action-disabled'],
     rule: 'A disabled control with an `action-disabled` fill (button, tag) keeps its outline at `border-default`. A disabled field has no such fill, so its outline is `action-disabled`, the same color as its label and value.',
   },
+  lxStudioSuccess: {
+    kind: 'rename',
+    to: ['text-success'],
+    rule: 'Success text and icons, the same as `feedback-success`. Always with an icon. Its fill use, the 12% wash behind spark studio’s content-type icons, is `surface-success`.',
+  },
+  lxStudioBgPrimary: {
+    kind: 'rename',
+    to: ['surface-default'],
+    rule: 'The page background, the same as `background-primary` in the lxStudio light theme.',
+  },
+  lxStudioPurple: {
+    kind: 'rename',
+    to: ['action-primary'],
+    rule: 'Primary action fills, strokes and links, the same as `primary`. The generated role is a deep blue, not this violet: the hue change is accepted.',
+  },
+  lxStudioPurpleHover: {
+    kind: 'rename',
+    to: ['action-primary-hover'],
+    rule: 'Hover for the primary action, the same as `primary-hover`.',
+  },
 };
 
 /*

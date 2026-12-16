@@ -15,14 +15,14 @@ describe('color-roles manifest', () => {
   const roles = new Set(manifest.roles);
 
   it('has every alias design maps', () => {
-    expect(Object.keys(aliases)).toHaveLength(32);
+    expect(Object.keys(aliases)).toHaveLength(36);
   });
 
   it('adds the retired names without replacing design’s rows', () => {
     const clash = Object.keys(retired).filter((n) => n in aliases);
     expect(clash).toEqual([]);
     expect(rows).toHaveLength(
-      32 + Object.keys(retired).length + Object.keys(added).length
+      36 + Object.keys(retired).length + Object.keys(added).length
     );
   });
 
@@ -40,8 +40,12 @@ describe('color-roles manifest', () => {
     expect(bad).toEqual([]);
   });
 
-  it('keeps aliases and old palette names apart', () => {
+  /*
+    Only the lxStudio palette colors that design maps may be both an alias and
+    a palette name: they were palette entries, and the rows rename them.
+  */
+  it('keeps aliases and old palette names apart, but for the lxStudio colors', () => {
     const both = manifest.oldPalette.filter((n) => n in manifest.aliases);
-    expect(both).toEqual([]);
+    expect(both).toEqual(['lxStudioBgPrimary', 'lxStudioSuccess']);
   });
 });
