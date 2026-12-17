@@ -48,12 +48,7 @@ export const Isolation: Story = {
   render: () => (
     <Box position="relative">
       <FlexBox gap={24}>
-        <Box
-          bg="background-selected"
-          height="220px"
-          position="relative"
-          width="50%"
-        >
+        <Box bg="surface-sunken" height="220px" position="relative" width="50%">
           <Box p={16}>
             <Text fontWeight="bold">Without isolation</Text>
             <Text variant="p-small">
@@ -64,9 +59,9 @@ export const Isolation: Story = {
             </Text>
           </Box>
           <Box
-            bg="primary"
+            bg="action-primary"
             bottom={16}
-            color="background-contrast"
+            color="text-inverse"
             left={16}
             p={12}
             position="absolute"
@@ -83,7 +78,7 @@ export const Isolation: Story = {
         </Box>
 
         <Box
-          bg="background-selected"
+          bg="surface-sunken"
           height="220px"
           isolation="isolate"
           position="relative"
@@ -99,9 +94,9 @@ export const Isolation: Story = {
             </Text>
           </Box>
           <Box
-            bg="primary"
+            bg="action-primary"
             bottom={16}
-            color="background-contrast"
+            color="text-inverse"
             left={16}
             p={12}
             position="absolute"
@@ -119,7 +114,7 @@ export const Isolation: Story = {
       </FlexBox>
 
       <Box
-        bg="feedback-warning"
+        bg="surface-warning"
         left={0}
         position="absolute"
         px={16}

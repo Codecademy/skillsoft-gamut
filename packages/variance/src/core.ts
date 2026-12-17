@@ -133,14 +133,18 @@ export const variance = {
             useTransform = scaleValue !== undefined || alwaysTransform;
             intermediateValue = scaleValue ?? value;
             break;
-          case 'function':
-            if (props.theme) {
-              intermediateValue = value(props.theme) as
-                | string
-                | number
-                | undefined;
-            }
+          case 'function': {
+            if (!props.theme) break;
+            const returned = value(props.theme) as string | number | undefined;
+            // A callback can return a scale key (e.g. `() => 'medium'`), so look it up like a literal.
+            scaleValue =
+              returned === undefined
+                ? undefined
+                : getScaleValue(returned, props);
+            useTransform = scaleValue !== undefined;
+            intermediateValue = scaleValue ?? returned;
             break;
+          }
           default:
             return styles;
         }
@@ -209,7 +213,9 @@ export const variance = {
     const parser = this.create(config);
     const filteredProps: string[] = parser.propNames;
     return (cssProps) => {
-      let cache: CSSObject;
+      // Keyed by theme: scale values such as depth shadows differ between themes.
+      const cache = new WeakMap<object, CSSObject>();
+      let themelessCache: CSSObject | undefined;
       const allKeys = Object.keys(cssProps);
 
       /** Any key of the CSSProps that is not a System Prop or a Static CSS Property is treated as a nested selector */
@@ -225,7 +231,8 @@ export const variance = {
       ]);
 
       return ({ theme }) => {
-        if (cache) return cache;
+        const cached = theme ? cache.get(theme) : themelessCache;
+        if (cached) return cached;
         const css = parser({ ...cssProps, theme } as any);
         selectors.forEach((selector) => {
           const selectorConfig = cssProps[selector] ?? {};
@@ -236,11 +243,13 @@ export const variance = {
         });
 
         /** Merge the static and generated css and save it to the cache */
-        cache = {
+        const result = {
           ...staticCss,
           ...css,
         };
-        return cache;
+        if (theme) cache.set(theme, result);
+        else themelessCache = result;
+        return result;
       };
     };
   },
