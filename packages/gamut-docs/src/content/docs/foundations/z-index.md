@@ -9,7 +9,7 @@ description: The semantic z-index scale for coordinating stacking order across G
 <Box zIndex="modal">…</Box>
 ```
 
-The token name is the form to reach for by default: it resolves through the theme to a CSS variable (`var(--zIndexes-modal)`), so the value stays live with the theme rather than getting baked in at render time.
+The token name is the form to reach for by default: it resolves through the theme to the token's number, so it doesn't depend on `GamutProvider`'s global styles being on the page.
 
 ## The scale
 

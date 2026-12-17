@@ -1692,3 +1692,21 @@ export const InDarkColorMode: Story = {
     );
   },
 };
+
+export const InLocalRtl: Story = {
+  args: {
+    name: 'rtl-dropdown',
+    options: ['Apple', 'Banana'],
+    translations: { placeholder: 'Pick a fruit' },
+  },
+  render: (args) => (
+    <Box dir="rtl" height="12rem">
+      <SelectDropdown {...args} />
+    </Box>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('combobox'));
+    const listbox = await screen.findByRole('listbox');
+    await expect(getComputedStyle(listbox).direction).toBe('rtl');
+  },
+};

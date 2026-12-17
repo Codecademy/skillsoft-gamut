@@ -95,7 +95,10 @@ const isRawShadow = (value: string): boolean => {
   if (trimmed.split(EXPRESSION).every((part) => /^[\s,]*$/.test(part))) {
     return false;
   }
-  return !splitLayers(trimmed).every(isRing);
+  // A custom property holds a whole shadow the rule can't read, like `var(--focus-shadow)`.
+  const layers = splitLayers(trimmed);
+  if (layers.every((layer) => /^var\(.*\)$/.test(layer.trim()))) return false;
+  return !layers.every(isRing);
 };
 
 /**

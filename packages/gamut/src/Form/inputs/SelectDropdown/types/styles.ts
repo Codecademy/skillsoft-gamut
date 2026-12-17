@@ -24,7 +24,11 @@ export interface SharedProps extends InternalInputsProps, SelectDropdownSizes {
    * This is only relevant when the dropdown width is set to be larger or smaller than the input width.
    */
   menuAlignment?: 'start' | 'end';
-  /** Z-index for the dropdown menu */
+  /**
+   * Layer for the dropdown menu, which portals to `document.body`. Defaults to
+   * `popover`, which is also the floor: a lower value would open the menu
+   * behind the Modal or Flyout the select sits in.
+   */
   zIndex?: ZIndexType;
 }
 

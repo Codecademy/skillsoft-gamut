@@ -1,6 +1,10 @@
-import { ColorMode, useCurrentMode } from '@skillsoft/gamut-styles';
+import {
+  ColorMode,
+  useCurrentMode,
+  useElementDir,
+} from '@skillsoft/gamut-styles';
 import type { ReactNode } from 'react';
-import { createContext, useEffect, useLayoutEffect } from 'react';
+import { createContext, useEffect, useLayoutEffect, useRef } from 'react';
 import type { GroupBase, Props } from 'react-select';
 import ReactSelect, {
   components as SelectDropdownElements,
@@ -55,19 +59,22 @@ export const createNoOptionsMessage = (
  * in a `ColorMode` with the current mode. The select menu is the one
  * exception: react-select creates its own portal into `menuPortalTarget` so it
  * can keep the menu positioned against the control, which puts the menu
- * outside any `ColorMode` around the select. This override restores the
- * select's mode inside that portal, so a select in a dark section doesn't
- * open a light menu.
+ * outside any `ColorMode` or local `dir` around the select. This override
+ * restores the select's mode and direction inside that portal, so a select in
+ * a dark or right-to-left section doesn't open a light or left-to-right menu.
  */
 export const ColorModeMenuPortal = ({
   children,
   ...rest
 }: CustomSelectComponentProps<typeof SelectDropdownElements.MenuPortal>) => {
   const mode = useCurrentMode();
+  const controlRef = useRef<Element | null>(null);
+  controlRef.current = rest.controlElement;
+  const dir = useElementDir(controlRef);
 
   return (
     <SelectDropdownElements.MenuPortal {...rest}>
-      <ColorMode alwaysSetVariables mode={mode}>
+      <ColorMode alwaysSetVariables dir={dir} mode={mode}>
         {children}
       </ColorMode>
     </SelectDropdownElements.MenuPortal>

@@ -287,3 +287,50 @@ export const InlineOverStickyHeader: Story = {
     });
   },
 };
+
+export const OutsideClickClosesOnce: Story = {
+  args: { inline: false, onRequestClose: fn() },
+  render: function OutsideClickClosesOnce(args) {
+    const target = useRef<HTMLDivElement>(null);
+    const [isOpen, setIsOpen] = useState(false);
+
+    return (
+      <FlexBox column gap={16} minHeight="240px" p={16}>
+        <Box ref={target}>
+          <FillButton onClick={() => setIsOpen(true)}>Open popover</FillButton>
+        </Box>
+        <Text>Outside the popover</Text>
+        <PopoverContainer
+          {...args}
+          alignment="bottom-start"
+          isOpen={isOpen}
+          targetRef={target}
+          onRequestClose={() => {
+            setIsOpen(false);
+            args.onRequestClose?.();
+          }}
+        >
+          <Background bg="surface-raised" p={16}>
+            Popover content
+          </Background>
+        </PopoverContainer>
+      </FlexBox>
+    );
+  },
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Open popover' }));
+    await screen.findByText('Popover content');
+    await new Promise((resolve) => {
+      setTimeout(resolve, 100);
+    });
+
+    await userEvent.click(canvas.getByText('Outside the popover'));
+    await waitFor(() =>
+      expect(screen.queryByText('Popover content')).toBeNull()
+    );
+    await new Promise((resolve) => {
+      setTimeout(resolve, 100);
+    });
+    await expect(args.onRequestClose).toHaveBeenCalledTimes(1);
+  },
+};

@@ -28,16 +28,16 @@ describe('BodyPortal', () => {
 
     const content = view.getByTestId('portal-content');
     expect(content.parentElement).toHaveStyle({
-      zIndex: 'var(--zIndexes-floating)',
+      zIndex: '200',
     });
   });
 
-  it('resolves a custom z-index token to its CSS variable', () => {
+  it('resolves a custom z-index token to its number', () => {
     const { view } = renderView({ zIndex: 'modal' });
 
     const content = view.getByTestId('portal-content');
     expect(content.parentElement).toHaveStyle({
-      zIndex: 'var(--zIndexes-modal)',
+      zIndex: '500',
     });
   });
 

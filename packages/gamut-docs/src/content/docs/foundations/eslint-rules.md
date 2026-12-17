@@ -48,7 +48,7 @@ import { FillButton } from '@skillsoft/gamut';
 
 ## `gamut/no-raw-z-index`
 
-**Level:** `error`
+**Level:** `warn` (`error` in Gamut's own repo)
 
 Discourages raw numeric `zIndex` values — in JSX props (`<Box zIndex={2} />`) and style objects (`zIndex`/`'z-index'` in `css()` or styled-component style objects) — in favor of token names from the [`zIndexes` scale](/foundations/z-index/):
 
@@ -118,7 +118,7 @@ module.exports = {
     'gamut/no-inline-style': 'error',
     'gamut/no-css-standalone': 'error',
     'gamut/import-paths': 'error',
-    'gamut/no-raw-z-index': 'error',
+    'gamut/no-raw-z-index': 'warn',
     'gamut/no-raw-box-shadow': 'warn',
     'gamut/prefer-themed': 'off',
   },
