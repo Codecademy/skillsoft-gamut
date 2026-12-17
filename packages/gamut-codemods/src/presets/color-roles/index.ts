@@ -13,17 +13,19 @@ import { manifest } from './manifest';
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /*
-  A quoted old name, one read off `theme.colors` or `theme.modes` or through
-  `getColorValue`, an old `--color-*`
-  variable, a component whose props or look changed (components.ts), an old
-  theme name, or a GamutProvider passing the default theme.
+  A quoted old name, one read off `theme.colors` (also through a binding,
+  `const c = theme.colors`) or `theme.modes` or through `getColorValue`, an
+  old `--color-*` variable, a color prop built from a template with an
+  interpolation (a runtime name the codemod warns about), a component whose
+  props or look changed (components.ts), an old theme name, or a
+  GamutProvider passing the default theme.
 */
 const OLD_NAMES = new RegExp(
   `['"\`](?:${[...Object.keys(manifest.aliases), ...manifest.oldPalette]
     .map(escape)
     .join(
       '|'
-    )})['"\`]|colors\\.[A-Za-z]|\\.modes\\b|\\b(?:_?getColorValue|useColorModes)\\b|--color-[A-Za-z0-9]|\\blxStudio(?:BorderRadii|Colors|Palette)\\b|\\btheme\\b(?=[^;]*from\\s*['"][^'"]*gamut-styles)|\\b(?:Card|Tabs|ProgressBar|Alert)\\b|\\b(?:percipio|core|admin|platform|lxStudio|Percipio|Core|Admin|Platform|LxStudio)Theme(?:Shape)?\\b|theme=\\{\\s*gamutTheme\\s*\\}`
+    )})['"\`]|colors\\.[A-Za-z]|\\.modes\\b|\\b(?:_?getColorValue|useColorModes)\\b|--color-[A-Za-z0-9]|\\blxStudio(?:BorderRadii|Colors|Palette)\\b|\\btheme\\b(?=[^;]*from\\s*['"][^'"]*gamut-styles)|\\b(?:Card|Tabs|ProgressBar|Alert)\\b|\\b(?:percipio|core|admin|platform|lxStudio|Percipio|Core|Admin|Platform|LxStudio)Theme(?:Shape)?\\b|theme=\\{\\s*gamutTheme\\s*\\}|\\.colors\\b|\\b(?:bg|color|textColor|borderColor\\w*)=\\{\\s*\`[^\`]*\\$\\{`
 );
 
 /* Source files, and the stylesheets color-roles-stylesheets rewrites. */

@@ -659,6 +659,16 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
       if (!literal) return;
       const raw = source.slice(node.start, node.end);
       if (!mentionsOldVar(raw)) return;
+      /*
+        A comment goes in front of the enclosing JSX attribute when the
+        literal is its value: inside the attribute, between `=` and the quote,
+        it isn't where a person looks for it.
+      */
+      const holder = p.parent?.node as Node | undefined;
+      const markAt =
+        holder?.type === 'JSXAttribute' && holder.value === node
+          ? holder.start
+          : node.start;
       /* Names this literal still needs a person for, and names it replaced. */
       let open = false;
       const replaced: string[] = [];
@@ -700,11 +710,11 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
         }
         open = true;
         if (hit.alias) {
-          if (!marked(node.start) && !seen.has(node.start)) {
+          if (!marked(markAt) && !seen.has(node.start)) {
             seen.add(node.start);
             edits.push({
-              start: node.start,
-              end: node.start,
+              start: markAt,
+              end: markAt,
               text: commentText(hit.name, hit.alias),
             });
           }
@@ -712,11 +722,11 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
           note('color-roles:manual');
         } else if (hit.palette) {
           const cssName = `--color-${hit.name}`;
-          if (!marked(node.start) && !seen.has(node.start)) {
+          if (!marked(markAt) && !seen.has(node.start)) {
             seen.add(node.start);
             edits.push({
-              start: node.start,
-              end: node.start,
+              start: markAt,
+              end: markAt,
               text: paletteComment(hit.name, where),
             });
           }
@@ -725,7 +735,7 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
         }
       }
       /* The comment sits in front of the literal, so it goes only when nothing in it is left. */
-      if (!open) replaced.forEach((name) => unmark(node.start, name));
+      if (!open) replaced.forEach((name) => unmark(markAt, name));
     });
 
     /*
@@ -754,8 +764,11 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
           else if (e.type === 'ConditionalExpression') {
             gather(e.consequent);
             gather(e.alternate);
-          } else if (e.type === 'LogicalExpression') gather(e.right);
-          else if (
+          } else if (e.type === 'LogicalExpression') {
+            /* `a || b` and `a ?? b` can return either side. */
+            gather(e.left);
+            gather(e.right);
+          } else if (
             e.type === 'TSAsExpression' ||
             e.type === 'ParenthesizedExpression'
           ) {

@@ -35,12 +35,18 @@ const fixLine = (line: string, warn: (message: string) => void): string => {
     const args = ARGUMENTS.exec(line.slice(argsStart))?.[0] ?? '';
     const argsEnd = argsStart + args.length;
     const theme = [...args.matchAll(THEME_FLAG)].map((m) => m[0].trim());
+    const forced = [...args.matchAll(FORCE_FLAG)].map((m) => m[0].trim());
     const fixed = args.replace(THEME_FLAG, '').replace(FORCE_FLAG, '');
     if (theme.length > 0) {
       warn(
         `\`${theme.join(
           ' '
         )}\` removed from \`gamut plugin\`: it no longer takes --theme, because gamut ships no DESIGN.md files. Check the command still installs what the team needs.`
+      );
+    }
+    if (forced.length > 0) {
+      warn(
+        '`--force` removed from `gamut plugin`: it no longer takes --force. Check the command still installs what the team needs.'
       );
     }
     out += line.slice(copied, argsStart) + fixed;
