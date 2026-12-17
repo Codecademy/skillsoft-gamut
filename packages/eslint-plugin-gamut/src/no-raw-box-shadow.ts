@@ -25,25 +25,37 @@ const isBoxShadowKey = (key: TSESTree.Node): boolean =>
     (key.value === 'boxShadow' || key.value === 'box-shadow'));
 
 /**
- * Splits a shadow list into its layers, on the commas that aren't inside a
- * color function like `rgba(…)`.
+ * Splits `value` wherever `isSeparator` matches outside parentheses, so the
+ * commas and spaces inside a color function like `rgb(0 0 0 / 50%)` stay
+ * with it. Empty pieces are dropped.
  */
-const splitLayers = (value: string): string[] => {
-  const layers: string[] = [];
+const splitTopLevel = (
+  value: string,
+  isSeparator: (char: string) => boolean
+): string[] => {
+  const pieces: string[] = [];
   let depth = 0;
   let start = 0;
   for (let i = 0; i < value.length; i += 1) {
     const char = value[i];
     if (char === '(') depth += 1;
     else if (char === ')') depth -= 1;
-    else if (char === ',' && depth === 0) {
-      layers.push(value.slice(start, i));
+    else if (depth === 0 && isSeparator(char)) {
+      pieces.push(value.slice(start, i));
       start = i + 1;
     }
   }
-  layers.push(value.slice(start));
-  return layers;
+  pieces.push(value.slice(start));
+  return pieces.filter((piece) => piece.trim() !== '');
 };
+
+// A shadow list's layers, split on its top-level commas.
+const splitLayers = (value: string): string[] =>
+  splitTopLevel(value, (char) => char === ',');
+
+// A layer's parts, split on its top-level whitespace.
+const splitParts = (layer: string): string[] =>
+  splitTopLevel(layer, (char) => /\s/.test(char));
 
 const isZeroLength = (token: string): boolean =>
   /^[-+]?0+(\.0+)?[a-z%]*$/.test(token);
@@ -52,21 +64,24 @@ const isLength = (token: string): boolean =>
   /^[-+]?\d*\.?\d+[a-z%]*$/.test(token);
 
 /**
+ * True for a `${…}` with a sign or unit, like `-${offset}px`: a length whose
+ * value can't be read. A bare `${…}` is read as a color, and a function
+ * around one, like `color-mix(…)`, is a color too.
+ */
+const isExpressionLength = (token: string): boolean =>
+  token !== EXPRESSION &&
+  token.replace(/^[-+]/, '').replace(/[a-z%]+$/, '') === EXPRESSION;
+
+/**
  * True for a ring: a layer with no offset and no blur, only spread, like a
  * focus ring or a border drawn as `0 0 0 1px currentColor`. Rings draw an
  * edge, not depth, so they're out of this rule's scope. A length that comes
  * from an expression can't be read, so it doesn't count as a ring.
  */
 const isRing = (layer: string): boolean => {
-  const lengths = layer
-    .trim()
-    .split(/\s+/)
+  const lengths = splitParts(layer)
     .filter((token) => token !== 'inset')
-    // A bare `${…}` is read as a color; one with a sign or unit is a length.
-    .filter(
-      (token) =>
-        isLength(token) || (token.includes(EXPRESSION) && token !== EXPRESSION)
-    );
+    .filter((token) => isLength(token) || isExpressionLength(token));
   if (lengths.length !== 4 || lengths.some((token) => !isLength(token))) {
     return false;
   }

@@ -52,4 +52,31 @@ describe('useScrolledUnder', () => {
     const { result } = renderHook(() => useScrolledUnder({ current: element }));
     expect(result.current).toBe(true);
   });
+
+  it('follows a new element when the ref moves to one', () => {
+    const first = document.createElement('div');
+    const second = document.createElement('div');
+    const ref = { current: first };
+    const { result, rerender } = renderHook(() => useScrolledUnder(ref));
+
+    ref.current = second;
+    rerender();
+    scrollTo(second, 40);
+    expect(result.current).toBe(true);
+
+    scrollTo(first, 0);
+    expect(result.current).toBe(true);
+  });
+
+  it('subscribes once a ref that started empty gets an element', () => {
+    const element = document.createElement('div');
+    const ref: { current: HTMLElement | null } = { current: null };
+    const { result, rerender } = renderHook(() => useScrolledUnder(ref));
+    expect(result.current).toBe(false);
+
+    ref.current = element;
+    rerender();
+    scrollTo(element, 40);
+    expect(result.current).toBe(true);
+  });
 });
