@@ -250,7 +250,7 @@ Place the tip immediately after the `**Status:**` line:
 </Aside>
 ```
 
-For skills covering a concept rather than a single component (e.g. `gamut-color-mode`, `gamut-layout`), add the tip to the primary concept page (`concepts/color-modes.md`, `foundations/layout.md`, etc.) — not every page that tangentially touches the concept. Those pages are `.md`, so use Starlight's `:::tip` block instead of `<Aside>`.
+For skills covering a concept rather than a single component (e.g. `gamut-color-mode`, `gamut-layout`), add the tip to the primary concept page (`foundations/color/index.md`, `foundations/layout.md`, etc.) — not every page that tangentially touches the concept. Those pages are `.md`, so use Starlight's `:::tip` block instead of `<Aside>`.
 
 ---
 

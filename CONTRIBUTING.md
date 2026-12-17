@@ -16,6 +16,20 @@ Useful scripts:
 | `yarn lint`                       | ESLint over the repo                                                   |
 | `yarn format`                     | Fix lint and formatting in place                                       |
 
+## Gamut team docs
+
+Docs for the people who build Gamut, rather than the teams who use it, live in [`docs/`](./docs/) instead of on the docs site:
+
+| Doc                                                                    | Covers                                                         |
+| ---------------------------------------------------------------------- | -------------------------------------------------------------- |
+| [Contributing components and docs](./docs/contributing-components.md)  | Proposing work, writing components, stories and doc pages, PRs |
+| [Writing guidance](./docs/writing-guidance.md)                         | Naming, comments, formatting and linking in code and docs      |
+| [Naming conventions rationale](./docs/naming-conventions-rationale.md) | Why the naming rules land where they do                        |
+| [Creating a custom theme](./docs/creating-a-custom-theme.md)           | Building a brand and theme with `@skillsoft/gamut-system`      |
+| [Figma](./docs/figma.md)                                               | The Gamut Make kit, and links to Code Connect and the MCP      |
+| [Figma Code Connect](./docs/figma-code-connect.md)                     | How Code Connect maps Gamut components into Figma              |
+| [Figma MCP](./docs/figma-mcp.md)                                       | Setting up and prompting the Figma Dev Mode MCP                |
+
 ## Changesets
 
 A changeset records which packages you changed and how their versions should move.

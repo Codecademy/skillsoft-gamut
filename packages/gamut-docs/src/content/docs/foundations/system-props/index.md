@@ -25,5 +25,6 @@ const ExampleContainer = styled.div(
 ```
 
 - [Compose and variants](/foundations/system-props/compose-and-variants/) — combining system props into one function, and building variant- or state-driven styles.
+- [Logical properties](/foundations/system-props/logical-properties/) — mapping system props to logical CSS, such as `margin-inline-start`, for right-to-left languages.
 - [Prop groups](/foundations/system-props/prop-groups/) — what each group (`layout`, `space`, `typography`, and the rest) covers.
 - [Responsive properties](/foundations/system-props/responsive-properties/) — the array/object syntax for breakpoint- and container-query-driven values.

@@ -1,34 +1,44 @@
 ---
 title: Using this site
-description: How this site's navigation is organized and what to expect on a component page.
+description: How the site's five sections are organized, and how topic tabs and component pages are laid out.
 sidebar:
   order: 3
 ---
 
-This site is organized around what you're trying to do, not around Gamut's internal component taxonomy. Knowing the five sections below will get you to an answer faster than browsing will.
+Engineers, designers and agents all read the same pages. Each page holds one kind of content: an explanation, a how-to or a reference. Search covers every section.
 
 ## The five sections
 
-- **Getting started** — tutorials. Follow these in order if you're new to Gamut; they end with a working page.
-- **Guides** — how-to. Task-oriented recipes for things you're already trying to build: theming an app, building a form, supporting dark mode, migrating to logical properties, and similar.
-- **Components** — reference, grouped by what a component does (Actions, Containers, Inputs & forms, Navigation, Feedback, Status, Overlays, Data display, Typography, Media & assets, Utilities) rather than by Gamut's Atomic Design tier. If you know roughly what you need ("something to tell the user an action succeeded") but not its name, start with the category; use search if you already know the name.
-- **Foundations** — everything else you look up rather than read start-to-finish: design tokens, themes, system props, icon and asset catalogs, ESLint rules, tooling.
-- **Concepts** — explanation. Background on how and why the system is built the way it is: architecture, the theming model, color modes, brand, best practices, voice and tone, FAQs.
+- **Getting started**: installing Gamut, building a first page, best practices, contributing and FAQs. Read Installation and Build your first page in order if you're new to Gamut.
+- **Foundations**: design tokens and themes, with one topic per token area, such as color or spacing. Then styling (system props, style helpers and ESLint rules), assets (icons, illustrations and patterns) and AI tools (the Gamut plugin).
+- **Components**: one page per component, grouped by what the component does: Actions, Containers, Inputs & forms, Navigation and the rest. If you know what you need but not its name, start with the group.
+- **Patterns**: how to combine two or more components to solve one recurring problem, such as a form or a floating menu.
+- **Content**: writing UX copy, and Gamut's voice and tone.
 
-If you're not sure which section has what you need, the search bar covers all of them at once.
+Each section's link in the header opens the first page in its sidebar.
+
+## How a topic is laid out
+
+Every Foundations topic has three tabs under its heading. Each tab is its own page with its own URL, and the sidebar links to the Overview.
+
+| Tab      | Holds                                                                                         |
+| -------- | --------------------------------------------------------------------------------------------- |
+| Overview | What the topic is, how it works, and its rules for accessibility and color modes              |
+| Usage    | One section per task, each with its code, do and don't examples, and the rule in one sentence |
+| Tokens   | A table of every token: its name, its code, its light and dark values, and a one-line use     |
+
+**Previous** and **Next** at the bottom of a page go through the tabs in order, then on to the next topic.
+
+A component too large for one page uses the same tabs, with Reference for its full API in place of Tokens. GridForm is one.
 
 ## How a component page is laid out
 
-Every component page follows the same section order, so once you know the pattern you can jump straight to the part you need on any page:
+Every component page has the same sections in the same order:
 
-1. **Header** — title, status, links to Figma and source.
-2. **Usage** — when to reach for this component, including a "When NOT to use" list that names the alternative.
-3. **Anatomy** — a labeled diagram of the component's parts (skipped for non-visual utilities).
-4. **Usage examples** — goal-first recipes that need real wiring (state, callbacks, composition), skipped for components with no state to wire up.
-5. **Playground** — a live, embedded Storybook example. Open it in Storybook to try every prop value with its controls.
+1. **Header**: the title, the component's status, and a link to the source.
+2. **Usage**: when to use the component, and a **When NOT to use** list that names the component to use instead.
+3. **Anatomy**: a numbered list of the component's parts. Non-visual utilities skip it.
+4. **Usage examples**: recipes for tasks that need state, callbacks or other components. Components with nothing to wire up skip it.
+5. **Playground**: a live Storybook example. Open it in Storybook to try every prop with its controls.
 
-Sections 2–4 are explanation and how-to material; section 5 is reference, and always lives in Storybook rather than being retyped here — the embed is the source of truth. If you're deciding whether to use the component at all, start at Usage; if you just need to see what a prop looks like, skip straight to the bottom.
-
-## Contributing to documentation
-
-If you spot a gap, the [Contributing guide](/guides/contributing-to-gamut/) covers how to add or fix a page.
+To decide whether to use a component, start at Usage. To see what a prop does, go to the Playground.
