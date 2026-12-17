@@ -292,3 +292,29 @@
 
   --sl-color-bg-nav: var(--color-black);
 }
+
+/*
+ * Topic tab bar (src/components/TopicTabs.tsx). Gamut's role variables only
+ * switch mode under `data-color-mode`, which Starlight doesn't set, so the
+ * roles the tabs use point at the Starlight variables mapped to those same
+ * roles above. Those already follow the site's color mode.
+ */
+.topic-tabs {
+  /* text-default */
+  --color-text-default: var(--sl-color-gray-2);
+  /* text-subtle */
+  --color-text-subtle: var(--sl-color-gray-3);
+  /* border-subtle */
+  --color-border-subtle: var(--sl-color-gray-5);
+  /* action-primary */
+  --color-action-primary: var(--sl-color-accent);
+  margin-top: 1rem;
+}
+
+.topic-tabs nav {
+  margin-bottom: 0;
+}
+
+.topic-tabs a {
+  text-decoration: none;
+}

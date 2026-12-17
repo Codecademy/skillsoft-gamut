@@ -101,6 +101,13 @@ export default defineConfig({
       // these to be served from a public docs site. If it doesn't, remove the
       // @font-face block and the --sl-font variables in gamut-theme.css to
       // fall back to Starlight's font stack.
+      components: {
+        // Adds the tab bar under the title on a topic tab page.
+        PageTitle: './src/components/overrides/PageTitle.astro',
+      },
+      // Topic tabs: the tab bar's data, the sidebar highlight and Previous
+      // and Next. Runs after starlight-sidebar-topics' own middleware.
+      routeMiddleware: './src/routeData.ts',
       customCss: [
         '@skillsoft/gamut-styles/tokens/gamut.css',
         './src/styles/gamut-theme.css',
