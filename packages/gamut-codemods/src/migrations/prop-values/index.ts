@@ -332,6 +332,20 @@ const attributeEdits = (
     }
   }
 
+  if (
+    change.floor &&
+    whole?.numeric &&
+    Number(whole.value) <= change.floor.value
+  ) {
+    if (!change.floor.quiet?.includes(whole.value)) {
+      warn(
+        path.node,
+        `${label}={${whole.value}} was dropped. ${change.floor.note}`
+      );
+    }
+    return [drop()];
+  }
+
   const edits: Edit[] = [];
   if (change.rename) {
     edits.push({ start: name.start, end: name.end, text: change.rename });

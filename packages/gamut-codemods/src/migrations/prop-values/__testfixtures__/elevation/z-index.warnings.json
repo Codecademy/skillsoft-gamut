@@ -5,5 +5,7 @@
   "Box zIndex={2} was left as a number. Gamut's layers moved from single digits to the zIndexes scale",
   "Box zIndex is not a literal, so it was not converted. Check its value by hand. If it holds a number",
   "layer is declared at line",
-  "Dialog zIndex={10} was left as a number"
+  "Dialog zIndex={10} was left as a number",
+  "SelectDropdown zIndex={3} was dropped. SelectDropdown's menu portals to document.body, and popover (600) is its lowest layer",
+  "SelectDropdown zIndex={1000} was left as a number. SelectDropdown's menu portals to document.body at popover (600) by default"
 ]

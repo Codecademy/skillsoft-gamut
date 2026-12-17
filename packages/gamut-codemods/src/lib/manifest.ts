@@ -92,6 +92,13 @@ export interface PropChange {
     'outline'}`). It always warns, so the result gets checked by hand.
   */
   dynamic?: (expression: string) => string;
+  /*
+    A lowest value the component enforces: a numeric literal at or below
+    `value` acts like the default, so the attribute is dropped. It warns
+    with `note` unless the number is in `quiet` (the old default, which
+    meant the same thing).
+  */
+  floor?: { value: number; note: string; quiet?: string[] };
 }
 
 /*

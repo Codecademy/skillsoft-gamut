@@ -113,8 +113,25 @@ export const manifest: Manifest = {
       Overlay: { zIndex: overlayZIndex },
       Modal: { zIndex: overlayZIndex },
       Dialog: { zIndex: overlayZIndex },
-      // The menu sat at 2, above sticky headers. It's on popover now.
-      SelectDropdown: { zIndex: zIndex({ '2': 'popover' }) },
+      /*
+        The menu sat at 2. It portals to document.body now, at popover
+        (600) or higher, so any lower number acts like the default.
+      */
+      SelectDropdown: {
+        zIndex: {
+          // No token conversions: numbers under the floor drop, others warn.
+          values: {},
+          floor: {
+            value: 600,
+            quiet: ['2'],
+            note: "SelectDropdown's menu portals to document.body, and popover (600) is its lowest layer, so a lower number has no effect. The menu now opens over sticky headers and the Modal or Flyout it sits in, even where the old number kept it under one.",
+          },
+          otherNumbers:
+            'SelectDropdown\'s menu portals to document.body at popover (600) by default. This number keeps it above that. Check it against topmost (700), where toasts sit, or use a token (zIndex="topmost").',
+          hint: "If it holds a number, SelectDropdown's menu uses popover (600) as its lowest layer, so only a higher value changes anything.",
+          trustedRoots: ['zIndexes', 'elements', 'theme'],
+        },
+      },
     },
     // The zIndex system prop, on Box and every other component that takes it.
     anyComponent: { zIndex: zIndex() },

@@ -38,7 +38,9 @@ export const Layers = ({ open, layer }: { open: boolean; layer: number }) => (
       confirmCta={{ children: 'OK' }}
       onRequestClose={() => {}}
     />
-    <SelectDropdown name="pick" options={[]} zIndex="popover" />
+    <SelectDropdown name="pick" options={[]} />
+    <SelectDropdown name="lifted" options={[]} />
+    <SelectDropdown name="high" options={[]} zIndex={1000} />
     <Local zIndex={1} />
   </>
 );
