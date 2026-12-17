@@ -11,6 +11,7 @@ import { expect, fn, screen, waitFor } from 'storybook/test';
 import { BodyPortal } from '../../BodyPortal';
 import { Box, FlexBox } from '../../Box';
 import { FillButton, IconButton, StrokeButton } from '../../Button';
+import { Toast } from '../../Toast/Toast';
 import { ToolTip } from '.';
 
 const meta: Meta<typeof ToolTip> = {
@@ -125,6 +126,10 @@ export const Floating: Story = {
 };
 
 export const FloatingOverToast: Story = {
+  // The toast is `position: fixed` at the button's window position measured
+  // on mount. Inline on the docs page that lands off-screen and doesn't scroll,
+  // so render this story in its own iframe there.
+  parameters: { docs: { story: { inline: false, height: '360px' } } },
   render: function FloatingOverToast() {
     const targetRef = useRef<HTMLDivElement>(null);
     const [toastTop, setToastTop] = useState<number>();
@@ -146,24 +151,26 @@ export const FloatingOverToast: Story = {
           </ToolTip>
         </Box>
         {toastTop !== undefined && (
+          // Same layer `Toaster` renders toasts in, placed under the button.
           <BodyPortal zIndex="topmost">
-            <Box
-              bg="surface-raised"
-              height="160px"
+            <FlexBox
+              justifyContent="center"
               left={0}
               position="fixed"
               right={0}
               top={`${toastTop}px`}
             >
-              Toast
-            </Box>
+              <Toast onClose={() => {}}>A toast under the tooltip</Toast>
+            </FlexBox>
           </BodyPortal>
         )}
       </FlexBox>
     );
   },
   play: async ({ canvas, userEvent }) => {
-    const toast = await screen.findByText('Toast');
+    const toast = (
+      await screen.findByText('A toast under the tooltip')
+    ).closest<HTMLElement>('[role="status"]')!;
     await userEvent.hover(canvas.getByRole('button', { name: 'Hover me' }));
     await expectFloatingTipShown('Tooltip over a toast');
 
