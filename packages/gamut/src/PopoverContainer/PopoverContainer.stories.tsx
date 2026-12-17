@@ -1,8 +1,11 @@
-import { Background } from '@skillsoft/gamut-styles';
+import { Background, zIndexes } from '@skillsoft/gamut-styles';
 import type { Meta, StoryObj } from '@storybook/react';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
+import { expect, fn, screen, waitFor } from 'storybook/test';
 
-import { FlexBox } from '../Box';
+import { Box, FlexBox } from '../Box';
+import { FillButton } from '../Button';
+import { SelectDropdown } from '../Form/inputs/SelectDropdown';
 import { Text } from '../Typography';
 import { PopoverContainer } from '.';
 
@@ -182,5 +185,105 @@ export const InvertAxis: Story = {
         </FlexBox>
       </FlexBox>
     );
+  },
+};
+
+export const WithSelectDropdown: Story = {
+  args: { inline: false, onRequestClose: fn() },
+  render: function PopoverWithSelect(args) {
+    const target = useRef<HTMLDivElement>(null);
+    const [isOpen, setIsOpen] = useState(false);
+
+    return (
+      <FlexBox minHeight="320px" p={16}>
+        <Box ref={target}>
+          <FillButton onClick={() => setIsOpen(true)}>Open popover</FillButton>
+        </Box>
+        <PopoverContainer
+          {...args}
+          alignment="bottom-start"
+          isOpen={isOpen}
+          targetRef={target}
+          onRequestClose={() => {
+            setIsOpen(false);
+            args.onRequestClose?.();
+          }}
+        >
+          <Background bg="surface-raised" p={16} width="240px">
+            <SelectDropdown
+              aria-label="Fruit"
+              name="popover-fruit"
+              options={['Apple', 'Banana']}
+            />
+          </Background>
+        </PopoverContainer>
+      </FlexBox>
+    );
+  },
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Open popover' }));
+    await userEvent.click(await screen.findByRole('combobox'));
+    await userEvent.click(
+      await screen.findByRole('option', { name: 'Banana' })
+    );
+
+    await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull());
+    screen.getByTestId('popover-content-container');
+    screen.getByText('Banana');
+    await expect(args.onRequestClose).not.toHaveBeenCalled();
+  },
+};
+
+export const InlineOverStickyHeader: Story = {
+  render: function InlineOverStickyHeader(args) {
+    const target = useRef<HTMLDivElement>(null);
+
+    return (
+      <Box height="240px" overflow="auto" position="relative">
+        <Box
+          bg="surface-raised"
+          height="120px"
+          position="sticky"
+          top={0}
+          zIndex={zIndexes.foreground + 1}
+        >
+          Sticky header
+        </Box>
+        <Box mx="auto" p={16} ref={target} width="fit-content">
+          Target
+        </Box>
+        <PopoverContainer
+          {...args}
+          alignment="top"
+          focusOnProps={{ autoFocus: false }}
+          inline
+          isOpen
+          offset={0}
+          targetRef={target}
+        >
+          <Background bg="surface-raised" p={16}>
+            Inline popover
+          </Background>
+        </PopoverContainer>
+        <Box height="400px" />
+      </Box>
+    );
+  },
+  play: async ({ canvas }) => {
+    const popover = canvas.getByText('Inline popover');
+    await waitFor(async () => {
+      const box = popover.getBoundingClientRect();
+      const header = canvas.getByText('Sticky header').getBoundingClientRect();
+      const x =
+        (Math.max(box.left, header.left) + Math.min(box.right, header.right)) /
+        2;
+      const y =
+        (Math.max(box.top, header.top) + Math.min(box.bottom, header.bottom)) /
+        2;
+      await expect(box.top).toBeLessThan(header.bottom);
+      await expect(popover.contains(document.elementFromPoint(x, y))).toBe(
+        true
+      );
+    });
   },
 };

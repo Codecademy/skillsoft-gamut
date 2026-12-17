@@ -1,4 +1,5 @@
 import type { PatternProps } from '@skillsoft/gamut-patterns';
+import type { ZIndexType } from '@skillsoft/gamut-styles';
 import type { HTMLAttributes } from 'react';
 import { type RefObject } from 'react';
 
@@ -105,6 +106,11 @@ export type PopoverProps = PopoverBaseProps &
      * Whether the popover is rendered.
      */
     isOpen: boolean;
+    /**
+     * The layer the popover's portal renders on. Defaults to `popover`;
+     * floating tips take `topmost`, so they show over toasts.
+     */
+    zIndex?: ZIndexType;
 
     /**
      * The target element around which the popover will be positioned.

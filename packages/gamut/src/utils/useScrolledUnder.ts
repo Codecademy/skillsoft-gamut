@@ -21,10 +21,21 @@ export const useScrolledUnder = (
   scrollRef?: RefObject<HTMLElement | null>
 ): boolean => {
   const [scrolledUnder, setScrolledUnder] = useState(false);
+  const [element, setElement] = useState<HTMLElement | null>(null);
+  const followsWindow = !scrollRef;
+
+  // A ref doesn't re-render when its element changes, so check after every render.
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- runs every render on purpose; it only sets state when the element changed
+  useEffect(() => {
+    const current = scrollRef?.current ?? null;
+    if (current !== element) setElement(current);
+  });
 
   useEffect(() => {
-    const element = scrollRef ? scrollRef.current : null;
-    if (scrollRef && !element) return;
+    if (!followsWindow && !element) {
+      setScrolledUnder(false);
+      return;
+    }
 
     const target: HTMLElement | Window = element ?? window;
     const read = () =>
@@ -33,7 +44,7 @@ export const useScrolledUnder = (
     read();
     target.addEventListener('scroll', read, { passive: true });
     return () => target.removeEventListener('scroll', read);
-  }, [scrollRef]);
+  }, [element, followsWindow]);
 
   return scrolledUnder;
 };

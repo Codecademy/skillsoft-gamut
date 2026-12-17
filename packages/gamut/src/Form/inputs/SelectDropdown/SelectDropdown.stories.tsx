@@ -5,6 +5,7 @@ import {
   RadarIcon,
   RocketIcon,
 } from '@skillsoft/gamut-icons';
+import { ColorMode } from '@skillsoft/gamut-styles';
 import type { Meta, StoryObj } from '@storybook/react';
 import { useRef, useState } from 'react';
 import type { InputActionMeta } from 'react-select';
@@ -1668,5 +1669,26 @@ export const DeprecatedValidationMessagePrecedence: Story = {
     ).toBeNull();
     await userEvent.keyboard('{Escape}');
     await expect(screen.queryByRole('listbox')).toBeNull();
+  },
+};
+
+export const InDarkColorMode: Story = {
+  args: {
+    name: 'dark-mode-dropdown',
+    options: ['Apple', 'Banana'],
+    translations: { placeholder: 'Pick a fruit' },
+  },
+  render: (args) => (
+    <ColorMode bg="surface-default" height="12rem" mode="dark" p={16}>
+      <SelectDropdown {...args} />
+    </ColorMode>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('combobox'));
+    const listbox = await screen.findByRole('listbox');
+    await expect(listbox.closest('[data-color-mode]')).toHaveAttribute(
+      'data-color-mode',
+      'dark'
+    );
   },
 };

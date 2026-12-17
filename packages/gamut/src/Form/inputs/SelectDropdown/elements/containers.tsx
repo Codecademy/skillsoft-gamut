@@ -1,3 +1,4 @@
+import { ColorMode, useCurrentMode } from '@skillsoft/gamut-styles';
 import type { ReactNode } from 'react';
 import { createContext, useEffect, useLayoutEffect } from 'react';
 import type { GroupBase, Props } from 'react-select';
@@ -48,6 +49,30 @@ export const createNoOptionsMessage = (
 
     return <SelectDropdownElements.NoOptionsMessage {...props} />;
   };
+
+/**
+ * Every other gamut portal goes through `BodyPortal`, which renders its content
+ * in a `ColorMode` with the current mode. The select menu is the one
+ * exception: react-select creates its own portal into `menuPortalTarget` so it
+ * can keep the menu positioned against the control, which puts the menu
+ * outside any `ColorMode` around the select. This override restores the
+ * select's mode inside that portal, so a select in a dark section doesn't
+ * open a light menu.
+ */
+export const ColorModeMenuPortal = ({
+  children,
+  ...rest
+}: CustomSelectComponentProps<typeof SelectDropdownElements.MenuPortal>) => {
+  const mode = useCurrentMode();
+
+  return (
+    <SelectDropdownElements.MenuPortal {...rest}>
+      <ColorMode alwaysSetVariables mode={mode}>
+        {children}
+      </ColorMode>
+    </SelectDropdownElements.MenuPortal>
+  );
+};
 
 /**
  * Custom container component that adds a hidden input for form submission.

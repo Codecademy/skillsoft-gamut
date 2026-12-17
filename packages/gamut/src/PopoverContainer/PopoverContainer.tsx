@@ -48,6 +48,7 @@ export const PopoverContainer: React.FC<PopoverContainerProps> = ({
   ...rest
 }) => {
   const popoverRef = useRef<HTMLDivElement>(null);
+  const reactMouseDownInsideRef = useRef(false);
   const hasRequestedCloseRef = useRef(false);
   const onRequestCloseRef = useRef(onRequestClose);
   const { width: winW, height: winH } = useWindowSize();
@@ -188,6 +189,7 @@ export const PopoverContainer: React.FC<PopoverContainerProps> = ({
     (e: MouseEvent) => {
       const target = e.target as Node;
       const targetElement = getRefElement(targetRef);
+      reactMouseDownInsideRef.current = false;
 
       if (!targetElement || !isOpen) return;
 
@@ -215,7 +217,16 @@ export const PopoverContainer: React.FC<PopoverContainerProps> = ({
         return;
       }
 
-      onRequestClose?.();
+      /*
+       * A portal rendered from inside the popover, such as a SelectDropdown
+       * menu, sits outside it in the DOM but inside it in React. React's
+       * mousedown runs after this capture listener, so wait for it before
+       * treating the click as outside.
+       */
+      setTimeout(() => {
+        if (reactMouseDownInsideRef.current) return;
+        onRequestClose?.();
+      }, 0);
     },
     [onRequestClose, targetRef, isOpen]
   );
@@ -282,7 +293,11 @@ export const PopoverContainer: React.FC<PopoverContainerProps> = ({
         /* eslint-disable-next-line @skillsoft/gamut/no-inline-style */
         style={mergedStyle}
         tabIndex={-1}
-        zIndex={inline ? 5 : 'initial'}
+        // Inline popovers sit above in-flow content, sticky headers included, and below the app bar.
+        zIndex={inline ? 'floating' : 'initial'}
+        onMouseDownCapture={() => {
+          reactMouseDownInsideRef.current = true;
+        }}
         {...restProps}
       >
         {children}

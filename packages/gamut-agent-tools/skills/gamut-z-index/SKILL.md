@@ -19,17 +19,17 @@ See also: [`gamut-system-props`](../gamut-system-props/SKILL.md) (`system.positi
 
 Tokens are spaced by 100, low to high, leaving room for in-between escape-hatch numbers. This is **one flat scale** shared by both in-page content and portaled overlays — there is no separate "portal tier"; a `modal` (500) always outranks an `appBar` (300) numerically, wherever each happens to render in the DOM.
 
-| Token        | Value | Use for                                                                                                           |
-| ------------ | ----- | ----------------------------------------------------------------------------------------------------------------- |
-| `underlay`   | -100  | Decorative layer behind content (underlines, backdrops, shadows)                                                  |
-| `base`       | 0     | Ground layer — local stacking context without lifting above siblings                                              |
-| `foreground` | 100   | Raised in-flow layer above `underlay`/siblings, below all portal overlays; also sticky headers                    |
-| `floating`   | 200   | Portal floor — `BodyPortal` default; persistent floating page furniture (AI chat launcher, help bubble)           |
-| `appBar`     | 300   | Global app header/nav bar (aliased by the legacy `elements.headerZ` constant)                                     |
-| `flyout`     | 400   | Portaled side panel (`Flyout` = `Drawer` inside `Overlay`)                                                        |
-| `modal`      | 500   | `Overlay`, `Modal`, `Dialog` (share one portal primitive)                                                         |
-| `popover`    | 600   | Portal-mode `Popover`, the portaled `SelectDropdown` menu/control, and portalled `PopoverContainer` — above modal |
-| `topmost`    | 700   | Top-most transient overlays: floating tooltips, toasts/notifications — nothing in Gamut sits above this           |
+| Token        | Value | Use for                                                                                                                             |
+| ------------ | ----- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `underlay`   | -100  | Decorative layer behind content (underlines, backdrops, shadows)                                                                    |
+| `base`       | 0     | Ground layer — local stacking context without lifting above siblings                                                                |
+| `foreground` | 100   | Raised in-flow layer above `underlay`/siblings, below all portal overlays; also sticky headers                                      |
+| `floating`   | 200   | Portal floor — `BodyPortal` default; inline `PopoverContainer`s; persistent floating page furniture (AI chat launcher, help bubble) |
+| `appBar`     | 300   | Global app header/nav bar (aliased by the legacy `elements.headerZ` constant)                                                       |
+| `flyout`     | 400   | Portaled side panel (`Flyout` = `Drawer` inside `Overlay`)                                                                          |
+| `modal`      | 500   | `Overlay`, `Modal`, `Dialog` (share one portal primitive)                                                                           |
+| `popover`    | 600   | Portal-mode `Popover`, the portaled `SelectDropdown` menu/control, and portalled `PopoverContainer` — above modal                   |
+| `topmost`    | 700   | Top-most transient overlays: floating tooltips, toasts/notifications — nothing in Gamut sits above this                             |
 
 Third-party widgets (injected marketing/chat scripts) set their own z-index and are outside Gamut's control — `topmost` is the ceiling for anything Gamut owns.
 

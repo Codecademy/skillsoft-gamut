@@ -44,6 +44,7 @@ export const Popover: React.FC<PopoverProps> = ({
   verticalOffset = getDefaultOffset({ axis: 'vertical', position, variant }),
 
   widthRestricted,
+  zIndex,
 }) => {
   const [popoverHeight, setPopoverHeight] = useState<number>(0);
   const [popoverWidth, setPopoverWidth] = useState<number>(0);
@@ -258,6 +259,7 @@ export const Popover: React.FC<PopoverProps> = ({
     <PopoverPortal
       animation={animation}
       isOpen={Boolean(isOpen && targetRef.current)}
+      zIndex={zIndex}
     >
       {skipFocusTrap ? (
         <>{contents}</>

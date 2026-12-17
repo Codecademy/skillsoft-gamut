@@ -15,17 +15,17 @@ The token name is the form to reach for by default: it resolves through the them
 
 Values are spaced by 100 so in-between escape-hatch numbers are available.
 
-| Token        | Value | Use for                                                                                                                    |
-| :----------- | ----: | :------------------------------------------------------------------------------------------------------------------------- |
-| `underlay`   |  -100 | Decorative layer behind content (underlines, backdrops, shadows).                                                          |
-| `base`       |     0 | Ground layer — establishes a local stacking context without lifting above siblings.                                        |
-| `foreground` |   100 | The raised in-flow layer: content lifted above an `underlay`, and sticky content headers (e.g. a sticky table `thead`).    |
-| `floating`   |   200 | Portal floor — the default for `BodyPortal`, and persistent floating page furniture at rest (e.g. an AI chat launcher).    |
-| `appBar`     |   300 | Global app header / nav bar. Aliased by the legacy `elements.headerZ` constant.                                            |
-| `flyout`     |   400 | Portaled side panel (the `Flyout` component = `Drawer` inside `Overlay`).                                                  |
-| `modal`      |   500 | `Overlay`, `Modal`, and `Dialog` (they share one portal primitive).                                                        |
-| `popover`    |   600 | Portal-mode `Popover` and the portaled `SelectDropdown` menu — above modal.                                                |
-| `topmost`    |   700 | Top-most transient overlays that must never be clipped: floating tooltips and toasts/notifications. Nothing sits above it. |
+| Token        | Value | Use for                                                                                                                                             |
+| :----------- | ----: | :-------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `underlay`   |  -100 | Decorative layer behind content (underlines, backdrops, shadows).                                                                                   |
+| `base`       |     0 | Ground layer — establishes a local stacking context without lifting above siblings.                                                                 |
+| `foreground` |   100 | The raised in-flow layer: content lifted above an `underlay`, and sticky content headers (e.g. a sticky table `thead`).                             |
+| `floating`   |   200 | Portal floor — the default for `BodyPortal`, inline `PopoverContainer`s, and persistent floating page furniture at rest (e.g. an AI chat launcher). |
+| `appBar`     |   300 | Global app header / nav bar. Aliased by the legacy `elements.headerZ` constant.                                                                     |
+| `flyout`     |   400 | Portaled side panel (the `Flyout` component = `Drawer` inside `Overlay`).                                                                           |
+| `modal`      |   500 | `Overlay`, `Modal`, and `Dialog` (they share one portal primitive).                                                                                 |
+| `popover`    |   600 | Portal-mode `Popover` and the portaled `SelectDropdown` menu — above modal.                                                                         |
+| `topmost`    |   700 | Top-most transient overlays that must never be clipped: floating tooltips and toasts/notifications. Nothing sits above it.                          |
 
 See [Positioning](/foundations/system-props/prop-groups/positioning/) for the `zIndex`/`isolation` system props themselves.
 

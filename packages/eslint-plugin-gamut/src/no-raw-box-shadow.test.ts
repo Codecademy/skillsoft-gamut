@@ -26,6 +26,12 @@ ruleTester.run('no-raw-box-shadow', rule, {
     `const styles = { boxShadow: \`0 0 0 1px \${theme.colors['action-primary']} inset\` };`,
     `const styles = { boxShadow: '0 0 0 1px red, 0 0 0 3px rgba(0, 0, 0, 0.5)' };`,
     `const styles = { padding: '0 2px 4px black' };`,
+    `<Box p="0 2px 4px black" />;`,
+    `<svg xlink:href="#icon" />;`,
+    `<Box boxShadow />;`,
+    `const styles = { boxShadow: '0 0 0 1px rgb(0 0 0 / 50%)' };`,
+    `const styles = { boxShadow: 'inset 0 0 0 1px hsl(0deg 0% 0% / 0.5)' };`,
+    `const styles = { boxShadow: \`0 0 0 1px color-mix(in srgb, \${color} 40%, transparent)\` };`,
   ],
   invalid: [
     {
@@ -50,6 +56,10 @@ ruleTester.run('no-raw-box-shadow', rule, {
     },
     {
       code: `const styles = { boxShadow: '0 0 0 1px red, 0 2px 4px black' };`,
+      errors: [{ messageId: 'noRawBoxShadow' }],
+    },
+    {
+      code: `const styles = { boxShadow: '0 2px 4px rgb(0 0 0 / 50%)' };`,
       errors: [{ messageId: 'noRawBoxShadow' }],
     },
   ],
