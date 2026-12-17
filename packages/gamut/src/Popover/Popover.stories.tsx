@@ -58,6 +58,7 @@ const openPopover: NonNullable<Story['play']> = async ({
   canvas,
   userEvent,
 }) => {
+  await document.fonts.ready;
   await userEvent.click(canvas.getByRole('button', { name: 'Open Popover' }));
   await screen.findByTestId('popover-content-container');
 };

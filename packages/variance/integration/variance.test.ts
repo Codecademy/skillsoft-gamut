@@ -138,6 +138,23 @@ describe('style props', () => {
       });
     });
 
+    it('looks up scale keys returned from callbacks', () => {
+      const scaled = variance.create({
+        p: {
+          property: 'padding',
+          scale: 'spacing',
+          transform: (val: string) => `calc(${val} * 2)`,
+        },
+      });
+
+      expect(scaled({ theme, p: () => 16 as any })).toEqual({
+        padding: 'calc(1rem * 2)',
+      });
+      expect(scaled({ theme, p: () => 'initial' as any })).toEqual({
+        padding: 'initial',
+      });
+    });
+
     it('transforms props', () => {
       const res = { height: '1.5rem' };
       expect(layout({ height: '24px', theme })).toEqual(res);
@@ -317,6 +334,25 @@ describe('css', () => {
     returnedFn({ theme });
 
     expect(marginTransform).toHaveBeenCalledTimes(1);
+  });
+
+  it('caches the response per theme', () => {
+    const shadow = variance.createCss({
+      boxShadow: { property: 'boxShadow', scale: 'depth' },
+    });
+    const soft = { ...theme, depth: { low: 'var(--soft-low)' } } as Theme;
+    const offset = { ...theme, depth: { low: 'var(--offset-low)' } } as Theme;
+    const returnedFn = shadow({ boxShadow: 'low' } as any);
+
+    expect(returnedFn({ theme: soft })).toEqual({
+      boxShadow: 'var(--soft-low)',
+    });
+    expect(returnedFn({ theme: offset })).toEqual({
+      boxShadow: 'var(--offset-low)',
+    });
+    expect(returnedFn({ theme: soft })).toEqual({
+      boxShadow: 'var(--soft-low)',
+    });
   });
 });
 
