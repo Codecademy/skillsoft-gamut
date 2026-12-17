@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { css, states, timing } from '@skillsoft/gamut-styles';
+import { css, states, theme, timing } from '@skillsoft/gamut-styles';
 import type { StyleProps } from '@skillsoft/variance';
 
 import { Box, FlexBox } from '../../Box';
@@ -77,32 +77,16 @@ export const InfoTipWrapper = styled.div(
   })
 );
 
-enum TargetSelectors {
-  OUTLINE = '&:before',
-  OUTLINE_FOCUS_VISIBLE = '&:focus-visible:before',
-}
-
 export const TargetContainer = styled(Box)(
   css({
     cursor: 'pointer',
     border: 'none',
     background: 'none',
     padding: 0,
+    /* The focus ring is the element's own outline, so it follows the element's radius. */
     [Selectors.FOCUS_VISIBLE]: {
-      outline: 'none',
-    },
-    [TargetSelectors.OUTLINE]: {
-      content: "''",
-      position: 'absolute',
-      inset: -2,
-      borderRadius: 'md',
-      border: 2,
-      borderColor: 'action-primary',
-      opacity: 0,
-      zIndex: 0,
-    },
-    [TargetSelectors.OUTLINE_FOCUS_VISIBLE]: {
-      opacity: 1,
+      outline: `2px solid ${theme.colors['action-primary']}`,
+      outlineOffset: '2px',
     },
   })
 );

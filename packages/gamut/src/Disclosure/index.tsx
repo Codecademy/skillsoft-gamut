@@ -35,6 +35,7 @@ export const Disclosure: React.FC<DisclosureProps> = ({
       as={isListItem ? 'li' : undefined}
       column
       hasBorder={hasBorder}
+      spacing={spacing}
       variant={variant}
       onClick={() => onClick?.()}
     >

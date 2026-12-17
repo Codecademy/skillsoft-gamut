@@ -27,7 +27,7 @@ const hoverAndFocus = `${Selectors.HOVER}, ${Selectors.FOCUS}` as const;
 
 export const outlineStyling = css({
   // This is a bit of a hack as we don't have access to focus-visible from this component. If you are not properly dismissing your tags you may see this primary colored outline after clicking X, but otherwise you should never hit this behavior.
-  borderRadius: 'md',
+  borderRadius: 'sm',
   flexDirection: 'row',
   maxWidth: 'fit-content',
   overflow: 'hidden',
@@ -46,8 +46,8 @@ export const outlineStates = states({
     cursor: 'not-allowed',
     userSelect: 'none',
   },
-  readOnly: {
-    borderRadius: 'none',
+  isLarge: {
+    borderRadius: 'md',
   },
 });
 
@@ -55,7 +55,7 @@ export const tagUsageVariants = variant({
   defaultVariant: 'readOnly',
   base: {
     alignItems: 'center',
-    borderRadius: 'md',
+    borderRadius: 'sm',
     display: 'flex',
     justifyContent: 'center',
     maxWidth: '100%',
@@ -64,7 +64,6 @@ export const tagUsageVariants = variant({
   variants: {
     readOnly: {
       bg: 'surface-sunken',
-      borderRadius: 'none',
       color: 'text-default',
     },
     selection: {
@@ -123,8 +122,12 @@ export const anchorSizeVariants = variant({
 });
 
 export const tagWrapperStates = states({
-  readOnly: {
-    borderRadius: 'none',
+  isLarge: {
+    borderRadius: 'md',
+  },
+  /* A selection tag's label joins the dismiss button on its right side. */
+  joined: {
+    borderRadiusRight: 'none',
   },
   disabled: {
     // Needed for suggestion's bordercolor since the text element won't have the correct style
@@ -206,6 +209,7 @@ export const dismissButtonOverrides = {
 export const dismissButtonLargeStyling = states({
   isLarge: {
     minWidth: 32,
+    borderRadiusRight: 'md',
   },
 });
 
@@ -213,7 +217,7 @@ export const dismissButtonStyling = css({
   bg: 'text-subtle',
   border: 'none',
   borderRadiusLeft: 'none',
-  borderRadiusRight: 'md',
+  borderRadiusRight: 'sm',
   color: 'text-inverse',
   width: '100%',
   [hoverAndFocus]: {

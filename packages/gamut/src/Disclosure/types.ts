@@ -61,7 +61,7 @@ export interface DisclosureBodyProps extends DisclosureBodyWrapperStyles {
 export interface DisclosureProps
   extends Omit<DisclosureButtonProps, 'isExpanded' | 'setIsExpanded'>,
     DisclosureBodyProps,
-    DisclosureWrapperStyles {
+    Omit<DisclosureWrapperStyles, 'spacing'> {
   /**
    * Determines whether or not the Disclosure is expanded upon load.
    * Default value is `false`.

@@ -100,7 +100,7 @@ const markdownStyle = (
   .g-md-code {
     padding: 0 0.25rem;
     margin: 0 0.0625rem;
-    border-radius: 0.125rem;
+    border-radius: ${theme.borderRadii.sm};
     color: ${theme.colors['text-default']};
     background-color: ${theme.colors['surface-sunken']};
     white-space: normal;

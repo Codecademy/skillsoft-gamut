@@ -52,7 +52,7 @@ export const Drawer: React.FC<DrawerProps> = ({
           {...props}
         >
           <Box
-            borderRadius="sm"
+            borderRadius="none"
             height="100%"
             {...{ [alignContentContainer === 'start' ? 'left' : 'right']: 0 }}
             maxWidth="100%"

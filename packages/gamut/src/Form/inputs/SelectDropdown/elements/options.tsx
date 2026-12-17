@@ -147,7 +147,7 @@ export const formatGroupLabel = ({ label, divider }: SelectDropdownGroup) => {
       <Box display="flex" justify-content="center">
         <Box
           bg="border-subtle"
-          borderRadius="md"
+          borderRadius="none"
           fit
           height="1px"
           mx={16}

@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { css, states, transitionConcat } from '@skillsoft/gamut-styles';
+import { css, states, theme, transitionConcat } from '@skillsoft/gamut-styles';
 import type { StyleProps } from '@skillsoft/variance';
 
 export const CalendarTable = styled.table(
@@ -108,23 +108,11 @@ export const DateCell = styled.td<DateCellProps>(
     },
     '&:focus-visible': {
       color: 'action-neutral',
-      outline: 'none',
+      outline: `2px solid ${theme.colors['action-primary']}`,
+      outlineOffset: '3px',
     },
     '&:active': {
       color: 'text-default',
-    },
-    '&::before': {
-      content: '""',
-      position: 'absolute',
-      inset: -3,
-      borderRadius: 'lg',
-      border: 2,
-      borderColor: 'action-primary',
-      opacity: 0,
-      zIndex: 0,
-    },
-    '&:focus-visible::before': {
-      opacity: 1,
     },
   }),
   datecellStates

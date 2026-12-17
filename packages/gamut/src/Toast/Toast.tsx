@@ -43,6 +43,7 @@ const ToastContainer = styled(PatternBackdrop)<
     pr: 12,
     columnGap: 12,
     gridTemplateColumns: '4rem 1fr 2rem',
+    borderRadius: 'lg',
   }),
   /* A toast floats over unknown content: a hairline plus the raised shadow. */
   raisedShadow,

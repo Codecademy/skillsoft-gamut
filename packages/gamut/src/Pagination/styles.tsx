@@ -17,7 +17,7 @@ const paginationBaseStyles = {
     color: 'action-disabled',
     bg: 'transparent',
   },
-  [InteractiveSelectors.OUTLINE]: { borderColor: 'action-primary' },
+  [InteractiveSelectors.OUTLINE]: { outlineColor: 'action-primary' },
   [InteractiveSelectors.SHADOW_ACTIVE]: { opacity: 0 },
   [InteractiveSelectors.SHADOW_HOVER]: { opacity: 0 },
 } as const;

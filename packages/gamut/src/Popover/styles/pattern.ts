@@ -1,6 +1,6 @@
 export const patternContainerBaseStyles = {
   bg: 'transparent',
-  borderRadius: 'sm',
+  borderRadius: 'lg',
   overflow: 'hidden',
   position: 'absolute',
   width: '100%',

@@ -66,7 +66,7 @@ const StyledList = styled('ul', styledOptions<'ul'>())<MenuListProps>(
     showBorder: {
       border: 1,
       borderColor: 'border-subtle',
-      borderRadius: 'sm',
+      borderRadius: 'lg',
     },
   }),
   /* A floating menu's hairline is backed by the raised shadow. */
@@ -113,9 +113,10 @@ const interactiveVariants = system.variant({
       content: "''",
       position: 'absolute',
       inset: 4,
-      borderRadius: 'md',
-      border: 2,
-      borderColor: 'action-primary',
+      borderRadius: 'inherit',
+      outline: '2px solid',
+      outlineColor: 'action-primary',
+      outlineOffset: '-2px',
       opacity: 0,
       zIndex: -1,
     },
