@@ -49,6 +49,10 @@ export const PopoverContainer: React.FC<PopoverContainerProps> = ({
 }) => {
   const popoverRef = useRef<HTMLDivElement>(null);
   const reactMouseDownInsideRef = useRef(false);
+  const deferredCloseRef = useRef<ReturnType<typeof setTimeout>>();
+  const closeRequestedRef = useRef(false);
+  const isOpenRef = useRef(isOpen);
+  isOpenRef.current = isOpen;
   const hasRequestedCloseRef = useRef(false);
   const onRequestCloseRef = useRef(onRequestClose);
   const { width: winW, height: winH } = useWindowSize();
@@ -162,6 +166,17 @@ export const PopoverContainer: React.FC<PopoverContainerProps> = ({
     closeOnViewportExit,
     scrollingParents,
   ]);
+  useEffect(() => {
+    if (isOpen) closeRequestedRef.current = false;
+  }, [isOpen]);
+
+  // FocusTrap and the backup listener below can both see one outside click; close once per mousedown.
+  const requestClose = useCallback(() => {
+    if (closeRequestedRef.current || !isOpenRef.current) return;
+    closeRequestedRef.current = true;
+    onRequestClose?.();
+  }, [onRequestClose]);
+
   /**
    * Allows targetRef to be or contain a button that toggles the popover open and closed.
    * Without this check it would toggle closed then back open immediately.
@@ -176,9 +191,9 @@ export const PopoverContainer: React.FC<PopoverContainerProps> = ({
       if (popoverRef.current?.contains(target)) return;
 
       // If we get here, it's a genuine outside click
-      onRequestClose?.();
+      requestClose();
     },
-    [onRequestClose, targetRef]
+    [requestClose, targetRef]
   );
 
   /**
@@ -190,6 +205,7 @@ export const PopoverContainer: React.FC<PopoverContainerProps> = ({
       const target = e.target as Node;
       const targetElement = getRefElement(targetRef);
       reactMouseDownInsideRef.current = false;
+      closeRequestedRef.current = false;
 
       if (!targetElement || !isOpen) return;
 
@@ -213,7 +229,7 @@ export const PopoverContainer: React.FC<PopoverContainerProps> = ({
         isFloatingElement &&
         !popoverRef.current?.contains(isFloatingElement)
       ) {
-        onRequestClose?.();
+        requestClose();
         return;
       }
 
@@ -223,12 +239,14 @@ export const PopoverContainer: React.FC<PopoverContainerProps> = ({
        * mousedown runs after this capture listener, so wait for it before
        * treating the click as outside.
        */
-      setTimeout(() => {
+      clearTimeout(deferredCloseRef.current);
+      deferredCloseRef.current = setTimeout(() => {
+        deferredCloseRef.current = undefined;
         if (reactMouseDownInsideRef.current) return;
-        onRequestClose?.();
+        requestClose();
       }, 0);
     },
-    [onRequestClose, targetRef, isOpen]
+    [requestClose, targetRef, isOpen]
   );
 
   // Backup global click listener for when a Popover or PopoverContainer is open
@@ -241,6 +259,7 @@ export const PopoverContainer: React.FC<PopoverContainerProps> = ({
 
       return () => {
         clearTimeout(timeoutId);
+        clearTimeout(deferredCloseRef.current);
         document.removeEventListener(
           'mousedown',
           handleGlobalClickOutside,

@@ -77,13 +77,24 @@ const dropdownBorderStyles = (zIndex: ZIndexType = 'popover') =>
     zIndex,
   });
 
-// react-select needs a raw z-index value, so we're resolving the value to ensure the CSS is correct.
-const resolveZIndex = (
-  value: ZIndexType,
+/*
+ * react-select takes a raw z-index, so a token name resolves to its number.
+ * The menu portals to the body root, where anything under `popover` would open
+ * it behind the Modal or Flyout the select sits in, so `popover` is the floor.
+ * A higher token or number raises it; a CSS global passes through.
+ */
+const resolveMenuZIndex = (
+  value: ZIndexType | undefined,
   theme: typeof GamutTheme
 ): string | number => {
-  const tokens = theme.zIndexes as unknown as Record<string, string>;
-  return typeof value === 'string' && value in tokens ? tokens[value] : value;
+  const tokens = theme.zIndexes as unknown as Record<string, number>;
+  const resolved =
+    typeof value === 'string' && value in tokens
+      ? tokens[value]
+      : value ?? tokens.popover;
+  return typeof resolved === 'number'
+    ? Math.max(resolved, tokens.popover)
+    : resolved;
 };
 
 /*
@@ -192,9 +203,7 @@ export const getMemoizedStyles = (
     },
     menuPortal: (provided) => ({
       ...provided,
-      // The menu is portaled to the body, so it stacks at the page root as a popover —
-      // above sticky headers and modal content. A raw `zIndex` prop overrides as an escape hatch.
-      zIndex: resolveZIndex(zIndex ?? 'popover', theme),
+      zIndex: resolveMenuZIndex(zIndex, theme),
     }),
     menuList: (provided, state: BaseSelectComponentProps) => {
       const sizeInteger = state.selectProps.size === 'sm' ? 2 : 3;

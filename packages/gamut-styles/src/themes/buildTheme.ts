@@ -120,7 +120,6 @@ export const buildTheme = (
     }))
     .addScale('depth', depth)
     .createScaleVariables('elements')
-    .createScaleVariables('zIndexes')
     .addName(name)
     .build();
 
