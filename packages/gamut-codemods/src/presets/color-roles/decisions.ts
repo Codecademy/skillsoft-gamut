@@ -218,7 +218,7 @@ export const paletteDefault = (name: string, where: string): string | null => {
 */
 export const paletteAdvice = (name: string, where: string): string | null =>
   kindOfUse(where) === 'fill' && /^navy(-(700|800))?$/.test(name)
-    ? 'A dark navy fill is a dark area: make it dark mode with `<ColorMode mode="dark" bg="surface-default">`, say why in a comment, and remove this fill.'
+    ? 'A dark navy fill is a dark area: make it dark mode with `<ColorMode mode="dark">`, say why in a comment, and remove this fill.'
     : null;
 
 /* Every role a default can name. manifest.test.ts checks these exist. */

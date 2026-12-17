@@ -27,7 +27,7 @@ import { MARK, markedBefore, staleMark } from '../color-roles/cssVars';
 */
 
 const PLATFORM_DARK =
-  'platformTheme started in dark mode; codecademyTheme starts light. Where the app should stay dark, wrap it in <ColorMode mode="dark" bg="surface-default">, then delete this comment.';
+  'platformTheme started in dark mode; codecademyTheme starts light. Where the app should stay dark, wrap it in <ColorMode mode="dark">, then delete this comment.';
 
 const OLD_THEMES: Record<string, 'gamut' | 'codecademy'> = {
   core: 'codecademy',

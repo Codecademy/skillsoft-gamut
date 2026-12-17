@@ -46,7 +46,7 @@ describe('palette defaults', () => {
     for (const name of ['navy', 'navy-700', 'navy-800']) {
       expect(
         paletteAdvice(name, 'a theme.colors lookup for `background-color`')
-      ).toContain('<ColorMode mode="dark" bg="surface-default">');
+      ).toContain('<ColorMode mode="dark">');
     }
     expect(paletteAdvice('navy-500', 'the `bg` prop')).toBeNull();
     expect(paletteAdvice('navy', 'the `color` prop')).toBeNull();

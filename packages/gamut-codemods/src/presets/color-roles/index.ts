@@ -82,11 +82,11 @@ export const colorRolesPreset: Preset<ColorRolesManifest> = {
     'color-roles:themes':
       "Old theme names moved: `coreTheme`, `platformTheme` and `adminTheme` → `codecademyTheme`, and `percipioTheme` and `lxStudioTheme` → `gamutTheme`. Old theme types became `GamutTheme`, which types every theme, and `GamutProvider` no longer passes `theme={gamutTheme}`, the default. Core, platform and admin apps now get old core's hard-offset shadows, and percipio and lxStudio apps the Gamut theme's fonts and shadows: check them.",
     'color-roles:mode-flip':
-      'Some components used a variant that forced dark mode: Card `navy` and `hyper`, Tabs `block`, ProgressBar `blue`. They follow the page now, so they render light. Where one should stay dark, wrap it in `<ColorMode mode="dark" bg="surface-default">`, then delete the comment.',
+      'Some components used a variant that forced dark mode: Card `navy` and `hyper`, Tabs `block`, ProgressBar `blue`. They follow the page now, so they render light. Where one should stay dark, wrap it in `<ColorMode mode="dark">`, then delete the comment.',
     'color-roles:alert':
       'Alert’s `general`, `success` and `error` fills are light tints now (they were saturated blue, green and red), so an Alert’s content renders in light mode. Check any children that set their own colors, like white text.',
     'color-roles:platform-dark':
-      '`platformTheme` started in dark mode and `codecademyTheme` starts light. Each GamutProvider that passed it has a comment on its `theme={codecademyTheme}`: wrap the app in `<ColorMode mode="dark" bg="surface-default">` where it should stay dark, then delete the comment.',
+      '`platformTheme` started in dark mode and `codecademyTheme` starts light. Each GamutProvider that passed it has a comment on its `theme={codecademyTheme}`: wrap the app in `<ColorMode mode="dark">` where it should stay dark, then delete the comment.',
     'color-roles:outside-gamut':
       'Some color names sat where the codemod can’t tell Gamut reads them: `color` or `borderColor` on a component that isn’t imported from Gamut, or in an object outside `css()`, `variant()` and `states()`. They’re warnings only, since they could be CSS colors. Change the ones that reach a Gamut component.',
     'color-roles:palette-default':

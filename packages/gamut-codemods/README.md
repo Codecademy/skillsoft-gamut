@@ -130,7 +130,7 @@ It only rewrites a color prop where Gamut reads it. A component counts as Gamut'
 Some component props changed values too (`presets/color-roles/components.ts`):
 
 - Card's `variant` moves onto design's two: `white`, `beige` and `navy` become `default`; `yellow` and `hyper` become `brand`.
-- Variants that used to force dark mode now follow the page, so they render light. Card `navy` and `hyper`, Tabs `block`, and ProgressBar `blue` each get a `color-roles:` comment that says how to keep them dark: `<ColorMode mode="dark" bg="surface-default">`.
+- Variants that used to force dark mode now follow the page, so they render light. Card `navy` and `hyper`, Tabs `block`, and ProgressBar `blue` each get a `color-roles:` comment that says how to keep them dark: `<ColorMode mode="dark">`.
 - ProgressBar's `variant` prop is removed, so the codemod deletes it. A `blue` bar's comment takes its place. A `variant` set from an expression is left with a warning.
 - A variant set from a variable gets a warning listing the values that changed.
 - An Alert anywhere adds a checklist item. Its `general`, `success` and `error` fills are light tints now, so custom children with light text need a look.
