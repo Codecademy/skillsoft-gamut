@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { css, variant, zIndexes } from '@skillsoft/gamut-styles';
+import { css, variant } from '@skillsoft/gamut-styles';
 import { useMemo } from 'react';
 
 import { Anchor } from '../../Anchor';
@@ -129,10 +129,7 @@ export const PreviewTipContents: React.FC<PreviewTipContentsProps> = ({
   );
 };
 
-type PreviewTipShadowProps = Pick<
-  TipPlacementComponentProps,
-  'alignment' | 'zIndex'
->;
+type PreviewTipShadowProps = Pick<TipPlacementComponentProps, 'alignment'>;
 
 export const PreviewTipPattern = styled(Box)(
   css({
@@ -143,27 +140,18 @@ export const PreviewTipPattern = styled(Box)(
 
 export const PreviewTipShadow: React.FC<PreviewTipShadowProps> = ({
   alignment,
-  zIndex,
 }) => {
   const shadowAlignment = getShadowAlignment(alignment);
   const Pattern = useCheckerPattern();
 
   if (!Pattern) return null;
 
-  // The shadow sits two layers below the tip. Resolve a token name to its numeric value so
-  // we can offset it; a raw number is used directly; anything else (a CSS global) falls back.
-  const numericZIndex =
-    typeof zIndex === 'number'
-      ? zIndex
-      : typeof zIndex === 'string' && zIndex in zIndexes
-      ? zIndexes[zIndex as keyof typeof zIndexes]
-      : undefined;
-
+  // The tip's wrapper is a stacking context, so `underlay` keeps the pattern behind the tip's content.
   return (
     <PreviewTipPattern
       aria-hidden
       color={checkerPatternColor}
-      zIndex={numericZIndex ? numericZIndex - 2 : 'underlay'}
+      zIndex="underlay"
       {...shadowAlignment}
     >
       <Pattern />
