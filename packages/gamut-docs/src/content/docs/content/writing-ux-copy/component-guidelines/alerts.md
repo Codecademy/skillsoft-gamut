@@ -5,7 +5,7 @@ description: Make clear what you're alerting the reader to, then clarify next st
 
 [Alerts](/components/feedback/alert/) display important information and, if relevant, the actions a reader needs to take to resolve them.
 
-Alerts are similar to [error messages](/guides/writing-ux-copy/component-guidelines/error-messages/), but the approach differs slightly: an error message explains what went wrong and how to proceed, while with an alert, nothing has gone wrong _yet_. An alert should make clear what the issue or information is, and how to proceed — sometimes the reader needs to act, and sometimes they just need to know that _we'll_ act within a specific timeframe.
+Alerts are similar to [error messages](/content/writing-ux-copy/component-guidelines/error-messages/), but the approach differs slightly: an error message explains what went wrong and how to proceed, while with an alert, nothing has gone wrong _yet_. An alert should make clear what the issue or information is, and how to proceed — sometimes the reader needs to act, and sometimes they just need to know that _we'll_ act within a specific timeframe.
 
 ## Examples
 
@@ -14,7 +14,7 @@ Alerts are similar to [error messages](/guides/writing-ux-copy/component-guideli
 | `general`, with a CTA | "Please verify your email so we can make sure your account is secure. A link has been sent to name@email.com." — CTA: "Resend verification" |
 | `success`             | "Success! Your content has been assigned."                                                                                                  |
 | `error`               | "We were unable to add this team member. Please refresh the page and try again."                                                            |
-| `notice`, with a CTA  | "Maintenance: Codecademy will be offline between 2AM and 4AM EST." — CTA: "Learn more"                                                      |
+| `notice`, with a CTA  | "Maintenance: Skillsoft will be offline between 2AM and 4AM EST." — CTA: "Learn more"                                                       |
 | `feature`, with a CTA | "Update your profile with your name to help your team with account management." — CTA: "Add your name"                                      |
 
 ## Best practices

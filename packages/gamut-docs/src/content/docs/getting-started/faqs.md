@@ -1,6 +1,8 @@
 ---
 title: FAQs
 description: Frequently asked questions about using and contributing to Gamut.
+sidebar:
+  order: 6
 ---
 
 ## What is the contribution process?
@@ -36,4 +38,4 @@ As a rule of thumb:
 
 ## What's going on with accessibility?
 
-Codecademy is committed to [WCAG 2.2](https://www.w3.org/WAI/standards-guidelines/wcag) accessibility, and it's a must-have in Gamut. Every component is expected to be fully AA compliant, and tested for accessibility via [Storybook's accessibility testing](https://storybook.js.org/docs/writing-tests/accessibility-testing) — visible under each story's Accessibility tab, and run in CI.
+Skillsoft is committed to [WCAG 2.2](https://www.w3.org/WAI/standards-guidelines/wcag) accessibility, and it's a must-have in Gamut. Every component is expected to be fully AA compliant, and tested for accessibility via [Storybook's accessibility testing](https://storybook.js.org/docs/writing-tests/accessibility-testing) — visible under each story's Accessibility tab, and run in CI.

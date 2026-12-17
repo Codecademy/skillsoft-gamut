@@ -3,7 +3,7 @@ title: DIY UX writing in 8 steps
 description: Follow these steps to write clear, useful UI copy.
 ---
 
-For best practices writing for a specific component — alerts, errors, confirmation dialogs, and the rest — see [Component guidelines](/guides/writing-ux-copy/component-guidelines/).
+For best practices writing for a specific component — alerts, errors, confirmation dialogs, and the rest — see [Component guidelines](/content/writing-ux-copy/component-guidelines/).
 
 ## 1. Consider the big picture
 
@@ -40,7 +40,7 @@ Paste your writing into [Hemingway App](https://hemingwayapp.com/):
 
 ## 7. Do a style check
 
-Check your writing against Codecademy's brand voice guidelines, and keep these in mind:
+Check your writing against [Voice & tone](/content/voice-and-tone/), and keep these in mind:
 
 - Use sentence case for headings and button copy.
 - Always use oxford commas.

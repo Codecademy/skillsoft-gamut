@@ -1,9 +1,9 @@
 ---
 title: Voice & tone
-description: How Gamut's documentation and Codecademy's product copy sound.
+description: How Gamut's documentation and Skillsoft's product copy sound.
 ---
 
-These principles describe how Gamut's own documentation is written; the same voice and tone should carry through to product copy that uses Gamut components. For copy guidance specific to a component — alerts, toasts, confirmation dialogs, and the rest — see [Writing UX copy](/guides/writing-ux-copy/).
+These principles describe how Gamut's own documentation is written; the same voice and tone should carry through to product copy that uses Gamut components. For copy guidance specific to a component — alerts, toasts, confirmation dialogs, and the rest — see [Writing UX copy](/content/writing-ux-copy/).
 
 ## Voice and tone
 
@@ -36,7 +36,7 @@ Spell out an abbreviation on first use — "Web Content Accessibility Guidelines
 
 - Sentence case for headings, buttons, and UI text.
 - `PascalCase` for component names, `camelCase` for props and variables.
-- Capitalize proper nouns: Codecademy, Storybook, Figma, GitHub.
+- Capitalize proper nouns: Skillsoft, Storybook, GitHub.
 
 ## Inclusivity
 
