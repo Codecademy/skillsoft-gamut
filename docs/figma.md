@@ -1,9 +1,6 @@
----
-title: Figma
-description: Figma Make kit, Code Connect, and Dev Mode MCP for Codecademy + Skillsoft employees.
-sidebar:
-  label: Overview
----
+# Figma
+
+Figma Make kit, Code Connect, and Dev Mode MCP for Codecademy + Skillsoft employees.
 
 ## Figma Make
 
@@ -15,5 +12,5 @@ Maintainers update the published kit directly in Figma, uploading or editing gui
 
 For generating code from Figma designs:
 
-- [Code Connect](/foundations/tooling/figma/code-connect/)
-- [Figma MCP](/foundations/tooling/figma/figma-mcp/)
+- [Code Connect](./figma-code-connect.md)
+- [Figma MCP](./figma-mcp.md)

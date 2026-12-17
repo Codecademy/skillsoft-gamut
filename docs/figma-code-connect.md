@@ -1,7 +1,6 @@
----
-title: Code Connect
-description: Exploring Code Connect features in Figma.
----
+# Code Connect
+
+Exploring Code Connect features in Figma.
 
 Code Connect gives Figma the actual code behind a component, so the Figma MCP can generate more accurate code snippets for designs that use it. See [Figma's Code Connect documentation](https://www.figma.com/code-connect-docs/) for more.
 

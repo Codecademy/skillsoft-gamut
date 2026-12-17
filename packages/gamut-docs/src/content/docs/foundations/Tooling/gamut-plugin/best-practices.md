@@ -56,7 +56,3 @@ Installed into app repos via `gamut plugin install`, from [`packages/gamut-agent
 Available only in the Gamut repo itself, never exported — read natively from [`.claude/skills/`](https://github.com/Codecademy/gamut/tree/main/.claude/skills/) by Claude Code, and by Cursor via its Claude-compatibility path.
 
 - `gamut-create-skill` — blueprint playbook for authoring a new Gamut agent skill from scratch.
-
-## Design-to-code (Figma MCP)
-
-MCP-generated code is experimental — always validate and adapt it before shipping. See [Figma MCP](/foundations/tooling/figma/figma-mcp/) for setup and prompting. [Code Connect](/foundations/tooling/figma/code-connect/) improves MCP output when a design uses connected Gamut components.

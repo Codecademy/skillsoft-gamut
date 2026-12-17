@@ -1,7 +1,6 @@
----
-title: Figma MCP
-description: Set up the Figma MCP to enable design-to-code generation, exclusive to Codecademy + Skillsoft employees.
----
+# Figma MCP
+
+Set up the Figma MCP to enable design-to-code generation, exclusive to Codecademy + Skillsoft employees.
 
 MCP-generated code is experimental — always validate and adapt it to your own needs rather than shipping it directly. Using the Figma MCP requires a Dev or Full Figma account.
 

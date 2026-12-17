@@ -11,7 +11,7 @@ See also: [`gamut-accessibility`](../../../packages/gamut/agent-tools/skills/gam
 
 Docs site sources:
 
-- `packages/gamut-docs/src/content/docs/guides/writing-guidance.md` — the source of every convention in this skill
+- `docs/writing-guidance.md` — the source of every convention in this skill
 - `packages/gamut-docs/src/content/docs/components/status/badge.mdx` · `packages/gamut-docs/src/content/docs/components/feedback/alert.mdx` — reference component pages to imitate
 
 ## Reference files
@@ -48,12 +48,10 @@ Documentation is derived, not invented. Read the real artifacts first:
 | The header's **Source** link             | The actual source path; build the URL from it (see [`component-docs.md`](./references/component-docs.md)) |
 | The header's **Status**                  | The component's real state — do not default to `Current` without checking                                 |
 | Story embeds (`<StoryEmbed file story>`) | The stories file's path and the story's export name, read from the `.stories.tsx` source                  |
-| Anatomy diagram (`<FigmaEmbed url>`)     | An existing Figma frame with a `node-id`, or a `TODO:` for a designer                                     |
 | Internal links                           | The target page's path under `packages/gamut-docs/src/content/docs/`                                      |
 | Accessibility considerations             | The implementation — verify focus handling, roles, and keyboard behavior rather than asserting them       |
-| The header's **Figma** link              | An existing doc for a sibling component, or ask the user                                                  |
 
-Never invent a Figma URL, a prop, a variant name, a story file or export name, or an accessibility guarantee. When a value is not determinable from the repo, write `TODO:` with what is needed and tell the user in your summary. A placeholder costs the team one minute; a plausible-looking fabricated Figma node id or a prop that does not exist costs a debugging session and quietly erodes trust in every other page.
+Never invent a prop, a variant name, a story file or export name, or an accessibility guarantee. When a value is not determinable from the repo, write `TODO:` with what is needed and tell the user in your summary. A placeholder costs the team one minute; a prop that does not exist costs a debugging session and quietly erodes trust in every other page.
 
 If the component already has an `.mdx` file, read it before editing. Match its established terms rather than introducing synonyms.
 
@@ -76,7 +74,7 @@ These come from the Gamut writing guide and hold across every kind of documentat
 - `PascalCase` for components, `camelCase` for props and variables, `SCREAMING_SNAKE_CASE` for true constants.
 - First mention is "the `Box` component"; after that, "the component".
 - Pluralize the word, not the identifier: "These `Box` components are…", not "These `Boxes` are…".
-- Capitalize proper nouns: Codecademy, Storybook, Figma, GitHub.
+- Capitalize proper nouns: Codecademy, Storybook, GitHub.
 
 **Formatting**
 
@@ -109,11 +107,11 @@ Check your own output against this list:
 
 1. Every prop, variant, and story export you named exists in the source. Re-grep the ones you are least sure about.
 2. Every `<StoryEmbed>` and `<StoryLink>` names a real stories file and export (the docs build fails on a miss), and every internal link matches a real page path.
-3. No fabricated Figma URL. Unresolved values are marked `TODO:` and surfaced in your summary.
+3. Nothing is fabricated. Unresolved values are marked `TODO:` and surfaced in your summary.
 4. Headings are sentence case, start at `##`, and skip no levels.
 5. Code identifiers are in backticks; the component name is never pluralized.
 6. No directional language, no "click here", no `$` in shell blocks.
 7. Story examples are self-contained and copy-pasteable — see the **Show code** section in [`stories.md`](./references/stories.md).
 8. The prose pass ran, and no sentence survives that would fit another component's page.
 
-Then tell the user what you changed, and list anything you left as `TODO:` along with what it needs — a Figma link, a designer's anatomy export, a status confirmation.
+Then tell the user what you changed, and list anything you left as `TODO:` along with what it needs, such as a status confirmation or a story that doesn't exist yet.
