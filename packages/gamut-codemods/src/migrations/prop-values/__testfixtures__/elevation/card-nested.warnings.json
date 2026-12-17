@@ -1,0 +1,5 @@
+[
+  "fixture.tsx:7 Card pattern was removed, so it was dropped",
+  "fixture.tsx:8 Card pattern was removed, so it was dropped",
+  "Lines was only used by a dropped prop, so it was removed."
+]

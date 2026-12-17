@@ -1,4 +1,4 @@
-import { useTheme } from '@emotion/react';
+import { Theme, useTheme } from '@emotion/react';
 import styled from '@emotion/styled';
 import { themed } from '@skillsoft/gamut-styles';
 
@@ -18,6 +18,9 @@ export const useShadows = (state: string) => {
     rest: theme.depth.low,
     dynamic: theme.elevation[`${state}-shadow`],
     themedShadow: themed('elevation.rest-shadow'),
+    grouped: (theme as Theme).depth['low-hover'],
+    wrapped: (theme.depth)['low-hover'],
+    quoted: theme.depth.low,
     config: { elevation: 2 }.elevation,
   };
 };

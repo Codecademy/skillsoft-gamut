@@ -23,7 +23,13 @@ import type { Edit, SpliceMigration, Warn } from '../../lib/types';
 interface MemberNode {
   type: string;
   object: MemberNode;
-  property: { type: string; name?: string; value?: unknown };
+  property: {
+    type: string;
+    name?: string;
+    value?: unknown;
+    start: number;
+    end: number;
+  };
   computed?: boolean;
   optional?: boolean;
   start: number;
@@ -57,6 +63,51 @@ const accessor = (key: string, optional: boolean) => {
   return `${optional ? '?.' : ''}['${key}']`;
 };
 
+/*
+  Renames one accessor in place, touching only its own text, so grouping
+  parentheses and optional chaining around it stay: `(theme as Theme)
+  .elevation` and `(theme.elevation)['hover-shadow']` keep their parens.
+  A computed key keeps its quote style. A dot key that can't stay a dot key
+  (`.x` -> `['low-hover']`) replaces its `.` or `?.` too.
+*/
+const keyEdit = (member: MemberNode, key: string, source: string): Edit => {
+  const { property, computed } = member;
+  if (computed) {
+    // `['rest-shadow']` -> `.low` when the brackets hold only the key.
+    let open = property.start;
+    while (open > 0 && /\s/.test(source[open - 1])) open -= 1;
+    open -= 1;
+    let close = property.end;
+    while (close < source.length && /\s/.test(source[close])) close += 1;
+    if (IDENTIFIER.test(key) && source[open] === '[' && source[close] === ']') {
+      const optional = source.slice(open - 2, open) === '?.';
+      return {
+        start: optional ? open - 2 : open,
+        end: close + 1,
+        text: accessor(key, optional),
+      };
+    }
+    const quote = source[property.start];
+    return {
+      start: property.start,
+      end: property.end,
+      text: `${quote}${key}${quote}`,
+    };
+  }
+  if (IDENTIFIER.test(key)) {
+    return { start: property.start, end: property.end, text: key };
+  }
+  let dot = property.start;
+  while (dot > 0 && /\s/.test(source[dot - 1])) dot -= 1;
+  dot -= 1; // the `.`
+  const optional = source[dot - 1] === '?';
+  return {
+    start: optional ? dot - 1 : dot,
+    end: property.end,
+    text: accessor(key, optional),
+  };
+};
+
 const importsFrom = (j: JSCodeshift, root: Collection, prefixes: string[]) =>
   root
     .find(j.ImportDeclaration)
@@ -70,6 +121,7 @@ const scaleEdits = (
   j: JSCodeshift,
   root: Collection,
   scale: ThemeKeyChanges,
+  source: string,
   warn: Warn
 ): Edit[] => {
   const edits: Edit[] = [];
@@ -116,14 +168,7 @@ const scaleEdits = (
         )}. ${note}`
       );
     }
-    edits.push({
-      start: member.object.end,
-      end: parent.end,
-      text: `${accessor(scale.to, !!member.optional)}${accessor(
-        to,
-        !!parent.optional
-      )}`,
-    });
+    edits.push(keyEdit(member, scale.to, source), keyEdit(parent, to, source));
   };
 
   root.find(j.MemberExpression).forEach(visit);
@@ -172,10 +217,10 @@ export const themeKeys: SpliceMigration = {
   kind: 'splice',
   description:
     'Move reads of a theme scale whose keys changed, as set in the preset manifest: theme.elevation becomes theme.depth.',
-  edits({ j, root, manifest, warn }) {
+  edits({ j, root, source, manifest, warn }) {
     return (manifest.themeKeys ?? []).flatMap((scale) =>
       importsFrom(j, root, scale.packages)
-        ? scaleEdits(j, root, scale, warn)
+        ? scaleEdits(j, root, scale, source, warn)
         : []
     );
   },
