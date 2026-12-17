@@ -15,13 +15,17 @@
  * "<Topic>: Overview", like the links to its other tabs. The Overview keeps
  * the topic's name as its title everywhere else.
  */
-import { defineRouteMiddleware } from '@astrojs/starlight/route-data';
+import {
+  defineRouteMiddleware,
+  type StarlightRouteData,
+} from '@astrojs/starlight/route-data';
 import { getCollection } from 'astro:content';
 
 import { getTopicTabs, hrefFromId, TOPIC_TAB_LABELS } from './lib/topicTabs';
 
-type RouteData = App.Locals['starlightRoute'];
-type SidebarEntry = RouteData['sidebar'][number];
+// Imported rather than read from `App.Locals`, which only knows Starlight's
+// types once Astro has generated `.astro/types.d.ts`.
+type SidebarEntry = StarlightRouteData['sidebar'][number];
 type SidebarLink = Extract<SidebarEntry, { type: 'link' }>;
 
 // Uncollapses every group on the way to `target`. Returns whether it was found.
