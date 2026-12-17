@@ -21,6 +21,8 @@
  * through the tabs.
  */
 
+import type { PageStatus } from './pageStatus';
+
 export const TOPIC_TABS = ['overview', 'usage', 'tokens', 'reference'] as const;
 
 export type TopicTab = (typeof TOPIC_TABS)[number];
@@ -46,12 +48,15 @@ export interface TopicTabsData {
   topic: string;
   /** The Overview page's URL, which the sidebar links to. */
   overviewHref: string;
+  /** The Overview's `status` and `source`, shown on every tab. */
+  status?: PageStatus;
+  source?: string;
   tabs: TopicTabLink[];
 }
 
 interface TabEntry {
   id: string;
-  data: { title: string; tab?: TopicTab };
+  data: { title: string; tab?: TopicTab; status?: PageStatus; source?: string };
 }
 
 /** The folder a topic page belongs to: its own id for the Overview. */
@@ -105,6 +110,8 @@ export const getTopicTabs = (
   return {
     topic: overview.data.title,
     overviewHref: hrefFromId(overview.id, base),
+    status: overview.data.status,
+    source: overview.data.source,
     tabs,
   };
 };

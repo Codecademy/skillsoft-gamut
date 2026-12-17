@@ -41,29 +41,33 @@ Storybook also generates a docs page for each story group from the component's p
 
 ## Frontmatter and header
 
-Frontmatter takes only `title` and `description`. The `description` says what the component is, in one sentence.
+Frontmatter takes `title`, `description`, `status` and `source`. The `description` says what the component is, in one sentence.
 
-The header is a plain-text line directly after the imports, not a component:
+The site shows `status` and `source` as the header line, directly under the page title and above any tab bar. Don't write a status line in the page body.
 
 ```mdx
 ---
 title: Badge
 description: A small, read-only label for statuses, attributes, or emphasized information.
+status: Current
+source: https://github.com/Codecademy/gamut/blob/main/packages/gamut/src/Badge
 ---
 
 import StoryEmbed from '~/components/StoryEmbed.astro';
 
-**Status:** Current · [Source](https://github.com/Codecademy/gamut/blob/main/packages/gamut/src/Badge)
+## Usage
 ```
 
-Status values carry a promise to the reader, so pick deliberately rather than defaulting:
+On a component split into tabs, set them on the Overview page only; every tab shows the Overview's values.
+
+Status values carry a promise to the reader, so pick deliberately rather than defaulting. The build rejects any other value:
 
 - `Current`: stable, recommended for use
 - `Updating`: in progress, the API may change
 - `Deprecated`: still supported but slated for deletion; do not use for new work
 - `Static`: reference material, no active development
 
-The Source link points at the component's directory or file on `main`. Build it from the real path on disk.
+`source` points at the component's directory or file on `main`. Build it from the real path on disk.
 
 ## Section backbone for a component page
 

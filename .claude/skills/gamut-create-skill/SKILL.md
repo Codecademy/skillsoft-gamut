@@ -241,7 +241,7 @@ If `Aside` is not yet imported, add it:
 import { Aside } from '@astrojs/starlight/components';
 ```
 
-Place the tip immediately after the `**Status:**` line:
+Place the tip directly after the imports, before `## Usage`:
 
 ```mdx
 <Aside type="tip">

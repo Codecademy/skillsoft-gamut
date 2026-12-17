@@ -45,8 +45,8 @@ Documentation is derived, not invented. Read the real artifacts first:
 | To write                                 | Read                                                                                                      |
 | ---------------------------------------- | --------------------------------------------------------------------------------------------------------- |
 | Prop names, types, defaults, variants    | The component's props type and implementation in `packages/gamut/src/<ComponentName>/`                    |
-| The header's **Source** link             | The actual source path; build the URL from it (see [`component-docs.md`](./references/component-docs.md)) |
-| The header's **Status**                  | The component's real state — do not default to `Current` without checking                                 |
+| The `source` frontmatter                 | The actual source path; build the URL from it (see [`component-docs.md`](./references/component-docs.md)) |
+| The `status` frontmatter                 | The component's real state — do not default to `Current` without checking                                 |
 | Story embeds (`<StoryEmbed file story>`) | The stories file's path and the story's export name, read from the `.stories.tsx` source                  |
 | Internal links                           | The target page's path under `packages/gamut-docs/src/content/docs/`                                      |
 | Accessibility considerations             | The implementation — verify focus handling, roles, and keyboard behavior rather than asserting them       |

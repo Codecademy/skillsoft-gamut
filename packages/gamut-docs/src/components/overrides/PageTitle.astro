@@ -1,15 +1,20 @@
 ---
 /*
- * Starlight's page title, with the topic tab bar under it on a topic page
- * (see `src/lib/topicTabs.ts`). Every tab shows the topic's name as its
- * heading. Search indexes the page's own title instead ("Color: Usage"), so a
- * result names the tab it lands on.
+ * Starlight's page title, then the page's status line (`status` and `source`
+ * in frontmatter), then the topic tab bar on a topic page (see
+ * `src/lib/topicTabs.ts`).
+ *
+ * Every tab shows the topic's name as its heading and the Overview's status.
+ * Search indexes the page's own title instead ("Color: Usage"), so a result
+ * names the tab it lands on.
  */
 import Default from '@astrojs/starlight/components/PageTitle.astro';
 
+import PageStatus from '../PageStatus.astro';
 import { TopicTabs } from '../TopicTabs';
 
 const { topicTabs, starlightRoute } = Astro.locals;
+const { status, source } = topicTabs ?? starlightRoute.entry.data;
 ---
 
 {
@@ -21,10 +26,14 @@ const { topicTabs, starlightRoute } = Astro.locals;
       >
         {topicTabs.topic}
       </h1>
+      <PageStatus status={status} source={source} />
       <TopicTabs {...topicTabs} />
     </>
   ) : (
-    <Default />
+    <>
+      <Default />
+      <PageStatus status={status} source={source} />
+    </>
   )
 }
 

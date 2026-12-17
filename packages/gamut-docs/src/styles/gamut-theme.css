@@ -255,9 +255,14 @@
   /* action-primary-pressed */
   --sl-color-accent-high: var(--color-palette-primary-1000);
 
-  /* surface-raised */
+  /* surface-default, for the header and sidebar */
+  --sl-color-bg-nav: var(--color-palette-neutral-light-100);
+  --sl-color-bg-sidebar: var(--color-palette-neutral-light-100);
 
-  --sl-color-bg-nav: var(--color-white);
+  /* action-primary, for links */
+  --sl-color-text-accent: var(--color-palette-primary-800);
+  /* text-inverse, for labels on an action-primary fill */
+  --sl-color-text-invert: var(--color-palette-neutral-light-200);
 }
 
 :root[data-theme="dark"] {
@@ -288,9 +293,14 @@
   /* action-primary-pressed */
   --sl-color-accent-high: var(--color-palette-primary-200);
 
-  /* surface-sunken */
+  /* surface-default, for the header and sidebar */
+  --sl-color-bg-nav: var(--color-palette-neutral-dark-1100);
+  --sl-color-bg-sidebar: var(--color-palette-neutral-dark-1100);
 
-  --sl-color-bg-nav: var(--color-black);
+  /* action-primary, for links */
+  --sl-color-text-accent: var(--color-palette-primary-400);
+  /* text-inverse, for labels on an action-primary fill */
+  --sl-color-text-invert: var(--color-palette-neutral-dark-1000);
 }
 
 /*
@@ -317,4 +327,126 @@
 
 .topic-tabs a {
   text-decoration: none;
+}
+
+/*
+ * Starlight draws a divider between the title panel and the page body. The
+ * title's size already sets it apart, so the divider goes and the body moves
+ * up to close the gap. On a topic page the tab bar sits at the bottom of the
+ * title panel, and its line is the only one.
+ */
+.content-panel + .content-panel {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.content-panel:has(.topic-tabs) {
+  padding-bottom: 0;
+}
+
+.content-panel:has(.topic-tabs) + .content-panel {
+  padding-top: 1.5rem;
+}
+
+/*
+ * The current sidebar entry. Starlight fills it with its accent color, which
+ * is blue in light mode and near-white in dark. Gamut marks a chosen item with
+ * the state-selected tint under text-default, the same in both modes.
+ *
+ * On a topic's Usage and Tokens tabs, the sidebar also marks the topic's
+ * Overview link, with `aria-current="true"` (src/routeData.ts).
+ */
+.sidebar-content a[aria-current="page"],
+.sidebar-content a[aria-current="page"]:hover,
+.sidebar-content a[aria-current="page"]:focus,
+.sidebar-content a[aria-current="true"],
+.sidebar-content a[aria-current="true"]:hover,
+.sidebar-content a[aria-current="true"]:focus {
+  font-weight: 600;
+  /* text-default */
+  color: var(--sl-color-gray-2);
+  /* state-selected */
+  background-color: var(--color-palette-primary-600-a8);
+}
+
+/*
+ * The topic list at the top of the sidebar (starlight-sidebar-topics). The
+ * plugin colors the current topic with accent-high in dark mode and accent in
+ * light. Both modes use action-primary here, with the icon's box filled in
+ * action-primary under a text-inverse icon.
+ */
+:root
+  .starlight-sidebar-topics
+  a:is(.starlight-sidebar-topics-current, :hover, :focus-visible) {
+  /* action-primary */
+  color: var(--sl-color-accent);
+}
+
+:root
+  .starlight-sidebar-topics
+  a:is(.starlight-sidebar-topics-current, :hover, :focus-visible)
+  .starlight-sidebar-topics-icon {
+  /* action-primary */
+  background-color: var(--sl-color-accent);
+  border-color: var(--sl-color-accent);
+  /* text-inverse */
+  color: var(--sl-color-text-invert);
+}
+
+/*
+ * A divider above a sidebar entry, set with `attrs: { class:
+ * 'sidebar-group-start' }` in astro.config.mjs. Design tokens uses it to
+ * separate its hub pages from the topics.
+ */
+.sidebar-content li:has(> a.sidebar-group-start) {
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  /* border-subtle */
+  border-top: 1px solid var(--sl-color-gray-5);
+}
+
+/*
+ * Sidebar group labels. Starlight styles every group label like a top-level
+ * one (large, bold, brightest text), so a nested family such as System props
+ * looked the same as its bucket, Styling. Below the top level, a
+ * group label looks like the links next to it; the caret is what marks it as
+ * a group. Top-level labels keep Starlight's style.
+ */
+.sidebar-content ul:not(.top-level) .group-label > .large {
+  font-size: inherit;
+  font-weight: 400;
+  /* text-default, as Starlight's sidebar links */
+  color: var(--sl-color-gray-2);
+}
+
+@media (min-width: 50rem) {
+  .sidebar-content ul:not(.top-level) .group-label > .large {
+    font-size: var(--sl-text-sm);
+  }
+}
+
+/*
+ * Section headings in page content, on Gamut's title scale: two steps under
+ * the page title, so a section never reads as a second page title.
+ * Starlight sizes these from its --sl-text-h2 to --sl-text-h4 variables, but
+ * it also uses --sl-text-h4 for the site title and card titles, so these
+ * rules target the headings (and the wrappers Starlight puts around them for
+ * anchor links) instead of changing the variables.
+ */
+.sl-markdown-content
+  :is(h2, .sl-heading-wrapper.level-h2):not(:where(.not-content *)) {
+  /* title-md */
+  font-size: 1.625rem;
+}
+
+.sl-markdown-content
+  :is(h3, .sl-heading-wrapper.level-h3):not(:where(.not-content *)) {
+  /* title-sm */
+  font-size: 1.375rem;
+}
+
+.sl-markdown-content
+  :is(h4, .sl-heading-wrapper.level-h4):not(:where(.not-content *)) {
+  /* title-xs */
+  font-size: 1.25rem;
 }

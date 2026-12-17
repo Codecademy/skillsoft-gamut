@@ -96,8 +96,7 @@ A component's written documentation lives on the docs site, not in Storybook. Ad
 
 A few things specific to writing one of these pages:
 
-- Frontmatter needs only `title` and `description` — there's no `parameters` object.
-- The header is a line of plain text, not a component: `**Status:** <Current|Updating|Deprecated|Static> · [Source](github-url)`.
+- Frontmatter takes `title`, `description`, `status` (`Current`, `Updating`, `Deprecated` or `Static`) and `source` (the component's GitHub URL). There's no `parameters` object. The site shows the status and source under the page title, so don't add a status line to the body.
 - Pull in a live Storybook example with `<StoryEmbed file="CTAButton.stories.tsx" story="Default" height="..." />` instead of retyping a prop table or re-describing a variation — Storybook stays the source of truth for that content. `file` is the end of the stories file's path (add parent folders if the file name alone is ambiguous) and `story` is the story's export name. The embed looks up the Storybook id from those, so it keeps working when a story's title moves. Run `yarn nx run storybook:dev` or `yarn nx run storybook:build-storybook` first so the lookup has an index to read. To link to a story from prose instead, use `<StoryLink file="..." story="...">link text</StoryLink>`; never hardcode a Storybook URL, because its id changes when the story's title moves.
 
 A page added under a `components/` category folder appears in the sidebar automatically. A page added anywhere else needs its slug added to its section in `packages/gamut-docs/astro.config.mjs`, unless that section autogenerates its sidebar from a folder.
