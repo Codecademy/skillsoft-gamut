@@ -2,6 +2,7 @@ import type { ComponentType } from 'react';
 
 import {
   AbbreviatedSingleValue,
+  ColorModeMenuPortal,
   CustomContainer,
   CustomInput,
   CustomValueContainer,
@@ -23,6 +24,7 @@ const baseDefaultComponents = {
   Option: IconOptionComponent,
   SingleValue: AbbreviatedSingleValue,
   Input: CustomInput,
+  MenuPortal: ColorModeMenuPortal,
 };
 
 /**

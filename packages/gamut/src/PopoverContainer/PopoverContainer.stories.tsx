@@ -1,8 +1,11 @@
 import { Background } from '@skillsoft/gamut-styles';
 import type { Meta, StoryObj } from '@storybook/react';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
+import { expect, fn, screen, waitFor } from 'storybook/test';
 
-import { FlexBox } from '../Box';
+import { Box, FlexBox } from '../Box';
+import { FillButton } from '../Button';
+import { SelectDropdown } from '../Form/inputs/SelectDropdown';
 import { Text } from '../Typography';
 import { PopoverContainer } from '.';
 
@@ -182,5 +185,51 @@ export const InvertAxis: Story = {
         </FlexBox>
       </FlexBox>
     );
+  },
+};
+
+export const WithSelectDropdown: Story = {
+  args: { inline: false, onRequestClose: fn() },
+  render: function PopoverWithSelect(args) {
+    const target = useRef<HTMLDivElement>(null);
+    const [isOpen, setIsOpen] = useState(false);
+
+    return (
+      <FlexBox minHeight="320px" p={16}>
+        <Box ref={target}>
+          <FillButton onClick={() => setIsOpen(true)}>Open popover</FillButton>
+        </Box>
+        <PopoverContainer
+          {...args}
+          alignment="bottom-start"
+          isOpen={isOpen}
+          targetRef={target}
+          onRequestClose={() => {
+            setIsOpen(false);
+            args.onRequestClose?.();
+          }}
+        >
+          <Background bg="surface-raised" p={16} width="240px">
+            <SelectDropdown
+              aria-label="Fruit"
+              name="popover-fruit"
+              options={['Apple', 'Banana']}
+            />
+          </Background>
+        </PopoverContainer>
+      </FlexBox>
+    );
+  },
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Open popover' }));
+    await userEvent.click(await screen.findByRole('combobox'));
+    await userEvent.click(
+      await screen.findByRole('option', { name: 'Banana' })
+    );
+
+    await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull());
+    screen.getByTestId('popover-content-container');
+    screen.getByText('Banana');
+    await expect(args.onRequestClose).not.toHaveBeenCalled();
   },
 };

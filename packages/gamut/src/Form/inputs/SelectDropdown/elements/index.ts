@@ -10,6 +10,7 @@ export { DropdownButton } from './controls';
 
 export {
   SelectDropdownContext,
+  ColorModeMenuPortal,
   createNoOptionsMessage,
   CustomContainer,
   CustomInput,
