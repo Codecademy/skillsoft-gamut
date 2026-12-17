@@ -55,7 +55,7 @@ export const Popover: React.FC<PopoverProps> = ({
   const popoverRef = useRef<HTMLDivElement>(null);
 
   // Only themes with a pattern underlay draw one; elsewhere the popover keeps its shadow.
-  const Pattern = useCheckerPattern() ? pattern : undefined;
+  const Pattern = useCheckerPattern(pattern ?? null);
 
   const logicalPropsEnabled = useLogicalProperties();
   const isRtl = useElementDir(targetRef) === 'rtl';

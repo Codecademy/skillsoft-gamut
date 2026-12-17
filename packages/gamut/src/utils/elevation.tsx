@@ -3,6 +3,7 @@ import { useTheme } from '@emotion/react';
 import type { PatternProps } from '@skillsoft/gamut-patterns';
 import { CheckerDense } from '@skillsoft/gamut-patterns';
 import type { DepthToken } from '@skillsoft/gamut-styles';
+import { ColorMode } from '@skillsoft/gamut-styles';
 import type * as React from 'react';
 
 /*
@@ -24,20 +25,46 @@ export const depthShadow =
     boxShadow: theme?.depth?.[depth],
   });
 
+export const checkerPatternColor = 'border-subtle' as const;
+
+type PatternComponent = React.ComponentType<PatternProps>;
+
+// One wrapper per pattern, so a re-render doesn't remount it.
+const darkPatterns = new WeakMap<PatternComponent, PatternComponent>();
+
+/*
+ * Draws `Pattern` in dark mode's `border-subtle`, whatever mode the page is
+ * in. `contents` leaves the pattern positioned against its own container.
+ */
+const darkPattern = (Pattern: PatternComponent): PatternComponent => {
+  let Dark = darkPatterns.get(Pattern);
+  if (!Dark) {
+    Dark = (props: PatternProps) => (
+      <ColorMode color={checkerPatternColor} display="contents" mode="dark">
+        <Pattern {...props} />
+      </ColorMode>
+    );
+    darkPatterns.set(Pattern, Dark);
+  }
+  return Dark;
+};
+
 /*
  * The checker pattern behind Popover (and Coachmark), Modal and Dialog,
  * Toast, PreviewTip and the DatePicker calendar is the Codecademy theme's
- * alone (design's map), drawn in `border-subtle`. The other themes separate
- * those surfaces with their edge and shadow instead (design's elevation
+ * alone (design's map). It's always dark, drawn in dark mode's
+ * `border-subtle` even on a light page. The other themes separate those
+ * surfaces with their edge and shadow instead (design's elevation
  * proposal). Themes from before the color system keep the pattern.
  *
  * Returns the pattern to draw, `CheckerDense` unless one is passed, or
- * `null` when the theme has no checker pattern.
+ * `null` when the theme has no checker pattern or no pattern is passed.
  */
 export const useCheckerPattern = (
-  Pattern: React.ComponentType<PatternProps> = CheckerDense
-): React.ComponentType<PatternProps> | null =>
-  useIsCodecademyTheme() ? Pattern : null;
+  // null opts out of the default.
+  Pattern: PatternComponent | null = CheckerDense
+): PatternComponent | null =>
+  useIsCodecademyTheme() && Pattern ? darkPattern(Pattern) : null;
 
 /*
  * How an interactive surface moves on hover, as a CSS transform. The
@@ -52,5 +79,3 @@ export const useIsCodecademyTheme = () => {
   const { colorTheme } = useTheme() as { colorTheme?: string };
   return colorTheme === undefined || colorTheme === 'codecademy';
 };
-
-export const checkerPatternColor = 'border-subtle' as const;

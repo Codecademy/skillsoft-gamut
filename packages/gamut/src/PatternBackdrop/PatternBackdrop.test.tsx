@@ -22,6 +22,16 @@ describe('PatternBackdrop', () => {
     view.getByTitle('Checker Dense');
   });
 
+  it('draws the pattern in dark mode on a light page', () => {
+    const view = renderIn(codecademyTheme);
+    expect(
+      view.getByTitle('Checker Dense').closest('[data-color-mode]')
+    ).toHaveAttribute('data-color-mode', 'dark');
+    expect(
+      view.getByText('Float on okay').closest('[data-color-mode="dark"]')
+    ).toBeNull();
+  });
+
   it('leaves the pattern out in Skillsoft', () => {
     const view = renderIn(gamutTheme);
     view.getByText('Float on okay');
