@@ -5,9 +5,11 @@ import {
   StudyBookIcon,
 } from '@skillsoft/gamut-icons';
 import type { Meta, StoryObj } from '@storybook/react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { expect, fn, screen, waitFor } from 'storybook/test';
 
-import { FlexBox } from '../../Box';
+import { BodyPortal } from '../../BodyPortal';
+import { Box, FlexBox } from '../../Box';
 import { FillButton, IconButton, StrokeButton } from '../../Button';
 import { ToolTip } from '.';
 
@@ -119,6 +121,65 @@ export const Floating: Story = {
 
     await userEvent.click(button);
     await expect(onTipTargetClick).toHaveBeenCalled();
+  },
+};
+
+export const FloatingOverToast: Story = {
+  render: function FloatingOverToast() {
+    const targetRef = useRef<HTMLDivElement>(null);
+    const [toastTop, setToastTop] = useState<number>();
+
+    useLayoutEffect(() => {
+      setToastTop(targetRef.current?.getBoundingClientRect().bottom);
+    }, []);
+
+    return (
+      <FlexBox center py={64}>
+        <Box ref={targetRef}>
+          <ToolTip
+            alignment="bottom-center"
+            id="over-toast"
+            info="Tooltip over a toast"
+            placement="floating"
+          >
+            <FillButton aria-describedby="over-toast">Hover me</FillButton>
+          </ToolTip>
+        </Box>
+        {toastTop !== undefined && (
+          <BodyPortal zIndex="topmost">
+            <Box
+              bg="surface-raised"
+              height="160px"
+              left={0}
+              position="fixed"
+              right={0}
+              top={`${toastTop}px`}
+            >
+              Toast
+            </Box>
+          </BodyPortal>
+        )}
+      </FlexBox>
+    );
+  },
+  play: async ({ canvas, userEvent }) => {
+    const toast = await screen.findByText('Toast');
+    await userEvent.hover(canvas.getByRole('button', { name: 'Hover me' }));
+    await expectFloatingTipShown('Tooltip over a toast');
+
+    const tip = screen
+      .getAllByText('Tooltip over a toast')
+      .find((node) => node.closest('[data-floating="popover"]'))!;
+    await waitFor(async () => {
+      const box = tip.getBoundingClientRect();
+      const cover = toast.getBoundingClientRect();
+      const x =
+        (Math.max(box.left, cover.left) + Math.min(box.right, cover.right)) / 2;
+      const y =
+        (Math.max(box.top, cover.top) + Math.min(box.bottom, cover.bottom)) / 2;
+      await expect(box.bottom).toBeGreaterThan(cover.top);
+      await expect(tip.contains(document.elementFromPoint(x, y))).toBe(true);
+    });
   },
 };
 

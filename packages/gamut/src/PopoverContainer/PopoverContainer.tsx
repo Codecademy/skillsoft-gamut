@@ -293,7 +293,8 @@ export const PopoverContainer: React.FC<PopoverContainerProps> = ({
         /* eslint-disable-next-line @skillsoft/gamut/no-inline-style */
         style={mergedStyle}
         tabIndex={-1}
-        zIndex={inline ? 5 : 'initial'}
+        // Inline popovers sit above in-flow content, sticky headers included, and below the app bar.
+        zIndex={inline ? 'floating' : 'initial'}
         onMouseDownCapture={() => {
           reactMouseDownInsideRef.current = true;
         }}

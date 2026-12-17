@@ -187,6 +187,7 @@ export const FloatingTip: React.FC<TipWrapperProps> = ({
         targetRef={ref}
         variant="secondary"
         widthRestricted={false}
+        zIndex="topmost"
       >
         <FloatingTipTextWrapper
           horizNarrow={narrow && isHorizontalCenter}
