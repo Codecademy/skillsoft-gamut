@@ -6,17 +6,16 @@ import { MARK, markedBefore, staleMark } from '../color-roles/cssVars';
   The old themes' names → the themes that replace them, wherever they're
   imported from gamut-styles:
 
-  - `coreTheme` and `platformTheme` → `codecademyTheme`, the rebuild of the
-    core theme.
-  - `adminTheme`, `percipioTheme` and `lxStudioTheme` → `gamutTheme`, the
-    default theme.
+  - `coreTheme`, `platformTheme` and `adminTheme` → `codecademyTheme`, the
+    rebuild of the core theme.
+  - `percipioTheme` and `lxStudioTheme` → `gamutTheme`, the default theme.
   All five are removed.
   - Every old theme type (`CoreTheme`, `PercipioTheme`, …) → `GamutTheme`,
     which types every theme, and each `*ThemeShape` → `GamutThemeShape`.
 
   An aliased import (`percipioTheme as theme`) only has its imported name
   changed. An unaliased one is renamed everywhere the file uses it. Two old
-  names that land on one new name (`adminTheme` and `percipioTheme`, say)
+  names that land on one new name (`coreTheme` and `adminTheme`, say)
   would import it twice, so the second import is dropped.
 
   `<GamutProvider theme={gamutTheme}>` passes the default, so the prop goes,
@@ -33,7 +32,7 @@ const PLATFORM_DARK =
 const OLD_THEMES: Record<string, 'gamut' | 'codecademy'> = {
   core: 'codecademy',
   percipio: 'gamut',
-  admin: 'gamut',
+  admin: 'codecademy',
   platform: 'codecademy',
   lxStudio: 'gamut',
 };
@@ -79,7 +78,7 @@ export const colorRolesThemes: SpliceMigration<ColorRolesManifest> = {
   name: 'color-roles-themes',
   kind: 'splice',
   description:
-    'Rename the old themes to the themes that replace them: coreTheme and platformTheme to codecademyTheme, adminTheme, percipioTheme and lxStudioTheme to gamutTheme.',
+    'Rename the old themes to the themes that replace them: coreTheme, platformTheme and adminTheme to codecademyTheme, percipioTheme and lxStudioTheme to gamutTheme.',
   edits({ j, root, source, note, warn, manifest }) {
     const edits: Edit[] = [];
     const seen = new Set<number>();
