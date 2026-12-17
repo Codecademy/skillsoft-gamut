@@ -4,6 +4,7 @@ import type * as React from 'react';
 
 import type { FontConfig } from '../utilities/fontUtils';
 import { getFonts } from '../utilities/fontUtils';
+import { mediaQueries } from '../variables/responsive';
 
 /**
  * Typography component that applies global typography styles to the application.
@@ -67,19 +68,27 @@ export const Typography: React.FC<{ theme: Theme }> = ({ theme }) => {
       }
 
       h1 {
-        font-size: ${theme.fontSize[64]};
+        font-size: ${theme.fontSize[50]};
       }
       h2 {
-        font-size: ${theme.fontSize[44]};
+        font-size: ${theme.fontSize[42]};
+      }
+      ${mediaQueries.sm} {
+        h1 {
+          font-size: ${theme.fontSize[62]};
+        }
+        h2 {
+          font-size: ${theme.fontSize[46]};
+        }
       }
       h3 {
         font-size: ${theme.fontSize[34]};
       }
       h4 {
-        font-size: ${theme.fontSize[26]};
+        font-size: ${theme.fontSize[28]};
       }
       h5 {
-        font-size: ${theme.fontSize[22]};
+        font-size: ${theme.fontSize[24]};
       }
       h6 {
         font-size: ${theme.fontSize[20]};
