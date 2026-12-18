@@ -57,6 +57,18 @@ const config: StorybookConfig = {
 
   docs: {},
 
+  /*
+   * `test-only` marks a story kept for its `play` test that shows readers
+   * nothing new. Vitest still runs it, but docs pages leave it out and the
+   * sidebar hides it until someone selects the tag in the tag filter.
+   */
+  tags: {
+    'test-only': {
+      excludeFromDocsStories: true,
+      defaultFilterSelection: 'exclude',
+    },
+  },
+
   typescript: {
     reactDocgen: 'react-docgen-typescript',
     reactDocgenTypescriptOptions: {

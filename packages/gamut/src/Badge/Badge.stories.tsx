@@ -1,6 +1,9 @@
 import * as icons from '@skillsoft/gamut-icons';
 import type { Meta, StoryObj } from '@storybook/react';
 
+import type { A11yGridRow } from '~storybook/blocks';
+import { a11yGridStory } from '~storybook/blocks';
+
 import { Box, FlexBox } from '../Box';
 import { Badge } from '.';
 
@@ -19,6 +22,41 @@ const meta: Meta<typeof Badge> = {
 
 export default meta;
 type Story = StoryObj<typeof Badge>;
+
+const variants = [
+  'primary',
+  'secondary',
+  'tertiary',
+  'tertiaryFill',
+  'accent',
+] as const;
+
+const grid = {
+  columns: ['md', 'md with icon', 'sm', 'sm with icon'],
+  rows: variants.map(
+    (variant): A11yGridRow => ({
+      label: variant,
+      cells: {
+        md: <Badge variant={variant}>New</Badge>,
+        'md with icon': (
+          <Badge icon={icons.MiniStarIcon} variant={variant}>
+            New
+          </Badge>
+        ),
+        sm: (
+          <Badge size="sm" variant={variant}>
+            New
+          </Badge>
+        ),
+        'sm with icon': (
+          <Badge icon={icons.MiniStarIcon} size="sm" variant={variant}>
+            New
+          </Badge>
+        ),
+      },
+    })
+  ),
+};
 
 export const Default: Story = {
   args: {},
@@ -84,4 +122,24 @@ export const Custom: Story = {
       />
     </FlexBox>
   ),
+};
+
+export const BadgeGamutLight: Story = {
+  tags: ['test-only'],
+  ...a11yGridStory('gamutLight', grid),
+};
+
+export const BadgeGamutDark: Story = {
+  tags: ['test-only'],
+  ...a11yGridStory('gamutDark', grid),
+};
+
+export const BadgeCodecademyLight: Story = {
+  tags: ['test-only'],
+  ...a11yGridStory('codecademyLight', grid),
+};
+
+export const BadgeCodecademyDark: Story = {
+  tags: ['test-only'],
+  ...a11yGridStory('codecademyDark', grid),
 };

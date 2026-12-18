@@ -50,6 +50,31 @@ If the story's name needs "and", it's two stories. A failing `play` stops at its
 - **A known bug.** The story shows a ticketed bug that would fail the run today (Video `YoutubeWithCaptions`, Markdown `WithoutPlayerEmbed`). Keep the story and its tag as they are until the fix lands, and remove the tag in the change that fixes the bug.
 - **A catalog gallery.** Full galleries of icons, illustrations, and patterns render every asset, and testing each one isn't worth the run time.
 
+### Stories tagged `test-only`
+
+`tags: ['test-only']` is the opposite of `!test`: the story stays in the Vitest run, so its `play` and axe still run, but readers never see it. Storybook's docs pages leave it out, the sidebar hides it until someone selects the tag in the sidebar's tag filter, and the gamut-docs build fails if a page embeds or links it. The tag is defined in `packages/.storybook/main.ts`.
+
+It has two uses:
+
+- **A behavior test readers don't need to see.** The story exists for its `play`, and its render shows nothing the playground or another story doesn't: an edge case (empty options, numeric values), a precedence rule (a deprecated prop against its replacement), a regression check, or a state a control already reaches. A story readers learn from stays visible, even when its `play` is the main reason it exists.
+- **An a11y grid.** axe only checks what renders, and only in the color mode the story renders in. A grid story renders every variant, size, and visual state of a component side by side in one color mode and theme, so one axe run covers every value, dark mode included. Each component gets four grids, one per theme and mode (Gamut and Codecademy, light and dark), all tagged `test-only`. `ButtonExamples.stories.tsx` is the reference. Readers see the playground and the docs page's prose instead.
+
+Rules for every `test-only` story:
+
+- The first story in a file is the docs page's playground, so it is never `test-only`. Storybook's `Primary` and `Controls` blocks read it whatever its tags, and the docs page's sidebar entry takes its tags, so a `test-only` first story hides the whole docs page.
+- When every story in a file is `test-only`, tag the meta instead, with `!autodocs` so the file gets no docs page: `tags: ['test-only', '!autodocs']` (as in `ButtonExamples.stories.tsx`).
+- Before tagging, search `packages/gamut-docs` for `story="<ExportName>"`, and remove or repoint each embed and link.
+
+Rules for a11y grids:
+
+- **Grid data.** Define one `grid` after `meta`: `columns` names the column headers, and each row has a `label` and `cells` keyed by column. Leave a key out where the row's combination doesn't exist (CTAButton only has `primary` at one size). That shared data is an exception to the inline-markup rule in [`stories.md`](../gamut-writing/references/stories.md#show-code-render-examples-inline), since no reader sees a grid or its Show code.
+- **Stories.** `a11yGridStory(mode, grid)` from `~storybook/blocks` builds each story's `globals` and `render`; `mode` is `gamutLight`, `gamutDark`, `codecademyLight`, or `codecademyDark`. Name the four stories `<Component>GamutLight`, `<Component>GamutDark`, `<Component>CodecademyLight`, and `<Component>CodecademyDark`. The theme decorator reads the `globals`, in Storybook and in `yarn test:stories` alike. Render components without their `mode` prop, so they take the mode from the theme the way they do in an app.
+- **The tag.** Storybook builds the sidebar from the file's source without running it, so it only sees a `tags` array written in the file. Put the four grids at the end of the component's stories file, and write the tag next to the helper: `export const BadgeGamutLight: Story = { tags: ['test-only'], ...a11yGridStory('gamutLight', grid) };`. A grid that spans a component family gets its own file with the tag on the meta, and each story is just `a11yGridStory(...)`, as in `ButtonExamples.stories.tsx`.
+- **Contents.** Variants × sizes × visual states: selected, checked, error, and hover or focus where the component can render them without interaction. A grid has no `play`; behavior belongs in the component's other stories.
+- **Disabled.** Leave disabled rows out until the disabled-label contrast fix lands. They fail axe today (the stories marked `a11y: { test: 'todo' }`), and `todo` on a grid would hide every other violation in it.
+- **Overlays.** An overlay grid (Popover, Modal, ToolTip) renders its content open, inline or static, because axe can't check content that's closed behind a trigger. This is an exception to [Overlays](#overlays), which applies to stories readers see.
+- **Coverage.** Because a grid covers every value, removing a single-value story never drops axe coverage. A variant value doesn't need to be moved onto another story just to keep it checked.
+
 ### Migrating a unit test into stories
 
 1. List every `it()` in the `*.test.tsx`.
@@ -186,7 +211,7 @@ play: ({ canvas }) => {
 
 Render overlays closed behind a trigger button and let `play` click them open. The Docs page renders every story stacked and doesn't run `play`, so stories with `isOpen: true` in args stack open overlays over each other. a11y runs after `play`, so it still checks the open overlay. Even a story that only shows an open state carries a `play` that opens it.
 
-axe checks whatever state a `play` ends in, so a `play` that tests close paths ends with the overlay closed. Leave every other overlay story open at the end, and make sure each variant of the overlay ends open in at least one story (`Default`, Dialog `Danger`), so its open state gets checked.
+axe checks whatever state a `play` ends in, so a `play` that tests close paths ends with the overlay closed. Leave every other overlay story open at the end. Each variant's open state is checked by the component's a11y grid, which renders the content open (see [Stories tagged `test-only`](#stories-tagged-test-only)), so a variant doesn't need a story of its own to get checked.
 
 Give every trigger in a file the same label ("Open dialog"), so one `openX` helper opens the overlay in every story.
 
