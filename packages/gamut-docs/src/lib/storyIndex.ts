@@ -14,7 +14,11 @@ interface IndexEntry {
   id: string;
   importPath: string;
   exportName?: string;
+  tags?: string[];
 }
+
+// Matches the tag defined in packages/.storybook/main.ts `tags`.
+const TEST_ONLY_TAG = 'test-only';
 
 // Port must match the `dev` target's `port` option in
 // packages/.storybook/project.json.
@@ -171,6 +175,12 @@ export const resolveStoryId = async (file: string, story: string) => {
       `resolveStoryId: No export named "${story}" in ${
         files[0]
       }. Available: ${inFile.map((entry) => entry.exportName).join(', ')}.`
+    );
+  }
+  // Docs leave `test-only` stories out, so a page shouldn't show one either.
+  if (match.tags?.includes(TEST_ONLY_TAG)) {
+    throw new Error(
+      `resolveStoryId: "${story}" in ${files[0]} is tagged "${TEST_ONLY_TAG}". Embed or link a story readers see, or remove the tag.`
     );
   }
   return match.id;

@@ -2,14 +2,33 @@ import { Tab, TabList, TabPanel, TabPanels, Tabs } from '@skillsoft/gamut';
 import {
   Controls,
   Description,
+  DocsContext,
   Primary,
   Stories,
   Subtitle,
   Title,
   useOf,
 } from '@storybook/addon-docs/blocks';
+import { useContext } from 'react';
 
 import { isSystemPropCategory } from '../../systemProps';
+
+/*
+ * The stories the `Stories` block would show: those that pass the docs
+ * filter (which drops tags like `test-only`) and, when any story has the
+ * `autodocs` tag, only those.
+ */
+const useDocsStories = () => {
+  const { componentStories, getStoryContext, projectAnnotations } =
+    useContext(DocsContext);
+  const filter = projectAnnotations.parameters?.docs?.stories?.filter;
+  const stories = componentStories().filter(
+    (story) => !filter || filter(story, getStoryContext(story))
+  );
+  return stories.some((story) => story.tags.includes('autodocs'))
+    ? stories.filter((story) => story.tags.includes('autodocs'))
+    : stories;
+};
 
 /**
  * Storybook's default autodocs page, with system props moved out of the main
@@ -21,8 +40,8 @@ import { isSystemPropCategory } from '../../systemProps';
  * of them should show it.
  */
 export const DocsPage: React.FC = () => {
-  const { csfFile, preparedMeta } = useOf('meta', ['meta']);
-  const isSingleStory = Object.keys(csfFile.stories).length === 1;
+  const { preparedMeta } = useOf('meta', ['meta']);
+  const isSingleStory = useDocsStories().length === 1;
   const showPropsTable = preparedMeta.parameters.docs?.propsTable !== false;
   const systemProps = Object.entries(preparedMeta.argTypes)
     .filter(([, argType]) => isSystemPropCategory(argType.table?.category))
