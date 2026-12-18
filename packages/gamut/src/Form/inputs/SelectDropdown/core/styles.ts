@@ -7,6 +7,7 @@ import {
 } from '@skillsoft/gamut-styles';
 import type { StylesConfig } from 'react-select';
 
+import { InteractiveSelectors } from '../../../../ButtonBase/ButtonBase';
 import {
   dismissSharedStyles,
   tagBaseStyles,
@@ -19,7 +20,6 @@ import {
   formBaseFieldStylesObject,
   formFieldDisabledStyles,
   formFieldPaddingStyles,
-  InputSelectors,
 } from '../../../styles';
 import type { ControlState, OptionState } from '../types';
 import type { BaseSelectComponentProps } from '../types/styles';
@@ -46,7 +46,7 @@ export const conditionalBorderStates = states({
     color: 'text-error',
     borderColor: 'currentColor',
     boxShadow: `inset 0 0 0 1px currentColor`,
-    [InputSelectors.HOVER]: {
+    [InteractiveSelectors.HOVER]: {
       borderColor: 'currentColor',
     },
   },

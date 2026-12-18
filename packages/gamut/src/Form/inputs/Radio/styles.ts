@@ -6,11 +6,18 @@ import {
   variant,
 } from '@skillsoft/gamut-styles';
 
+import { InteractiveSelectors } from '../../../ButtonBase/ButtonBase';
 import {
   formBaseComponentStyles,
   formFieldBaseDisabledStyles,
-  InputSelectors,
 } from '../../styles';
+
+enum RadioSelectors {
+  OUTLINE_AND_SHADOW = `${InteractiveSelectors.OUTLINE}, ${InteractiveSelectors.SHADOW}`,
+  CHECKED_BEFORE = '&:checked + label::before',
+  CHECKED_AFTER = '&:checked + label::after',
+  HOVER_FOCUS_BEFORE = '&:hover + label::before, &:focus + label::before',
+}
 
 const consistentLabelStyles = {
   content: '""',
@@ -30,13 +37,13 @@ export const radioLabel = css({
   alignItems: 'center',
   cursor: 'pointer',
   position: 'relative',
-  [InputSelectors.BEFORE_AND_AFTER]: consistentLabelStyles,
-  [InputSelectors.BEFORE]: {
+  [RadioSelectors.OUTLINE_AND_SHADOW]: consistentLabelStyles,
+  [InteractiveSelectors.OUTLINE]: {
     bg: 'surface-raised',
     boxShadow: `0 0 0 1px ${theme.colors['border-default']}`,
     transition: timing.medium,
   },
-  [InputSelectors.AFTER]: {
+  [InteractiveSelectors.SHADOW]: {
     position: 'absolute',
     transition: transitionConcat(['transform'], 'medium', 'ease-in-out'),
     borderWidth: 5,
@@ -48,17 +55,17 @@ export const radioLabel = css({
 });
 
 export const radioInput = css({
-  [InputSelectors.CHECKED_AFTER]: {
+  [RadioSelectors.CHECKED_AFTER]: {
     bg: 'action-primary',
     borderWidth: 4,
     borderStyle: 'solid',
     borderColor: 'surface-raised',
     transform: 'scale(1)',
   },
-  [InputSelectors.CHECKED_BEFORE]: {
+  [RadioSelectors.CHECKED_BEFORE]: {
     boxShadow: `0 0 0 1px ${theme.colors['action-primary']}`,
   },
-  [InputSelectors.HOVER_FOCUS_BEFORE]: {
+  [RadioSelectors.HOVER_FOCUS_BEFORE]: {
     boxShadow: `0 0 0 2px ${theme.colors['action-primary']}`,
   },
 });
@@ -71,36 +78,36 @@ export const radioInput = css({
  * the `action-primary` ring.
  */
 const currentColorRing = {
-  [InputSelectors.BEFORE]: {
+  [InteractiveSelectors.OUTLINE]: {
     boxShadow: `0 0 0 1px currentColor`,
   },
 } as const;
 
 const currentColorChecked = {
-  [InputSelectors.CHECKED_AFTER]: {
+  [RadioSelectors.CHECKED_AFTER]: {
     bg: 'currentColor',
   },
-  [InputSelectors.CHECKED_BEFORE]: {
+  [RadioSelectors.CHECKED_BEFORE]: {
     boxShadow: `0 0 0 1px currentColor`,
   },
 } as const;
 
 export const conditionalRadioLabelStyles = variant({
   base: {
-    [InputSelectors.BEFORE]: {
+    [InteractiveSelectors.OUTLINE]: {
       boxShadow: `0 0 0 1px ${theme.colors['border-default']}`,
     },
   },
   variants: {
     error: {
       ...currentColorRing,
-      [InputSelectors.BEFORE_AND_AFTER]: {
+      [RadioSelectors.OUTLINE_AND_SHADOW]: {
         color: 'text-error',
       },
     },
     disabled: {
       ...formFieldBaseDisabledStyles,
-      [InputSelectors.BEFORE]: {
+      [InteractiveSelectors.OUTLINE]: {
         boxShadow: `0 0 0 1px ${theme.colors['border-default']}`,
       },
     },
@@ -109,24 +116,24 @@ export const conditionalRadioLabelStyles = variant({
 
 export const conditionalRadioInputStyles = variant({
   base: {
-    [InputSelectors.CHECKED_AFTER]: {
+    [RadioSelectors.CHECKED_AFTER]: {
       bg: 'action-primary',
     },
-    [InputSelectors.CHECKED_BEFORE]: {
+    [RadioSelectors.CHECKED_BEFORE]: {
       boxShadow: `0 0 0 1px ${theme.colors['action-primary']}`,
     },
   },
   variants: {
     error: {
       ...currentColorChecked,
-      [InputSelectors.HOVER_FOCUS_BEFORE]: {
+      [RadioSelectors.HOVER_FOCUS_BEFORE]: {
         boxShadow: `0 0 0 2px ${theme.colors['action-primary']}`,
       },
     },
     disabled: {
       ...formFieldBaseDisabledStyles,
       ...currentColorChecked,
-      [InputSelectors.HOVER_FOCUS_BEFORE]: {
+      [RadioSelectors.HOVER_FOCUS_BEFORE]: {
         boxShadow: `0 0 0 1px currentColor`,
       },
     },

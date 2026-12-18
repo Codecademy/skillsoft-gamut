@@ -1,27 +1,14 @@
 import styled from '@emotion/styled';
 import { css, theme, transitionConcat, variant } from '@skillsoft/gamut-styles';
 
+import { InteractiveSelectors } from '../ButtonBase/ButtonBase';
+
 export type conditionalStyleProps = {
   error?: boolean;
   activated?: boolean;
   isFocused?: boolean | null;
   isDisabled?: boolean | null;
 };
-
-export enum InputSelectors {
-  HOVER = '&:hover',
-  ACTIVE = '&:active',
-  PLACEHOLDER = '&::placeholder',
-  FOCUS = '&:focus',
-  FOCUS_LABEL_DIV_CHILD = '&:focus + label > div',
-  DISABLED = "&:disabled, &[aria-disabled='true']",
-  BEFORE = '&::before',
-  AFTER = '&::after',
-  BEFORE_AND_AFTER = '&::before, &::after',
-  CHECKED_BEFORE = '&:checked + label::before',
-  CHECKED_AFTER = '&:checked + label::after',
-  HOVER_FOCUS_BEFORE = '&:hover + label::before, &:focus + label::before',
-}
 
 export const formBaseStyles = {
   fontWeight: 'base',
@@ -67,7 +54,7 @@ export const formFieldDisabledStyles = {
    * A selector nested this deep skips the theme scale, so hover names the
    * color directly: `currentColor` is the `action-disabled` ink above.
    */
-  [InputSelectors.HOVER]: {
+  [InteractiveSelectors.HOVER]: {
     borderColor: 'currentColor',
   },
 } as const;
@@ -88,14 +75,14 @@ export const formBaseFieldStylesObject = {
   borderColor: 'border-default',
   borderRadius: 'md',
   /* Hover darkens the outline; blue only ever means focus. */
-  [InputSelectors.HOVER]: {
+  [InteractiveSelectors.HOVER]: {
     borderColor: 'border-strong',
   },
-  [InputSelectors.PLACEHOLDER]: {
+  '&::placeholder': {
     color: 'text-subtle',
     fontStyle: 'italic',
   },
-  [InputSelectors.DISABLED]: {
+  [InteractiveSelectors.DISABLED]: {
     ...formFieldDisabledStyles,
   },
 } as const;
@@ -115,7 +102,7 @@ export const formFieldStyles = css({
   ...formBaseFieldStylesObject,
   ...formFieldPaddingStyles,
   lineHeight: 'base',
-  [InputSelectors.FOCUS]: formFieldFocusStyles,
+  [InteractiveSelectors.FOCUS]: formFieldFocusStyles,
 });
 
 export const conditionalStyles = variant({
@@ -124,10 +111,10 @@ export const conditionalStyles = variant({
     error: {
       borderColor: 'text-error',
       boxShadow: `inset 0 0 0 1px ${theme.colors['text-error']}`,
-      [InputSelectors.HOVER]: {
+      [InteractiveSelectors.HOVER]: {
         borderColor: 'text-error',
       },
-      [InputSelectors.FOCUS]: {
+      [InteractiveSelectors.FOCUS]: {
         borderColor: 'text-error',
         boxShadow: `inset 0 0 0 1px ${theme.colors['text-error']}`,
       },
