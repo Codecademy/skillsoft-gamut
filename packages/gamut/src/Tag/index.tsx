@@ -76,11 +76,12 @@ export const Tag: React.FC<TagProps> = ({
   })();
 
   return (
-    <Outline disabled={disabled} readOnly={isReadOnly} {...rest}>
+    <Outline disabled={disabled} isLarge={isLarge} {...rest}>
       <TagLabelWrapper
         disabled={!isReadOnly && disabled}
+        isLarge={isLarge}
+        joined={isSelection}
         overflow={isInteractive ? 'hidden' : 'visible'}
-        readOnly={isReadOnly}
         selectionDisabled={isSelection && disabled}
         variant={variant}
       >

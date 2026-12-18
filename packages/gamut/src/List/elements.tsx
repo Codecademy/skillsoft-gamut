@@ -36,7 +36,7 @@ const listVariants = variant({
   },
   variants: {
     default: {
-      borderRadius: 'sm',
+      borderRadius: 'lg',
     },
     table: {},
     card: {
@@ -157,12 +157,12 @@ const rowVariants = variant({
       bg: 'surface-raised',
       border: 1,
       borderColor: 'border-subtle',
-      borderRadius: 'sm',
+      borderRadius: 'md',
     },
     block: {
       bg: 'surface-raised',
       border: 'none',
-      borderRadius: 'sm',
+      borderRadius: 'md',
     },
     plain: {},
   },

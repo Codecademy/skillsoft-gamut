@@ -171,7 +171,7 @@ export const Video: React.FC<VideoProps> = (props) => {
     return (
       <Box
         bg={loading ? 'black' : undefined}
-        borderRadius="md"
+        borderRadius="xl"
         className={className}
         overflow="hidden"
         position="relative"

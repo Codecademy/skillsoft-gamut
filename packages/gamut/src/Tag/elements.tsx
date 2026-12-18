@@ -1,5 +1,6 @@
 import styled from '@emotion/styled';
 import { MiniDeleteIcon } from '@skillsoft/gamut-icons';
+import type { StyleProps } from '@skillsoft/variance';
 
 import { Anchor } from '../Anchor';
 import { Box, FlexBox } from '../Box';
@@ -27,7 +28,10 @@ import type {
 } from './types';
 import { tagProps } from './types';
 
-export const Outline = styled(FlexBox)(outlineStyling, outlineStates);
+export const Outline = styled(FlexBox)<StyleProps<typeof outlineStates>>(
+  outlineStyling,
+  outlineStates
+);
 
 export const TagLabelWrapper = styled(Box)<BaseTagProps>(
   tagProps,
@@ -36,8 +40,8 @@ export const TagLabelWrapper = styled(Box)<BaseTagProps>(
 );
 
 export const DismissButton = styled(IconButton)<DismissButtonProps>(
-  dismissButtonLargeStyling,
-  dismissButtonStyling
+  dismissButtonStyling,
+  dismissButtonLargeStyling
 );
 
 export const TagAnchor = styled(Anchor)<TagAnchorProps>(

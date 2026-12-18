@@ -41,7 +41,7 @@ export const raisedDivVariants = variant({
   variants: {
     primary: {
       bg: popoverPrimaryBgColor,
-      borderRadius: 'sm',
+      borderRadius: 'lg',
     },
     secondary: {
       ...toolTipBodyCss,

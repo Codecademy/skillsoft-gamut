@@ -1,6 +1,7 @@
 import type { Preset } from '../lib/types';
 import { scopeSwap } from './scope-swap';
 import { sizeAndAlignment } from './size-and-alignment';
+import { typographyScale } from './typography-scale';
 
 /*
   Every preset the CLI can run. A preset is one upgrade: its own manifest,
@@ -11,6 +12,7 @@ import { sizeAndAlignment } from './size-and-alignment';
 export const presets: Record<string, Preset> = {
   [scopeSwap.name]: scopeSwap,
   [sizeAndAlignment.name]: sizeAndAlignment,
+  [typographyScale.name]: typographyScale,
 };
 
 /*

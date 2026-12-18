@@ -101,6 +101,11 @@ export interface Manifest {
   deepImports: DeepImport[];
   /* ESLint plugin prefix, for rule keys, `plugin:` extends, and comments. */
   eslintPlugin: { from: string; to: string };
+  /*
+    Gamut font-size scale keys (px) that were renumbered: old key -> new key.
+    Applied to `fontSize` props on Gamut components, in JSX attributes.
+  */
+  fontSizeKeys?: Record<string, number>;
 }
 
 /*

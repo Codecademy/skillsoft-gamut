@@ -34,7 +34,7 @@ export const PreviewTipAnchor = styled(Anchor)(
         },
       },
       avatar: {
-        borderRadius: 'sm',
+        borderRadius: 'lg',
         [InteractiveSelectors.HOVER]: {
           bg: 'state-hover',
         },

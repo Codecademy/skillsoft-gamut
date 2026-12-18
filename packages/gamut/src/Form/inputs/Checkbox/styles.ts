@@ -44,7 +44,7 @@ export const checkboxElement = system.css({
   /* An unchecked box is a field: `surface-raised`, whatever it sits on. */
   bg: 'surface-raised',
   borderColor: 'border-default',
-  borderRadius: '4px' as keyof typeof theme.borderRadii, // hardcoded so that it is not impacted by the theme's border-radius token
+  borderRadius: 'sm',
   borderStyle: 'solid',
   borderWidth: '2px',
   transition: transitionConcat(

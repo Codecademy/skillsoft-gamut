@@ -23,10 +23,11 @@ const outlineFocusVisible = {
   [InteractiveSelectors.OUTLINE]: {
     content: "''",
     position: 'absolute',
-    inset: -4,
-    borderRadius: 'md',
-    border: 2,
-    borderColor: 'action-primary',
+    inset: 0,
+    borderRadius: 'inherit',
+    outline: '2px solid',
+    outlineColor: 'action-primary',
+    outlineOffset: '4px',
     opacity: 0,
     zIndex: 0,
   },
@@ -40,7 +41,6 @@ const outlineFocusVisible = {
 const underlineFocusVisible = {
   [InteractiveSelectors.FOCUS_VISIBLE]: {
     outline: `${theme.colors['action-primary']} solid 2px`,
-    borderRadius: 'sm',
     outlineOffset: '1.5px',
     textDecoration: 'underline',
   },

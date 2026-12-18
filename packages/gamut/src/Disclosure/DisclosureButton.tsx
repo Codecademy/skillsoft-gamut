@@ -40,6 +40,7 @@ export const DisclosureButton: React.FC<DisclosureButtonProps> = ({
         height="100%"
         px={horizontalSpacing}
         py={verticalSpacing}
+        spacing={spacing}
         variant="interface"
         width="100%"
         onClick={handleClick}

@@ -6,12 +6,21 @@ import { Anchor } from '../Anchor';
 import { FlexBox } from '../Box';
 import { FillButton, StrokeButton, TextButton } from '../Button';
 
+const disclosureWrapperRadiusVariants = variant({
+  defaultVariant: 'normal',
+  prop: 'spacing',
+  variants: {
+    normal: { borderRadius: 'lg' },
+    compact: { borderRadius: 'md' },
+    condensed: { borderRadius: 'md' },
+  },
+});
+
 const disclosureWrapperVariants = variant({
   defaultVariant: 'default',
   base: {
     width: '100%',
     maxHeight: 'fit-content',
-    borderRadius: 'md',
   },
   variants: {
     default: {
@@ -37,21 +46,26 @@ type DisclosureWrapperStateProps = StyleProps<typeof disclosureWrapperStates>;
 type DisclosureWrapperVariantProps = StyleProps<
   typeof disclosureWrapperVariants
 >;
+type DisclosureWrapperRadiusProps = StyleProps<
+  typeof disclosureWrapperRadiusVariants
+>;
 export type DisclosureWrapperStyles = DisclosureWrapperStateProps &
-  DisclosureWrapperVariantProps;
+  DisclosureWrapperVariantProps &
+  DisclosureWrapperRadiusProps;
 
 export const DisclosureWrapper = styled(FlexBox)<DisclosureWrapperStyles>(
   disclosureWrapperStates,
-  disclosureWrapperVariants
+  disclosureWrapperVariants,
+  disclosureWrapperRadiusVariants
 );
 
-export const DisclosureButtonWrapper = styled(Anchor)(
+export const DisclosureButtonWrapper = styled(
+  Anchor
+)<DisclosureWrapperRadiusProps>(
+  disclosureWrapperRadiusVariants,
   variant({
     prop: 'isWrapper',
     defaultVariant: 'default',
-    base: {
-      borderRadius: 'md',
-    },
     variants: {
       default: {
         bg: 'inherit',

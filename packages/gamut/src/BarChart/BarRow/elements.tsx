@@ -78,7 +78,7 @@ export const RowAnchor = styled('a', styledOptions<'a'>())(
 export const BarWrapper = styled(FlexBox)(
   css({
     alignItems: 'center',
-    borderRadius: { _: 'md' as any, c_xs: 'xl' },
+    borderRadius: 'sm',
     flex: { _: 'none', c_xs: 1 },
     height: { _: 8, c_xs: 24 },
     overflow: 'hidden',

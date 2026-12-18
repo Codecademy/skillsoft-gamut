@@ -29,16 +29,23 @@ export const fontFamily = {
   system: fontSystem,
 } as const;
 
+/*
+  50 and 42 are the mobile (below the sm breakpoint) sizes for title-xxl and
+  title-xl. They are responsive overrides, not desktop steps.
+*/
 export const fontSize = {
-  64: pxRem(64),
-  44: pxRem(44),
+  62: pxRem(62),
+  50: pxRem(50),
+  46: pxRem(46),
+  42: pxRem(42),
   34: pxRem(34),
-  26: pxRem(26),
-  22: pxRem(22),
+  28: pxRem(28),
+  24: pxRem(24),
   20: pxRem(20),
   18: pxRem(18),
   16: pxRem(16),
   14: pxRem(14),
+  12: pxRem(12),
 } as const;
 
 export const lineHeight = {

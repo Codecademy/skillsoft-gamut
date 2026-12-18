@@ -21,7 +21,7 @@ const labelSizeVariants = variant({
       lineHeight: 'base',
     },
     lg: {
-      fontSize: 22,
+      fontSize: 24,
       lineHeight: 'base',
       fontWeight: 'title',
     },

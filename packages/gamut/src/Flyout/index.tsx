@@ -65,6 +65,16 @@ export const Flyout: React.FC<FlyoutProps> = ({
           position="fixed"
           top={0}
           {...{ [openFrom === 'start' ? 'left' : 'right']: 0 }}
+          /* The panel sits flush to its screen edge, so only the inner corners round. */
+          {...(openFrom === 'start'
+            ? {
+                borderBottomRightRadius: theme.borderRadii.xl,
+                borderTopRightRadius: theme.borderRadii.xl,
+              }
+            : {
+                borderBottomLeftRadius: theme.borderRadii.xl,
+                borderTopLeftRadius: theme.borderRadii.xl,
+              })}
           /* Design's map: a `border-subtle` inner edge. */
           {...{
             [openFrom === 'start'
@@ -80,7 +90,7 @@ export const Flyout: React.FC<FlyoutProps> = ({
             ml={16}
             mt={24}
           >
-            <Text as="h1" fontSize={22}>
+            <Text as="h1" fontSize={24}>
               {title}
             </Text>
             <IconButton

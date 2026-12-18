@@ -63,7 +63,7 @@ import { variance } from '@skillsoft/variance';
 const Heading = styled.h2(variance.compose(system.typography, system.space));
 
 <Heading
-  fontSize={26}
+  fontSize={28}
   fontFamily="base"
   fontWeight="title"
   lineHeight="title"
