@@ -8,7 +8,8 @@ import { closeButtonPropsArgTypes } from '~storybook/argTypes';
 
 import { Box, FlexBox } from '../Box';
 import { FillButton } from '../Button';
-import { Checkbox } from '../Form';
+import { Checkbox, SelectDropdown } from '../Form';
+import { Popover } from '../Popover';
 import { Text } from '../Typography';
 import { Modal } from './Modal';
 
@@ -557,5 +558,59 @@ export const ConfirmationOnClose: Story = {
       await screen.findByRole('button', { name: 'Yes, Close' })
     );
     await expectModalClosed();
+  },
+};
+
+const expectOnTop = (element: HTMLElement) =>
+  waitFor(async () => {
+    const { left, top, width, height } = element.getBoundingClientRect();
+    await expect(
+      element.contains(
+        document.elementFromPoint(left + width / 2, top + height / 2)
+      )
+    ).toBe(true);
+  });
+
+const FloatingContent = () => {
+  const target = useRef<HTMLDivElement>(null);
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <FlexBox flexDirection="column" gap={16}>
+      <SelectDropdown
+        aria-label="Fruit"
+        name="modal-fruit"
+        options={['Apple', 'Banana', 'Cherry', 'Date', 'Elderberry']}
+      />
+      <Box ref={target} width="fit-content">
+        <FillButton onClick={() => setIsOpen(!isOpen)}>Open popover</FillButton>
+      </Box>
+      <Popover
+        isOpen={isOpen}
+        targetRef={target}
+        onRequestClose={() => setIsOpen(false)}
+      >
+        <Box p={16}>Above the modal</Box>
+      </Popover>
+    </FlexBox>
+  );
+};
+
+export const WithFloatingContent: Story = {
+  args: { children: <FloatingContent /> },
+  play: async (context) => {
+    const { userEvent } = context;
+    await openModal(context);
+
+    await userEvent.click(screen.getByRole('combobox', { name: 'Fruit' }));
+    await expectOnTop(
+      await screen.findByRole('option', { name: 'Elderberry' })
+    );
+    await userEvent.click(screen.getByRole('option', { name: 'Elderberry' }));
+    await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull());
+
+    await userEvent.click(screen.getByRole('button', { name: 'Open popover' }));
+    await expectOnTop(await screen.findByText('Above the modal'));
+    screen.getByRole('dialog');
   },
 };
