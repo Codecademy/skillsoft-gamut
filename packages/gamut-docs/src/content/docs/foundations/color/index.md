@@ -12,7 +12,7 @@ The colors come from a generator in `@skillsoft/gamut-system`. A theme's brand s
 
 Each step feeds the next one:
 
-1. A brand names a hue for each slot.
+1. A brand names a hue for each slot: a family of colors with one job, such as `primary` or `danger`.
 2. The generator builds a palette of 11 grades per slot.
 3. Roles point at palette colors, once per mode.
 4. The build checks contrast and stops if anything fails.
@@ -31,7 +31,7 @@ A brand is a `ThemeInput` object with a name and a hue for each of eight slots:
 - `accent` and `accent-alt`, for brand gradients and charts
 - `danger`, `warning` and `success`, for status
 
-Only `primary` is required. A brand that leaves out its neutrals gets neutrals derived from the primary hue. A brand that leaves out a status or accent slot gets Gamut's default hue for it, so red still means error.
+A brand can set every slot, but only `primary` is required. When the neutrals are left out, the generator derives them from the primary hue. When a status or accent slot is left out, it gets Gamut's default hue, so red still means error.
 
 The generator keeps only the hue of each input. `#3A10E5` means "this blue-violet hue", and the generator decides how light and how colorful each step is.
 
