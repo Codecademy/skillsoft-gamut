@@ -13,6 +13,10 @@ import * as transform from './transform';
   `<case>.output.<ext>`. An optional `<case>.warnings.json` lists substrings
   that must each appear in some warning. `{{version}}` in an output stands
   for this package's version. Adding a case means adding files, not code.
+
+  A migration that more than one preset uses keeps each preset's cases in
+  `__testfixtures__/<preset>/`, since its output depends on the manifest.
+  Cases at the top of `__testfixtures__` run under every preset.
 */
 
 const { version } = JSON.parse(
@@ -32,7 +36,9 @@ const readCases = (dir: string): Case[] => {
   const read = (f: string) => fs.readFileSync(path.join(dir, f), 'utf8');
   return fs
     .readdirSync(dir)
-    .filter((f) => f.includes('.input.'))
+    .filter(
+      (f) => f.includes('.input.') && fs.statSync(path.join(dir, f)).isFile()
+    )
     .map((input) => {
       const [name, ext] = input.split('.input.');
       const warnings = `${name}.warnings.json`;
@@ -70,7 +76,10 @@ const runSource = (preset: string, source: string, only?: string) => {
 
 describe.each(Object.values(presets))('preset $name', (preset) => {
   for (const migration of preset.migrations) {
-    const cases = readCases(fixtureDir(migration.name));
+    const cases = [
+      ...readCases(fixtureDir(migration.name)),
+      ...readCases(path.join(fixtureDir(migration.name), preset.name)),
+    ];
     if (cases.length === 0) continue;
 
     describe(migration.name, () => {

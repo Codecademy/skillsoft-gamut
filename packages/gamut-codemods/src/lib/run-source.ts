@@ -33,8 +33,32 @@ export interface RunSourceOptions {
   note: Note;
 }
 
+/*
+  An edit inside a larger one (a prop rewrite inside a dropped attribute or
+  a removed declaration) would apply at offsets the larger edit already
+  replaced, so only the outer edit is kept. An insertion at the outer
+  edit's edge is outside it, and kept.
+*/
+const outermost = (edits: Edit[]) => {
+  const sorted = [...edits].sort((a, b) => a.start - b.start || b.end - a.end);
+  const kept: Edit[] = [];
+  for (const edit of sorted) {
+    const inside = kept.some(
+      (outer) =>
+        edit.start >= outer.start &&
+        edit.end <= outer.end &&
+        !(
+          edit.start === edit.end &&
+          (edit.start === outer.start || edit.start === outer.end)
+        )
+    );
+    if (!inside) kept.push(edit);
+  }
+  return kept;
+};
+
 const applyEdits = (source: string, edits: Edit[]) =>
-  [...edits]
+  outermost(edits)
     .sort((a, b) => b.start - a.start)
     .reduce(
       (out, { start, end, text }) =>
@@ -96,6 +120,7 @@ export const mentionsOldNames = (manifest: Manifest, source: string) =>
     ...Object.keys(manifest.removedPackages),
     `${manifest.eslintPlugin.from}/`,
     ...(manifest.componentProps ? [manifest.componentProps.package] : []),
+    ...(manifest.themeKeys ?? []).map((scale) => scale.from),
   ].some((name) => source.includes(name));
 
 /* `only` and `skip` are comma-separated migration names. */

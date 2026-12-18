@@ -1,0 +1,6 @@
+[
+  "boxShadow was removed from @skillsoft/gamut-styles. Use the boxShadow prop",
+  "createShadow was removed from @skillsoft/gamut-styles",
+  "ElevationState was removed from @skillsoft/gamut-styles. Use DepthToken",
+  "coreElevation was removed from @skillsoft/gamut-styles. Original Codecademy's shadows are offsetDepth"
+]
