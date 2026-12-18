@@ -130,5 +130,5 @@ Every prop you used above — `bg`, `p`, `gap`, `mt`, `shadow`, `variant` — co
 ## Next steps
 
 - Skim [Using this site](/getting-started/using-this-site/) to learn how the rest of the docs are organized.
-- Read a [Guide](/guides/) for a specific task, like theming your app or building a form.
+- See the [Forms pattern](/patterns/forms/) to build a form, or [Themes](/foundations/design-tokens/themes/) to change the look of the whole app.
 - Look up a component's full API in [Components](/components/).

@@ -3,13 +3,14 @@ import starlight from '@astrojs/starlight';
 import { defineConfig } from 'astro/config';
 import starlightSidebarTopics from 'starlight-sidebar-topics';
 
-// Top level maps to Diátaxis modes: Getting started (tutorials), Guides (how-to),
-// Components + Patterns + Foundations (reference), Concepts (explanation).
-// Patterns catalogs reusable multi-component compositions, one level up from
-// Components' single-component reference — see its overview page for what
-// qualifies as a pattern versus a one-off composition or a missing prop.
-// Each top-level section is its own topic (starlight-sidebar-topics), so its
-// sidebar replaces the others instead of all six being stacked in one long list.
+// Five top-level sections: Getting started, Foundations, Components, Patterns and
+// Content. Each Foundations token area is one topic whose Overview, Usage and
+// Tokens tabs are separate pages (src/lib/topicTabs.ts); the sidebar lists
+// only each topic's Overview. Patterns catalogs reusable multi-component
+// compositions, one level up from Components' single-component reference.
+// Each top-level section is its own sidebar topic (starlight-sidebar-topics),
+// so its sidebar replaces the others instead of all of them being stacked in
+// one long list.
 
 // TODO: remove base once DNS for gamut.skillsoft.com is live
 
@@ -101,6 +102,13 @@ export default defineConfig({
       // these to be served from a public docs site. If it doesn't, remove the
       // @font-face block and the --sl-font variables in gamut-theme.css to
       // fall back to Starlight's font stack.
+      components: {
+        // Adds the tab bar under the title on a topic tab page.
+        PageTitle: './src/components/overrides/PageTitle.astro',
+      },
+      // Topic tabs: the tab bar's data, the sidebar highlight and Previous
+      // and Next. Runs after starlight-sidebar-topics' own middleware.
+      routeMiddleware: './src/routeData.ts',
       customCss: [
         '@skillsoft/gamut-styles/tokens/gamut.css',
         './src/styles/gamut-theme.css',
@@ -112,112 +120,129 @@ export default defineConfig({
               label: 'Getting started',
               icon: 'rocket',
               link: '/getting-started/installation/',
-              items: [{ autogenerate: { directory: 'getting-started' } }],
-            },
-            {
-              label: 'Guides',
-              icon: 'open-book',
-              link: '/guides/',
               items: [
-                { slug: 'guides' },
-                { slug: 'guides/building-forms' },
-                { slug: 'guides/contributing-to-gamut' },
-                { slug: 'guides/creating-a-custom-theme' },
-                { slug: 'guides/migrating-to-logical-properties' },
-                { slug: 'guides/supporting-dark-mode' },
-                { slug: 'guides/theming-your-app' },
-                { slug: 'guides/writing-guidance' },
                 {
-                  // `autogenerate` labels nested groups from the raw directory
-                  // name, so hyphenated directories (kept short for tooling
-                  // and URLs) need their sidebar labels set explicitly here.
-                  label: 'Writing UX copy',
-                  items: [
-                    { slug: 'guides/writing-ux-copy' },
-                    { slug: 'guides/writing-ux-copy/accessibility-guidelines' },
-                    {
-                      label: 'Component guidelines',
-                      items: [
-                        {
-                          autogenerate: {
-                            directory:
-                              'guides/writing-ux-copy/component-guidelines',
-                          },
-                        },
-                      ],
-                    },
-                    {
-                      slug: 'guides/writing-ux-copy/diy-ux-writing-in-8-steps',
-                    },
-                  ],
+                  autogenerate: {
+                    directory: 'getting-started',
+                    collapsed: true,
+                  },
                 },
               ],
             },
             {
               label: 'Foundations',
+              // Lets a topic's Usage and Tokens pages, which aren't in the
+              // sidebar, find this section (see the `topics` option below).
+              id: 'foundations',
               icon: 'information',
-              link: '/foundations/',
+              link: '/foundations/design-tokens/',
+              // Groups need explicit labels: `autogenerate` labels a nested
+              // group with its raw directory name.
               items: [
-                { slug: 'foundations' },
                 {
-                  // See the note above `Writing UX copy` for why this
-                  // needs an explicit label instead of a bare autogenerate.
                   label: 'Design tokens',
+                  collapsed: true,
                   items: [
+                    // The hub pages, in reading order.
+                    { slug: 'foundations/design-tokens', label: 'Overview' },
+                    { slug: 'foundations/design-tokens/themes' },
+                    { slug: 'foundations/design-tokens/all-tokens' },
+                    // Then one entry per token area, alphabetical. A topic
+                    // lists only its Overview; its Usage and Tokens tabs share
+                    // this sidebar through the `topics` option below. The
+                    // class draws the divider above the first entry
+                    // (gamut-theme.css).
                     {
-                      autogenerate: { directory: 'foundations/design-tokens' },
+                      slug: 'foundations/border-radius',
+                      attrs: { class: 'sidebar-group-start' },
+                    },
+                    { slug: 'foundations/color' },
+                    { slug: 'foundations/elevation' },
+                    { slug: 'foundations/layout' },
+                    { slug: 'foundations/motion' },
+                    { slug: 'foundations/space' },
+                    { slug: 'foundations/typography' },
+                  ],
+                },
+                {
+                  // Applying tokens in code, and the lint that flags raw values.
+                  // System props goes one level deeper than the rule elsewhere
+                  // (bucket > family > page): Prop groups is a group of its own.
+                  label: 'Styling',
+                  collapsed: true,
+                  items: [
+                    { slug: 'foundations/eslint-rules' },
+                    { slug: 'foundations/style-helpers' },
+                    {
+                      label: 'System props',
+                      collapsed: true,
+                      items: [
+                        { slug: 'foundations/system-props' },
+                        {
+                          label: 'Prop groups',
+                          collapsed: true,
+                          items: [
+                            {
+                              autogenerate: {
+                                directory:
+                                  'foundations/system-props/prop-groups',
+                                collapsed: true,
+                              },
+                            },
+                          ],
+                        },
+                        {
+                          slug: 'foundations/system-props/compose-and-variants',
+                        },
+                        { slug: 'foundations/system-props/logical-properties' },
+                        {
+                          slug: 'foundations/system-props/responsive-properties',
+                        },
+                      ],
                     },
                   ],
                 },
-                { slug: 'foundations/eslint-rules' },
-                { slug: 'foundations/icon-and-asset-catalog' },
-                { slug: 'foundations/layout' },
-                { slug: 'foundations/style-helpers' },
                 {
-                  // See the note above `Writing UX copy` for why this
-                  // needs an explicit label instead of a bare autogenerate.
-                  label: 'System props',
+                  label: 'Assets',
+                  collapsed: true,
                   items: [
-                    { slug: 'foundations/system-props' },
                     {
-                      label: 'Prop groups',
+                      label: 'Icons',
+                      collapsed: true,
                       items: [
                         {
                           autogenerate: {
-                            directory: 'foundations/system-props/prop-groups',
+                            directory: 'foundations/assets/icons',
+                            collapsed: true,
                           },
                         },
                       ],
                     },
-                    { slug: 'foundations/system-props/compose-and-variants' },
-                    { slug: 'foundations/system-props/responsive-properties' },
+                    { slug: 'foundations/assets/illustrations' },
+                    { slug: 'foundations/assets/patterns' },
                   ],
                 },
-                { slug: 'foundations/themes' },
                 {
-                  label: 'Tooling',
+                  label: 'AI tools',
+                  collapsed: true,
+                  // The Gamut plugin is the only AI tool, so its pages sit
+                  // directly in the group. Nest them in a Gamut plugin group
+                  // again when a second tool arrives.
                   items: [
-                    { slug: 'foundations/tooling' },
                     {
-                      autogenerate: { directory: 'foundations/Tooling/Figma' },
-                    },
-                    {
-                      label: 'Gamut plugin',
-                      items: [
-                        {
-                          autogenerate: {
-                            directory: 'foundations/Tooling/gamut-plugin',
-                          },
-                        },
-                      ],
+                      autogenerate: {
+                        directory: 'foundations/Tooling/gamut-plugin',
+                        collapsed: true,
+                      },
                     },
                   ],
                 },
-                { slug: 'foundations/typography' },
               ],
             },
             {
               label: 'Components',
+              // Lets GridForm's Usage and Reference tabs find this section.
+              id: 'components',
               icon: 'puzzle',
               link: '/components/',
               items: [
@@ -227,30 +252,44 @@ export default defineConfig({
                 },
                 {
                   label: 'Actions',
+                  collapsed: true,
                   items: [
-                    { autogenerate: { directory: 'components/actions' } },
+                    {
+                      autogenerate: {
+                        directory: 'components/actions',
+                        collapsed: true,
+                      },
+                    },
                   ],
                 },
                 {
                   label: 'Containers',
+                  collapsed: true,
                   items: [
-                    { autogenerate: { directory: 'components/containers' } },
+                    {
+                      autogenerate: {
+                        directory: 'components/containers',
+                        collapsed: true,
+                      },
+                    },
                   ],
                 },
                 {
                   label: 'Data display',
+                  collapsed: true,
                   items: [
                     { slug: 'components/data-display' },
                     { slug: 'components/data-display/bar-chart' },
+                    { slug: 'components/data-display/data-list' },
+                    { slug: 'components/data-display/data-table' },
                     {
-                      // See the note above `Writing UX copy` for why this
-                      // needs an explicit label instead of a bare autogenerate.
-                      label: 'List & Tables',
+                      label: 'List',
+                      collapsed: true,
                       items: [
                         {
                           autogenerate: {
-                            directory:
-                              'components/data-display/list-and-tables',
+                            directory: 'components/data-display/List',
+                            collapsed: true,
                           },
                         },
                       ],
@@ -260,56 +299,129 @@ export default defineConfig({
                 },
                 {
                   label: 'Feedback',
-                  items: [
-                    { autogenerate: { directory: 'components/feedback' } },
-                  ],
-                },
-                {
-                  label: 'Inputs & forms',
+                  collapsed: true,
                   items: [
                     {
                       autogenerate: {
-                        directory: 'components/inputs-and-forms',
+                        directory: 'components/feedback',
+                        collapsed: true,
                       },
                     },
                   ],
                 },
                 {
-                  label: 'Media & assets',
+                  label: 'Inputs & forms',
+                  collapsed: true,
+                  // Listed by hand so GridForm, a topic split into tabs, shows
+                  // once; its Usage and Reference tabs share this sidebar
+                  // through the `topics` option below.
+                  items: [
+                    { slug: 'components/inputs-and-forms' },
+                    { slug: 'components/inputs-and-forms/checkbox' },
+                    {
+                      label: 'ConnectedForm',
+                      collapsed: true,
+                      items: [
+                        {
+                          autogenerate: {
+                            directory:
+                              'components/inputs-and-forms/ConnectedForm',
+                            collapsed: true,
+                          },
+                        },
+                      ],
+                    },
+                    { slug: 'components/inputs-and-forms/date-picker' },
+                    {
+                      label: 'Form',
+                      collapsed: true,
+                      items: [
+                        {
+                          autogenerate: {
+                            directory: 'components/inputs-and-forms/Form',
+                            collapsed: true,
+                          },
+                        },
+                      ],
+                    },
+                    { slug: 'components/inputs-and-forms/gridform' },
+                    { slug: 'components/inputs-and-forms/input' },
+                    { slug: 'components/inputs-and-forms/radio' },
+                    { slug: 'components/inputs-and-forms/select' },
+                    { slug: 'components/inputs-and-forms/select-dropdown' },
+                    { slug: 'components/inputs-and-forms/text-area' },
+                  ],
+                },
+                {
+                  label: 'Media',
+                  collapsed: true,
                   items: [
                     {
                       autogenerate: {
-                        directory: 'components/media-and-assets',
+                        directory: 'components/media',
+                        collapsed: true,
                       },
                     },
                   ],
                 },
                 {
                   label: 'Navigation',
+                  collapsed: true,
                   items: [
-                    { autogenerate: { directory: 'components/navigation' } },
+                    {
+                      autogenerate: {
+                        directory: 'components/navigation',
+                        collapsed: true,
+                      },
+                    },
                   ],
                 },
                 {
                   label: 'Overlays',
+                  collapsed: true,
                   items: [
-                    { autogenerate: { directory: 'components/overlays' } },
+                    {
+                      autogenerate: {
+                        directory: 'components/overlays',
+                        collapsed: true,
+                      },
+                    },
                   ],
                 },
                 {
                   label: 'Status',
-                  items: [{ autogenerate: { directory: 'components/status' } }],
+                  collapsed: true,
+                  items: [
+                    {
+                      autogenerate: {
+                        directory: 'components/status',
+                        collapsed: true,
+                      },
+                    },
+                  ],
                 },
                 {
                   label: 'Typography',
+                  collapsed: true,
                   items: [
-                    { autogenerate: { directory: 'components/typography' } },
+                    {
+                      autogenerate: {
+                        directory: 'components/typography',
+                        collapsed: true,
+                      },
+                    },
                   ],
                 },
                 {
                   label: 'Utilities',
+                  collapsed: true,
                   items: [
-                    { autogenerate: { directory: 'components/utilities' } },
+                    {
+                      autogenerate: {
+                        directory: 'components/utilities',
+                        collapsed: true,
+                      },
+                    },
                   ],
                 },
               ],
@@ -318,18 +430,56 @@ export default defineConfig({
               label: 'Patterns',
               icon: 'bars',
               link: '/patterns/',
-              items: [{ autogenerate: { directory: 'patterns' } }],
+              items: [
+                { autogenerate: { directory: 'patterns', collapsed: true } },
+              ],
             },
             {
-              label: 'Concepts',
-              icon: 'document',
-              link: '/concepts/',
-              items: [{ autogenerate: { directory: 'concepts' } }],
+              label: 'Content',
+              icon: 'pencil',
+              link: '/content/voice-and-tone/',
+              items: [
+                { slug: 'content/voice-and-tone' },
+                {
+                  // See the note above `Design tokens` in Foundations for why
+                  // this needs an explicit label instead of a bare autogenerate.
+                  label: 'Writing UX copy',
+                  collapsed: true,
+                  items: [
+                    { slug: 'content/writing-ux-copy' },
+                    {
+                      slug: 'content/writing-ux-copy/accessibility-guidelines',
+                    },
+                    {
+                      label: 'Component guidelines',
+                      collapsed: true,
+                      items: [
+                        {
+                          autogenerate: {
+                            directory:
+                              'content/writing-ux-copy/component-guidelines',
+                            collapsed: true,
+                          },
+                        },
+                      ],
+                    },
+                    {
+                      slug: 'content/writing-ux-copy/diy-ux-writing-in-8-steps',
+                    },
+                  ],
+                },
+              ],
             },
           ],
           {
             // The splash-template homepage has no topic of its own.
             exclude: ['/'],
+            // A topic's other tabs aren't listed in the sidebar, so they're
+            // assigned to their section here.
+            topics: {
+              foundations: ['/foundations/**'],
+              components: ['/components/**'],
+            },
           }
         ),
       ],

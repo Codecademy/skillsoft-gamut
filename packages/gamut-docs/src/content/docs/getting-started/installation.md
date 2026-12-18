@@ -48,7 +48,7 @@ render(
 
 `GamutProvider` does four things every Gamut app needs:
 
-1. Wraps your app in the theme context. Without a `theme` prop, it uses `gamutTheme`; see [Theming your app](/guides/theming-your-app/) to pick another.
+1. Wraps your app in the theme context. Without a `theme` prop, it uses `gamutTheme`; see [Pick a theme](#pick-a-theme) to use another.
 2. Creates an Emotion cache with Gamut's plugins.
 3. Injects global styles and the theme's brand colors as CSS variables.
 4. Starts the page in the brand's initial color mode.
@@ -62,6 +62,30 @@ If your app enforces a strict Content-Security-Policy (`style-src` without `'uns
   <App />
 </GamutProvider>
 ```
+
+## Pick a theme
+
+A theme sets the colors, fonts, font weights and shadows that Gamut components use. Gamut ships two themes:
+
+| Theme             | Name       | For                                     |
+| ----------------- | ---------- | --------------------------------------- |
+| `gamutTheme`      | Gamut      | Skillsoft products. This is the default |
+| `codecademyTheme` | Codecademy | Codecademy's product                    |
+
+To use the Codecademy theme, pass it to `GamutProvider`:
+
+```tsx title="index.tsx"
+import { GamutProvider, codecademyTheme } from '@skillsoft/gamut-styles';
+
+render(
+  <GamutProvider theme={codecademyTheme}>
+    <App />
+  </GamutProvider>,
+  rootElement
+);
+```
+
+Both themes have the same token names, so a component written against one works on the other. To compare them, open any story in Storybook and pick one from the **Theme** menu (paintbrush icon in the toolbar). See [Themes](/foundations/design-tokens/themes/) for what a theme covers and how to switch themes while the app runs.
 
 ## Add theme types
 

@@ -10,7 +10,7 @@ Components are grouped by what a reader needs to do, not by Gamut's internal Ato
 - [Data display](/components/data-display/) — structured or bulk data
 - [Feedback](/components/feedback/) — the system explaining something
 - [Inputs & forms](/components/inputs-and-forms/) — collect input
-- [Media & assets](/components/media-and-assets/) — icons, illustrations, patterns, animation, video
+- [Media](/components/media/) — video
 - [Navigation](/components/navigation/) — move between pages or views
 - [Overlays](/components/overlays/) — opened and dismissed, floating above the page
 - [Status](/components/status/) — communicate state at a glance

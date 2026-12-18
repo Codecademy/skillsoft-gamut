@@ -1,0 +1,48 @@
+---
+title: 'Motion: Usage'
+description: Expand and collapse a region, fade content in and out, and rotate an icon.
+tab: usage
+---
+
+import StoryEmbed from '~/components/StoryEmbed.astro';
+
+Each task uses one of Gamut's animation components. See [Motion](/foundations/motion/) for the timing scale they share.
+
+## Expand and collapse a region
+
+Wrap `ExpandInCollapseOut` around the content inside an `AnimatePresence`, and render it conditionally from your own state. Mounting animates it open, and unmounting animates it closed. It takes no props besides `children`.
+
+- The animation runs on mount and unmount, not on a prop change. Render it with `&&` or a ternary, like any other conditional JSX.
+- It wraps the content that expands, not the trigger. Pair it with a separate button or control that toggles the state.
+- To rotate a chevron that shows the expanded state, use [`Rotation`](#rotate-an-icon).
+
+[Source](https://github.com/Codecademy/skillsoft-gamut/blob/main/packages/gamut/src/Animation/ExpandInCollapseOut.tsx)
+
+<StoryEmbed
+  file="ExpandInCollapseOut.stories.tsx"
+  story="Default"
+  height="12rem"
+/>
+
+## Fade content in and out
+
+Wrap `FadeInSlideOut` around the content inside an `AnimatePresence`, and render it conditionally from your own state, as with `ExpandInCollapseOut`. It takes no props besides `children`.
+
+- It only fades in on entry. On exit it fades, slides and collapses its height.
+- For a region that should change height without fading or sliding, use [`ExpandInCollapseOut`](#expand-and-collapse-a-region).
+
+[Source](https://github.com/Codecademy/skillsoft-gamut/blob/main/packages/gamut/src/Animation/FadeInSlideOut.tsx)
+
+<StoryEmbed file="FadeInSlideOut.stories.tsx" story="Default" height="12rem" />
+
+## Rotate an icon
+
+Wrap `Rotation` around an icon or another small element, and toggle its `rotated` prop from your own state. Unlike the other two components, it animates on a prop change, not on mount and unmount.
+
+- A common use is rotating a chevron to show that a nearby region expands and collapses.
+- `degrees` sets how far it rotates, and defaults to `180`. Keep it under 360.
+- `height` and `width` default to `16`, the size of a mini icon. Set them when the content is larger.
+
+[Source](https://github.com/Codecademy/skillsoft-gamut/blob/main/packages/gamut/src/Animation/Rotation.tsx)
+
+<StoryEmbed file="Rotation.stories.tsx" story="Default" height="10rem" />

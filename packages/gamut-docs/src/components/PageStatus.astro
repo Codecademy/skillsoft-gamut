@@ -1,0 +1,40 @@
+---
+/*
+ * The status line under a page title: the frontmatter's `status` and a link
+ * to its `source`. Rendered by the PageTitle override, so it sits in the same
+ * place on every page, above the tab bar on a topic.
+ */
+import type { PageStatus } from '../lib/pageStatus';
+
+interface Props {
+  status?: PageStatus;
+  source?: string;
+}
+
+const { status, source } = Astro.props;
+---
+
+{
+  (status || source) && (
+    <p class="page-status">
+      {status && (
+        <>
+          <strong>Status:</strong> {status}
+        </>
+      )}
+      {status && source && ' · '}
+      {source && <a href={source}>Source</a>}
+    </p>
+  )
+}
+
+<style>
+  /* Gamut's p-small: 14px, base weight, base line height (1.5) */
+  .page-status {
+    margin-top: 0.5rem;
+    font-size: var(--sl-text-sm);
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--sl-color-gray-2);
+  }
+</style>

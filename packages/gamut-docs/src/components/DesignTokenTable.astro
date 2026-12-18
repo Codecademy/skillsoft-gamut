@@ -13,7 +13,12 @@
  * colors are resolved to raw values here, and example shapes use the page's
  * text color so they stay visible in both of the site's color schemes.
  */
-import { coreSwatches, theme, trueColors } from '@skillsoft/gamut-styles';
+import {
+  coreSwatches,
+  theme,
+  timing,
+  trueColors,
+} from '@skillsoft/gamut-styles';
 
 type Token =
   | 'colors'
@@ -28,7 +33,8 @@ type Token =
   | 'spacing'
   | 'breakpoints'
   | 'borderRadii'
-  | 'elevation';
+  | 'elevation'
+  | 'timing';
 
 type Cell =
   | { kind: 'code'; values: string[] }
@@ -220,6 +226,14 @@ const tables: Record<Token, () => Table> = {
           style: `width: 6rem; height: 4rem; border-radius: ${value}`,
         },
       ],
+    })),
+  }),
+  // Timing isn't on the theme: it's a separate export from gamut-styles.
+  timing: () => ({
+    columns: ['Token', 'Path', 'Value'],
+    rows: Object.entries(timing).map(([id, value]) => ({
+      id,
+      cells: [code(`timing.${id}`), code(value)],
     })),
   }),
   // Elevation shadows reference `--color-shadow-primary`, which flips with

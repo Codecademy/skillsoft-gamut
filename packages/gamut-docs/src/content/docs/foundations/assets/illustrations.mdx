@@ -1,0 +1,50 @@
+---
+title: Illustrations
+description: Gamut's illustration asset library.
+status: Current
+source: https://github.com/Codecademy/skillsoft-gamut/tree/main/packages/gamut-illustrations/src
+---
+
+import StoryEmbed from '~/components/StoryEmbed.astro';
+
+## Usage
+
+Import an illustration by name from `@skillsoft/gamut-illustrations`:
+
+```tsx
+import { NumberBlocks } from '@skillsoft/gamut-illustrations';
+
+<NumberBlocks width="128px" />;
+```
+
+**Best practices:**
+
+- Illustrations are static, multi-color SVGs with their colors baked in — they don't take a `color` prop, only `width`, `height`, `className`, and `aria-hidden`. Reach for [Patterns](/foundations/assets/patterns/) instead if a graphic needs to inherit surrounding text color.
+- Set `width` or `height` (or both) to size an illustration; whichever one is omitted is calculated from the other, or from CSS.
+
+**When NOT to use:**
+
+- **A decorative, recolorable background fill layered behind other content** — use [Patterns](/foundations/assets/patterns/) instead.
+
+## All illustrations
+
+<StoryEmbed
+  file="Illustrations.stories.tsx"
+  story="AllIllustrations"
+  height="40rem"
+/>
+
+## Playground
+
+<StoryEmbed file="Illustrations.stories.tsx" story="Default" height="16rem" />
+
+## Contributing a new illustration
+
+If the illustration you need isn't already in the set:
+
+1. Get the illustration's SVG from its designer.
+2. Minify it with [SVGOMG](https://jakearchibald.github.io/svgomg/) — the default settings work, except you'll need to add the root `viewBox` attribute back afterward.
+3. Paste the SVG into a new component at `packages/gamut-illustrations/src/<IllustrationName>.tsx`.
+4. Run the ESLint auto-fixer to correct the SVG's attribute names for React (`stroke-width` → `strokeWidth`, and the like).
+5. Export the new component from `packages/gamut-illustrations/src/index.ts`.
+6. Open a `feat` pull request.

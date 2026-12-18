@@ -1,16 +1,12 @@
 ---
 title: GridForm
 description: An efficient way to build and design forms on a 12-column grid.
-sidebar:
-  label: Overview
+tab: overview
+status: Current
+source: https://github.com/Codecademy/skillsoft-gamut/blob/main/packages/gamut/src/GridForm/GridForm.tsx
 ---
 
-import FigmaEmbed from '~/components/FigmaEmbed.astro';
 import StoryEmbed from '~/components/StoryEmbed.astro';
-
-**Status:** Current · [Figma](https://www.figma.com/file/ReGfRNillGABAj5SlITalN/%F0%9F%93%90-Gamut?node-id=1689%3A3910) · [Source](https://github.com/Codecademy/gamut/blob/main/packages/gamut/src/GridForm/GridForm.tsx)
-
-`GridForm` is large enough to split across pages, following the same explanation/how-to/reference split every component page uses — this page covers Usage and Anatomy; [Patterns](/components/inputs-and-forms/gridform/patterns/) and [Reference](/components/inputs-and-forms/gridform/reference/) are their own pages.
 
 ## Usage
 
@@ -19,7 +15,6 @@ Give `GridForm` a `fields` array — a list of field descriptions — and it str
 **Best practices:**
 
 - Let `GridForm` compute `defaultValues`, required-field detection, and solo-field detection from `fields` — only override `hasSoloField` when a form has a single visible field _plus_ a hidden or custom-rendered input (otherwise the detection is automatic).
-- The Figma library ships matching `❖ GridForm` variants (Starter, Sections, Inline Submit) — detach the component to modify the underlying `📐 LayoutGrid`, then add, remove, or edit `⬦ Form Inputs`.
 
 **When NOT to use:**
 
@@ -34,10 +29,8 @@ Give `GridForm` a `fields` array — a list of field descriptions — and it str
 3. **Sections** (optional) — a `GridFormSectionTitle` `Column`, followed by that section's fields, followed by a `GridFormSectionBreak` (`<hr>`) — except after the last section.
 4. **Submit / cancel row** — always the final grid item, built from the `submit` and optional `cancel` props.
 
-<FigmaEmbed url="https://www.figma.com/file/ReGfRNillGABAj5SlITalN/%F0%9F%93%90-Gamut?node-id=1689%3A3910" />
-
 ## Playground
 
-The playground below is a kitchen-sink form exercising most field types at once — see [Reference](/components/inputs-and-forms/gridform/reference/) for each field type on its own, and [Patterns](/components/inputs-and-forms/gridform/patterns/) for layout and state recipes:
+The playground below is a kitchen-sink form exercising most field types at once — see [Reference](/components/inputs-and-forms/gridform/reference/) for each field type on its own, and [Patterns](/components/inputs-and-forms/gridform/usage/) for layout and state recipes:
 
 <StoryEmbed file="Usage.stories.tsx" story="Default" height="34rem" />

@@ -167,7 +167,7 @@ system.css({
 ## Accessibility & Best Practices
 
 - **IMPORTANT**: Follow WCAG requirements for accessibility
-- Always follow best practices from `/packages/gamut-docs/src/content/docs/concepts/best-practices.md`
+- Always follow best practices from `/packages/gamut-docs/src/content/docs/getting-started/best-practices.md`
 
 ## Implementation
 

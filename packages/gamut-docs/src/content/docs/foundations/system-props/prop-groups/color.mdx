@@ -7,7 +7,7 @@ sidebar:
 
 import SystemPropTable from '~/components/SystemPropTable.astro';
 
-Color props control foreground, background, and border colors, restricted to the theme's colors. Use [color roles](/concepts/color-system/#pick-a-role-by-its-job), which follow the color mode. `bg` is a shorthand for background color.
+Color props control foreground, background, and border colors, restricted to the theme's colors. Use [color roles](/foundations/color/usage/#pick-a-role-by-its-job), which follow the color mode. `bg` is a shorthand for background color.
 
 ```tsx
 const ColorExample = styled.div(system.color);
@@ -19,7 +19,7 @@ const ColorExample = styled.div(system.color);
 />;
 ```
 
-These props support both physical and logical CSS properties, resolved by `useLogicalProperties` on `GamutProvider` — see [Migrating to logical properties](/guides/migrating-to-logical-properties/).
+These props support both physical and logical CSS properties, resolved by `useLogicalProperties` on `GamutProvider` — see [Logical properties](/foundations/system-props/logical-properties/).
 
 ## Props
 
