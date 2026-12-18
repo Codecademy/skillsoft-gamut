@@ -1,6 +1,6 @@
 # Story files (`.stories.tsx`)
 
-Which stories a component gets and how each one is built: the playground, args, argTypes, deep controls, and the **Show code** source. For `play` functions, overlays, queries, spies, `!test` tags, file layout, file order, comments, warnings, and running stories, read [`gamut-repo-testing`](../../gamut-repo-testing/SKILL.md).
+Which stories a component gets and how each one is built: the playground, args, argTypes, deep controls, and the **Show code** source. For `play` functions, overlays, queries, spies, `!test` and `test-only` tags, file layout, file order, comments, warnings, and running stories, read [`gamut-repo-testing`](../../gamut-repo-testing/SKILL.md).
 
 Every story does three jobs at once: it is a live example on the docs site, a Vitest test (its `play`), and an axe a11y run. Decide what to add, change, or remove with all three in mind.
 
@@ -34,20 +34,20 @@ The playground covers every value a control can reach. Beyond it, a story earns 
 | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | Composition with other components, controlled or async state, non-serializable props, accessible-labelling guidance, an edge case worth documenting              | Yes                                                                                                                               |
 | **Pattern story**: a usage pattern readers copy, such as ToolTip `Disabled` (a tooltip on an `aria-disabled` button), accessible labelling, or an "as X" example | Yes, even when its props or checks would fold elsewhere. The docs embed it to teach the pattern. If you can't tell, ask the user. |
-| A grid of values shown side by side (`Variants`, `Sizes`), when seeing them together is the point                                                                | Yes, one grid story instead of a story per value                                                                                  |
-| A behavior test: a `play` exercising one user flow                                                                                                               | Yes                                                                                                                               |
-| A single prop value the playground's controls already reach                                                                                                      | No. Put the value on another story instead (see the next section)                                                                 |
-| A single form state (`Error`, `Disabled`, `Validated`) or a form `States` grid                                                                                   | No. Put the state on a story that already exists, such as `WithinFormGroupError`                                                  |
+| A behavior test: a `play` exercising one user flow                                                                                                               | Yes. Tag it `test-only` when its render shows readers nothing new (see `gamut-repo-testing`)                                      |
+| An **a11y grid**: every variant × size × visual state, one per theme and color mode (Gamut and Codecademy, light and dark)                                       | Yes, every component gets them, tagged `test-only`. Their rules are in `gamut-repo-testing`                                       |
+| A single prop value the playground's controls already reach                                                                                                      | No. The playground shows it and the a11y grids check it (see the next section)                                                    |
+| A single form state (`Error`, `Disabled`, `Validated`)                                                                                                           | No. Put the state on a story that already exists, such as `WithinFormGroupError`                                                  |
 
-A **merge** means combining single-value variant stories into one grid so every value is shown and a11y-checked together. Combining unrelated tests to cut the story count is a different thing, covered under [folding](#removing-or-folding-a-story).
+Every grid is an a11y grid: it exists for axe, and readers never see it. Readers meet a component's values through the playground's controls and the docs page's prose. Combining unrelated tests to cut the story count is a different thing, covered under [folding](#removing-or-folding-a-story).
 
 ## Removing or folding a story
 
 Removing a story drops a docs example, a test, and an a11y run at once. Before you remove one, account for all three:
 
-1. **Every variant value still renders somewhere.** A story that renders a distinct variant or state is its axe coverage. Move the value onto a surviving story's args (Pagination `ChapterSize` became `variant: 'text'` on another story; DataList `HideSelectAll` became `variant: 'card'`), so the remaining stories each show a different variant rather than all showing the default.
+1. **Every variant value is still axe-checked.** A component's a11y grids render every variant, size, and visual state in each color mode and theme (see `test-only` in `gamut-repo-testing`), so removing a single-value story drops no coverage. When the component has no grids yet, add them before removing the story; don't move the value onto another story's args just to keep it checked.
 2. **Every unique `play` assertion moves onto another story's `play`.** Adjust that story's args if it needs them. A new `*.test.tsx` is only for what a `play` can't assert (see the play-or-unit-test table in `gamut-repo-testing`).
-3. **No docs page embeds it.** Search `packages/gamut-docs` for `story="<ExportName>"` (pages embed with `StoryEmbed` and link with `StoryLink`, both by `file` and `story`). Where a page embedded it, describe its values in prose there, and put any new grid embed under a heading that names what it shows.
+3. **No docs page embeds it.** Search `packages/gamut-docs` for `story="<ExportName>"` (pages embed with `StoryEmbed` and link with `StoryLink`, both by `file` and `story`). Where a page embedded it, describe its values in prose there.
 
 **Fold** a story into another only when the two show the same thing, one is a subset of the other, or a single value fits onto an existing story. Keep independent behaviors in separate stories: each story is its own named test, and a combined `play` stops at its first failure, hides the checks after it, and comes to depend on order (shared `fn()` spies, leftover open state). The test for a `play`'s size is in `gamut-repo-testing`'s Granularity section.
 
@@ -100,7 +100,7 @@ export const Dismissible: Story = {
 ```
 
 - A render that calls hooks is a named function expression, `render: function DismissibleAlert() {...}`, with the hooks called directly in it. The name is what lets the rules-of-hooks lint pass, so this is the one place a story uses `function` over an arrow. It replaces an inner component written only so hooks could run.
-- Share play helpers, data, `fn()` mocks, and scaffolding the reader doesn't need to see, such as a long list of rows, between stories. Anything that renders the component being documented, along with the markup and state wiring around it, stays inline in each story, even when that repeats. A `render` on `meta` that every story shares is fine, such as the trigger and overlay in `gamut-repo-testing`'s Dialog example: it's still inline markup, and Show code prints it. The rule is against defining a component to hold the example.
+- Share play helpers, data, `fn()` mocks, and scaffolding the reader doesn't need to see, such as a long list of rows, between stories. Anything that renders the component being documented, along with the markup and state wiring around it, stays inline in each story, even when that repeats. A `render` on `meta` that every story shares is fine, such as the trigger and overlay in `gamut-repo-testing`'s Dialog example: it's still inline markup, and Show code prints it. The rule is against defining a component to hold the example. The one exception is a component's a11y grids: readers never see them, so the grids for each theme and mode share one render helper.
 - Styled components (`Box`, `FlexBox`, `GridBox`, anything made with `styled()`) go in a story-level `render`, never in `args`, including nested `children` and arrays like `views`. Their `__emotion_real` property makes control inference log "We've detected a cycle in arg".
 
 ## Args or render
@@ -174,14 +174,14 @@ Show code always comes from the story itself. Don't hand-write the snippet with 
 
 Open items to know about when auditing; don't paper over them with per-component stories.
 
-- **Dark-mode a11y.** axe runs only in the default color mode. The fix is a second run with the color-mode global set to dark, not a `DarkMode` story per component.
-- **Unrendered variant values.** Some values no story renders since the single-prop removals: Toggle `sm`, `labelSide: 'start'`, and disabled plus checked; Checkbox multiline; Disclosure `hasBorder: false`; Popover `animation: 'fade'`; DatePicker `inputSize: 'sm'`; ContentContainer `wide`. Fold each onto an existing story when you touch the file.
+- **Dark-mode and Codecademy-theme a11y.** Stories render in the default color mode and theme, so axe checks dark mode and the Codecademy theme only through a component's a11y grids. Until a component has its grids, those combinations go unchecked. Add the grids rather than a `DarkMode` story or a second test run.
+- **Unrendered variant values.** Some values no story renders since the single-prop removals: Toggle `sm`, `labelSide: 'start'`, and disabled plus checked; Checkbox multiline; Disclosure `hasBorder: false`; Popover `animation: 'fade'`; DatePicker `inputSize: 'sm'`; ContentContainer `wide`. Each is covered once its component has a11y grids; remove it from this list then.
 
 ## Auditing a story file
 
-1. Read every story and its `play`, and sort each into the table in [Which stories to write](#which-stories-to-write). Flag possible pattern stories for the user rather than proposing to fold them.
-2. For each story you'd remove or fold, apply the three checks in [Removing or folding a story](#removing-or-folding-a-story), and name where each variant value and each assertion goes.
+1. Read every story and its `play`, and sort each into the table in [Which stories to write](#which-stories-to-write). A story with a meaningful `play` whose render shows readers nothing new gets the `test-only` tag rather than a fold. Flag possible pattern stories for the user rather than proposing to fold them.
+2. For each story you'd remove or fold, apply the three checks in [Removing or folding a story](#removing-or-folding-a-story), and name where each assertion goes.
 3. Check the playground: first in the file, spreads `args`, every control changes what renders.
-4. Check that every value of every variant union renders in at least one story.
+4. Check that every value of every variant union renders in the component's a11y grids.
 
-The audit is done when every story is accounted for as keep, fold (with its target), or remove, and no variant value, `play` assertion, or docs embed is left without a home.
+The audit is done when every story is accounted for as keep, `test-only`, fold (with its target), or remove, every variant value renders in the a11y grids, and no `play` assertion or docs embed is left without a home.
