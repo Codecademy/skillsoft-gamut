@@ -11,9 +11,11 @@
  * - points Previous and Next through the tabs: Overview, Usage, Tokens, then
  *   the next sidebar entry. A page's own `prev` or `next` frontmatter wins.
  *
- * On every page, a Previous or Next link to a topic's Overview reads
- * "<Topic>: Overview", like the links to its other tabs. The Overview keeps
- * the topic's name as its title everywhere else.
+ * On every page, a Previous link into a topic from outside it opens the
+ * topic's last tab, so Previous retraces the path Next took. A Previous or
+ * Next link that still opens a topic's Overview reads "<Topic>: Overview",
+ * like the links to its other tabs. The Overview keeps the topic's name as
+ * its title everywhere else.
  */
 import {
   defineRouteMiddleware,
@@ -21,7 +23,12 @@ import {
 } from '@astrojs/starlight/route-data';
 import { getCollection } from 'astro:content';
 
-import { getTopicTabs, hrefFromId, TOPIC_TAB_LABELS } from './lib/topicTabs';
+import {
+  getTopicTabs,
+  hrefFromId,
+  TOPIC_TAB_LABELS,
+  type TopicTabLink,
+} from './lib/topicTabs';
 
 // Imported rather than read from `App.Locals`, which only knows Starlight's
 // types once Astro has generated `.astro/types.d.ts`.
@@ -52,6 +59,37 @@ type DocsEntries = Awaited<ReturnType<typeof getCollection<'docs'>>>;
 
 let allEntries: Promise<DocsEntries>;
 
+const toLink = (tab: TopicTabLink): SidebarLink => ({
+  type: 'link',
+  label: tab.title,
+  href: tab.href,
+  isCurrent: false,
+  badge: undefined,
+  attrs: {},
+});
+
+const findOverview = (href: string, entries: DocsEntries, base: string) =>
+  entries.find(
+    (entry) =>
+      entry.data.tab === 'overview' &&
+      samePath(hrefFromId(entry.id, base), href)
+  );
+
+// Starlight's Previous link is the sidebar entry before this page. When that
+// entry is a topic, it lists only the Overview, but Next reached this page
+// from the topic's last tab, so Previous goes back there.
+const toLastTab = (
+  link: SidebarLink | undefined,
+  entries: DocsEntries,
+  base: string
+): SidebarLink | undefined => {
+  if (!link) return link;
+  const overview = findOverview(link.href, entries, base);
+  if (!overview) return link;
+  const tabs = getTopicTabs(overview, entries, base)?.tabs ?? [];
+  return tabs.length > 1 ? toLink(tabs[tabs.length - 1]) : link;
+};
+
 // A copy of `link` labeled "<Topic>: Overview" when it opens a topic's
 // Overview. It's a copy because Starlight's pagination links can be the
 // sidebar's own link objects.
@@ -61,11 +99,7 @@ const labelOverview = (
   base: string
 ): SidebarLink | undefined => {
   if (!link) return link;
-  const overview = entries.find(
-    (entry) =>
-      entry.data.tab === 'overview' &&
-      samePath(hrefFromId(entry.id, base), link.href)
-  );
+  const overview = findOverview(link.href, entries, base);
   if (!overview) return link;
   return {
     ...link,
@@ -78,6 +112,11 @@ export const onRequest = defineRouteMiddleware(async (context) => {
   const base = import.meta.env.BASE_URL;
   allEntries ??= getCollection('docs');
   const entries = await allEntries;
+
+  // Before `addTopicTabs`, which replaces Previous on a topic's own tabs.
+  if (route.entry.data.prev === undefined) {
+    route.pagination.prev = toLastTab(route.pagination.prev, entries, base);
+  }
 
   addTopicTabs(context.locals, entries, base);
 
@@ -114,14 +153,6 @@ const addTopicTabs = (
 
   const { tabs } = topicTabs;
   const index = tabs.findIndex((tab) => tab.isCurrent);
-  const toLink = (tab: (typeof tabs)[number]): SidebarLink => ({
-    type: 'link',
-    label: tab.title,
-    href: tab.href,
-    isCurrent: false,
-    badge: undefined,
-    attrs: {},
-  });
 
   const { prev, next } = route.entry.data;
   if (prev === undefined && index > 0) {
