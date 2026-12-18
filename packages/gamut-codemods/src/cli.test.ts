@@ -24,11 +24,11 @@ const mockRun = vi.fn();
 
 const SOURCE_EXT = /\.(m?[jt]sx?|c[jt]s)$/;
 
+/* The CLI hands the runner files; the runner keeps the source extensions. */
 const listSources = (target: string): string[] =>
   fs.statSync(target).isDirectory()
     ? fs
         .readdirSync(target)
-        .filter((name) => name !== 'node_modules')
         .flatMap((name) => listSources(path.join(target, name)))
     : SOURCE_EXT.test(target)
     ? [target]
@@ -41,6 +41,7 @@ const simulateRunner = async (
 ) => {
   const api = {
     jscodeshift: jscodeshift.withParser('tsx'),
+    // eslint-disable-next-line no-console -- the runner under test prints its reports
     report: (message: string) => console.log(message),
     stats: () => {},
   };
@@ -159,7 +160,9 @@ describe('main: full run', () => {
         "module.exports = { moduleNameMapper: { '^@codecademy/gamut/(.*)$': '<rootDir>/x/$1' } };\n",
     });
 
-    expect(await main(['scope-swap', dir, '--force'])).toBe(0);
+    expect(await main(['scope-swap', dir, '--force', '--target=^0.0.1'])).toBe(
+      0
+    );
 
     expect(read(dir, 'src/Post.tsx')).toContain("from '@skillsoft/gamut'");
     expect(read(dir, 'docs/story.mdx')).toContain("'@skillsoft/gamut'");
@@ -205,7 +208,7 @@ describe('main: full run', () => {
     expect(out).toMatch(/Video needs two peer dependencies/);
     expect(out).toMatch(/Some tsconfig files set "lib"/);
     expect(out).toMatch(
-      /src\/index\.ts\n\s+:1 \[moved-exports\] .*no longer re-exports Video/
+      /\[moved-exports\] .*no longer re-exports Video.*\(1 place\)\n\s+.*src\/index\.ts :1/
     );
     expect(out).toMatch(
       /\[moved-exports\] .*reexport\.mdx .*no longer re-exports Video/
@@ -240,7 +243,13 @@ describe('main: full run', () => {
       }),
     });
     expect(
-      await main(['scope-swap', dir, '--force', '--only=package-json'])
+      await main([
+        'scope-swap',
+        dir,
+        '--force',
+        '--only=package-json',
+        '--target=^0.0.1',
+      ])
     ).toBe(0);
     expect(read(dir, 'src/Post.tsx')).toBe(POST);
     expect(read(dir, 'package.json')).toContain('"@skillsoft/gamut"');
@@ -253,6 +262,60 @@ describe('main: full run', () => {
     });
     expect(await main(['scope-swap', dir, '--force'])).toBe(0);
     expect(output()).toMatch(/\[eslint-comments\] skipped: found flat ESLint/);
+  });
+
+  it('keeps build output and caches out of the source runner', async () => {
+    const dir = project({
+      'src/Post.tsx': POST,
+      /* Minified bundles don't parse, so the runner must never be given them. */
+      '.next/static/chunks/app.js': "const x = 'gray-900' {{ not js\n",
+      'dist/index.js': "const y = 'gray-900' {{ not js\n",
+      'coverage/lcov-report/x.js': "const z = 'gray-900' {{ not js\n",
+    });
+    expect(await main(['color-roles', dir, '--force'])).toBe(0);
+    expect(output()).not.toMatch(/\.next|\/dist\/|coverage/);
+
+    const files: string[] = mockRun.mock.calls[0][1];
+    expect(files.map((f) => path.relative(dir, f))).toEqual(['src/Post.tsx']);
+  });
+
+  it('skips generated files, which the runner never reads', async () => {
+    const dir = project({
+      'src/Post.tsx': POST,
+      /* wrangler types: Babel rejects this block, and it matches the pre-filter on 'text'. */
+      'worker-configuration.d.ts':
+        "declare module 'x' {\n  let _E: number;\n  export { _E as E };\n}\nget(type: 'text'): void;\n",
+    });
+    expect(await main(['color-roles', dir, '--force'])).toBe(0);
+    expect(output()).not.toMatch(/worker-configuration/);
+    const files: string[] = mockRun.mock.calls[0][1];
+    expect(files.map((f) => path.relative(dir, f))).toEqual(['src/Post.tsx']);
+  });
+
+  it('skips build folders only below the target, so a checkout under /tmp still runs', async () => {
+    /* `tmp` and `build` are on the skip list, and here they're above the target. */
+    const parent = project({});
+    const dir = path.join(parent, 'tmp', 'build', 'app');
+    fs.mkdirSync(path.join(dir, 'src'), { recursive: true });
+    fs.writeFileSync(path.join(dir, 'src/Post.tsx'), POST);
+
+    expect(await main(['color-roles', dir, '--force'])).toBe(0);
+    const files: string[] = mockRun.mock.calls[0][1];
+    expect(files.map((f) => path.relative(dir, f))).toEqual(['src/Post.tsx']);
+  });
+
+  it('warns about tsconfig lib only where gamut is imported', async () => {
+    const dir = project({
+      'src/Post.tsx': POST,
+      'tsconfig.json': JSON.stringify({ compilerOptions: { lib: ['es2020'] } }),
+      'worker/src/index.ts': 'export const n = 1;\n',
+      'worker/tsconfig.json': JSON.stringify({
+        compilerOptions: { lib: ['esnext'] },
+      }),
+    });
+    expect(await main(['scope-swap', dir, '--force'])).toBe(0);
+    expect(output()).toMatch(/\[tsconfig-dom\] .*\/tsconfig\.json "lib"/);
+    expect(output()).not.toMatch(/\[tsconfig-dom\] .*worker\/tsconfig\.json/);
   });
 
   it('returns 1 when the source runner reports errors', async () => {
@@ -279,5 +342,80 @@ describe('parseArgs', () => {
 
   it('rejects unknown flags', () => {
     expect(() => parseArgs(['scope-swap', 'a', '--drry'])).toThrow(/--drry/);
+  });
+});
+
+describe('main: --target', () => {
+  const PACKAGE = JSON.stringify({
+    dependencies: { '@codecademy/gamut': '^73.0.0' },
+  });
+
+  it('reads the version from --target', () => {
+    expect(
+      parseArgs([
+        'scope-swap',
+        'a',
+        '--target=commit:2141c94e20ffb9ecf7bb4e3a6aabf1be3b281c69',
+      ])
+    ).toEqual(
+      expect.objectContaining({
+        target: 'commit:2141c94e20ffb9ecf7bb4e3a6aabf1be3b281c69',
+      })
+    );
+  });
+
+  it('refuses a real run that adds packages without a --target', async () => {
+    const dir = project({ 'package.json': PACKAGE });
+    expect(await main(['scope-swap', dir, '--force'])).toBe(1);
+    expect(errors.join('\n')).toMatch(/no --target was given/);
+    expect(read(dir, 'package.json')).toBe(PACKAGE);
+  });
+
+  it('shows the default pin on a dry run without a --target', async () => {
+    const dir = project({ 'package.json': PACKAGE });
+    expect(await main(['scope-swap', dir, '--dry'])).toBe(0);
+    expect(output()).toMatch(/Dry run: new packages are shown/);
+    expect(read(dir, 'package.json')).toBe(PACKAGE);
+  });
+
+  it('pins new packages to a pkg.pr.new preview with commit:<sha>', async () => {
+    const dir = project({ 'package.json': PACKAGE });
+    expect(
+      await main([
+        'scope-swap',
+        dir,
+        '--force',
+        '--only=package-json',
+        '--target=commit:2141c94e20ffb9ecf7bb4e3a6aabf1be3b281c69',
+      ])
+    ).toBe(0);
+    expect(read(dir, 'package.json')).toContain(
+      '"@skillsoft/gamut": "https://pkg.pr.new/Codecademy/skillsoft-gamut/@skillsoft/gamut@2141c94e20ffb9ecf7bb4e3a6aabf1be3b281c69"'
+    );
+  });
+
+  it('pins new packages to the range it is given', async () => {
+    const dir = project({ 'package.json': PACKAGE });
+    expect(
+      await main([
+        'scope-swap',
+        dir,
+        '--force',
+        '--only=package-json',
+        '--target=0.0.2',
+      ])
+    ).toBe(0);
+    expect(read(dir, 'package.json')).toContain('"@skillsoft/gamut": "0.0.2"');
+  });
+});
+
+describe('main: a single file as the target', () => {
+  it('hands the one file to the runner', async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cli-file-root-'));
+    const file = path.join(dir, 'Box.tsx');
+    fs.writeFileSync(file, 'export const x = 1;\n');
+    expect(await main(['color-roles', file, '--force'])).toBe(0);
+    const files: string[] = mockRun.mock.calls[0][1];
+    expect(files).toEqual([file]);
   });
 });

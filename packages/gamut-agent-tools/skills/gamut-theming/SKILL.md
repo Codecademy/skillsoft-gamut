@@ -1,6 +1,6 @@
 ---
 name: gamut-theming
-description: Use this skill when choosing or extending Gamut themes (Gamut, Codecademy, Percipio), wiring GamutProvider and Emotion theme TypeScript augmentation, or following CreatingThemes — not for day-to-day css(), variant(), or states() patterns (see gamut-style-utilities).
+description: Use this skill when choosing or extending Gamut themes (Gamut, Codecademy), wiring GamutProvider and Emotion theme TypeScript augmentation, or following CreatingThemes — not for day-to-day css(), variant(), or states() patterns (see gamut-style-utilities).
 ---
 
 # Gamut Theming
@@ -31,7 +31,7 @@ Optionally add a `peerDependencies` block in `package.json` listing `@skillsoft/
 
 Wrap the app root in `<GamutProvider>` from `@skillsoft/gamut-styles`. This wires up the theme, color mode, and logical properties for all child components.
 
-At runtime, `GamutProvider` defaults to Core when `theme` is omitted (`theme = gamutTheme` in the implementation). For non-Core products and for TypeScript (`theme` is required on `GamutProviderProps`), pass `theme` explicitly using the table below.
+At runtime, `GamutProvider` defaults to the default theme when `theme` is omitted (`theme = gamutTheme` in the implementation). For non-default products and for TypeScript (`theme` is required on `GamutProviderProps`), pass `theme` explicitly using the table below.
 
 ```tsx
 import { GamutProvider, theme } from '@skillsoft/gamut-styles';
@@ -43,10 +43,10 @@ const App = () => (
 
 ## Available themes
 
-| Theme    | Used for                    | Import from `@skillsoft/gamut-styles` |
-| -------- | --------------------------- | ------------------------------------- |
-| Core     | Codecademy default          | `gamutTheme` or `theme` (default)     |
-| Percipio | Skillsoft Percipio platform | `percipioTheme`                       |
+| Theme           | Used for                                                    | Import from `@skillsoft/gamut-styles` |
+| --------------- | ----------------------------------------------------------- | ------------------------------------- |
+| Default         | Gamut's default theme, for Skillsoft products               | `gamutTheme` (the default)            |
+| Codecademy look | Codecademy's own surfaces (old core and platform)           | `codecademyTheme`                     |
 
 ## TypeScript (`theme.d.ts`)
 
@@ -58,30 +58,29 @@ Add a root `theme.d.ts` (or merge into your existing global types):
 // theme.d.ts
 import '@emotion/react';
 
-import type { CoreTheme } from '@skillsoft/gamut-styles';
+import type { GamutTheme } from '@skillsoft/gamut-styles';
 
 declare module '@emotion/react' {
-  export interface Theme extends CoreTheme {}
+  export interface Theme extends GamutTheme {}
 }
 ```
 
 Use the theme interface that matches your provider:
 
-| `GamutProvider` `theme` prop | Import for `Theme extends …` |
-| ---------------------------- | ---------------------------- |
-| `theme` or `gamutTheme`      | `CoreTheme`                  |
-| `percipioTheme`              | `PercipioTheme`              |
+| `GamutProvider` `theme` prop         | Import for `Theme extends …` |
+| ------------------------------------ | ---------------------------- |
+| `gamutTheme` or `codecademyTheme`    | `GamutTheme`                 |
 
-Example when the app uses Percipio:
+Example when the app uses `gamutTheme`:
 
 ```tsx
 // theme.d.ts
 import '@emotion/react';
 
-import type { PercipioTheme } from '@skillsoft/gamut-styles';
+import type { GamutTheme } from '@skillsoft/gamut-styles';
 
 declare module '@emotion/react' {
-  export interface Theme extends PercipioTheme {}
+  export interface Theme extends GamutTheme {}
 }
 ```
 

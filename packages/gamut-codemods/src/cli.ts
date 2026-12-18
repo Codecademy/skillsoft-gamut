@@ -5,15 +5,13 @@ import path from 'node:path';
 
 import jscodeshift from 'jscodeshift';
 
-import { findFlatEslintConfig } from './lib/eslint';
+import { gamutUsage, videoUsage } from './lib/gamut-imports';
 import { dirtyTreeReason } from './lib/git';
-import { findLeftovers, walk } from './lib/leftovers';
-import {
-  activeSourceMigrations,
-  mentionsOldNames,
-  runSourceMigrations,
-} from './lib/run-source';
+import { walk } from './lib/leftovers';
+import { activeSourceMigrations, runSourceMigrations } from './lib/run-source';
+import { needsTarget, parseTarget, withTarget } from './lib/target';
 import type { FileMigration, Preset } from './lib/types';
+import { groupWarnings, type Located } from './lib/warnings';
 import { getPreset, presets } from './presets';
 import type { RecordedWarning } from './transform';
 
@@ -34,6 +32,8 @@ Options:
   --dry         Don't write anything; show what would change
   --force       Run even if the target has uncommitted changes
   --only=a,b    Run only these migrations
+  --target=v    Version to pin new @skillsoft packages to: a range, or commit:<sha>
+                for a pkg.pr.new preview. Required for a real run that adds them
   --no-report   Skip the leftovers report`;
 
 interface Options {
@@ -42,6 +42,7 @@ interface Options {
   dry: boolean;
   force: boolean;
   only?: string;
+  target?: string;
   /* Filled in by the CLI from each migration's skipReason, not a flag. */
   skip?: string;
   report: boolean;
@@ -64,7 +65,9 @@ export const parseArgs = (argv: string[]): Options | 'help' | 'list' => {
     else if (arg === '--force') opts.force = true;
     else if (arg === '--no-report') opts.report = false;
     else if (arg.startsWith('--only=')) opts.only = arg.slice('--only='.length);
-    else if (arg.startsWith('--')) throw new Error(`unknown option ${arg}`);
+    else if (arg.startsWith('--target=')) {
+      opts.target = parseTarget(arg.slice('--target='.length));
+    } else if (arg.startsWith('--')) throw new Error(`unknown option ${arg}`);
     else opts.paths.push(path.resolve(arg));
   }
   return opts;
@@ -73,17 +76,26 @@ export const parseArgs = (argv: string[]): Options | 'help' | 'list' => {
 const heading = (text: string) => console.log(`\n— ${text} —`);
 
 const runFileMigrations = (
-  preset: Preset,
+  preset: Preset<any>,
   opts: Options,
   note: (key: string) => void
 ) => {
   const only = opts.only ? new Set(opts.only.split(',')) : null;
   const skip = new Set(opts.skip ? opts.skip.split(',') : []);
   const active = preset.migrations.filter(
-    (m): m is FileMigration =>
+    (m): m is FileMigration<any> =>
       m.kind === 'file' && (!only || only.has(m.name)) && !skip.has(m.name)
   );
   let changed = 0;
+  const manifest = withTarget(preset.manifest, opts.target);
+  const usesGamut = gamutUsage(opts.paths);
+  const usesVideo = videoUsage(opts.paths);
+  const j = jscodeshift.withParser('tsx');
+  const sourceMigrations = activeSourceMigrations(
+    preset.migrations,
+    opts.only,
+    opts.skip
+  );
 
   for (const root of opts.paths) {
     const files = fs.statSync(root).isDirectory() ? walk(root) : [root];
@@ -94,15 +106,11 @@ const runFileMigrations = (
         const warn = (msg: string) =>
           console.log(`[${migration.name}] ${file} ${msg}`);
         const transformSource = (code: string) =>
-          mentionsOldNames(preset.manifest, code)
+          preset.mentions(code)
             ? runSourceMigrations({
-                j: jscodeshift.withParser('tsx'),
+                j,
                 source: code,
-                migrations: activeSourceMigrations(
-                  preset.migrations,
-                  opts.only,
-                  opts.skip
-                ),
+                migrations: sourceMigrations,
                 manifest: preset.manifest,
                 warnFor: (name) => (_node, message) =>
                   console.log(`[${name}] ${file} ${message}`),
@@ -111,9 +119,11 @@ const runFileMigrations = (
             : code;
         const next = migration.run({
           source,
-          manifest: preset.manifest,
+          manifest,
           warn,
           note,
+          usesGamut: () => usesGamut(file),
+          usesVideo: () => usesVideo(file),
           transformSource,
         });
         if (next === null) continue;
@@ -128,31 +138,51 @@ const runFileMigrations = (
 
 /* Prints the warnings each worker recorded, grouped by file and sorted by line. */
 const printWarnings = (dir: string) => {
-  const files = fs.readdirSync(dir).map((key) => ({
-    file: decodeURIComponent(key),
-    warnings: fs
+  const warnings: Located[] = fs.readdirSync(dir).flatMap((key) => {
+    const file = decodeURIComponent(key);
+    return fs
       .readFileSync(path.join(dir, key), 'utf8')
       .split('\n')
       .filter(Boolean)
-      .map((line) => JSON.parse(line) as RecordedWarning),
-  }));
-  const total = files.reduce((sum, f) => sum + f.warnings.length, 0);
-  heading(`warnings (${total})`);
-  files
-    .sort((a, b) => a.file.localeCompare(b.file))
-    .forEach(({ file, warnings }) => {
-      console.log(file);
-      warnings
-        .sort((a, b) => (a.line ?? 0) - (b.line ?? 0))
-        .forEach((w) =>
-          console.log(
-            `  ${w.line ? `:${w.line} ` : ''}[${w.migration}] ${w.message}`
-          )
-        );
-    });
+      .map((line) => ({ ...(JSON.parse(line) as RecordedWarning), file }));
+  });
+  const groups = groupWarnings(warnings);
+  heading(`warnings (${warnings.length}, ${groups.length} kinds)`);
+  for (const group of groups) {
+    const places = group.count === 1 ? 'place' : 'places';
+    console.log(
+      `[${group.migration}] ${group.template} (${group.count} ${places})`
+    );
+    for (const { file, places: here } of group.files) {
+      const where = here
+        .map(
+          ({ line, names }) =>
+            `${line ? `:${line}` : ''}${names ? ` ${names}` : ''}`
+        )
+        .join(', ');
+      // One place fits on the file's line; several go on an indented line below it.
+      console.log(
+        here.length === 1 ? `  ${file} ${where}` : `  ${file}\n    ${where}`
+      );
+    }
+  }
 };
 
-const printChecklist = (preset: Preset, notes: Set<string>) => {
+/*
+  The files the source runner gets, from the same walk as the leftovers
+  report: it leaves out build output and caches (minified bundles that won't
+  parse) and generated files, but only below each root. jscodeshift's
+  ignorePattern matches the absolute path, so a `tmp` pattern skips a whole
+  project checked out under /tmp.
+*/
+const sourceFiles = (roots: string[]) =>
+  roots.flatMap((root) =>
+    fs.existsSync(root) && fs.statSync(root).isDirectory()
+      ? [...walk(root)]
+      : [root]
+  );
+
+const printChecklist = (preset: Preset<any>, notes: Set<string>) => {
   heading('next steps');
   const items = [
     ...Object.entries(preset.conditionalChecklist)
@@ -197,6 +227,18 @@ export const main = async (argv: string[]) => {
     }
   }
 
+  if (!opts.target && needsTarget(opts.paths, preset.manifest)) {
+    const message =
+      'This run adds @skillsoft packages to package.json, and no --target was given. Ask the user which version to migrate to, then re-run with --target=<range> or --target=commit:<sha>.';
+    if (!opts.dry) {
+      console.error(message);
+      return 1;
+    }
+    console.log(
+      `[package-json] ${message} Dry run: new packages are shown at the manifest default.`
+    );
+  }
+
   const notes = new Set<string>();
   const skipped = preset.migrations.flatMap((m) => {
     const reason = m.skipReason?.(opts.paths, preset.manifest);
@@ -215,7 +257,7 @@ export const main = async (argv: string[]) => {
     heading('source files');
     const result = await Runner.run(
       path.join(__dirname, 'transform.js'),
-      opts.paths,
+      sourceFiles(opts.paths),
       {
         preset: preset.name,
         only: opts.only,
@@ -225,7 +267,6 @@ export const main = async (argv: string[]) => {
         dry: opts.dry,
         extensions: 'ts,tsx,js,jsx,mjs,cjs,mts,cts',
         /* .d.ts stays in: Emotion theme augmentations import gamut-styles. */
-        ignorePattern: ['**/node_modules/**', '**/dist/**', '**/build/**'],
         parser: 'tsx',
         babel: false,
         verbose: 0,
@@ -246,10 +287,8 @@ export const main = async (argv: string[]) => {
       heading(
         'leftovers skipped in --dry (nothing was written, so everything would show up)'
       );
-    } else if (opts.report) {
-      const hits = findLeftovers(opts.paths, preset.manifest, {
-        eslintRuleKeys: !findFlatEslintConfig(opts.paths),
-      });
+    } else if (opts.report && preset.leftovers) {
+      const hits = preset.leftovers(opts.paths);
       heading(`leftovers (${hits.length})`);
       hits.forEach((hit) =>
         console.log(

@@ -1,0 +1,114 @@
+import { describe, expect, it } from 'vitest';
+
+import { groupWarnings } from './warnings';
+
+const SPLIT = (name: string) =>
+  `'${name}' splits into surface-raised | surface-default.`;
+
+describe('groupWarnings', () => {
+  it('groups one rule across names, keeping each place’s name', () => {
+    const groups = groupWarnings([
+      {
+        file: 'src/App.tsx',
+        migration: 'color-roles',
+        line: 27,
+        message: SPLIT('background'),
+      },
+      {
+        file: 'src/App.tsx',
+        migration: 'color-roles',
+        line: 9,
+        message: SPLIT('background'),
+      },
+      {
+        file: 'src/Card.tsx',
+        migration: 'color-roles',
+        line: 4,
+        message: SPLIT('text'),
+      },
+    ]);
+    expect(groups).toEqual([
+      {
+        migration: 'color-roles',
+        template: '… splits into surface-raised | surface-default.',
+        count: 3,
+        files: [
+          {
+            file: 'src/App.tsx',
+            places: [
+              { line: 9, names: "'background'" },
+              { line: 27, names: "'background'" },
+            ],
+          },
+          { file: 'src/Card.tsx', places: [{ line: 4, names: "'text'" }] },
+        ],
+      },
+    ]);
+  });
+
+  it('keeps different rule text apart', () => {
+    const groups = groupWarnings([
+      { file: 'a.tsx', migration: 'color-roles', line: 1, message: SPLIT('x') },
+      { file: 'a.tsx', migration: 'color-roles', line: 2, message: 'other' },
+    ]);
+    expect(groups.map((g) => g.template)).toEqual([
+      '… splits into surface-raised | surface-default.',
+      'other',
+    ]);
+  });
+
+  it('does not treat an apostrophe in prose as a name', () => {
+    const groups = groupWarnings([
+      {
+        file: 'a.tsx',
+        migration: 'color-roles',
+        line: 1,
+        message: "Check it, it can't be read.",
+      },
+    ]);
+    expect(groups[0].template).toBe("Check it, it can't be read.");
+    expect(groups[0].files[0].places[0].names).toBe('');
+  });
+
+  it('removes a leading file path from stylesheet warnings', () => {
+    const file = '/repo/styles.module.scss';
+    const groups = groupWarnings([
+      {
+        file,
+        migration: 'color-roles-stylesheets',
+        line: 3,
+        message: `${file} ${SPLIT('background-hover')}`,
+      },
+      {
+        file,
+        migration: 'color-roles-stylesheets',
+        line: 5,
+        message: `${file} ${SPLIT('navy')}`,
+      },
+    ]);
+    expect(groups).toHaveLength(1);
+    expect(groups[0].count).toBe(2);
+    expect(groups[0].files[0].places.map((p) => p.names)).toEqual([
+      "'background-hover'",
+      "'navy'",
+    ]);
+  });
+
+  it('lists a place with no line by its file alone', () => {
+    const groups = groupWarnings([
+      { file: 'a.tsx', migration: 'deep-imports', message: 'no line' },
+    ]);
+    expect(groups[0].files).toEqual([
+      { file: 'a.tsx', places: [{ line: undefined, names: '' }] },
+    ]);
+  });
+
+  it('orders the largest groups first', () => {
+    const groups = groupWarnings([
+      { file: 'a.tsx', migration: 'one', line: 1, message: 'x' },
+      { file: 'a.tsx', migration: 'two', line: 1, message: 'y' },
+      { file: 'a.tsx', migration: 'two', line: 2, message: 'y' },
+    ]);
+    expect(groups.map((g) => g.migration)).toEqual(['two', 'one']);
+  });
+});

@@ -1,0 +1,5 @@
+[
+  "is an old palette color with no role of its own, used as a CSS variable",
+  "Card's 'hyper' variant was a dark card",
+  "Card's `variant` is set from an expression the codemod can't read"
+]

@@ -32,7 +32,7 @@ Before large PRs, or when onboarding an existing codebase, run the `gamut-review
 
 ### Moving from `@codecademy/gamut`
 
-If your app still depends on `@codecademy/gamut*`, the `gamut-scope-swap` skill helps with the move to `@skillsoft/gamut*`. It works alongside the [`@skillsoft/gamut-codemods`](../gamut-codemods/README.md) `scope-swap` preset. The codemod does the mechanical rewrite. The skill reads what it reports, including warnings, leftovers, and next steps, and helps with the parts it can't rewrite: deep imports, `Video`, renamed Menu exports, tsconfig `dom`, jest mocks, ESLint plugin keys, Module Federation config, and preview builds. It doesn't run the codemod unless you ask it to.
+If your app still depends on `@codecademy/gamut*`, the `gamut-migration` skill is the starting point for the move to `@skillsoft/gamut*`, and its `gamut-scope-swap` skill covers what the `scope-swap` preset leaves behind. Both work alongside the [`@skillsoft/gamut-codemods`](../gamut-codemods/README.md) `scope-swap` preset. The codemod does the mechanical rewrite. The skill reads what it reports, including warnings, leftovers, and next steps, and helps with the parts it can't rewrite: deep imports, `Video`, renamed Menu exports, tsconfig `dom`, jest mocks, ESLint plugin keys, Module Federation config, and preview builds. The agent runs a dry preview on its own, then waits for your go-ahead before the real run.
 
 Install the plugin after the swap. The `gamut` CLI comes from `@skillsoft/gamut`, so that package has to be in the app first.
 
