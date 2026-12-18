@@ -58,6 +58,7 @@ const openPopover: NonNullable<Story['play']> = async ({
   canvas,
   userEvent,
 }) => {
+  await document.fonts.ready;
   await userEvent.click(canvas.getByRole('button', { name: 'Open Popover' }));
   await screen.findByTestId('popover-content-container');
 };
@@ -148,11 +149,12 @@ export const WithoutFocus: Story = {
 };
 
 export const PositionBelowStart: Story = {
-  args: { beak: 'start' },
+  args: { beak: 'start', pattern: patterns.CheckerDense },
   decorators: [centered],
   play: async (context) => {
     await openPopover(context);
     screen.getByTestId('popover-beak');
+    await expect(screen.queryByTestId('popover-pattern')).toBeNull();
     await waitFor(async () => {
       const target = getTargetRect(context.canvas);
       const popover = getPopoverRect();
@@ -169,6 +171,7 @@ export const PositionBelowStart: Story = {
 export const PositionAboveEnd: Story = {
   args: { position: 'above', align: 'end', pattern: patterns.CheckerDense },
   decorators: [centered],
+  globals: { theme: 'codecademy' },
   play: async (context) => {
     await openPopover(context);
     screen.getByTestId('popover-pattern');

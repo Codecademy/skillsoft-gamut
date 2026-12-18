@@ -5,10 +5,11 @@ import {
   RadarIcon,
   RocketIcon,
 } from '@skillsoft/gamut-icons';
+import { ColorMode } from '@skillsoft/gamut-styles';
 import type { Meta, StoryObj } from '@storybook/react';
 import { useRef, useState } from 'react';
 import type { InputActionMeta } from 'react-select';
-import { expect, fireEvent, fn, waitFor, within } from 'storybook/test';
+import { expect, fireEvent, fn, screen, waitFor, within } from 'storybook/test';
 import type { TypeWithDeepControls } from 'storybook-addon-deep-controls';
 
 import { Box, FlexBox } from '../../../Box';
@@ -126,7 +127,7 @@ const pickOption = async (
   name: string | RegExp
 ) => {
   await userEvent.click(canvas.getByRole('combobox'));
-  await userEvent.click(await canvas.findByRole('option', { name }));
+  await userEvent.click(await screen.findByRole('option', { name }));
 };
 
 const queryIcon = (root: HTMLElement, iconName: string) =>
@@ -148,7 +149,7 @@ const createKeepsSelections: NonNullable<Story['play']> = async (context) => {
   await pickOption(context, 'Banana');
   await userEvent.type(canvas.getByRole('combobox'), 'Kiwi');
   await userEvent.click(
-    await canvas.findByRole('option', { name: 'Add "Kiwi"' })
+    await screen.findByRole('option', { name: 'Add "Kiwi"' })
   );
 
   await expect(args.onChange).toHaveBeenLastCalledWith(
@@ -326,7 +327,7 @@ export const Base: Story = {
 
     await canvas.findByText('all about that test');
     await userEvent.click(canvas.getByRole('combobox'));
-    await within(await canvas.findByRole('listbox')).findByText('No options');
+    await within(await screen.findByRole('listbox')).findByText('No options');
     await within(canvas.getByRole('status')).findByText('No options');
   },
 };
@@ -373,11 +374,11 @@ export const OpenAndSelect: Story = {
     await userEvent.click(combobox);
     await expect(combobox).toHaveAttribute('aria-expanded', 'true');
     await userEvent.click(
-      await canvas.findByRole('option', { name: 'Banana' })
+      await screen.findByRole('option', { name: 'Banana' })
     );
 
     await expect(combobox).toHaveAttribute('aria-expanded', 'false');
-    await expect(canvas.queryByRole('listbox')).toBeNull();
+    await expect(screen.queryByRole('listbox')).toBeNull();
     await expect(args.onChange).toHaveBeenCalledWith(
       expect.objectContaining({ label: 'Banana', value: 'Banana' }),
       expect.objectContaining({
@@ -420,7 +421,7 @@ export const Searchable: Story = {
       'wowe',
       expect.objectContaining({ action: 'input-change' })
     );
-    const options = await canvas.findAllByRole('option');
+    const options = await screen.findAllByRole('option');
     await expect(options.map((option) => option.textContent)).toEqual([
       'wowee',
     ]);
@@ -432,7 +433,7 @@ export const Searchable: Story = {
     await canvas.findByText('wowee');
 
     await userEvent.type(combobox, 'zzz');
-    await within(await canvas.findByRole('listbox')).findByText(
+    await within(await screen.findByRole('listbox')).findByText(
       'No results for "zzz"'
     );
     await within(status).findByText('No results for "zzz"');
@@ -488,12 +489,12 @@ export const NoOptionsAnnouncement: Story = {
     const status = canvas.getByRole('status');
 
     await userEvent.click(combobox);
-    await within(await canvas.findByRole('listbox')).findByText(
+    await within(await screen.findByRole('listbox')).findByText(
       'No fruits available'
     );
     await within(status).findByText('No fruits available');
-    await expect(canvas.getAllByText('No fruits available')).toHaveLength(2);
-    await expect(canvas.queryByText('No options')).toBeNull();
+    await expect(screen.getAllByText('No fruits available')).toHaveLength(2);
+    await expect(screen.queryByText('No options')).toBeNull();
 
     await userEvent.keyboard('{Escape}');
     await expectAnnouncementCleared(status);
@@ -506,7 +507,7 @@ export const NoOptionsAnnouncement: Story = {
       canvas.getByRole('button', { name: 'Use default message' })
     );
     await within(status).findByText('No options');
-    await within(canvas.getByRole('listbox')).findByText('No options');
+    await within(screen.getByRole('listbox')).findByText('No options');
     await expect(combobox).toHaveAttribute('aria-expanded', 'true');
     await expect(canvas.queryByText('No fruits available')).toBeNull();
 
@@ -628,16 +629,16 @@ export const DisabledOptions: Story = {
   ),
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('combobox'));
-    const disabledOption = await canvas.findByRole('option', {
+    const disabledOption = await screen.findByRole('option', {
       name: 'I am disabled',
     });
     await expect(disabledOption).toHaveAttribute('aria-disabled', 'true');
 
     await userEvent.click(disabledOption);
-    await canvas.findByRole('listbox');
+    await screen.findByRole('listbox');
 
-    await userEvent.click(canvas.getByRole('option', { name: 'I am not' }));
-    await expect(canvas.queryByRole('listbox')).toBeNull();
+    await userEvent.click(screen.getByRole('option', { name: 'I am not' }));
+    await expect(screen.queryByRole('listbox')).toBeNull();
     await canvas.findByText('I am not');
   },
 };
@@ -683,7 +684,7 @@ export const OptionDetails: Story = {
     await expect(canvas.queryByText('Schedule events')).toBeNull();
 
     await userEvent.click(canvas.getByRole('combobox'));
-    const listbox = await canvas.findByRole('listbox');
+    const listbox = await screen.findByRole('listbox');
     await expect(listbox).toHaveStyle({ maxHeight: '144px' });
     await within(listbox).findByText('Data icons');
     await within(listbox).findByText('Navigation icons');
@@ -705,7 +706,7 @@ export const OptionDetails: Story = {
     await userEvent.click(
       within(listbox).getByRole('option', { name: /^Data transfer/ })
     );
-    await expect(canvas.queryByRole('listbox')).toBeNull();
+    await expect(screen.queryByRole('listbox')).toBeNull();
     await canvas.findByText('Data transfer');
     await expect(
       queryIcon(canvasElement, 'DataTransferVerticalIcon')
@@ -786,7 +787,7 @@ export const AbbreviatedOptions: Story = {
     await expect(queryIcon(canvasElement, 'ArrowChevronDownIcon')).toBeNull();
 
     await userEvent.click(canvas.getByRole('combobox'));
-    const listbox = await canvas.findByRole('listbox');
+    const listbox = await screen.findByRole('listbox');
     await expect(listbox).toHaveStyle({ maxHeight: '192px' });
     const menu = listbox.parentElement!;
     await expect(menu).toHaveStyle({ width: '400px' });
@@ -869,7 +870,7 @@ export const zIndexOnMenu: Story = {
             name="hasSetZIndex"
             options={args.options}
             translations={{ placeholder: 'Has a zIndex of 5' }}
-            zIndex={5}
+            zIndex="topmost"
           />
         </FormGroup>
       </FlexBox>
@@ -1084,7 +1085,7 @@ export const Creatable: Story = {
     });
 
     await userEvent.type(combobox, 'e');
-    const options = await canvas.findAllByRole('option');
+    const options = await screen.findAllByRole('option');
     await expect(options.map((option) => option.textContent)).toEqual([
       'Apple',
       'Cherry',
@@ -1093,15 +1094,15 @@ export const Creatable: Story = {
 
     await userEvent.clear(combobox);
     await userEvent.type(combobox, 'Apple');
-    await canvas.findByRole('option', { name: 'Apple' });
+    await screen.findByRole('option', { name: 'Apple' });
     await expect(
-      canvas.queryByRole('option', { name: 'Add "Apple"' })
+      screen.queryByRole('option', { name: 'Add "Apple"' })
     ).toBeNull();
 
     await userEvent.clear(combobox);
     await userEvent.type(combobox, 'Kiwi');
     await userEvent.click(
-      await canvas.findByRole('option', { name: 'Add "Kiwi"' })
+      await screen.findByRole('option', { name: 'Add "Kiwi"' })
     );
     await expect(args.onCreateOption).toHaveBeenCalledTimes(1);
     await expect(args.onCreateOption).toHaveBeenCalledWith('Kiwi');
@@ -1109,7 +1110,7 @@ export const Creatable: Story = {
     await canvas.findByText('Kiwi');
 
     await userEvent.click(combobox);
-    await canvas.findByRole('option', { name: 'Kiwi' });
+    await screen.findByRole('option', { name: 'Kiwi' });
   },
 };
 
@@ -1128,7 +1129,7 @@ export const CreatableOptionFirst: Story = {
   ),
   play: async ({ canvas, userEvent }) => {
     await userEvent.type(canvas.getByRole('combobox'), 'e');
-    const options = await canvas.findAllByRole('option');
+    const options = await screen.findAllByRole('option');
     await expect(options.map((option) => option.textContent)).toEqual([
       'Add "e"',
       'Apple',
@@ -1298,7 +1299,7 @@ export const CreatableWithValidation: Story = {
     await expect(await canvas.findByRole('alert')).toHaveTextContent(
       'Enter at least 3 characters.'
     );
-    await within(await canvas.findByRole('listbox')).findByText(
+    await within(await screen.findByRole('listbox')).findByText(
       'Enter at least 3 characters.'
     );
 
@@ -1306,17 +1307,17 @@ export const CreatableWithValidation: Story = {
     await expect(canvas.getByRole('alert')).toHaveTextContent(
       'Only letters are allowed.'
     );
-    await within(canvas.getByRole('listbox')).findByText(
+    await within(screen.getByRole('listbox')).findByText(
       'Only letters are allowed.'
     );
-    await expect(canvas.queryByRole('option', { name: /^Add/ })).toBeNull();
+    await expect(screen.queryByRole('option', { name: /^Add/ })).toBeNull();
 
     await userEvent.clear(combobox);
     await userEvent.type(combobox, 'Kiwi');
     await expect(canvas.queryByRole('alert')).toBeNull();
 
     await userEvent.click(
-      await canvas.findByRole('option', { name: 'Add "Kiwi"' })
+      await screen.findByRole('option', { name: 'Add "Kiwi"' })
     );
     await canvas.findByText('Kiwi');
   },
@@ -1565,10 +1566,10 @@ export const Translations: Story = {
     await pickOption(context, 'Plátano');
     await pickOption(context, 'Cereza');
     await userEvent.click(canvas.getByRole('combobox'));
-    await within(await canvas.findByRole('listbox')).findByText('Sin opciones');
+    await within(await screen.findByRole('listbox')).findByText('Sin opciones');
 
     await userEvent.type(canvas.getByRole('combobox'), 'Kiwi');
-    await canvas.findByRole('option', { name: 'Añadir "Kiwi"' });
+    await screen.findByRole('option', { name: 'Añadir "Kiwi"' });
   },
 };
 
@@ -1602,9 +1603,9 @@ export const DeprecatedPropsPrecedence: Story = {
     await expect(canvas.queryByText('Translated placeholder')).toBeNull();
 
     await userEvent.type(canvas.getByRole('combobox'), 'Kiwi');
-    await canvas.findByRole('option', { name: 'Create tag: "Kiwi"' });
+    await screen.findByRole('option', { name: 'Create tag: "Kiwi"' });
     await expect(
-      canvas.queryByRole('option', { name: 'Translated "Kiwi"' })
+      screen.queryByRole('option', { name: 'Translated "Kiwi"' })
     ).toBeNull();
   },
 };
@@ -1649,24 +1650,63 @@ export const DeprecatedValidationMessagePrecedence: Story = {
       name: 'String validation message',
     });
     await userEvent.click(stringCombobox);
-    await within(await canvas.findByRole('listbox')).findByText(
+    await within(await screen.findByRole('listbox')).findByText(
       'Explicit no options'
     );
     await expect(canvas.queryByText('Translated no options')).toBeNull();
     await userEvent.keyboard('{Escape}');
-    await expect(canvas.queryByRole('listbox')).toBeNull();
+    await expect(screen.queryByRole('listbox')).toBeNull();
 
     const functionCombobox = canvas.getByRole('combobox', {
       name: 'Function validation message',
     });
     await userEvent.type(functionCombobox, 'zzz');
-    await within(await canvas.findByRole('listbox')).findByText(
+    await within(await screen.findByRole('listbox')).findByText(
       'Explicit no match for "zzz"'
     );
     await expect(
       canvas.queryByText('Translated no match for "zzz"')
     ).toBeNull();
     await userEvent.keyboard('{Escape}');
-    await expect(canvas.queryByRole('listbox')).toBeNull();
+    await expect(screen.queryByRole('listbox')).toBeNull();
+  },
+};
+
+export const InDarkColorMode: Story = {
+  args: {
+    name: 'dark-mode-dropdown',
+    options: ['Apple', 'Banana'],
+    translations: { placeholder: 'Pick a fruit' },
+  },
+  render: (args) => (
+    <ColorMode bg="surface-default" height="12rem" mode="dark" p={16}>
+      <SelectDropdown {...args} />
+    </ColorMode>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('combobox'));
+    const listbox = await screen.findByRole('listbox');
+    await expect(listbox.closest('[data-color-mode]')).toHaveAttribute(
+      'data-color-mode',
+      'dark'
+    );
+  },
+};
+
+export const InLocalRtl: Story = {
+  args: {
+    name: 'rtl-dropdown',
+    options: ['Apple', 'Banana'],
+    translations: { placeholder: 'Pick a fruit' },
+  },
+  render: (args) => (
+    <Box dir="rtl" height="12rem">
+      <SelectDropdown {...args} />
+    </Box>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('combobox'));
+    const listbox = await screen.findByRole('listbox');
+    await expect(getComputedStyle(listbox).direction).toBe('rtl');
   },
 };

@@ -1,4 +1,4 @@
-import type { theme as GamutTheme } from '@skillsoft/gamut-styles';
+import type { theme as GamutTheme, ZIndexType } from '@skillsoft/gamut-styles';
 import {
   css,
   states,
@@ -13,7 +13,7 @@ import {
   tagLabelFontSize,
   tagLabelPadding,
 } from '../../../../Tag/styles';
-import { raisedShadow } from '../../../../utils/elevation';
+import { depthShadow } from '../../../../utils/elevation';
 import {
   formBaseComponentStyles,
   formBaseFieldStylesObject,
@@ -27,7 +27,6 @@ import type { BaseSelectComponentProps } from '../types/styles';
 const selectDropdownStyles = css({
   ...formBaseFieldStylesObject,
   display: 'flex',
-  zIndex: 3,
 });
 
 const selectFocusStyles = {
@@ -36,12 +35,12 @@ const selectFocusStyles = {
   boxShadow: `inset 0 0 0 1px currentColor`,
 } as const;
 
-/* Later states win, so `activated` comes before focus and error. */
+// Later states win, so `activated` comes before focus and error.
 export const conditionalBorderStates = states({
-  /* An edited field keeps its `border-default` outline. */
+  // An edited field keeps its `border-default` outline.
   activated: { borderColor: 'border-default' },
   isFocused: selectFocusStyles,
-  /* Error is a 2px `text-error` outline at rest, like the field. */
+  // Error is a 2px `text-error` outline at rest, like the field.
   error: {
     color: 'text-error',
     borderColor: 'currentColor',
@@ -67,7 +66,7 @@ const dropdownBorderStates = states({
   error: { borderColorTop: 'text-error' },
 });
 
-const dropdownBorderStyles = (zIndex = 2) =>
+const dropdownBorderStyles = (zIndex: ZIndexType = 'popover') =>
   css({
     ...formBaseComponentStyles,
     border: 1,
@@ -77,6 +76,26 @@ const dropdownBorderStyles = (zIndex = 2) =>
     borderRadius: 'none',
     zIndex,
   });
+
+/*
+ * react-select takes a raw z-index, so a token name resolves to its number.
+ * The menu portals to the body root, where anything under `popover` would open
+ * it behind the Modal or Flyout the select sits in, so `popover` is the floor.
+ * A higher token or number raises it; a CSS global passes through.
+ */
+const resolveMenuZIndex = (
+  value: ZIndexType | undefined,
+  theme: typeof GamutTheme
+): string | number => {
+  const tokens = theme.zIndexes as unknown as Record<string, number>;
+  const resolved =
+    typeof value === 'string' && value in tokens
+      ? tokens[value]
+      : value ?? tokens.popover;
+  return typeof resolved === 'number'
+    ? Math.max(resolved, tokens.popover)
+    : resolved;
+};
 
 /*
  * Options take veils. A focused selected option keeps its selected veil with
@@ -106,7 +125,7 @@ const placeholderColor = css({
 
 export const getMemoizedStyles = (
   theme: typeof GamutTheme,
-  zIndex?: number
+  zIndex?: ZIndexType
 ): StylesConfig<any, false> => {
   return {
     clearIndicator: (provided) => ({
@@ -165,12 +184,9 @@ export const getMemoizedStyles = (
         ...provided,
         ...dropdownBorderStyles(zIndex)({ theme }),
         ...dropdownBorderStates({ error: state.selectProps.error, theme }),
-        /*
-         * A floating menu: a `border-subtle` hairline backed by the raised
-         * shadow.
-         */
+        // A floating menu: a `border-subtle` hairline backed by the `medium` depth.
         borderColor: theme.colors['border-subtle'],
-        ...raisedShadow({ theme }),
+        ...depthShadow('medium')({ theme }),
         ...(dropdownWidth
           ? {
               minWidth: dropdownWidth,
@@ -185,6 +201,10 @@ export const getMemoizedStyles = (
           : {}),
       };
     },
+    menuPortal: (provided) => ({
+      ...provided,
+      zIndex: resolveMenuZIndex(zIndex, theme),
+    }),
     menuList: (provided, state: BaseSelectComponentProps) => {
       const sizeInteger = state.selectProps.size === 'sm' ? 2 : 3;
       const maxHeight = `${

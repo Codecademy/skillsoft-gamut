@@ -81,7 +81,7 @@ export const InlineTip: React.FC<TipWrapperProps> = ({
   const tipBody = (
     <InlineTipBodyWrapper
       alignment={alignment}
-      zIndex={zIndex ?? 1}
+      zIndex={zIndex ?? 'foreground'}
       {...inlineWrapperProps}
     >
       <TipBody
@@ -106,7 +106,7 @@ export const InlineTip: React.FC<TipWrapperProps> = ({
               truncateLines={truncateLines}
               username={username}
             />
-            <PreviewTipShadow alignment={alignment} zIndex={zIndex} />
+            <PreviewTipShadow alignment={alignment} />
           </>
         ) : (
           info

@@ -26,7 +26,6 @@ type Story = StoryObj<typeof Card>;
 
 export const Default: Story = {
   args: {
-    shadow: 'patternRight',
     variant: 'default',
     isInteractive: true,
     borderRadius: 'md',
@@ -67,19 +66,19 @@ export const Variants: Story = {
   },
 };
 
-export const ShadowOutline: Story = {
+export const Outline: Story = {
   render: () => (
     <FlexBox column>
       <ColorMode bg="surface-default" mode="light">
         <FlexBox border={1} gap={16} p={24} row>
           <Box flexGrow={1}>
-            <Card shadow="outline" variant="default">
+            <Card outline variant="default">
               Default with outline, light mode
             </Card>
           </Box>
           <Box flexGrow={1}>
-            <Card shadow="outline" variant="brand">
-              Brand with outline, light mode
+            <Card borderRadius="xl" outline variant="brand">
+              Brand with outline and an &apos;xl&apos; borderRadius, light mode
             </Card>
           </Box>
         </FlexBox>
@@ -87,83 +86,13 @@ export const ShadowOutline: Story = {
       <ColorMode bg="surface-default" mode="dark">
         <FlexBox border={1} gap={16} p={24} row>
           <Box flexGrow={1}>
-            <Card shadow="outline" variant="default">
+            <Card outline variant="default">
               Default with outline, dark mode
             </Card>
           </Box>
           <Box flexGrow={1}>
-            <Card shadow="outline" variant="brand">
+            <Card outline variant="brand">
               Brand with outline, dark mode
-            </Card>
-          </Box>
-        </FlexBox>
-      </ColorMode>
-    </FlexBox>
-  ),
-};
-
-export const ShadowPatternLeft: Story = {
-  render: () => (
-    <FlexBox column>
-      <ColorMode bg="surface-default" mode="light">
-        <FlexBox border={1} gap={16} p={24} row>
-          <Box flexGrow={1}>
-            <Card shadow="patternLeft" variant="default">
-              Default with patternLeft, light mode
-            </Card>
-          </Box>
-          <Box flexGrow={1}>
-            <Card shadow="patternLeft" variant="brand">
-              Brand with patternLeft, light mode
-            </Card>
-          </Box>
-        </FlexBox>
-      </ColorMode>
-      <ColorMode bg="surface-default" mode="dark">
-        <FlexBox border={1} gap={16} p={24} row>
-          <Box flexGrow={1}>
-            <Card shadow="patternLeft" variant="default">
-              Default with patternLeft, dark mode
-            </Card>
-          </Box>
-          <Box flexGrow={1}>
-            <Card shadow="patternLeft" variant="brand">
-              Brand with patternLeft, dark mode
-            </Card>
-          </Box>
-        </FlexBox>
-      </ColorMode>
-    </FlexBox>
-  ),
-};
-
-export const ShadowPatternRight: Story = {
-  render: () => (
-    <FlexBox column>
-      <ColorMode bg="surface-default" mode="light">
-        <FlexBox border={1} gap={16} p={24} row>
-          <Box flexGrow={1}>
-            <Card shadow="patternRight" variant="default">
-              Default with patternRight, light mode
-            </Card>
-          </Box>
-          <Box flexGrow={1}>
-            <Card shadow="patternRight" variant="brand">
-              Brand with patternRight, light mode
-            </Card>
-          </Box>
-        </FlexBox>
-      </ColorMode>
-      <ColorMode bg="surface-default" mode="dark">
-        <FlexBox border={1} gap={16} p={24} row>
-          <Box flexGrow={1}>
-            <Card shadow="patternRight" variant="default">
-              Default with patternRight, dark mode
-            </Card>
-          </Box>
-          <Box flexGrow={1}>
-            <Card shadow="patternRight" variant="brand">
-              Brand with patternRight, dark mode
             </Card>
           </Box>
         </FlexBox>
@@ -179,15 +108,15 @@ export const IsInteractive: Story = {
         <FlexBox border={1} gap={16} p={24} row>
           <Box flexGrow={1}>
             <Anchor dimensions={1} href="" variant="interface">
-              <Card isInteractive shadow="patternRight" variant="default">
-                Default, patternRight and isInteractive, light mode
+              <Card isInteractive variant="default">
+                Default and isInteractive, light mode
               </Card>
             </Anchor>
           </Box>
           <Box flexGrow={1}>
             <Anchor dimensions={1} href="" variant="interface">
-              <Card isInteractive shadow="outline" variant="brand">
-                Brand, outline and isInteractive, light mode
+              <Card isInteractive variant="brand">
+                Brand and isInteractive, light mode
               </Card>
             </Anchor>
           </Box>
@@ -197,15 +126,15 @@ export const IsInteractive: Story = {
         <FlexBox border={1} gap={16} p={24} row>
           <Box flexGrow={1}>
             <Anchor dimensions={1} href="" variant="interface">
-              <Card isInteractive shadow="patternLeft" variant="default">
-                Default, patternLeft and isInteractive, dark mode
+              <Card isInteractive variant="default">
+                Default and isInteractive, dark mode
               </Card>
             </Anchor>
           </Box>
           <Box flexGrow={1}>
             <Anchor dimensions={1} href="" variant="interface">
-              <Card isInteractive shadow="none" variant="brand">
-                Brand, no shadow and isInteractive, dark mode
+              <Card isInteractive variant="brand">
+                Brand and isInteractive, dark mode
               </Card>
             </Anchor>
           </Box>
@@ -214,14 +143,12 @@ export const IsInteractive: Story = {
     </FlexBox>
   ),
   play: async ({ canvas, userEvent }) => {
-    const patternRight = canvas.getByText(
-      'Default, patternRight and isInteractive, light mode'
-    );
-    const outline = canvas.getByText(
-      'Brand, outline and isInteractive, light mode'
-    );
+    const cards = [
+      canvas.getByText('Default and isInteractive, light mode'),
+      canvas.getByText('Brand and isInteractive, light mode'),
+    ];
 
-    for (const card of [patternRight, outline]) {
+    for (const card of cards) {
       const { boxShadow } = getComputedStyle(card);
 
       await userEvent.hover(card);

@@ -301,7 +301,7 @@ export const AriaLabel: Story = {
 export const WithLinksOrButtons: Story = {
   args: {
     placement: 'floating',
-    zIndex: 5,
+    zIndex: 'topmost',
   },
   render: function WithLinksOrButtons(args) {
     return (

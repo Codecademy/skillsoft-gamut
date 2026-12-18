@@ -20,7 +20,7 @@ const TabsBase = styled(ReactAriaTabs)<TabsProps>(tabElementBaseProps);
 export const Tabs: React.FC<TabsProps> = (props) => {
   return (
     <TabProvider value={{ variant: props.variant || 'standard' }}>
-      <TabsBase position="relative" zIndex={0} {...props} />
+      <TabsBase position="relative" zIndex="base" {...props} />
     </TabProvider>
   );
 };

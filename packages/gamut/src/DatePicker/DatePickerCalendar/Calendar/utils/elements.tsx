@@ -121,7 +121,7 @@ export const DateCell = styled.td<DateCellProps>(
       border: 2,
       borderColor: 'action-primary',
       opacity: 0,
-      zIndex: 0,
+      zIndex: 'base',
     },
     '&:focus-visible::before': {
       opacity: 1,

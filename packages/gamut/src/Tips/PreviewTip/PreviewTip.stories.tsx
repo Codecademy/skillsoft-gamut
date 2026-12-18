@@ -96,6 +96,31 @@ export const FloatingPreviewTip: Story = {
   },
 };
 
+const openFloatingTip = async ({
+  canvas,
+}: Parameters<NonNullable<Story['play']>>[0]) => {
+  canvas.getByRole('link', { name: 'PreviewTip Anchor' }).focus();
+  await screen.findByText(linkDescription);
+};
+
+export const FloatingPatternCodecademy: Story = {
+  args: { placement: 'floating', alignment: 'top-end' },
+  globals: { theme: 'codecademy' },
+  play: async (context) => {
+    await openFloatingTip(context);
+    screen.getByTestId('popover-pattern');
+  },
+};
+
+export const FloatingPatternGamut: Story = {
+  args: { placement: 'floating', alignment: 'top-end' },
+  globals: { theme: 'gamut' },
+  play: async (context) => {
+    await openFloatingTip(context);
+    await expect(screen.queryByTestId('popover-pattern')).toBeNull();
+  },
+};
+
 export const LoadingTip: Story = {
   render: function LoadingPreviewTips() {
     const [load, setIsTempLoad] = useState(true);

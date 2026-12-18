@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react';
 
-import { Box } from '.';
+import { Markdown } from '../Markdown';
+import { Text } from '../Typography';
+import { Box, FlexBox } from '.';
 
 const meta: Meta<typeof Box> = {
   title: 'Containers/Boxes/Box',
@@ -32,6 +34,98 @@ export const Positioning: Story = {
       </Box>
       <Box bg="surface-sunken" bottom="0" p={16} position="absolute" right="0">
         Bottom Right
+      </Box>
+    </Box>
+  ),
+};
+
+/**
+ * Both panels contain an identical child at `zIndex="modal"` (500), and the same
+ * bar at `zIndex="foreground"` (100) crosses both. The only difference is
+ * `isolation` on the right-hand panel.
+ */
+export const Isolation: Story = {
+  render: () => (
+    <Box position="relative">
+      <FlexBox gap={24}>
+        <Box bg="surface-sunken" height="220px" position="relative" width="50%">
+          <Box p={16}>
+            <Text fontWeight="bold">Without isolation</Text>
+            <Text variant="p-small">
+              <Markdown
+                inline
+                text="`position='relative'` only — no stacking context"
+              />
+            </Text>
+          </Box>
+          <Box
+            bg="action-primary"
+            bottom={16}
+            color="text-inverse"
+            left={16}
+            p={12}
+            position="absolute"
+            right={16}
+            zIndex="modal"
+          >
+            <Text variant="p-small">
+              <Markdown
+                inline
+                text="child `zIndex='modal'` escapes above the bar"
+              />
+            </Text>
+          </Box>
+        </Box>
+
+        <Box
+          bg="surface-sunken"
+          height="220px"
+          isolation="isolate"
+          position="relative"
+          width="50%"
+        >
+          <Box p={16}>
+            <Text fontWeight="bold">With isolation</Text>
+            <Text variant="p-small">
+              <Markdown
+                inline
+                text="`isolation='isolate'` creates a stacking context"
+              />
+            </Text>
+          </Box>
+          <Box
+            bg="action-primary"
+            bottom={16}
+            color="text-inverse"
+            left={16}
+            p={12}
+            position="absolute"
+            right={16}
+            zIndex="modal"
+          >
+            <Text variant="p-small">
+              <Markdown
+                inline
+                text="child `zIndex='modal'` is scoped — the bar covers it"
+              />
+            </Text>
+          </Box>
+        </Box>
+      </FlexBox>
+
+      <Box
+        bg="surface-warning"
+        left={0}
+        position="absolute"
+        px={16}
+        py={12}
+        right={0}
+        top="150px"
+        zIndex="foreground"
+      >
+        <Text variant="p-small">
+          <Markdown inline text="sibling bar — `zIndex='foreground'` (100)" />
+        </Text>
       </Box>
     </Box>
   ),

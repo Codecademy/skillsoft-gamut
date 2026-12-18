@@ -15,6 +15,7 @@ export const gradientLayer = ({ gradient }: { gradient?: string }) =>
           content: '""',
           position: 'absolute' as const,
           inset: 0,
+          // eslint-disable-next-line @skillsoft/gamut/no-raw-z-index -- local to the isolated stacking context above
           zIndex: -1,
           borderRadius: 'inherit',
           backgroundImage: gradient,

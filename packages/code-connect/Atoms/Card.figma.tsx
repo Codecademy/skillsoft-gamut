@@ -14,6 +14,7 @@ figma.connect(
   Card,
   'https://www.figma.com/design/ReGfRNillGABAj5SlITalN/%F0%9F%93%90-Gamut?node-id=20111%3A63391',
   {
+    // TODO(GMT-1930): map the `outline` boolean and the `default`/`brand` variants once GMT-1929 updates the Figma component
     props: {
       variant: figma.enum('variant', {
         Default: 'default',

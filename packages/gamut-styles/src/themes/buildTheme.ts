@@ -16,8 +16,10 @@ import {
   lineHeight,
   mediaQueries,
   spacing,
+  zIndexes,
 } from '../variables';
-import type { ElevationScaleFactory } from '../variables/elevation';
+import type { DepthScaleFactory } from '../variables/elevation';
+import { softDepth } from '../variables/elevation';
 
 /*
  * An Emotion theme built from the `values.ts` that @skillsoft/gamut-system
@@ -68,8 +70,12 @@ export interface ThemeBase {
    */
   fontWeight: Record<FontWeightKey, number | string> &
     Partial<Record<OptionalFontWeightKey, number | string>>;
-  elevation: ElevationScaleFactory;
-  /* Defaults to gamut's shared radii. */
+  /*
+   * The shadow per depth (`low`, `medium`, `high`). Defaults to the soft
+   * depth scale, since every theme has to carry one to share a type.
+   */
+  depth?: DepthScaleFactory;
+  // Defaults to gamut's shared radii.
   borderRadii?: Record<keyof typeof borderRadii, string>;
 }
 
@@ -79,7 +85,7 @@ export const buildTheme = (
     name,
     fontFamily,
     fontWeight,
-    elevation,
+    depth = softDepth,
     borderRadii: radii = borderRadii,
   }: ThemeBase
 ) => {
@@ -102,6 +108,7 @@ export const buildTheme = (
     fontWeight,
     spacing,
     elements,
+    zIndexes,
   })
     .addColors(
       mapValues(values.palette, (v) => v.srgb) as Record<PaletteKey, string>
@@ -111,7 +118,7 @@ export const buildTheme = (
       1: `1px solid ${colors['border-strong']}`,
       2: `2px solid ${colors['border-strong']}`,
     }))
-    .addScale('elevation', elevation)
+    .addScale('depth', depth)
     .createScaleVariables('elements')
     .addName(name)
     .build();
@@ -133,7 +140,7 @@ export const buildTheme = (
     tokensCss: values.tokensCss,
     _variables: {
       ...built._variables,
-      /* The light-mode aliases on these would override a dark root's roles. */
+      // The light-mode aliases on these would override a dark root's roles.
       mode: pickBy(
         built._variables.mode,
         (_, key) => !key.startsWith('--color-')

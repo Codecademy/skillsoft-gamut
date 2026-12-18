@@ -171,11 +171,45 @@ export const StickyOnVerticalScroll: ListCompositionStory = {
       .parentElement!;
     const headerGroup = canvas.getAllByRole('rowgroup')[0];
     await expect(wrapper.scrollHeight).toBeGreaterThan(wrapper.clientHeight);
+    await expect(getComputedStyle(headerGroup).boxShadow).toBe('none');
 
     wrapper.scrollTop = 100;
     await waitFor(() => expect(wrapper.scrollTop).toBe(100));
     await expect(headerGroup.getBoundingClientRect().top).toBe(
       wrapper.getBoundingClientRect().top
     );
+    // The sticky first column's body cells scroll under the header's first cell.
+    const nameHeader = canvas.getByRole('columnheader', { name: 'Name' });
+    const { left, top, height } = nameHeader.getBoundingClientRect();
+    await expect(
+      headerGroup.contains(
+        document.elementFromPoint(left + 8, top + height / 2)
+      )
+    ).toBe(true);
+    // Lifts to `low` while rows scroll under it.
+    await waitFor(() =>
+      expect(getComputedStyle(headerGroup).boxShadow).not.toBe('none')
+    );
+
+    wrapper.scrollTop = 0;
+    await waitFor(() =>
+      expect(getComputedStyle(headerGroup).boxShadow).toBe('none')
+    );
+  },
+};
+
+// The Codecademy theme doesn't lift sticky bars, so the header stays flat.
+export const StickyOnVerticalScrollCodecademy: ListCompositionStory = {
+  ...StickyOnVerticalScroll,
+  args: { ...StickyOnVerticalScroll.args, id: 'sticky-header-list-occ' },
+  globals: { theme: 'codecademy' },
+  play: async ({ canvas }) => {
+    const wrapper = canvas.getByTestId('scrollable-sticky-header-list-occ')
+      .parentElement!;
+    const headerGroup = canvas.getAllByRole('rowgroup')[0];
+
+    wrapper.scrollTop = 100;
+    await waitFor(() => expect(wrapper.scrollTop).toBe(100));
+    await expect(getComputedStyle(headerGroup).boxShadow).toBe('none');
   },
 };

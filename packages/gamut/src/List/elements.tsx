@@ -5,7 +5,9 @@ import {
   styledOptions,
   system,
   theme,
+  transitionConcat,
   variant,
+  zIndexes,
 } from '@skillsoft/gamut-styles';
 import type { StyleProps } from '@skillsoft/variance';
 import { variance } from '@skillsoft/variance';
@@ -230,14 +232,34 @@ export interface HeaderProps
     StyleProps<typeof rowStates>,
     StyleProps<typeof listVariants> {}
 
+/*
+ * The sticky header: flat at the top of the list, lifting to the `low` depth
+ * while rows scroll under it. The Codecademy theme's `low` has no resting
+ * shadow, so it doesn't lift there.
+ */
+export const StickyHeadEl = styled('thead', styledOptions(['scrolledUnder']))<{
+  scrolledUnder?: boolean;
+}>(
+  css({
+    display: 'block',
+    position: 'sticky',
+    top: 0,
+    // Above the sticky first column (`foreground`), so its cells scroll under the header.
+    zIndex: zIndexes.foreground + 1,
+    boxShadow: 'none',
+    transition: transitionConcat(['box-shadow'], 'fast', 'ease-in-out'),
+  }),
+  states({ scrolledUnder: { boxShadow: 'low' } })
+);
+
 export const HeaderRowEl = styled('tr', styledOptions)<HeaderProps>(
   css({
     display: 'flex',
     position: { _: 'sticky', c_base: 'initial', c_sm: 'sticky' },
     flexDirection: { _: 'row', c_base: 'column', c_sm: 'row' },
     top: 0,
-    bg: 'surface-current',
-    zIndex: 2,
+    bg: 'surface-raised',
+    zIndex: zIndexes.foreground + 1,
     fontFamily: 'accent',
     pb: { _: 0, c_base: 8, c_sm: 0 },
   }),
@@ -492,7 +514,7 @@ export const StickyHeaderColWrapper = styled.th(
       height: '100%',
       top: 0,
       left: 0,
-      zIndex: -1,
+      zIndex: 'underlay',
     },
     '&:after': {
       content: '""',
@@ -506,7 +528,7 @@ export const StickyHeaderColWrapper = styled.th(
       height: '100%',
       top: 0,
       left: 0,
-      zIndex: -1,
+      zIndex: 'underlay',
     },
     // p: 0 removes the browser's default padding of 1px
     p: 0,
@@ -514,7 +536,7 @@ export const StickyHeaderColWrapper = styled.th(
     flexShrink: 0,
     position: 'sticky',
     left: 0,
-    zIndex: 1,
+    zIndex: 'foreground',
     bg: { _: 'inherit', c_base: 'transparent', c_sm: 'inherit' },
     '&:not(:first-of-type)': {
       left: { _: 16, c_base: 0, c_sm: 16 },

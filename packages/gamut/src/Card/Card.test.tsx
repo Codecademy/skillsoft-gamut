@@ -1,61 +1,67 @@
-import { theme } from '@skillsoft/gamut-styles';
+import {
+  codecademyTheme,
+  GamutProvider,
+  gamutTheme,
+  theme,
+} from '@skillsoft/gamut-styles';
 import { MockGamutProvider, setupRtl } from '@skillsoft/gamut-tests';
 import { renderHook } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import { Card } from '.';
-import { useCardElevation } from './styles';
+import { useCardDepth } from './styles';
 
 const renderCard = setupRtl(Card, { children: 'Card content' });
 
-const renderElevation = (...args: Parameters<typeof useCardElevation>) =>
-  renderHook(() => useCardElevation(...args), {
+const renderDepth = (...args: Parameters<typeof useCardDepth>) =>
+  renderHook(() => useCardDepth(...args), {
     wrapper: MockGamutProvider,
   }).result.current;
 
-describe('useCardElevation', () => {
-  it('maps the theme elevation tokens onto the motion variants', () => {
-    const { animate, initial } = renderElevation('none');
+describe('useCardDepth', () => {
+  it('maps the theme’s rest and hover depth onto the motion variants', () => {
+    const { animate, initial } = renderDepth();
 
-    expect(initial).toMatchObject({
-      boxShadow: theme.elevation['rest-shadow'],
-      transform: theme.elevation['rest-transform'],
-    });
-    expect(animate).toMatchObject({
-      boxShadow: theme.elevation['hover-shadow'],
-      transform: theme.elevation['hover-transform'],
-    });
+    expect(initial).toMatchObject({ boxShadow: theme.depth.low });
+    expect(animate).toMatchObject({ boxShadow: theme.depth['low-hover'] });
   });
 
-  it('uses the mirrored hover tokens for patternRight shadows', () => {
-    const { animate } = renderElevation('patternRight');
+  it.each([
+    ['Codecademy', codecademyTheme, 'translate(4px, -4px)'],
+    ['Gamut', gamutTheme, 'none'],
+  ])('takes the %s hover lift', (_, brandTheme, lift) => {
+    const { animate, initial } = renderHook(() => useCardDepth(), {
+      wrapper: ({ children }) => (
+        <GamutProvider theme={brandTheme} useCache={false} useGlobals={false}>
+          {children}
+        </GamutProvider>
+      ),
+    }).result.current;
 
-    expect(animate).toMatchObject({
-      boxShadow: theme.elevation['hoverMirrored-shadow'],
-      transform: theme.elevation['hoverMirrored-transform'],
-    });
+    expect(initial.transform).toBe('none');
+    expect(animate.transform).toBe(lift);
   });
 
-  it('applies outline shadows but shares the elevation transforms', () => {
-    const { animateOutline, initialOutline } = renderElevation('outline');
+  it('applies outline shadows but shares the rest and hover transforms', () => {
+    const { animate, animateOutline, initial, initialOutline } = renderDepth();
 
-    expect(initialOutline.boxShadow).not.toBe(theme.elevation['rest-shadow']);
-    expect(initialOutline.transform).toBe(theme.elevation['rest-transform']);
-    expect(animateOutline.boxShadow).not.toBe(theme.elevation['hover-shadow']);
-    expect(animateOutline.transform).toBe(theme.elevation['hover-transform']);
+    expect(initialOutline.boxShadow).not.toBe(theme.depth.low);
+    expect(initialOutline.transform).toBe(initial.transform);
+    expect(animateOutline.boxShadow).not.toBe(theme.depth['low-hover']);
+    expect(animateOutline.transform).toBe(animate.transform);
   });
 
   it('passes borderRadius through to every variant', () => {
-    const variants = renderElevation('none', '8px');
+    const variants = renderDepth('8px');
 
     Object.values(variants).forEach((variant) => {
       expect(variant.borderRadius).toBe('8px');
     });
   });
 
-  /* Design's card map: only an interactive card has a shadow. */
+  // Design's card map: only an interactive card has a shadow.
   it('gives a card that is not interactive no shadow at rest', () => {
-    const { initial } = renderElevation('none', undefined, false);
+    const { initial } = renderDepth(undefined, false);
 
     expect(initial.boxShadow).toBe('none');
   });

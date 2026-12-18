@@ -8,6 +8,7 @@ import {
   useResizingParentEffect,
   useScrollingParentsEffect,
 } from '../PopoverContainer/hooks';
+import { useCheckerPattern } from '../utils/elevation';
 import {
   Beak,
   BeakBox,
@@ -29,7 +30,7 @@ export const Popover: React.FC<PopoverProps> = ({
   isOpen,
   onRequestClose,
   skipFocusTrap,
-  pattern: Pattern,
+  pattern,
   popoverContainerRef,
   position = 'below',
   role,
@@ -43,6 +44,7 @@ export const Popover: React.FC<PopoverProps> = ({
   verticalOffset = getDefaultOffset({ axis: 'vertical', position, variant }),
 
   widthRestricted,
+  zIndex,
 }) => {
   const [popoverHeight, setPopoverHeight] = useState<number>(0);
   const [popoverWidth, setPopoverWidth] = useState<number>(0);
@@ -51,6 +53,9 @@ export const Popover: React.FC<PopoverProps> = ({
   const { width, height } = useWindowSize();
   const { x, y } = useWindowScroll();
   const popoverRef = useRef<HTMLDivElement>(null);
+
+  // Only themes with a pattern underlay draw one; elsewhere the popover keeps its shadow.
+  const Pattern = useCheckerPattern(pattern ?? null);
 
   const logicalPropsEnabled = useLogicalProperties();
   const isRtl = useElementDir(targetRef) === 'rtl';
@@ -254,6 +259,7 @@ export const Popover: React.FC<PopoverProps> = ({
     <PopoverPortal
       animation={animation}
       isOpen={Boolean(isOpen && targetRef.current)}
+      zIndex={zIndex}
     >
       {skipFocusTrap ? (
         <>{contents}</>

@@ -1,6 +1,6 @@
 ---
 title: Style helpers
-description: Gamut's helper functions for style utilities — unit conversion, shadows, font smoothing, and more.
+description: Gamut's helper functions for style utilities — unit conversion, font smoothing, and more.
 ---
 
 ## Converting units
@@ -17,18 +17,6 @@ pxRem('30px'); // => '1.875rem'
 ```
 
 ## Style helpers
-
-### Box shadow
-
-Five depths of box shadow are available, each returning a CSS shadow value:
-
-```tsx
-import { boxShadow } from '@skillsoft/gamut-styles';
-
-const Example = `
-  ${boxShadow(3)}
-`;
-```
 
 ### Font smoothing
 

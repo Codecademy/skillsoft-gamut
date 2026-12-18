@@ -222,7 +222,7 @@ export const CustomEmptyState = () => (
       height="inherit"
       position="absolute"
       width="inherit"
-      zIndex={1}
+      zIndex="foreground"
     >
       <FlexBox
         as="th"

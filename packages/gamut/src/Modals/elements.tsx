@@ -4,6 +4,7 @@ import type { StyleProps } from '@skillsoft/variance';
 
 import { PatternBackdrop } from '../PatternBackdrop/PatternBackdrop';
 import { focusVisibleStyle } from '../utils';
+import { depthShadow } from '../utils/elevation';
 
 const modalFocusVisibleStyle = focusVisibleStyle();
 
@@ -50,7 +51,9 @@ export interface ModalContainerProps
   extends StyleProps<typeof sizeVariant>,
     StyleProps<typeof layoutVariant> {}
 
+// Modal and Dialog block the page, so they take the `high` depth over the scrim.
 export const ModalContainer = styled(PatternBackdrop)<ModalContainerProps>(
+  depthShadow('high'),
   sizeVariant,
   layoutVariant
 );

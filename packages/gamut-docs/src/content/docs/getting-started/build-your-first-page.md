@@ -100,7 +100,7 @@ export const WelcomePage = () => (
         Gamut components read theme values for color, spacing, and typography,
         so this page already matches the rest of a Gamut app.
       </Text>
-      <Card shadow="patternLeft" p={24}>
+      <Card outline p={24}>
         <Text as="h2" fontSize={20} fontWeight="title" mb={8}>
           Ready to keep going?
         </Text>

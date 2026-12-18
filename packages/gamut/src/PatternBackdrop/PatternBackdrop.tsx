@@ -1,5 +1,4 @@
 import styled from '@emotion/styled';
-import { CheckerDense } from '@skillsoft/gamut-patterns';
 import { styledOptions, system } from '@skillsoft/gamut-styles';
 import type { StyleProps } from '@skillsoft/variance';
 import { variance } from '@skillsoft/variance';
@@ -16,7 +15,7 @@ const PatternBackdropBody = styled('div', styledOptions)<
 >(
   system.css({
     position: 'relative',
-    zIndex: 1,
+    zIndex: 'foreground',
     bg: 'surface-raised',
     color: 'text-default',
     border: 1,
@@ -34,17 +33,17 @@ type PatternBackdropProps = ComponentProps<typeof PatternBackdropBody>;
  */
 export const PatternBackdrop = forwardRef<HTMLDivElement, PatternBackdropProps>(
   ({ children, ...rest }, ref) => {
-    const showPattern = useCheckerPattern();
+    const Pattern = useCheckerPattern();
     return (
       <Box
         color={checkerPatternColor}
         display="inline-block"
         maxWidth="100%"
         position="relative"
-        zIndex={1}
+        zIndex="foreground"
       >
-        {showPattern && (
-          <CheckerDense
+        {Pattern && (
+          <Pattern
             dimensions={1}
             left="-0.5rem"
             position="absolute"

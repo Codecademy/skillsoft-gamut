@@ -313,7 +313,7 @@ export const Empty: Story = {
         position="sticky"
         top="calc(50% - 44px)"
         width="320px"
-        zIndex={1}
+        zIndex="foreground"
       >
         <FlexBox as="tr" center width="100%">
           <th>

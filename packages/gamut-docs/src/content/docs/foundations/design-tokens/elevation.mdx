@@ -1,16 +1,78 @@
 ---
 title: Elevation
-description: The shadow and transform tokens that give surfaces like Card their lift.
+description: Elevation combines a surface's layer (z-index) and its depth (shadow), and the depth tokens behind the shadow.
 sidebar:
   order: 6
 ---
 
 import DesignTokenTable from '~/components/DesignTokenTable.astro';
 
-**Key**: `elevation`
+{/* Starting work on GMT-1831, delete this comment when elevation token work is finished */}
 
-Elevation describes how a surface like `Card` renders shadow and lift. The scale has three states — `rest`, `hover`, and `hoverMirrored` — each with a `shadow` and a `transform` token, accessed with a dash-case key, `elevation['<state>-<property>']`. `hoverMirrored` is for a surface that casts its shadow to the right instead of the left, such as `Card`'s `patternRight` shadow.
+Elevation is a surface's layer and its depth together:
 
-Every shadow is drawn in two roles, `shadow-key` (the tight contact layer) and `shadow-ambient` (the soft falloff), so shadows follow color mode automatically. Each theme supplies its own geometry: Codecademy keeps a hard offset, and the other themes use a soft shadow with no lift.
+- **Layer** is the surface's z-index, from the [`zIndexes` scale](/foundations/z-index/). It decides what covers what.
+- **Depth** is the surface's shadow, from the `depth` scale and the `shadow-key` and `shadow-ambient` color roles. It shows how far off the page the surface looks.
 
-<DesignTokenTable token="elevation" />
+In Gamut, "depth" always means the shadow, and "elevation" means the layer and the depth together.
+
+## Layer and depth together
+
+The layer and the depth are set separately, so a surface can be on a high layer with a modest shadow, as a toast is.
+
+| Surface                                       | Layer        | Depth                           |
+| :-------------------------------------------- | :----------- | :------------------------------ |
+| Part of the page, such as a static `Card`     | None         | None                            |
+| Interactive `Card`, `CTAButton`               | None         | `low`                           |
+| Sticky `TableHeader`                          | `foreground` | `low` while rows are under it   |
+| App bar                                       | `appBar`     | `low` while content is under it |
+| `Flyout`                                      | `flyout`     | `high`                          |
+| `Modal`, `Dialog`                             | `modal`      | `high`                          |
+| `Popover`, the portaled `SelectDropdown` menu | `popover`    | `medium`                        |
+| `Toast`                                       | `topmost`    | `medium`                        |
+
+## Depth
+
+**Key**: `depth`
+
+A depth names a height, and each theme decides what that height looks like. Ask for a depth with the `boxShadow` prop, such as `boxShadow="medium"`. The [`gamut/no-raw-box-shadow`](/foundations/eslint-rules/#gamutno-raw-box-shadow) lint rule warns on a raw shadow.
+
+- `low`: interactive elements at rest, such as an interactive `Card` and `CTAButton`, and sticky bars while content scrolls under them. `low-hover` spreads the shadow on hover; `low-pressed` tightens it.
+- `medium`: surfaces that float over the page, such as `Popover`, `Menu`, tips and `Toast`.
+- `high`: surfaces that block the page, such as `Modal`, `Dialog` and `Flyout`, over the scrim.
+
+A surface that's part of the page has no depth and no shadow.
+
+Shadows are drawn in the `shadow-key` and `shadow-ambient` color roles, so they follow light and dark mode. A theme passes its own scale to `buildTheme` as `depth`. The Gamut theme and themes built on it use soft shadows that fall straight down. The Codecademy theme uses a hard offset at `low` and `low-hover`, and no shadow at `medium` and `high`. There, `Popover`, `PreviewTip`, `Toast`, `Modal`, `Dialog` and the `DatePicker` calendar draw a checker pattern instead. An interactive `Card` in the Codecademy theme also moves up and right on hover.
+
+<DesignTokenTable token="depth" />
+
+## Sticky bars lift on scroll
+
+A sticky bar, such as an app bar or a sticky table header, is flat at the top of its scroll area and takes the `low` depth while content scrolls under it. `TableHeader` does this on its own. For an app bar, use `useScrolledUnder`, which returns `true` while the window, or the scroll container whose ref you pass, is scrolled away from its top:
+
+```tsx
+import { Box, useScrolledUnder, useStickyLift } from '@skillsoft/gamut';
+
+const AppBar = ({ children }) => {
+  const scrolledUnder = useScrolledUnder();
+  const stickyLift = useStickyLift();
+
+  return (
+    <Box
+      as="header"
+      bg="surface-raised"
+      borderBottom={1}
+      borderColor="border-subtle"
+      boxShadow={scrolledUnder && stickyLift ? 'low' : 'none'}
+      position="sticky"
+      top={0}
+      zIndex="appBar"
+    >
+      {children}
+    </Box>
+  );
+};
+```
+
+For a bar inside its own scroll container, pass that container's ref: `useScrolledUnder(scrollRef)`. `useStickyLift` returns `false` in the Codecademy theme, whose `low` is a hard offset that doesn't suit a full-width bar, so sticky bars stay flat there.

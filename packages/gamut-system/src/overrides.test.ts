@@ -72,9 +72,17 @@ describe('theme role overrides', () => {
   });
 
   it('keep the role alpha when the override is a bare reference', () => {
-    const system = createColorSystem(codecademyThemeInput);
+    const system = createColorSystem({
+      ...gamutThemeInput,
+      overrides: {
+        roles: { light: { 'shadow-key': { slot: 'primary', grade: 1100 } } },
+      },
+    });
     const base = createColorSystem(gamutThemeInput).roles.light['shadow-key'];
     expect(base.alpha).toBeDefined();
+    expect(system.roles.light['shadow-key'].key).toBe(
+      `palette-primary-1100-a${Math.round(base.alpha! * 100)}`
+    );
     expect(system.roles.light['shadow-key'].alpha).toBe(base.alpha);
   });
 

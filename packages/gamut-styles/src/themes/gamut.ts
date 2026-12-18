@@ -2,7 +2,7 @@ import * as values from '../tokens/generated/gamut/values';
 import {
   fontWeightMediumTitle,
   percipioFontFamily,
-  softElevation,
+  softDepth,
 } from '../variables';
 import { buildTheme } from './buildTheme';
 
@@ -15,7 +15,7 @@ export const gamutTheme = buildTheme(values, {
   name: 'gamut',
   fontFamily: percipioFontFamily,
   fontWeight: fontWeightMediumTitle,
-  elevation: softElevation,
+  depth: softDepth,
 });
 
 export type GamutThemeShape = typeof gamutTheme;

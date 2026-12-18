@@ -1,15 +1,13 @@
-import type { PatternProps } from '@skillsoft/gamut-patterns';
 import type { StyleProps } from '@skillsoft/variance';
 import type { ComponentProps } from 'react';
 
 import type { Box } from '../Box';
 import type { WithChildrenProp } from '../utils';
 import type { DynamicCardWrapper } from './elements';
-import type { cardVariants, shadowVariants } from './styles';
+import type { cardVariants } from './styles';
 
 export interface CardWrapperProps
   extends StyleProps<typeof cardVariants>,
-    StyleProps<typeof shadowVariants>,
     WithChildrenProp {
   borderRadius?: ComponentProps<typeof Box>['borderRadius'];
   /** *
@@ -17,10 +15,10 @@ export interface CardWrapperProps
    * (e.g. a shadow hover effect and 'md' border radius).
    */
   isInteractive?: boolean;
-  /** *
-   * Optional prop to assign a Pattern other than CheckerDense
+  /**
+   * Draws a hard offset outline along the card's bottom and left edges.
    */
-  pattern?: React.ComponentType<PatternProps>;
+  outline?: boolean;
 }
 
 export type CardProps = Omit<

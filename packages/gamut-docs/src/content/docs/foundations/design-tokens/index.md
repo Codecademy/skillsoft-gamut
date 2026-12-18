@@ -13,7 +13,8 @@ Every theme exposes the same token categories, each accessible on the Emotion th
 - [Space](/foundations/design-tokens/space/) — `spacing`.
 - [Layout](/foundations/design-tokens/layout/) — `breakpoints`.
 - [Border radius](/foundations/design-tokens/border-radius/) — `borderRadii`.
-- [Elevation](/foundations/design-tokens/elevation/) — `elevation`: shadow and lift for surfaces like Card.
+- [Elevation](/foundations/design-tokens/elevation/) — `depth`: a surface's shadow, from interactive cards to modals. Elevation is a surface's layer (z-index) and its depth together.
+- [Z-index](/foundations/z-index/) — `zIndexes`: the semantic scale for coordinating stacking order, plus the `isolation` prop that scopes a stacking context.
 
 ## Accessing tokens directly
 

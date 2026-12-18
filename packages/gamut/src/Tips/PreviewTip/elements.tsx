@@ -1,5 +1,4 @@
 import styled from '@emotion/styled';
-import { CheckerDense } from '@skillsoft/gamut-patterns';
 import { css, variant } from '@skillsoft/gamut-styles';
 import { useMemo } from 'react';
 
@@ -130,10 +129,7 @@ export const PreviewTipContents: React.FC<PreviewTipContentsProps> = ({
   );
 };
 
-type PreviewTipShadowProps = Pick<
-  TipPlacementComponentProps,
-  'alignment' | 'zIndex'
->;
+type PreviewTipShadowProps = Pick<TipPlacementComponentProps, 'alignment'>;
 
 export const PreviewTipPattern = styled(Box)(
   css({
@@ -144,21 +140,21 @@ export const PreviewTipPattern = styled(Box)(
 
 export const PreviewTipShadow: React.FC<PreviewTipShadowProps> = ({
   alignment,
-  zIndex,
 }) => {
   const shadowAlignment = getShadowAlignment(alignment);
-  const showPattern = useCheckerPattern();
+  const Pattern = useCheckerPattern();
 
-  if (!showPattern) return null;
+  if (!Pattern) return null;
 
+  // The tip's wrapper is a stacking context, so `underlay` keeps the pattern behind the tip's content.
   return (
     <PreviewTipPattern
       aria-hidden
       color={checkerPatternColor}
-      zIndex={zIndex ? zIndex - 2 : -1}
+      zIndex="underlay"
       {...shadowAlignment}
     >
-      <CheckerDense />
+      <Pattern />
     </PreviewTipPattern>
   );
 };

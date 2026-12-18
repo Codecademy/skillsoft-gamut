@@ -1,11 +1,10 @@
 import { useTheme } from '@emotion/react';
-import { CheckerDense } from '@skillsoft/gamut-patterns';
 import type { Colors } from '@skillsoft/gamut-styles';
 import type { borderRadii } from '@skillsoft/gamut-styles';
 import type * as React from 'react';
 
 import { DynamicCardWrapper, MotionBox, StaticCardWrapper } from './elements';
-import { cardSurfaces, patternFadeInOut, useCardElevation } from './styles';
+import { cardSurfaces, useCardDepth } from './styles';
 import type { CardProps } from './types';
 
 type BorderRadiusToken = keyof typeof borderRadii;
@@ -13,9 +12,8 @@ type BorderRadiusToken = keyof typeof borderRadii;
 export const Card: React.FC<CardProps> = ({
   children,
   variant = 'default',
-  shadow = 'none',
+  outline = false,
   isInteractive = false,
-  pattern: Pattern = CheckerDense,
   borderRadius,
   width = '100%',
   height = '100%',
@@ -26,29 +24,22 @@ export const Card: React.FC<CardProps> = ({
   };
   const defaultBorderRadius: BorderRadiusToken = isInteractive ? 'md' : 'none';
   const trueBorderRadius = borderRadius ?? defaultBorderRadius;
-  /* The active theme's scale, not the shared export: LX Studio's md differs. */
+  // The active theme's scale, not the shared export: LX Studio's md differs.
   const resolvedBorderRadius =
     themeBorderRadii[trueBorderRadius as BorderRadiusToken];
 
   const SelectedWrapper =
     variant === 'default' ? DynamicCardWrapper : StaticCardWrapper;
 
-  const hasPattern = shadow === 'patternLeft' || shadow === 'patternRight';
-  const isOutline = shadow === 'outline';
+  const setHoverShadow = useCardDepth(resolvedBorderRadius, isInteractive);
 
-  const setHoverShadow = useCardElevation(
-    shadow,
-    resolvedBorderRadius,
-    isInteractive
-  );
-
-  /* A brand card goes through Background, which picks its content mode. */
+  // A brand card goes through Background, which picks its content mode.
   const surface = cardSurfaces[variant as keyof typeof cardSurfaces];
   const gradient =
     variant === 'brand' ? 'var(--gradient-surface-brand)' : undefined;
 
-  const initialVariant = isOutline ? 'initialOutline' : 'initial';
-  const animateVariant = isOutline ? 'animateOutline' : 'animate';
+  const initialVariant = outline ? 'initialOutline' : 'initial';
+  const animateVariant = outline ? 'animateOutline' : 'animate';
 
   return (
     <MotionBox
@@ -59,23 +50,6 @@ export const Card: React.FC<CardProps> = ({
       whileHover={isInteractive ? animateVariant : ''}
       width={width}
     >
-      {hasPattern && (
-        <MotionBox
-          borderRadius={trueBorderRadius}
-          color="text-default"
-          variants={patternFadeInOut}
-        >
-          <Pattern
-            dimensions={1}
-            left={shadow === 'patternLeft' ? '-0.5rem' : undefined}
-            position="absolute"
-            right={shadow === 'patternRight' ? '-0.5rem' : undefined}
-            // eslint-disable-next-line @skillsoft/gamut/no-inline-style
-            style={{ borderRadius: 'inherit', color: 'currentcolor' }}
-            top=".5rem"
-          />
-        </MotionBox>
-      )}
       <SelectedWrapper
         // setting bg here since Background requires a bg prop
         // the falsy value of '' will not get set since the variant's bg would override it
@@ -86,9 +60,9 @@ export const Card: React.FC<CardProps> = ({
         gradient={gradient}
         isInteractive={isInteractive}
         maxWidth="100%"
+        outline={outline}
         p={16}
         position="relative"
-        shadow={shadow}
         variant={variant}
         variants={setHoverShadow}
         {...rest}

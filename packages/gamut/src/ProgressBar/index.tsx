@@ -169,7 +169,7 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
       size={size}
     >
       <Text as="label" id={id} screenreader>{`Progress: ${percent}%`}</Text>
-      {Pattern && <Pattern position="absolute" width="100%" zIndex={0} />}
+      {Pattern && <Pattern position="absolute" width="100%" zIndex="base" />}
       {showLabel && (
         <TrackLabel aria-hidden width={width}>
           <DisplayedPercent>{percent}%</DisplayedPercent>

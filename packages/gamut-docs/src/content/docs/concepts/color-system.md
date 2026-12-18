@@ -287,7 +287,6 @@ import {
   buildTheme,
   fontWeightMediumTitle,
   percipioFontFamily,
-  softElevation,
 } from '@skillsoft/gamut-styles';
 
 import * as values from './genericTheme/values';
@@ -296,7 +295,6 @@ export const genericTheme = buildTheme(values, {
   name: 'genericTheme',
   fontFamily: percipioFontFamily,
   fontWeight: fontWeightMediumTitle,
-  elevation: softElevation,
 });
 ```
 

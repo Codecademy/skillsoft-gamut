@@ -1,6 +1,6 @@
 ---
 title: Card
-description: A contained surface with two variants, optional shadow/pattern treatments, and hover behavior.
+description: A contained surface with two variants, an optional outline, and hover behavior.
 ---
 
 import FigmaEmbed from '~/components/FigmaEmbed.astro';
@@ -15,8 +15,8 @@ Use `Card` to present a piece of information as a distinct, contained surface, w
 **Best practices:**
 
 - Use `variant="default"` (the default) for a card on `surface-raised`, which follows the color mode. Use `variant="brand"` for a featured card on the brand gradient. Every card has a `border-subtle` hairline. The old color variants (`white`, `beige`, `navy`, `yellow`, `hyper`) are gone; for a dark card, wrap it in `<ColorMode mode="dark">`.
-- Add `isInteractive` when wrapping `Card` in an `Anchor`. It applies an `'md'` border radius and the theme's raised shadow, and on hover a `state-hover` layer and a deeper shadow; a card with a pattern loses its pattern on hover. A card that isn't interactive has no shadow.
-- `borderRadius` defaults to `'none'` (non-interactive) or `'md'` (`isInteractive`), and can be overridden — the outline/pattern shadow automatically matches whatever `borderRadius` is set.
+- Add `isInteractive` when wrapping `Card` in an `Anchor`. It applies an `'md'` border radius and the `low` depth, and on hover a `state-hover` layer and the `low-hover` depth. In the Codecademy theme, the card also moves up and right on hover. A card that isn't interactive has no shadow.
+- `borderRadius` defaults to `'none'` (non-interactive) or `'md'` (`isInteractive`), and can be overridden — the outline matches whatever `borderRadius` is set.
 
 **When NOT to use:**
 
@@ -24,7 +24,7 @@ Use `Card` to present a piece of information as a distinct, contained surface, w
 
 ### Anatomy
 
-The shadow/pattern treatment (`shadow`) always renders along the bottom edge plus one side (left or right, depending on the value):
+The outline (`outline`) renders along the bottom and left edges:
 
 <FigmaEmbed url="https://www.figma.com/design/ReGfRNillGABAj5SlITalN/%F0%9F%93%90-Gamut?node-id=29975-39392&node-type=frame" />
 
@@ -35,6 +35,12 @@ The shadow/pattern treatment (`shadow`) always renders along the bottom edge plu
 Wrap `Card` in an `Anchor` and add `isInteractive` to get the hover shadow and `'md'` border radius:
 
 <StoryEmbed file="Card.stories.tsx" story="IsInteractive" height="14rem" />
+
+### Outline
+
+Add `outline` for the hard offset along the bottom and left edges. It follows the card's `borderRadius`; the light-mode brand card here uses `'xl'`:
+
+<StoryEmbed file="Card.stories.tsx" story="Outline" height="14rem" />
 
 ## Playground
 

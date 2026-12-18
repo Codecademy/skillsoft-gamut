@@ -28,6 +28,8 @@ module.exports = {
 
   rules: {
     'import/no-extraneous-dependencies': 'off',
+    // `recommended` ships this as a warning for consumers; Gamut's own code keeps it an error.
+    '@skillsoft/gamut/no-raw-z-index': 'error',
   },
 
   overrides: [

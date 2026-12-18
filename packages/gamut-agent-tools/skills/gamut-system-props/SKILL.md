@@ -144,13 +144,13 @@ const Overlay = styled.div(variance.compose(system.layout, system.positioning));
 <Overlay position="absolute" top={0} left={0} width="100%" height="100%" />;
 ```
 
-Key props: `position`, `inset`, `top`, `right`, `bottom`, `left`, `zIndex`, `opacity`
+Key props: `position`, `inset`, `top`, `right`, `bottom`, `left`, `zIndex`, `opacity`. For choosing a `zIndex` value, see [`gamut-z-index`](../gamut-z-index/SKILL.md) (the semantic `zIndexes` scale and the `gamut/no-raw-z-index` lint rule).
 
 ### `system.shadow`
 
 Box and text shadow.
 
-Key props: `boxShadow`, `textShadow`
+Key props: `boxShadow`, `textShadow`. `boxShadow` takes a depth from the theme's `depth` scale (`low`, `low-hover`, `low-pressed`, `medium`, `high`), such as `boxShadow="medium"`; a raw CSS shadow is the escape hatch.
 
 ### `system.list`
 

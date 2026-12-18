@@ -1,4 +1,5 @@
 import type { PatternProps } from '@skillsoft/gamut-patterns';
+import type { ZIndexType } from '@skillsoft/gamut-styles';
 import type { HTMLAttributes } from 'react';
 import { type RefObject } from 'react';
 
@@ -45,7 +46,8 @@ export type PopoverYPositionType = {
    */
   beak?: 'start' | 'end' | 'center';
   /**
-   * Pattern component to use as a background.
+   * Pattern component to use as a background. Only the Codecademy theme
+   * draws it; other themes keep the popover's shadow.
    */
   pattern?: React.ComponentType<PatternProps>;
 };
@@ -104,6 +106,11 @@ export type PopoverProps = PopoverBaseProps &
      * Whether the popover is rendered.
      */
     isOpen: boolean;
+    /**
+     * The layer the popover's portal renders on. Defaults to `popover`;
+     * floating tips take `topmost`, so they show over toasts.
+     */
+    zIndex?: ZIndexType;
 
     /**
      * The target element around which the popover will be positioned.

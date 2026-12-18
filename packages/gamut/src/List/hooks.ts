@@ -131,6 +131,7 @@ export const useScrollabilityCheck = ({
   return {
     isEnd,
     tableRef,
+    wrapperRef,
     setWrapperRef,
     handleScroll,
   };
