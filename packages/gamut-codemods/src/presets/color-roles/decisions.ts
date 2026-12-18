@@ -99,8 +99,9 @@ const YELLOW_FILL_WARNING = 'surface-warning';
 const YELLOW_TEXT_WARNING = 'text-warning';
 
 /*
-  hyper is the old primary: primary fills, links and focus. Only hyper and
-  hyper-500 map, since the other steps are hover and pressed tints.
+  hyper is the old primary: primary fills, links and focus. hyper and
+  hyper-400 and hyper-500 map, since hyper-400 is the same primary one step
+  lighter. The other steps are hover and pressed tints.
 */
 const HYPER: Record<UseKind, string> = {
   fill: 'action-primary',
@@ -212,7 +213,9 @@ export const paletteDefault = (name: string, where: string): string | null => {
         return YELLOW_TEXT_WARNING;
       return null;
     case 'hyper':
-      return shade === undefined || shade === '500' ? HYPER[kind] : null;
+      return shade === undefined || shade === '400' || shade === '500'
+        ? HYPER[kind]
+        : null;
     case 'navy':
       return NAVY[kind][shade ?? '800'] ?? null;
     default:
