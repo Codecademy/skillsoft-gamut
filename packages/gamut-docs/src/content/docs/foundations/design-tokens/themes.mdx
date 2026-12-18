@@ -5,6 +5,8 @@ sidebar:
   order: 1
 ---
 
+import StoryLink from '~/components/StoryLink.astro';
+
 A theme gives a value to every design token. Components ask for a token by name, such as the `text-default` color or the `rest` elevation, and the theme supplies the value. Each theme sets its own colors, fonts, font weights and shadows, so the same component looks different under each one. Every theme has the same token names, so they all share one type, `GamutTheme`, and a component that type-checks against one theme works on every theme.
 
 [Color tokens](/foundations/color/tokens/) lists the color values, and the [Design tokens](/foundations/design-tokens/) pages list the rest.
@@ -18,7 +20,7 @@ A theme gives a value to every design token. Components ask for a token by name,
 
 `GamutProvider` uses `gamutTheme` when you don't pass a theme.
 
-To compare the two, open any story in Storybook and pick a theme from the **Theme** menu (paintbrush icon in the toolbar). The **ColorMode** menu (circle icon) switches between light and dark.
+To compare the two, open a story in Storybook, such as the <StoryLink file="Card/Card.stories.tsx" story="Default">Card story</StoryLink>, and pick a theme from the **Theme** menu (paintbrush icon in the toolbar). The **ColorMode** menu (circle icon) switches between light and dark.
 
 ## Picking one
 
@@ -26,7 +28,7 @@ Pick a theme when you set up `GamutProvider`. See the [Pick a theme](/getting-st
 
 ## Switching at runtime
 
-To change themes while the app runs, keep the theme in state and pass it to the `theme` prop of `GamutProvider`. `GamutProvider` swaps in the new theme's color tokens, and each `ColorMode` sets a `data-gamut-theme` attribute to the theme's name, so the colors inside it come from that theme.
+To change themes while the app runs, keep the theme in state and pass it to the `theme` prop of `GamutProvider`. `GamutProvider` swaps in the new theme's color tokens, so every color on the page updates.
 
 ```tsx
 import { useState } from 'react';

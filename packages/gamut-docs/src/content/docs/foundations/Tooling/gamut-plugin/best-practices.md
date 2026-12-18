@@ -32,7 +32,7 @@ Before large PRs, or when onboarding an existing codebase, run the `gamut-review
 
 ### Exported skills
 
-Installed into app repos via `gamut plugin install`, from [`packages/gamut-agent-tools/skills/`](https://github.com/Codecademy/gamut/tree/main/packages/gamut-agent-tools/skills/):
+Installed into app repos via `gamut plugin install`, from [`packages/gamut-agent-tools/skills/`](https://github.com/Codecademy/skillsoft-gamut/tree/main/packages/gamut-agent-tools/skills/):
 
 - `gamut-review` — codebase audit playbook, including `styled()` wrappers that bypass system props and bespoke components that duplicate existing ones.
 - `gamut-component-first` — check for an existing Gamut component before building bespoke UI; the proactive counterpart to `gamut-review`.
@@ -53,6 +53,6 @@ Installed into app repos via `gamut plugin install`, from [`packages/gamut-agent
 
 ### Contributor-only skills
 
-Available only in the Gamut repo itself, never exported — read natively from [`.claude/skills/`](https://github.com/Codecademy/gamut/tree/main/.claude/skills/) by Claude Code, and by Cursor via its Claude-compatibility path.
+Available only in the Gamut repo itself, never exported — read natively from [`.claude/skills/`](https://github.com/Codecademy/skillsoft-gamut/tree/main/.claude/skills/) by Claude Code, and by Cursor via its Claude-compatibility path.
 
 - `gamut-create-skill` — blueprint playbook for authoring a new Gamut agent skill from scratch.

@@ -50,7 +50,7 @@ The site shows `status` and `source` as the header line, directly under the page
 title: Badge
 description: A small, read-only label for statuses, attributes, or emphasized information.
 status: Current
-source: https://github.com/Codecademy/gamut/blob/main/packages/gamut/src/Badge
+source: https://github.com/Codecademy/skillsoft-gamut/blob/main/packages/gamut/src/Badge
 ---
 
 import StoryEmbed from '~/components/StoryEmbed.astro';
@@ -58,7 +58,7 @@ import StoryEmbed from '~/components/StoryEmbed.astro';
 ## Usage
 ```
 
-On a component split into tabs, set them on the Overview page only; every tab shows the Overview's values.
+A component split into tabs, such as GridForm, is a folder whose pages each set `tab` (`overview`, `usage`, `tokens` or `reference`), with the Overview as its `index` page. Set `status` and `source` on the Overview only; every tab shows the Overview's values. See the "Pages split into tabs" section of `docs/contributing-components.md` for titles and the sidebar.
 
 Status values carry a promise to the reader, so pick deliberately rather than defaulting. The build rejects any other value:
 
@@ -67,7 +67,7 @@ Status values carry a promise to the reader, so pick deliberately rather than de
 - `Deprecated`: still supported but slated for deletion; do not use for new work
 - `Static`: reference material, no active development
 
-`source` points at the component's directory or file on `main`. Build it from the real path on disk.
+`source` is the GitHub URL of the component's directory or file on `main`: `https://github.com/Codecademy/skillsoft-gamut/blob/main/` followed by its real path on disk.
 
 ## Section backbone for a component page
 

@@ -4,6 +4,8 @@ description: Pick a color role for each job, set a color mode, and check that a 
 tab: usage
 ---
 
+import StoryLink from '~/components/StoryLink.astro';
+
 Gamut components are built on color roles, so most of them work in both color modes with no extra work. This page covers picking a role and the parts of color modes that need you to do something. See [Color](/foundations/color/) for how roles and modes work.
 
 ## Set a color mode
@@ -111,4 +113,4 @@ Use `viz-1` to `viz-8` for categorical series and `viz-seq-1` to `viz-seq-4` for
 
 ## Check both modes
 
-Toggle color mode with Storybook's **ColorMode** menu (circle icon) while reviewing a component or page, for example on the [Card](https://gamut.codecademy.com/?path=/docs/containers-card--docs) story. A component built entirely from roles and system props needs no other changes to read correctly in both modes. If something looks wrong in one mode only, it's usually a palette color or a raw value that should have been a role.
+Toggle color mode with Storybook's **ColorMode** menu (circle icon) while reviewing a component or page, for example on the <StoryLink file="Card/Card.stories.tsx" story="Default">Card story</StoryLink>. A component built entirely from roles and system props needs no other changes to read correctly in both modes. If something looks wrong in one mode only, it's usually a palette color or a raw value that should have been a role.

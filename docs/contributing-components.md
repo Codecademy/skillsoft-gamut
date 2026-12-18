@@ -105,6 +105,24 @@ A page added under a `components/` category folder appears in the sidebar automa
 
 When a category folder holds more than one component, its `index.md` is the landing page — give it `sidebar: { label: Overview }` in frontmatter (see `packages/gamut-docs/src/content/docs/components/navigation/index.md` for reference). Give it a clear overview of what the category contains and how its components relate, organized by importance or usage frequency, and keep it concise — it's an entry point, not detailed documentation.
 
+### Pages split into tabs
+
+A topic can split into several pages that share one heading and a tab bar, such as Color (Overview, Usage, Tokens) or GridForm (Overview, Usage, Reference). The pages sit in one folder, and each one sets `tab` in frontmatter:
+
+| File                           | `tab`      | URL                          |
+| ------------------------------ | ---------- | ---------------------------- |
+| `foundations/color/index.md`   | `overview` | `/foundations/color/`        |
+| `foundations/color/usage.md`   | `usage`    | `/foundations/color/usage/`  |
+| `foundations/color/tokens.mdx` | `tokens`   | `/foundations/color/tokens/` |
+
+- `tab` is `overview`, `usage`, `tokens` or `reference`. The tab bar shows them in that order and leaves out any tab without a page.
+- The Overview is the folder's `index` page, and every topic needs one: a `tab` page in a folder with no Overview fails the build.
+- The Overview's `title` is the topic's name, which every tab shows as its heading. Title the other pages `<Topic>: <Tab>`, such as `Color: Usage`, since search results and the browser tab show that title.
+- Only the Overview appears in the sidebar. A sidebar group that lists its folder automatically would also list the other tabs, so list that group's pages by hand in `packages/gamut-docs/astro.config.mjs` (Inputs & forms does this for GridForm).
+- Set `status` and `source` on the Overview only. Every tab shows the Overview's values.
+
+`packages/gamut-docs/src/lib/topicTabs.ts` builds the tab bar, and `packages/gamut-docs/src/routeData.ts` keeps the topic highlighted in the sidebar and points Previous and Next through the tabs.
+
 ## Pull requests
 
 Fill out the pull request template, including links to the corresponding design file and JIRA ticket.
