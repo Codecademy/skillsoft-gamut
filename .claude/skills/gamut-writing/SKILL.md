@@ -80,6 +80,7 @@ These come from the Gamut writing guide and hold across every kind of documentat
 
 - Sentence case for every heading, button, and piece of UI text.
 - Start at `##` — the `<h1>` comes from the frontmatter `title`. Never skip a level.
+- Serial comma before the last item in a list of three or more: "colors, fonts, and shadows".
 - Numerals for all numbers, commas at thousands: 1,000.
 - Space between number and unit in prose ("16 pixels"), none in code (`16px`, `2rem`).
 - Bulleted lists take parallel structure. Periods when the items are complete sentences, none when they are fragments. Numbered lists for sequential or ranked items, each starting with a capital letter.

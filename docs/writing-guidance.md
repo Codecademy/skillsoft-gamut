@@ -115,6 +115,10 @@ Guide and concept pages use kebab case too: `writing-guidance.md`.
 - Bulleted lists are for unordered items — keep them in parallel structure, and end each item with a period only if it's a complete sentence.
 - Numbered lists are for sequential steps or prioritized items — start each item with a capital letter.
 
+**Punctuation**
+
+- Use a serial comma before the last item in a list of three or more: "colors, fonts, and shadows". It keeps the last two items from reading as one.
+
 **Code blocks**
 
 - Use triple backticks with a language identifier (` ```tsx `, ` ```javascript `, ` ```css `).
