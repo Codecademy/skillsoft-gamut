@@ -16,7 +16,7 @@ Each step feeds the next one:
 2. The generator builds a palette of 11 grades per slot.
 3. Roles point at palette colors, once per mode.
 4. The build checks contrast and stops if anything fails.
-5. The build writes each theme's `tokens.css`, DTCG JSON and TypeScript constants.
+5. The build writes each theme's `tokens.css`, DTCG JSON, and TypeScript constants.
 6. `GamutProvider` puts the theme's `tokens.css` on the page.
 7. HTML attributes switch the mode inside the page.
 
