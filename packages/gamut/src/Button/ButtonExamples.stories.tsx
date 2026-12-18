@@ -1,8 +1,10 @@
 import { MiniDeleteIcon, SearchIcon } from '@skillsoft/gamut-icons';
-import { ColorMode } from '@skillsoft/gamut-styles';
 import type { Meta, StoryObj } from '@storybook/react';
 
-import { Box, GridBox } from '../Box';
+import type { A11yGridRow } from '~storybook/blocks';
+import { a11yGridStory } from '~storybook/blocks';
+
+import { CTAButton } from './CTAButton';
 import { FillButton } from './FillButton';
 import { IconButton } from './IconButton';
 import { buttonVariants } from './shared';
@@ -12,95 +14,74 @@ import { TextButton } from './TextButton';
 const meta: Meta<typeof FillButton> = {
   title: 'Actions/Buttons/Button Examples',
   component: FillButton,
-  args: {},
+  tags: ['test-only', '!autodocs'],
 };
 
 export default meta;
 type Story = StoryObj<typeof FillButton>;
 
-const buttonScaleItems = [
-  { name: 'FillButton', Component: FillButton },
-  { name: 'IconButton', Component: IconButton },
-  { name: 'StrokeButton', Component: StrokeButton },
-  { name: 'TextButton', Component: TextButton },
-] as const;
+const columns = [
+  'FillButton',
+  'StrokeButton',
+  'TextButton',
+  'IconButton',
+  'CTAButton',
+];
 
 const sizes = ['md', 'sm', 'lg'] as const;
 
-const ButtonScale = ({ mode }: { mode: 'dark' | 'light' }) => {
-  const grid: React.ReactNode[] = [
-    <Box key="corner" />,
-    ...buttonScaleItems.map(({ name }) => (
-      <Box fontWeight="title" key={`${name}-header`}>
-        {name}
-      </Box>
-    )),
-  ];
+const rows: A11yGridRow[] = buttonVariants.flatMap((variant) =>
+  sizes.map((size) => ({
+    label: `${variant} · ${size}`,
+    cells: {
+      FillButton: (
+        <FillButton icon={MiniDeleteIcon} size={size} variant={variant}>
+          Save
+        </FillButton>
+      ),
+      StrokeButton: (
+        <StrokeButton icon={MiniDeleteIcon} size={size} variant={variant}>
+          Save
+        </StrokeButton>
+      ),
+      TextButton: (
+        <TextButton
+          icon={MiniDeleteIcon}
+          iconPosition="end"
+          size={size}
+          variant={variant}
+        >
+          Save
+        </TextButton>
+      ),
+      IconButton: (
+        <IconButton
+          icon={size === 'sm' ? MiniDeleteIcon : SearchIcon}
+          size={size}
+          tip="Search"
+          variant={variant}
+        />
+      ),
+      CTAButton:
+        variant === 'primary' && size === 'md' ? (
+          <CTAButton>Get started</CTAButton>
+        ) : undefined,
+    },
+  }))
+);
 
-  buttonVariants.forEach((variant) => {
-    sizes.forEach((size) => {
-      grid.push(
-        <Box fontSize={14} key={`${mode}-${variant}-${size}-label`}>
-          {variant} · {size}
-        </Box>
-      );
+const grid = { columns, rows };
 
-      buttonScaleItems.forEach(({ name, Component }) => {
-        const key = `${name}-${mode}-${variant}-${size}`;
+export const ButtonsGamutLight: Story = a11yGridStory('gamutLight', grid);
 
-        if (name === 'IconButton') {
-          grid.push(
-            <IconButton
-              icon={size === 'sm' ? MiniDeleteIcon : SearchIcon}
-              key={key}
-              mode={mode}
-              size={size}
-              tip="Here's a tip!"
-              variant={variant}
-            />
-          );
-          return;
-        }
+export const ButtonsGamutDark: Story = a11yGridStory('gamutDark', grid);
 
-        grid.push(
-          <Component
-            icon={MiniDeleteIcon}
-            iconPosition={name === 'TextButton' ? 'end' : 'start'}
-            key={key}
-            mode={mode}
-            size={size}
-            variant={variant}
-          >
-            {mode}
-          </Component>
-        );
-      });
-    });
-  });
+export const ButtonsCodecademyLight: Story = a11yGridStory(
+  'codecademyLight',
+  grid
+);
 
-  return (
-    <ColorMode mode={mode}>
-      <GridBox
-        alignItems="center"
-        bg="surface-default"
-        columnGap={32}
-        gridAutoRows="3rem"
-        gridTemplateColumns="max-content repeat(4, minmax(50px, max-content))"
-        justifyItems="start"
-        p={32}
-        rowGap={16}
-        textColor="text-default"
-      >
-        {grid}
-      </GridBox>
-    </ColorMode>
-  );
-};
-
-export const ButtonsLightMode: Story = {
-  render: () => <ButtonScale mode="light" />,
-};
-
-export const ButtonsDarkMode: Story = {
-  render: () => <ButtonScale mode="dark" />,
-};
+export const ButtonsCodecademyDark: Story = a11yGridStory(
+  'codecademyDark',
+  grid
+);
