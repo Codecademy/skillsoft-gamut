@@ -35,7 +35,7 @@ Only `primary` is required. A brand that leaves out its neutrals gets neutrals d
 
 The generator keeps only the hue of each input. `#3A10E5` means "this blue-violet hue", and the generator decides how light and how colorful each step is.
 
-A brand can also set `initialMode`, `'light'` or `'dark'`, the mode a page starts in. It defaults to `'light'`.
+A brand can also set `initialMode` as `'light'` or `'dark'`, the default mode is `'light'`.
 
 ```ts
 export const codecademyThemeInput: ThemeInput = {
