@@ -1,4 +1,3 @@
-import { paletteAdvice } from '../../presets/color-roles/decisions';
 import type {
   ColorAlias,
   ColorRolesManifest,
@@ -99,10 +98,7 @@ export const findOldVars = (
   palette name can be a fill in one place and text in another.
 */
 export const paletteMessage = (name: string, where: string) =>
-  `'${name}' is an old palette color with no role of its own, used as ${where}. ${
-    paletteAdvice(name.replace(/^--color-/, ''), where) ??
-    "Pick the role from design's component map (@skillsoft/gamut-system src/migration.ts, COMPONENTS)."
-  }`;
+  `'${name}' is an old palette color with no role of its own, used as ${where}. Pick the role from design's component map (@skillsoft/gamut-system src/migration.ts, COMPONENTS).`;
 
 /* The same, as a comment for a person. Safe inside a block comment. */
 export const paletteComment = (name: string, where: string) =>

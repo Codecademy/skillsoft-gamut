@@ -24,9 +24,9 @@
     like white. Only bare `beige` and beige-100, which is the same color;
     platform's lighter beige-0 has no rule.
   - navy: picked by brightness. Each step is composited over the light page
-    and matched to the nearest role in its family. Dark navy fills (400 and
-    up) have no dark background role in the light palette, so they stay
-    warnings for design to decide.
+    and matched to the nearest role in its family. Dark navy fills (700 to
+    900, and bare navy) become the closest neutral-dark step: 700 to palette-neutral-dark-900, 800 and bare navy to -1000, 900 to -1100. The translucent mid steps (400 to 600) have no rule
+    yet, so they stay warnings for design to decide.
 */
 
 export type UseKind = 'fill' | 'text' | 'border';
@@ -141,11 +141,21 @@ const GRAY_BORDER: Record<string, string> = {
   '900': 'border-default',
 };
 
+/* The closest neutral-dark step to each dark navy step, by distance. Palette colors, not roles. */
+const NAVY_NEUTRAL: Record<string, string> = {
+  '700': 'palette-neutral-dark-900',
+  '800': 'palette-neutral-dark-1000',
+  '900': 'palette-neutral-dark-1100',
+};
+
 const NAVY: Record<UseKind, Record<string, string>> = {
   fill: {
     '100': 'surface-default',
     '200': 'surface-sunken',
     '300': 'surface-sunken',
+    '700': NAVY_NEUTRAL['700'],
+    '800': NAVY_NEUTRAL['800'],
+    '900': NAVY_NEUTRAL['900'],
   },
   text: {
     '400': 'text-subtle',
@@ -210,17 +220,6 @@ export const paletteDefault = (name: string, where: string): string | null => {
   }
 };
 
-/*
-  Design's rule for a palette name that has no default, when there is one.
-  A dark navy fill is a dark area, not a surface: no surface is dark on a
-  light page, so the area becomes dark mode and takes that mode's page
-  surface. The translucent mid steps (400 to 600) have no rule yet.
-*/
-export const paletteAdvice = (name: string, where: string): string | null =>
-  kindOfUse(where) === 'fill' && /^navy(-(700|800))?$/.test(name)
-    ? 'A dark navy fill is a dark area: make it dark mode with `<ColorMode mode="dark">`, say why in a comment, and remove this fill.'
-    : null;
-
 /* Every role a default can name. manifest.test.ts checks these exist. */
 export const DEFAULT_ROLES = [
   ...Object.values(ERROR),
@@ -230,4 +229,4 @@ export const DEFAULT_ROLES = [
   YELLOW_FILL_WARNING,
   YELLOW_TEXT_WARNING,
   ...Object.values(NAVY).flatMap((steps) => Object.values(steps)),
-];
+].filter((name) => !name.startsWith('palette-'));

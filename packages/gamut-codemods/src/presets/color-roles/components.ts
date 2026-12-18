@@ -18,7 +18,8 @@ export interface ValueChange {
 }
 
 /* How to keep a dark area dark, the way design's map does it. */
-const STAY_DARK = 'If it should stay dark, wrap it in <ColorMode mode="dark">.';
+const STAY_DARK =
+  'If it should stay dark, wrap it in <ColorMode mode="dark">.';
 
 const darkCard = (old: string, to: string) =>
   `Card's '${old}' variant was a dark card. It becomes '${to}', which follows the page and renders light. ${STAY_DARK}`;

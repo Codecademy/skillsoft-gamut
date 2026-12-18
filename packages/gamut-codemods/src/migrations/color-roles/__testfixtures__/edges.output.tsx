@@ -13,22 +13,22 @@ function Local() {
 }
 class Klass {}
 
-export const a = <Local /* color-roles: 'navy' is an old palette color with no role of its own, used as the `bg` prop. A dark navy fill is a dark area: make it dark mode with `<ColorMode mode="dark">`, say why in a comment, and remove this fill. */ bg="navy" />;
-export const b = <Klass /* color-roles: 'navy' is an old palette color with no role of its own, used as the `bg` prop. A dark navy fill is a dark area: make it dark mode with `<ColorMode mode="dark">`, say why in a comment, and remove this fill. */ bg="navy" />;
-export const c = <Alias /* color-roles: 'navy' is an old palette color with no role of its own, used as the `bg` prop. A dark navy fill is a dark area: make it dark mode with `<ColorMode mode="dark">`, say why in a comment, and remove this fill. */ bg="navy" />;
+export const a = <Local bg="palette-neutral-dark-1000" />;
+export const b = <Klass bg="palette-neutral-dark-1000" />;
+export const c = <Alias bg="palette-neutral-dark-1000" />;
 export const d = <Div bg="navy" />;
-export const e = <Gamut.Box /* color-roles: 'navy' is an old palette color with no role of its own, used as the `bg` prop. A dark navy fill is a dark area: make it dark mode with `<ColorMode mode="dark">`, say why in a comment, and remove this fill. */ bg="navy" />;
-export const f = <Tabs.Item /* color-roles: 'navy' is an old palette color with no role of its own, used as the `bg` prop. A dark navy fill is a dark area: make it dark mode with `<ColorMode mode="dark">`, say why in a comment, and remove this fill. */ bg="navy" />;
-export const g = <Thing.Item /* color-roles: 'navy' is an old palette color with no role of its own, used as the `bg` prop. A dark navy fill is a dark area: make it dark mode with `<ColorMode mode="dark">`, say why in a comment, and remove this fill. */ bg="navy" />;
+export const e = <Gamut.Box bg="palette-neutral-dark-1000" />;
+export const f = <Tabs.Item bg="palette-neutral-dark-1000" />;
+export const g = <Thing.Item bg="palette-neutral-dark-1000" />;
 export const h = <Box style={{ color: 'navy' }} />;
-export const i = <Box variant={{ /* color-roles: 'navy' is an old palette color with no role of its own, used as the `bg` value. A dark navy fill is a dark area: make it dark mode with `<ColorMode mode="dark">`, say why in a comment, and remove this fill. */ bg: 'navy' }} />;
-export const j = <Unknown /* color-roles: 'navy' is an old palette color with no role of its own, used as the `bg` prop. A dark navy fill is a dark area: make it dark mode with `<ColorMode mode="dark">`, say why in a comment, and remove this fill. */ bg="navy" />;
-export const k = <Wrapped /* color-roles: 'navy' is an old palette color with no role of its own, used as the `bg` prop. A dark navy fill is a dark area: make it dark mode with `<ColorMode mode="dark">`, say why in a comment, and remove this fill. */ bg="navy" />;
+export const i = <Box variant={{ bg: 'palette-neutral-dark-1000' }} />;
+export const j = <Unknown bg="palette-neutral-dark-1000" />;
+export const k = <Wrapped bg="palette-neutral-dark-1000" />;
 export const l = <svg xlink:data={'navy'} />;
 
 export const m = css({ color: ('surface-current' as any)! });
 export const n = variant({ variants: { a: { bg: 'surface-default' } } });
 export const o = css({ [dynamicKey]: 'navy' });
-export const p = css({ bg: [/* color-roles: 'navy' is an old palette color with no role of its own, used as the `bg` value. A dark navy fill is a dark area: make it dark mode with `<ColorMode mode="dark">`, say why in a comment, and remove this fill. */ 'navy', 'surface-default'] });
+export const p = css({ bg: ['palette-neutral-dark-1000', 'surface-default'] });
 export const q = css({ color: `${'navy'}` });
-export const r = css({ bg: { base: /* color-roles: 'navy' is an old palette color with no role of its own, used as the `bg` value. A dark navy fill is a dark area: make it dark mode with `<ColorMode mode="dark">`, say why in a comment, and remove this fill. */ 'navy', md: 'surface-raised' } });
+export const r = css({ bg: { base: 'palette-neutral-dark-1000', md: 'surface-raised' } });

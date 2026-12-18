@@ -6,7 +6,7 @@ import { colors as swatches } from './swatches';
 
 /* A dark fill has no default: marked, and the message names the property. */
 export const NavBar = styled.aside`
-  background-color: ${({ theme }) => /* color-roles: 'navy' is an old palette color with no role of its own, used as a theme.colors lookup for `background-color`. A dark navy fill is a dark area: make it dark mode with `<ColorMode mode="dark">`, say why in a comment, and remove this fill. */ theme.colors.navy};
+  background-color: ${({ theme }) => theme.colors['palette-neutral-dark-1000']};
   color: ${({ theme }) => theme.colors['text-default']};
   border: 1px solid ${(props) => props.theme.colors['border-subtle']};
   background: ${({ theme }) => theme.colors['surface-default']};

@@ -3,7 +3,6 @@ import { describe, expect, it } from 'vitest';
 import {
   cssPropertyBefore,
   DEFAULT_ROLES,
-  paletteAdvice,
   paletteDefault,
 } from './presets/color-roles/decisions';
 import { manifest } from './presets/color-roles/manifest';
@@ -36,21 +35,24 @@ describe('palette defaults', () => {
     expect(
       paletteDefault('navy-300', 'a theme.colors lookup for `border-radius`')
     ).toBeNull();
-    /* A dark navy fill has no default, wherever it sits. */
+    /* A dark navy fill takes the closest palette neutral. */
     expect(
       paletteDefault('navy', 'a theme.colors lookup for `background-color`')
-    ).toBeNull();
+    ).toBe('palette-neutral-dark-1000');
   });
 
-  it('send dark navy fills to a dark-mode scope', () => {
-    for (const name of ['navy', 'navy-700', 'navy-800']) {
-      expect(
-        paletteAdvice(name, 'a theme.colors lookup for `background-color`')
-      ).toContain('<ColorMode mode="dark">');
+  it('map dark navy fills to the closest neutral-dark step', () => {
+    const steps: [string, string][] = [
+      ['navy', 'palette-neutral-dark-1000'],
+      ['navy-700', 'palette-neutral-dark-900'],
+      ['navy-800', 'palette-neutral-dark-1000'],
+      ['navy-900', 'palette-neutral-dark-1100'],
+    ];
+    for (const [name, role] of steps) {
+      expect(paletteDefault(name, 'the `bg` prop')).toBe(role);
     }
-    expect(paletteAdvice('navy-500', 'the `bg` prop')).toBeNull();
-    expect(paletteAdvice('navy', 'the `color` prop')).toBeNull();
-    expect(paletteAdvice('navy', 'a theme.colors lookup')).toBeNull();
+    expect(paletteDefault('navy-500', 'the `bg` prop')).toBeNull();
+    expect(paletteDefault('navy', 'the `color` prop')).toBe('text-default');
   });
 
   it('find the CSS property a value is being written for', () => {

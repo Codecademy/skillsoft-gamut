@@ -2,8 +2,8 @@ import * as Gamut from '@skillsoft/gamut';
 import { Box } from '@skillsoft/gamut';
 import { makeStyle } from './makeStyle';
 
-export const deep = <Gamut.Box.Inner /* color-roles: 'navy' is an old palette color with no role of its own, used as the `bg` prop. A dark navy fill is a dark area: make it dark mode with `<ColorMode mode="dark">`, say why in a comment, and remove this fill. */ bg="navy" />;
-export const called = makeStyle()({ /* color-roles: 'navy' is an old palette color with no role of its own, used as the `bg` value. A dark navy fill is a dark area: make it dark mode with `<ColorMode mode="dark">`, say why in a comment, and remove this fill. */ bg: 'navy' });
+export const deep = <Gamut.Box.Inner bg="palette-neutral-dark-1000" />;
+export const called = makeStyle()({ bg: 'palette-neutral-dark-1000' });
 export const renamed = (theme: any) => {
   const { 'text-default': t } = theme.colors;
   return t;
