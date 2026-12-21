@@ -323,6 +323,32 @@ export const colorRolesThemes: SpliceMigration<ColorRolesManifest> = {
     }
 
     /*
+      A removed export spread into a theme (`...lxStudioPalette`) is used
+      where the build fails, so it gets its own marker there, not just the
+      import's. The spread stays: there is no value to put in its place.
+    */
+    const lxLocals = new Map(
+      specifiers
+        .filter((s) => LX_EXPORTS.has(s.imported?.name))
+        .map((s) => [s.local?.name, s.imported.name])
+    );
+    root.find(j.SpreadElement).forEach((p) => {
+      const node = p.node as unknown as Node;
+      const name = lxLocals.get(node.argument?.name);
+      if (!name) return;
+      const message = `${name}: ${LX_EXPORT_MESSAGES[name]}`;
+      warn(node, message);
+      note('color-roles:removed-exports');
+      if (!markedBefore(source, node.start)) {
+        push({
+          start: node.start,
+          end: node.start,
+          text: `/* ${MARK} ${message} */ `,
+        });
+      }
+    });
+
+    /*
       `t.colors['navy']` on an object the color-roles pass doesn't recognize.
       It may be Gamut's theme, so say so rather than guess. `theme.colors` is
       left to that pass.
