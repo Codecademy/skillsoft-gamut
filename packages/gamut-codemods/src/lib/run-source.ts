@@ -66,7 +66,8 @@ export const runSourceMigrations = <M = Manifest>({
     }
     if (changed) {
       source = astMigrations.reduce(
-        (out, m) => (m.postPrint ? m.postPrint(out, { manifest }) : out),
+        (out, m) =>
+          m.postPrint ? m.postPrint(out, { manifest, original }) : out,
         root.toSource({ quote: 'single' })
       );
     }

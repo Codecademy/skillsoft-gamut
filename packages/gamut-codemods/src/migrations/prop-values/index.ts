@@ -40,11 +40,39 @@ import type { Edit, SpliceMigration, Warn } from '../../lib/types';
 const hasOwn = (object: object, key: string) =>
   Object.prototype.hasOwnProperty.call(object, key);
 
-/* Local binding name -> the component it imports, for the table's components. */
+/*
+  The identifier an alias wraps: `styled(X)`, `styled(X)\`…\``, `styled(X)({…})`
+  or `X as …`. Anything else gives none.
+*/
+const wrappedName = (node: any): string | undefined => {
+  if (!node) return undefined;
+  if (node.type === 'TSAsExpression' || node.type === 'TSSatisfiesExpression') {
+    return node.expression?.type === 'Identifier'
+      ? node.expression.name
+      : undefined;
+  }
+  if (node.type === 'TaggedTemplateExpression') return wrappedName(node.tag);
+  if (node.type === 'CallExpression') {
+    if (node.callee?.type === 'Identifier' && node.callee.name === 'styled') {
+      const [arg] = node.arguments ?? [];
+      return arg?.type === 'Identifier' ? arg.name : undefined;
+    }
+    return wrappedName(node.callee);
+  }
+  return undefined;
+};
+
+/*
+  Local binding name -> the component it imports, for the table's components.
+  A `const X = styled(Component)…` or `const X = Component as …` in the same
+  file is the same component under its new name. An alias that's exported
+  isn't followed into the files that import it, so that gets a warning.
+*/
 const componentLocals = (
   j: JSCodeshift,
   root: Collection,
-  config: ComponentPropChanges
+  config: ComponentPropChanges,
+  warn: Warn
 ) => {
   const locals = new Map<string, string>();
   root
@@ -57,6 +85,20 @@ const componentLocals = (
         locals.set(nameOf(spec.local ?? spec.imported), imported);
       }
     });
+  root.find(j.VariableDeclarator).forEach((path) => {
+    const node = path.node as any;
+    const wrapped = wrappedName(node.init);
+    const component = wrapped && locals.get(wrapped);
+    if (node.id?.type !== 'Identifier' || !component) return;
+    locals.set(node.id.name, component);
+    /* The declarator sits in a VariableDeclaration, which may be exported. */
+    if (path.parent?.parent?.node?.type === 'ExportNamedDeclaration') {
+      warn(
+        node,
+        `${node.id.name} wraps ${component} and is exported. Files that import it aren't checked, so set its ${component} props by hand.`
+      );
+    }
+  });
   return locals;
 };
 
@@ -278,7 +320,7 @@ export const propValues: SpliceMigration = {
     const config = manifest.componentProps;
     if (!config) return [];
 
-    const locals = componentLocals(j, root, config);
+    const locals = componentLocals(j, root, config, warn);
     objectPropWarnings(j, root, config, warn);
     if (locals.size === 0) return [];
 

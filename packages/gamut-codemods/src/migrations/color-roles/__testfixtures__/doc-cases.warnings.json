@@ -1,0 +1,5 @@
+[
+  "passed to a helper that reads the theme",
+  "`pick(tone)` is a color value the codemod can't follow",
+  "'yellow' is an old palette color"
+]

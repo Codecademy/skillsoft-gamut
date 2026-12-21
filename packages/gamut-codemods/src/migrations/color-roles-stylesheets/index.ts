@@ -32,6 +32,10 @@ import {
   Indented-syntax .sass isn't rewritten: its comment rules differ, so a
   comment mid-value could break the file.
 */
+/* The 1-based line a character offset falls on. */
+const lineOf = (source: string, at: number) =>
+  source.slice(0, at).split('\n').length;
+
 export const colorRolesStylesheets: FileMigration<ColorRolesManifest> = {
   name: 'color-roles-stylesheets',
   kind: 'file',
@@ -86,10 +90,10 @@ export const colorRolesStylesheets: FileMigration<ColorRolesManifest> = {
             source.slice(at, hit.at);
         }
         if (hit.alias) {
-          warn(describe(hit.name, hit.alias));
+          warn(describe(hit.name, hit.alias), lineOf(source, hit.at));
           note('color-roles:manual');
         } else {
-          warn(paletteMessage(cssName, where));
+          warn(paletteMessage(cssName, where), lineOf(source, hit.at));
           note('color-roles:palette');
         }
       }

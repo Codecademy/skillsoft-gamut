@@ -15,14 +15,14 @@ describe('color-roles manifest', () => {
   const roles = new Set(manifest.roles);
 
   it('has every alias design maps', () => {
-    expect(Object.keys(aliases)).toHaveLength(36);
+    expect(Object.keys(aliases)).toHaveLength(41);
   });
 
   it('adds the retired names without replacing design’s rows', () => {
     const clash = Object.keys(retired).filter((n) => n in aliases);
     expect(clash).toEqual([]);
     expect(rows).toHaveLength(
-      36 + Object.keys(retired).length + Object.keys(added).length
+      41 + Object.keys(retired).length + Object.keys(added).length
     );
   });
 

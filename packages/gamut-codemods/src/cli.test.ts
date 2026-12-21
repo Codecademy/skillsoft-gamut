@@ -186,7 +186,7 @@ describe('main: full run', () => {
     });
     expect(await main(['scope-swap', dir, '--force'])).toBe(0);
     expect(read(dir, 'next.config.js')).toContain('esmExternals: false');
-    expect(output()).toMatch(/\[next-config\] .*next\.config\.js/);
+    expect(output()).toMatch(/\[next-config\][^\n]*\n\s+\S*next\.config\.js/);
     expect(output()).toMatch(/Some next\.config files set/);
   });
 
@@ -208,10 +208,10 @@ describe('main: full run', () => {
     expect(out).toMatch(/Video needs two peer dependencies/);
     expect(out).toMatch(/Some tsconfig files set "lib"/);
     expect(out).toMatch(
-      /\[moved-exports\] .*no longer re-exports Video.*\(1 place\)\n\s+.*src\/index\.ts :1/
+      /\[moved-exports\][^\n]*\n(\s+\S+\n)*\s+\S*src\/index\.ts:1/
     );
     expect(out).toMatch(
-      /\[moved-exports\] .*reexport\.mdx .*no longer re-exports Video/
+      /\[moved-exports\][^\n]*\n(\s+\S+\n)*\s+\S*reexport\.mdx:1/
     );
   });
 
@@ -314,8 +314,8 @@ describe('main: full run', () => {
       }),
     });
     expect(await main(['scope-swap', dir, '--force'])).toBe(0);
-    expect(output()).toMatch(/\[tsconfig-dom\] .*\/tsconfig\.json "lib"/);
-    expect(output()).not.toMatch(/\[tsconfig-dom\] .*worker\/tsconfig\.json/);
+    expect(output()).toMatch(/\[tsconfig-dom\][^\n]*\n\s+\S*\/tsconfig\.json/);
+    expect(output()).not.toMatch(/worker\/tsconfig\.json/);
   });
 
   it('returns 1 when the source runner reports errors', async () => {

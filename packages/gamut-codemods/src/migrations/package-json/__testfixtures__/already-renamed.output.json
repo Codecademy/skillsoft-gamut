@@ -6,9 +6,11 @@
     "@skillsoft/gamut-illustrations": "^{{version}}",
     "@skillsoft/gamut-patterns": "^{{version}}",
     "@skillsoft/gamut-styles": "^{{version}}",
-    "@skillsoft/gamut-tests": "^{{version}}",
     "@skillsoft/variance": "^{{version}}",
     "@vidstack/react": "~1.12.12",
     "react-player": "^3.4.0"
+  },
+  "devDependencies": {
+    "@skillsoft/gamut-tests": "^0.0.1"
   }
 }

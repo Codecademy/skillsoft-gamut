@@ -235,6 +235,8 @@ export const colorRolesThemes: SpliceMigration<ColorRolesManifest> = {
     for (const decl of imports) {
       const specs: Node[] = decl.specifiers ?? [];
       const dropped = new Set<Node>();
+      /* One marker above the import, so the build error has a line to find. */
+      const lxMarks: string[] = [];
       for (const spec of specs) {
         if (spec.type !== 'ImportSpecifier') continue;
         const name: string = spec.imported?.name;
@@ -244,8 +246,11 @@ export const colorRolesThemes: SpliceMigration<ColorRolesManifest> = {
           continue;
         }
         if (LX_EXPORTS.has(name)) {
-          warn(spec, `${name}: ${LX_EXPORT_MESSAGES[name]}`);
+          /* The import stays, so the build fails on it until a person picks a replacement. */
+          const message = `${name}: ${LX_EXPORT_MESSAGES[name]}`;
+          warn(spec, message);
           note('color-roles:removed-exports');
+          lxMarks.push(message);
           continue;
         }
         /*
@@ -286,6 +291,13 @@ export const colorRolesThemes: SpliceMigration<ColorRolesManifest> = {
           start: spec.imported.start,
           end: spec.imported.end,
           text: collides ? `${to} as ${name}` : to,
+        });
+      }
+      if (lxMarks.length > 0 && !markedBefore(source, decl.start)) {
+        push({
+          start: decl.start,
+          end: decl.start,
+          text: `/* ${MARK} ${lxMarks.join(' ')} */\n`,
         });
       }
       if (dropped.size === 0) continue;
@@ -338,6 +350,69 @@ export const colorRolesThemes: SpliceMigration<ColorRolesManifest> = {
         `'${key}' is read from \`${holder.object.name}.colors\`. If that's Gamut's theme, the name must change; check it by hand.`
       );
       note('color-roles:lookups');
+    });
+
+    /*
+      addColors and addColorModes write theme keys. A key that's a role or an
+      old name replaces that role in every mode, so every surface that uses
+      it changes. Say so where the key is set.
+    */
+    const keyNames = new Set([...manifest.roles, ...oldKeys]);
+    const walkKeys = (obj: Node, found: Set<string>) => {
+      for (const prop of obj.properties ?? []) {
+        if (prop.type !== 'ObjectProperty' && prop.type !== 'Property')
+          continue;
+        if (prop.computed) continue;
+        const key =
+          prop.key?.type === 'Identifier' ? prop.key.name : prop.key?.value;
+        if (typeof key === 'string' && keyNames.has(key)) found.add(key);
+        if (prop.value?.type === 'ObjectExpression')
+          walkKeys(prop.value, found);
+      }
+    };
+    root.find(j.CallExpression).forEach((p) => {
+      const node = p.node as unknown as Node;
+      const callee = node.callee as Node;
+      const fn =
+        callee?.type === 'Identifier'
+          ? callee.name
+          : callee?.type === 'MemberExpression' && !callee.computed
+          ? callee.property?.name
+          : undefined;
+      if (fn !== 'addColors' && fn !== 'addColorModes') return;
+      const found = new Set<string>();
+      for (const arg of node.arguments ?? []) {
+        if (arg.type === 'ObjectExpression') walkKeys(arg, found);
+      }
+      if (found.size === 0) return;
+      const roleKeys = [...found].filter((k) => manifest.roles.includes(k));
+      const oldKeysFound = [...found].filter((k) => !roleKeys.includes(k));
+      const names = [...found].map((k) => `'${k}'`).join(', ');
+      const reasons = [
+        roleKeys.length > 0
+          ? `${roleKeys
+              .map((k) => `'${k}'`)
+              .join(
+                ', '
+              )} replaces that role in every mode, so each surface that uses it changes.`
+          : '',
+        oldKeysFound.length > 0
+          ? `${oldKeysFound
+              .map((k) => `'${k}'`)
+              .join(', ')} is an old color name, not a role.`
+          : '',
+      ].filter(Boolean);
+      const message = `${fn} sets ${names}. ${reasons.join(
+        ' '
+      )} Rename the key, then delete this comment.`;
+      warn(node, message);
+      if (!markedBefore(source, node.start)) {
+        push({
+          start: node.start,
+          end: node.start,
+          text: `/* ${MARK} ${message} */ `,
+        });
+      }
     });
 
     if (local.size === 0) return edits;

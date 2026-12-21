@@ -235,7 +235,16 @@ export const movedExports: AstMigration = {
     new one, so a split can leave a blank line between the two halves.
     Close exactly that gap and nothing else.
   */
-  postPrint(source, { manifest }) {
+  postPrint(source, { manifest, original }) {
+    /*
+      recast ends every import it reprints with a semicolon. A file that uses
+      none keeps it that way: only the import and export lines that gained one
+      lose it, and only when the original had no line ending in `;`.
+    */
+    const semicolonless = !/;[ \t]*$/m.test(original);
+    const unsemicoloned = semicolonless
+      ? source.replace(/^((?:import|export)\b[^\n]*\bfrom '[^'\n]*');$/gm, '$1')
+      : source;
     return manifest.movedExports.reduce((out, rule) => {
       const from = bothScopes(manifest, rule.from).map(escape).join('|');
       const to = bothScopes(manifest, rule.to).map(escape).join('|');
@@ -244,6 +253,6 @@ export const movedExports: AstMigration = {
         'g'
       );
       return out.replace(split, '$1\n$2');
-    }, source);
+    }, unsemicoloned);
   },
 };

@@ -11,9 +11,9 @@ import { walk } from './lib/leftovers';
 import { activeSourceMigrations, runSourceMigrations } from './lib/run-source';
 import { needsTarget, parseTarget, withTarget } from './lib/target';
 import type { FileMigration, Preset } from './lib/types';
+import { appendWarning, readWarnings } from './lib/warning-store';
 import { groupWarnings, type Located } from './lib/warnings';
 import { getPreset, presets } from './presets';
-import type { RecordedWarning } from './transform';
 
 /* No published types for the Runner; it's jscodeshift's programmatic API. */
 // eslint-disable-next-line @typescript-eslint/no-var-requires
@@ -78,7 +78,8 @@ const heading = (text: string) => console.log(`\n— ${text} —`);
 const runFileMigrations = (
   preset: Preset<any>,
   opts: Options,
-  note: (key: string) => void
+  note: (key: string) => void,
+  warningsDir: string
 ) => {
   const only = opts.only ? new Set(opts.only.split(',')) : null;
   const skip = new Set(opts.skip ? opts.skip.split(',') : []);
@@ -87,6 +88,7 @@ const runFileMigrations = (
       m.kind === 'file' && (!only || only.has(m.name)) && !skip.has(m.name)
   );
   let changed = 0;
+  const updated: string[] = [];
   const manifest = withTarget(preset.manifest, opts.target);
   const usesGamut = gamutUsage(opts.paths);
   const usesVideo = videoUsage(opts.paths);
@@ -103,8 +105,13 @@ const runFileMigrations = (
       for (const migration of active) {
         if (!migration.appliesTo(file)) continue;
         const source = fs.readFileSync(file, 'utf8');
-        const warn = (msg: string) =>
-          console.log(`[${migration.name}] ${file} ${msg}`);
+        const warn = (msg: string, line?: number) =>
+          appendWarning(warningsDir, {
+            file,
+            migration: migration.name,
+            line,
+            message: msg,
+          });
         const transformSource = (code: string) =>
           preset.mentions(code)
             ? runSourceMigrations({
@@ -112,8 +119,13 @@ const runFileMigrations = (
                 source: code,
                 migrations: sourceMigrations,
                 manifest: preset.manifest,
-                warnFor: (name) => (_node, message) =>
-                  console.log(`[${name}] ${file} ${message}`),
+                warnFor: (name) => (node, message) =>
+                  appendWarning(warningsDir, {
+                    file,
+                    migration: name,
+                    line: node?.loc?.start.line,
+                    message,
+                  }),
                 note,
               })
             : code;
@@ -128,24 +140,17 @@ const runFileMigrations = (
         });
         if (next === null) continue;
         changed += 1;
-        console.log(`${opts.dry ? 'would update' : 'updated'} ${file}`);
+        updated.push(`${opts.dry ? 'would update' : 'updated'} ${file}`);
         if (!opts.dry) fs.writeFileSync(file, next);
       }
     }
   }
-  return changed;
+  return { changed, updated };
 };
 
 /* Prints the warnings each worker recorded, grouped by file and sorted by line. */
 const printWarnings = (dir: string) => {
-  const warnings: Located[] = fs.readdirSync(dir).flatMap((key) => {
-    const file = decodeURIComponent(key);
-    return fs
-      .readFileSync(path.join(dir, key), 'utf8')
-      .split('\n')
-      .filter(Boolean)
-      .map((line) => ({ ...(JSON.parse(line) as RecordedWarning), file }));
-  });
+  const warnings: Located[] = readWarnings(dir);
   const groups = groupWarnings(warnings);
   heading(`warnings (${warnings.length}, ${groups.length} kinds)`);
   for (const group of groups) {
@@ -154,15 +159,14 @@ const printWarnings = (dir: string) => {
       `[${group.migration}] ${group.template} (${group.count} ${places})`
     );
     for (const { file, places: here } of group.files) {
-      const where = here
-        .map(
-          ({ line, names }) =>
-            `${line ? `:${line}` : ''}${names ? ` ${names}` : ''}`
-        )
-        .join(', ');
+      /* `path:line` stays one token, so editors and terminals link it. */
+      const place = ({ line, names }: { line?: number; names: string }) =>
+        `${line ? `:${line}` : ''}${names ? ` ${names}` : ''}`;
       // One place fits on the file's line; several go on an indented line below it.
       console.log(
-        here.length === 1 ? `  ${file} ${where}` : `  ${file}\n    ${where}`
+        here.length === 1
+          ? `  ${file}${place(here[0])}`
+          : `  ${file}\n    ${here.map((p) => place(p).trim()).join(', ')}`
       );
     }
   }
@@ -240,10 +244,11 @@ export const main = async (argv: string[]) => {
   }
 
   const notes = new Set<string>();
+  const skipLines: string[] = [];
   const skipped = preset.migrations.flatMap((m) => {
     const reason = m.skipReason?.(opts.paths, preset.manifest);
     if (!reason) return [];
-    console.log(`[${m.name}] skipped: ${reason}`);
+    skipLines.push(`[${m.name}] skipped: ${reason}`);
     notes.add(`skipped:${m.name}`);
     return [m.name];
   });
@@ -277,10 +282,18 @@ export const main = async (argv: string[]) => {
       notes.add(decodeURIComponent(key))
     );
 
+    /* File migrations record their warnings too, so the grouped report counts them. */
+    const { changed, updated } = runFileMigrations(
+      preset,
+      opts,
+      (key) => notes.add(key),
+      warningsDir
+    );
     printWarnings(warningsDir);
 
-    heading('package.json and .eslintrc');
-    const changed = runFileMigrations(preset, opts, (key) => notes.add(key));
+    heading('config and stylesheet files');
+    skipLines.forEach((line) => console.log(line));
+    updated.forEach((line) => console.log(line));
     console.log(`${changed} file(s) ${opts.dry ? 'would change' : 'changed'}`);
 
     if (opts.report && opts.dry) {

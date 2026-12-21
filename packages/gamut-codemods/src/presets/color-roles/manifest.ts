@@ -48,6 +48,8 @@ export const manifest: ColorRolesManifest = {
     'color',
     'textColor',
     'bg',
+    /* Gamut has no `background` prop, so it reaches the DOM as raw CSS. */
+    'background',
     'borderColor',
     'borderColorX',
     'borderColorY',

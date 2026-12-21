@@ -56,7 +56,7 @@ export interface AstMigration<M = Manifest> extends MigrationBase<M> {
   kind: 'ast';
   run(ctx: SourceContext<M>): boolean;
   /* Formatting fixes on the printed output that the AST can't express. */
-  postPrint?(source: string, ctx: { manifest: M }): string;
+  postPrint?(source: string, ctx: { manifest: M; original: string }): string;
 }
 
 /*
@@ -79,7 +79,8 @@ export interface FileMigration<M = Manifest> extends MigrationBase<M> {
   run(ctx: {
     source: string;
     manifest: M;
-    warn: (message: string) => void;
+    /* `line` is 1-based, when the warning has one. */
+    warn: (message: string, line?: number) => void;
     note: Note;
     /*
       Whether the source under this file's directory imports gamut. For

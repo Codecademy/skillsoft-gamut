@@ -44,20 +44,42 @@ export const packageJson: FileMigration = {
     const pkg = JSON.parse(source) as Record<string, unknown>;
     let changed = false;
 
+    /* A package already listed in any section, under either name, stays as it is. */
+    const listedAnywhere = (name: string) =>
+      FIELDS.some((f) => name in ((pkg[f] ?? {}) as object));
+
     for (const field of FIELDS) {
       const deps = pkg[field] as Record<string, string> | undefined;
       if (!deps) continue;
       const next = { ...deps };
       let touched = false;
 
-      for (const [removed, { expandTo, note: why }] of Object.entries(
-        manifest.removedPackages
-      )) {
+      for (const [
+        removed,
+        { expandTo, mfSharedAs, note: why },
+      ] of Object.entries(manifest.removedPackages)) {
         if (!(removed in next)) continue;
         delete next[removed];
         for (const old of expandTo) {
-          const renamed = manifest.packages[old]?.to;
-          if (!(old in next) && !(renamed && renamed in next)) next[old] = '*';
+          const to = manifest.packages[old]?.to ?? old;
+          if (listedAnywhere(old) || listedAnywhere(to)) continue;
+          if (mfSharedAs.includes(old)) {
+            next[old] = '*';
+          } else {
+            /*
+              Test-only packages belong in devDependencies. When that's the
+              section being rebuilt below, add to it here; otherwise write
+              it now, since devDependencies is read fresh when its turn comes.
+            */
+            const version = manifest.targetVersions[to] ?? '*';
+            if (field === 'devDependencies') {
+              next[to] = version;
+            } else {
+              const dev = (pkg.devDependencies ?? {}) as Record<string, string>;
+              pkg.devDependencies = sortKeys({ ...dev, [to]: version });
+              changed = true;
+            }
+          }
         }
         warn(
           `${field}: replaced '${removed}' with its individual packages. ${why}`

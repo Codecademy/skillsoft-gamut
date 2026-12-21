@@ -7,7 +7,10 @@ import {
   cssPropertyBefore,
   paletteDefault,
 } from '../../presets/color-roles/decisions';
-import type { ColorRolesManifest } from '../../presets/color-roles/manifest';
+import type {
+  ColorAlias,
+  ColorRolesManifest,
+} from '../../presets/color-roles/manifest';
 import { isAutomatic } from '../../presets/color-roles/manifest';
 import {
   commentText,
@@ -61,6 +64,16 @@ import { GAMUT_ONLY_KEYS, owners } from './owners';
   warn. Anything outside those positions, like a name in a const that's
   passed to `bg` later, isn't seen.
 */
+
+/* CSS keywords that are valid color values but not roles or old names. */
+const NOT_A_ROLE_NAME = new Set([
+  'transparent',
+  'currentColor',
+  'inherit',
+  'initial',
+  'unset',
+  'none',
+]);
 
 /* What a name outside Gamut would become, for the warning that leaves it. */
 const outsideMessage = (name: string, where: string, then: string) =>
@@ -181,6 +194,7 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
   edits({ j, root, source, manifest, warn, note }) {
     const props = new Set(manifest.colorProps);
     const palette = new Set(manifest.oldPalette);
+    const roles = new Set(manifest.roles);
     const edits: Edit[] = [];
     const seen = new Set<number>();
 
@@ -208,6 +222,36 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
           text: commentText(name, alias),
         });
       }
+    };
+
+    /*
+      surface-brand is a flat fallback equal to surface-default. The brand
+      look is a gradient layer that Gamut paints only inside Card brand and
+      Alert, so a fill that moves to it looks like nothing changed.
+    */
+    const brandFill = (node: Node, name: string, target: string) => {
+      if (!target.startsWith('surface-brand')) return;
+      warn(
+        node,
+        `'${name}' becomes '${target}', a flat fallback equal to surface-default. The brand look is the --gradient-${target} layer, which Gamut paints only inside Card brand and Alert. Add the gradient by hand, or the fill looks like nothing changed.`
+      );
+      note('color-roles:brand-fill');
+    };
+
+    /*
+      The role an automatic alias gives. A background on the page itself
+      (a Page, Layout or Body element) is surface-default; the rest of the
+      rule's default is the role the alias lists first.
+    */
+    const PAGE_ELEMENTS = new Set(['Page', 'Layout', 'Body']);
+    const roleFor = (name: string, alias: ColorAlias, markAt: number) => {
+      if (name === 'background-default') {
+        const tag = /<([A-Za-z][\w.]*)(?=[^<>]*$)/.exec(
+          source.slice(0, markAt)
+        );
+        if (tag && PAGE_ELEMENTS.has(tag[1])) return 'surface-default';
+      }
+      return alias.to[0];
     };
 
     /*
@@ -249,8 +293,10 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
       }
       if (alias) {
         if (isAutomatic(alias)) {
-          edits.push(replace(alias.to[0]));
+          const target = roleFor(name, alias, markAt);
+          edits.push(replace(target));
           unmark(markAt, name);
+          brandFill(node, name, target);
         } else {
           mark(markAt, name);
           warn(node, describe(name, alias));
@@ -261,6 +307,7 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
         if (role) {
           edits.push(replace(role));
           unmark(markAt, name);
+          brandFill(node, name, role);
           note('color-roles:palette-default');
           return;
         }
@@ -273,6 +320,23 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
         }
         warn(node, paletteMessage(name, where));
         note('color-roles:palette');
+      } else if (
+        !roles.has(name) &&
+        !NOT_A_ROLE_NAME.has(name) &&
+        /* The codemod's own palette output (navy's neutral steps) is valid. */
+        !name.startsWith('palette-')
+      ) {
+        /* A name the codemod has no rule for: flag it rather than pass it on. */
+        const message = `'${name}' isn't a color role or a known old color name, so the codemod doesn't map it. Pick the role from design's component map, then delete this comment.`;
+        if (!marked(markAt)) {
+          edits.push({
+            start: markAt,
+            end: markAt,
+            text: `/* ${MARK} ${message} */ `,
+          });
+        }
+        warn(node, message);
+        note('color-roles:unknown');
       }
     };
 
@@ -284,6 +348,46 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
         markAt,
         where
       );
+
+    /*
+      An old name passed to a helper with `theme` (washBg('background-success',
+      theme) reads theme.colors[wash]). The helper's argument isn't a Gamut
+      prop, so it can't be rewritten here; it is flagged.
+    */
+    const flagHelperArgs = (call: Node) => {
+      const args: Node[] = call.arguments ?? [];
+      const takesTheme = args.some(
+        (a) => a.type === 'Identifier' && a.name === 'theme'
+      );
+      if (!takesTheme) return;
+      for (const a of args) {
+        if (!isString(a)) continue;
+        const known = manifest.aliases[a.value] || palette.has(a.value);
+        if (!known || a.value.startsWith('palette-')) continue;
+        if (!marked(a.start)) {
+          edits.push({
+            start: a.start,
+            end: a.start,
+            text: `/* ${MARK} '${a.value}' is passed to a helper that reads theme.colors, so the codemod can't map it. Check the name the helper looks up. */ `,
+          });
+        }
+        warn(
+          a,
+          `'${a.value}' is passed to a helper that reads the theme, so the codemod doesn't map it.`
+        );
+        note('color-roles:helper');
+      }
+    };
+    root.find(j.CallExpression).forEach((p) => {
+      flagHelperArgs(p.node as unknown as Node);
+    });
+
+    /*
+      Destructured props whose default is a color name (`({ bg = 'navy-800' })`)
+      and that reach a Gamut color prop: the default is a color value too.
+      Filled in by the pass below, before the JSX attributes are visited.
+    */
+    const handledNames = new Set<string>();
 
     /* Every string a color-valued expression can produce. */
     const collect = (
@@ -302,7 +406,8 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
           collect(expr.alternate, where);
           return;
         case 'LogicalExpression':
-          collect(expr.left, where);
+          /* In `cond && color` the left side is the condition, not a value. */
+          if (expr.operator !== '&&') collect(expr.left, where);
           collect(expr.right, where);
           return;
         case 'ObjectExpression':
@@ -358,6 +463,24 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
             markAt ?? expr.start,
             where
           );
+          return;
+        }
+        case 'CallExpression':
+        case 'Identifier': {
+          /* A value that comes from elsewhere: flag it, since the role can't be read here. */
+          if (expr.type === 'Identifier' && handledNames.has(expr.name)) return;
+          const at = markAt ?? expr.start;
+          const text = source.slice(expr.start, expr.end);
+          const message = `\`${text}\` is a color value the codemod can't follow. Check each value it can take and set the role by hand, then delete this comment.`;
+          if (!marked(at)) {
+            edits.push({
+              start: at,
+              end: at,
+              text: `/* ${MARK} ${message} */ `,
+            });
+          }
+          warn(expr, message);
+          note('color-roles:untraced');
           return;
         }
         default:
@@ -534,6 +657,36 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
       }
     }
 
+    /* Destructuring defaults, for names that go straight into a Gamut color prop. */
+    const colorLocals = new Set<string>();
+    root.find(j.JSXAttribute).forEach((p) => {
+      const attr = p.node as unknown as Node;
+      if (attr.name?.type !== 'JSXIdentifier' || !props.has(attr.name.name)) {
+        return;
+      }
+      if (attr.value?.type !== 'JSXExpressionContainer') return;
+      if (attr.value.expression?.type !== 'Identifier') return;
+      if (ofElement(p.parent).kind === 'other') return;
+      colorLocals.add(attr.value.expression.name);
+    });
+    root.find(j.ObjectPattern).forEach((p) => {
+      for (const prop of (p.node as unknown as Node).properties ?? []) {
+        const { value } = prop;
+        if (
+          value?.type !== 'AssignmentPattern' ||
+          value.left?.type !== 'Identifier' ||
+          !colorLocals.has(value.left.name) ||
+          !isString(value.right)
+        ) {
+          continue;
+        }
+        handledNames.add(value.left.name);
+        /* The context is the Gamut prop the local feeds, the same as an attribute. */
+        const key = prop.key?.name ?? value.left.name;
+        collect(value.right, `the \`${key}\` prop`, value.right.start);
+      }
+    });
+
     root.find(j.JSXAttribute).forEach((p) => {
       const attr = p.node as unknown as Node;
       if (attr.name?.type !== 'JSXIdentifier' || !props.has(attr.name.name)) {
@@ -547,6 +700,40 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
       outside = owner.kind === 'local' && !GAMUT_ONLY_KEYS.has(attr.name.name);
       const { value } = attr;
       const where = `the \`${attr.name.name}\` prop`;
+      /*
+        Gamut has no `background` prop; a role name there is raw CSS the
+        browser ignores. It becomes `bg`, once the value is a role. An element
+        that already sets `bg` gets a comment instead: two of them would clash.
+      */
+      const background =
+        attr.name.name === 'background' &&
+        owner.kind === 'gamut' &&
+        isString(value)
+          ? value.value
+          : undefined;
+      if (
+        background !== undefined &&
+        (roles.has(background) ||
+          (manifest.aliases[background] &&
+            isAutomatic(manifest.aliases[background])))
+      ) {
+        const clash = (opening.attributes ?? []).some(
+          (a: Node) => a.type === 'JSXAttribute' && a.name?.name === 'bg'
+        );
+        if (clash) {
+          const message = `\`background="${background}"\` and \`bg\` are both set on this element. Gamut has no \`background\` prop, so keep the one you mean and delete this comment.`;
+          if (!marked(attr.start)) {
+            edits.push({
+              start: attr.start,
+              end: attr.start,
+              text: `/* ${MARK} ${message} */ `,
+            });
+          }
+          warn(attr, message);
+          return;
+        }
+        edits.push({ start: attr.name.start, end: attr.name.end, text: 'bg' });
+      }
       if (isString(value)) collect(value, where, attr.start);
       else if (value?.type === 'JSXExpressionContainer') {
         collect(value.expression, where);

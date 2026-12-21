@@ -92,6 +92,31 @@ export const aliases: Record<string, ColorAlias> = {
     to: ['surface-error'],
     rule: 'The error tint behind an alert or inline validation message.',
   },
+  'background-default': {
+    kind: 'rename',
+    to: ['surface-raised'],
+    rule: 'Anything that sits on the page (card, input, menu, popover, dialog) takes `surface-raised`. The page itself, a Page, Layout or Body element, takes `surface-default`.',
+  },
+  'background-secondary': {
+    kind: 'rename',
+    to: ['surface-sunken'],
+    rule: 'A recessed fill behind content, such as a metrics card or a table row band. Set by hand in the platform migration; design to confirm.',
+  },
+  'feedback-success-background': {
+    kind: 'rename',
+    to: ['surface-success'],
+    rule: 'The success tint behind an alert or inline confirmation. Set by hand in the platform migration; design to confirm.',
+  },
+  'feedback-info-background': {
+    kind: 'rename',
+    to: ['surface-brand-subtle'],
+    rule: 'The fill of an Info Alert. Set by hand in the platform migration; design to confirm. Brand fills need their gradient added by hand (see the color-roles warning).',
+  },
+  'text-primary': {
+    kind: 'rename',
+    to: ['action-primary'],
+    rule: 'Primary-colored text or an icon, such as a RadialProgress value. Set by hand in the platform migration; design to confirm.',
+  },
   'shadow-primary': {
     kind: 'split',
     to: ['shadow-key', 'shadow-ambient'],

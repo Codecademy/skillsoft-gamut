@@ -79,9 +79,22 @@ export const LX_STUDIO_TOKENS = [
   'lxStudioPurpleHover',
 ] as const;
 
+/*
+ * Names the old platform app's theme defined, not Gamut's own. Mapped so the
+ * codemod can rename them; the page diff against the live theme won't see them.
+ */
+export const PLATFORM_TOKENS = [
+  'background-default',
+  'background-secondary',
+  'text-primary',
+  'feedback-success-background',
+  'feedback-info-background',
+] as const;
+
 export type LegacyToken =
   | (typeof LEGACY_TOKENS)[number]
-  | (typeof LX_STUDIO_TOKENS)[number];
+  | (typeof LX_STUDIO_TOKENS)[number]
+  | (typeof PLATFORM_TOKENS)[number];
 
 /*
  * What kind of move a mapping is, because the kind decides how much work a
@@ -237,6 +250,36 @@ export const TOKEN_MAP: TokenMapping[] = [
     kind: 'rename',
     to: ['surface-error'],
     rule: 'The error tint behind an alert or inline validation message.',
+  },
+  {
+    legacy: 'background-default',
+    kind: 'rename',
+    to: ['surface-raised'],
+    rule: 'Anything that sits on the page (card, input, menu, popover, dialog) takes `surface-raised`. The page itself, a Page, Layout or Body element, takes `surface-default`.',
+  },
+  {
+    legacy: 'background-secondary',
+    kind: 'rename',
+    to: ['surface-sunken'],
+    rule: 'A recessed fill behind content, such as a metrics card or a table row band. Set by hand in the platform migration; design to confirm.',
+  },
+  {
+    legacy: 'feedback-success-background',
+    kind: 'rename',
+    to: ['surface-success'],
+    rule: 'The success tint behind an alert or inline confirmation. Set by hand in the platform migration; design to confirm.',
+  },
+  {
+    legacy: 'feedback-info-background',
+    kind: 'rename',
+    to: ['surface-brand-subtle'],
+    rule: 'The fill of an Info Alert. Set by hand in the platform migration; design to confirm. Brand fills need their gradient added by hand (see the color-roles warning).',
+  },
+  {
+    legacy: 'text-primary',
+    kind: 'rename',
+    to: ['action-primary'],
+    rule: 'Primary-colored text or an icon, such as a RadialProgress value. Set by hand in the platform migration; design to confirm.',
   },
 
   // ---------------------------------------------------------------- shadow

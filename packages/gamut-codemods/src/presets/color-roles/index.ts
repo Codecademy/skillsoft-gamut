@@ -25,7 +25,7 @@ const OLD_NAMES = new RegExp(
     .map(escape)
     .join(
       '|'
-    )})['"\`]|colors\\.[A-Za-z]|\\.modes\\b|\\b(?:_?getColorValue|useColorModes)\\b|--color-[A-Za-z0-9]|\\blxStudio(?:BorderRadii|Colors|Palette)\\b|\\btheme\\b(?=[^;]*from\\s*['"][^'"]*gamut-styles)|\\b(?:Card|Tabs|ProgressBar|Alert)\\b|\\b(?:percipio|core|admin|platform|lxStudio|Percipio|Core|Admin|Platform|LxStudio)Theme(?:Shape)?\\b|theme=\\{\\s*gamutTheme\\s*\\}|\\.colors\\b|\\b(?:bg|color|textColor|borderColor\\w*)=\\{\\s*\`[^\`]*\\$\\{`
+    )})['"\`]|colors\\.[A-Za-z]|\\.modes\\b|\\b(?:_?getColorValue|useColorModes)\\b|--color-[A-Za-z0-9]|\\blxStudio(?:BorderRadii|Colors|Palette)\\b|\\btheme\\b(?=[^;]*from\\s*['"][^'"]*gamut-styles)|\\b(?:Card|Tabs|ProgressBar|Alert)\\b|\\b(?:percipio|core|admin|platform|lxStudio|Percipio|Core|Admin|Platform|LxStudio)Theme(?:Shape)?\\b|theme=\\{\\s*gamutTheme\\s*\\}|\\.colors\\b|\\badd(?:Colors|ColorModes)\\(|\\b(?:bg|color|textColor|borderColor\\w*)=\\{\\s*\`[^\`]*\\$\\{`
 );
 
 /* Source files, and the stylesheets color-roles-stylesheets rewrites. */
