@@ -336,7 +336,7 @@ export const colorRolesThemes: SpliceMigration<ColorRolesManifest> = {
       const node = p.node as unknown as Node;
       const name = lxLocals.get(node.argument?.name);
       if (!name) return;
-      const message = `${name}: ${LX_EXPORT_MESSAGES[name]}`;
+      const message = `${name} spreads a palette that's been removed. Delete the spread. Theme values in this chain that named its colors stop resolving after that, so pick a role for each.`;
       warn(node, message);
       note('color-roles:removed-exports');
       if (!markedBefore(source, node.start)) {

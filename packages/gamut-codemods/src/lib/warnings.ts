@@ -66,8 +66,9 @@ export const groupWarnings = (
   }
   return [...groups.values()]
     .map(({ migration, members }) => {
+      /* One place has nothing to vary against, so its whole message is the template. */
       const shared = (i: number) =>
-        members.length > 1 &&
+        members.length === 1 ||
         members.every((m) => m.names[i] === members[0].names[i]);
       let index = 0;
       const template = members[0].text.replace(NAME, (name) => {

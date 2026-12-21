@@ -894,8 +894,22 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
               });
               unmark(node.start, name);
             } else {
-              mark(node.start, name);
-              warn(node, describe(name, alias));
+              /*
+                A key sets the dark-mode color for every use of the name, not
+                one border, so the usage split alone reads as if it were local.
+              */
+              const text = `${describe(
+                name,
+                alias
+              )} This key sets the dark-mode color for every use of \`${name}\`. Pick the role most of those uses need.`;
+              if (!marked(node.start)) {
+                edits.push({
+                  start: node.start,
+                  end: node.start,
+                  text: `/* ${MARK} ${text.replace(/\*\//g, '* /')} */ `,
+                });
+              }
+              warn(node, text);
               note('color-roles:manual');
             }
             return;

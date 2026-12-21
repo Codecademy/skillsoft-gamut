@@ -52,7 +52,7 @@ describe('groupWarnings', () => {
       { file: 'a.tsx', migration: 'color-roles', line: 2, message: 'other' },
     ]);
     expect(groups.map((g) => g.template)).toEqual([
-      '… splits into surface-raised | surface-default.',
+      "'x' splits into surface-raised | surface-default.",
       'other',
     ]);
   });
@@ -169,7 +169,7 @@ describe('groupWarnings', () => {
     ]);
   });
 
-  it('templates every name in a list message, so none is lost', () => {
+  it('keeps a one-place message whole, with no names to vary', () => {
     const groups = groupWarnings([
       {
         file: 'a.tsx',
@@ -180,11 +180,9 @@ describe('groupWarnings', () => {
       },
     ]);
     expect(groups[0].template).toBe(
-      'addColorModes sets …, …, …. Those are old color names, not roles.'
+      "addColorModes sets 'secondary', 'background', 'text'. Those are old color names, not roles."
     );
-    expect(groups[0].files[0].places[0].names).toBe(
-      "'secondary', 'background', 'text'"
-    );
+    expect(groups[0].files[0].places[0].names).toBe('');
   });
 
   it('keeps role names in the template when they are passed as kept', () => {
@@ -201,7 +199,7 @@ describe('groupWarnings', () => {
       new Set(['border-default', 'action-disabled'])
     );
     expect(groups[0].template).toBe(
-      "… splits into 'border-default' | 'action-disabled'."
+      "'border-tertiary' splits into 'border-default' | 'action-disabled'."
     );
   });
 
@@ -226,5 +224,33 @@ describe('groupWarnings', () => {
       "'dark'",
       "'light'",
     ]);
+  });
+
+  it('keeps a single tsconfig-dom warning whole, with its dom names in the template', () => {
+    const groups = groupWarnings([
+      {
+        file: 'tsconfig.node.json',
+        migration: 'tsconfig-dom',
+        line: 3,
+        message:
+          'Gamut\'s root import used to bring DOM types in; add "dom" to "lib" if type-checking now fails.',
+      },
+    ]);
+    expect(groups[0].template).toContain('add "dom" to "lib"');
+    expect(groups[0].files[0].places[0].names).toBe('');
+  });
+
+  it('keeps a single dark-mode warning whole, with its mode in the template', () => {
+    const groups = groupWarnings([
+      {
+        file: 'routes.tsx',
+        migration: 'color-roles-themes',
+        line: 3,
+        message:
+          'platformTheme started in dark mode. Wrap it in <ColorMode mode="dark">, then delete this comment.',
+      },
+    ]);
+    expect(groups[0].template).toContain('<ColorMode mode="dark">');
+    expect(groups[0].files[0].places[0].names).toBe('');
   });
 });
