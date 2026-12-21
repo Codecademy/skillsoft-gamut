@@ -114,7 +114,11 @@ const Checkmark = styled.polyline<Pick<CheckboxProps, 'checked'>>`
   stroke-linejoin: round;
   stroke-dasharray: 18px;
   stroke-dashoffset: ${({ checked }) => (checked ? 0 : `18px`)};
-  transition: stroke-dashoffset ${timing.fast};
+  /*
+   * Same duration as the box fill, so the mark draws as the fill darkens.
+   * A light mark drawn over a still-light fill reads as a pop-in.
+   */
+  transition: stroke-dashoffset ${timing.slow};
 `;
 
 const Line = styled.line<Pick<CheckboxProps, 'indeterminate'>>`

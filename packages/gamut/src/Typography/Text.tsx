@@ -88,7 +88,7 @@ const textStates = states({
      * TODO: clear this highlight color with Stacey before it ships.
      */
     '&:after': {
-      bg: 'action-primary',
+      bg: 'surface-warning',
       content: '""',
       display: 'block',
       height: '32.5%',
