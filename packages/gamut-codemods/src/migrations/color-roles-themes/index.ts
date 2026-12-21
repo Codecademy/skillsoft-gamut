@@ -403,7 +403,21 @@ export const colorRolesThemes: SpliceMigration<ColorRolesManifest> = {
             : 'That is an old color name, not a role.'
         );
       }
-      sentences.push('Rename the keys, then delete this comment.');
+      /*
+        A role key in addColors also replaces that role in light mode, so
+        renaming it isn't the only fix: it can move into the dark mode.
+      */
+      if (fn === 'addColors' && roleKeys.length > 0) {
+        sentences.push(
+          "Use a name that isn't a role, or move the value into the dark mode in addColorModes, then delete this comment."
+        );
+      } else {
+        sentences.push(
+          found.size > 1
+            ? 'Rename the keys, then delete this comment.'
+            : 'Rename the key, then delete this comment.'
+        );
+      }
       const message = sentences.join(' ');
       warn(node, message);
       /*

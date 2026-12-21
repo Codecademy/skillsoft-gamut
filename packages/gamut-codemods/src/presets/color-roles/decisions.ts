@@ -41,12 +41,14 @@ const PROP_KINDS: [RegExp, UseKind][] = [
 /*
   What a palette site is used as, from the `where` the visitor records: the
   name in backticks at its end (`the \`bg\` prop`, `a theme.colors lookup
-  for \`background-color\``).
+  for \`background-color\``, `the \`background.warning\` theme color`). A
+  dotted theme path is judged by its first key, the group it sits in.
 */
 export const kindOfUse = (where: string): UseKind | null => {
-  const match = /`([^`]+)`(?: (?:prop|value))?$/.exec(where);
+  const match = /`([^`]+)`(?: (?:prop|value|theme color))?$/.exec(where);
   if (!match) return null;
-  return PROP_KINDS.find(([re]) => re.test(match[1]))?.[1] ?? null;
+  const [group] = match[1].split('.');
+  return PROP_KINDS.find(([re]) => re.test(group))?.[1] ?? null;
 };
 
 /*

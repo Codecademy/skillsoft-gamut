@@ -113,22 +113,25 @@ describe('groupWarnings', () => {
   });
 
   it('keeps a rule’s own names in the template, and each place lists only its subject', () => {
-    const groups = groupWarnings([
-      {
-        file: 'a.tsx',
-        migration: 'color-roles',
-        line: 1,
-        message:
-          "'border-tertiary' splits into border-default | action-disabled. A disabled field keeps `border-subtle` and `border-strong`.",
-      },
-      {
-        file: 'a.tsx',
-        migration: 'color-roles',
-        line: 9,
-        message:
-          "'border-secondary' splits into border-default | action-disabled. A disabled field keeps `border-subtle` and `border-strong`.",
-      },
-    ]);
+    const groups = groupWarnings(
+      [
+        {
+          file: 'a.tsx',
+          migration: 'color-roles',
+          line: 1,
+          message:
+            "'border-tertiary' splits into border-default | action-disabled. A disabled field keeps `border-subtle` and `border-strong`.",
+        },
+        {
+          file: 'a.tsx',
+          migration: 'color-roles',
+          line: 9,
+          message:
+            "'border-secondary' splits into border-default | action-disabled. A disabled field keeps `border-subtle` and `border-strong`.",
+        },
+      ],
+      new Set(['border-subtle', 'border-strong'])
+    );
     expect(groups).toHaveLength(1);
     expect(groups[0].template).toBe(
       '… splits into border-default | action-disabled. A disabled field keeps `border-subtle` and `border-strong`.'
@@ -137,5 +140,68 @@ describe('groupWarnings', () => {
       { line: 1, names: "'border-tertiary'" },
       { line: 9, names: "'border-secondary'" },
     ]);
+  });
+
+  it('templates a name that a later part of the message repeats', () => {
+    const groups = groupWarnings([
+      {
+        file: 'a.tsx',
+        migration: 'color-roles',
+        line: 1,
+        message:
+          "'navy-900' is an old palette color with no role of its own, used as the `borderColor` prop.",
+      },
+      {
+        file: 'a.tsx',
+        migration: 'color-roles',
+        line: 2,
+        message:
+          "'blue-300' is an old palette color with no role of its own, used as the `color` prop.",
+      },
+    ]);
+    expect(groups).toHaveLength(1);
+    expect(groups[0].template).toBe(
+      '… is an old palette color with no role of its own, used as the … prop.'
+    );
+    expect(groups[0].files[0].places).toEqual([
+      { line: 1, names: "'navy-900', `borderColor`" },
+      { line: 2, names: "'blue-300', `color`" },
+    ]);
+  });
+
+  it('templates every name in a list message, so none is lost', () => {
+    const groups = groupWarnings([
+      {
+        file: 'a.tsx',
+        migration: 'color-roles',
+        line: 1,
+        message:
+          "addColorModes sets 'secondary', 'background', 'text'. Those are old color names, not roles.",
+      },
+    ]);
+    expect(groups[0].template).toBe(
+      'addColorModes sets …, …, …. Those are old color names, not roles.'
+    );
+    expect(groups[0].files[0].places[0].names).toBe(
+      "'secondary', 'background', 'text'"
+    );
+  });
+
+  it('keeps role names in the template when they are passed as kept', () => {
+    const groups = groupWarnings(
+      [
+        {
+          file: 'a.tsx',
+          migration: 'color-roles',
+          line: 1,
+          message:
+            "'border-tertiary' splits into 'border-default' | 'action-disabled'.",
+        },
+      ],
+      new Set(['border-default', 'action-disabled'])
+    );
+    expect(groups[0].template).toBe(
+      "… splits into 'border-default' | 'action-disabled'."
+    );
   });
 });

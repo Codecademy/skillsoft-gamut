@@ -149,10 +149,13 @@ const runFileMigrations = (
 };
 
 /* Prints the warnings each worker recorded, grouped by file and sorted by line. */
-const printWarnings = (dir: string) => {
+const printWarnings = (dir: string, roles: ReadonlySet<string>) => {
   const warnings: Located[] = readWarnings(dir);
-  const groups = groupWarnings(warnings);
+  const groups = groupWarnings(warnings, roles);
   heading(`warnings (${warnings.length}, ${groups.length} kinds)`);
+  // Warning lines are from the file before this run's edits; leftover lines are from the file after.
+  if (warnings.length > 0)
+    console.log("(line numbers are from before this run's edits)");
   for (const group of groups) {
     const places = group.count === 1 ? 'place' : 'places';
     console.log(
@@ -289,7 +292,7 @@ export const main = async (argv: string[]) => {
       (key) => notes.add(key),
       warningsDir
     );
-    printWarnings(warningsDir);
+    printWarnings(warningsDir, new Set(preset.manifest.roles ?? []));
 
     heading('config and stylesheet files');
     skipLines.forEach((line) => console.log(line));

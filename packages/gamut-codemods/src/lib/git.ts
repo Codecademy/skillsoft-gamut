@@ -8,11 +8,14 @@ import path from 'node:path';
   progress. Returns a reason to refuse, or null if it's safe.
 */
 export const dirtyTreeReason = (target: string) => {
-  const cwd = fs.statSync(target).isDirectory() ? target : path.dirname(target);
+  const isDir = fs.statSync(target).isDirectory();
+  const cwd = isDir ? target : path.dirname(target);
+  /* A file target checks only that file, so untracked files beside it don't block the run. */
+  const scope = isDir ? '.' : path.basename(target);
   let status: string;
   try {
     /* execFileSync with an argument array: no shell, so paths can't inject. */
-    status = execFileSync('git', ['status', '--porcelain', '--', '.'], {
+    status = execFileSync('git', ['status', '--porcelain', '--', scope], {
       cwd,
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'ignore'],

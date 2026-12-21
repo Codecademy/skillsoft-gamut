@@ -89,7 +89,14 @@ const RAW_CSS =
   to one) renames the prop to `bg`. Anything else is plain CSS and stays put.
 */
 const backgroundCssMessage = (value: string) =>
-  `\`background: '${value}'\` is plain CSS here. Gamut has no \`background\` prop, so the value is left as is. To use a role, set \`bg\` to the role instead.`;
+  `\`background: '${value}'\` is plain CSS here. Gamut's \`background\` prop isn't on the color scale, so the value goes to CSS as is. To use a role, move it to \`bg\`.`;
+
+/*
+  `white` in `background` is a card on the page: its fill default is a role,
+  so the prop becomes `bg` and the value becomes that role too.
+*/
+const whiteFill = (value: string) =>
+  value === 'white' ? paletteDefault(value, 'the `background` prop') : null;
 
 const outsideMessage = (name: string, where: string, then: string) =>
   `'${name}' is a Gamut color name in ${where}, but the codemod can't tell that Gamut reads it there, so it's left as is. If it reaches a Gamut component: ${then}`;
@@ -102,6 +109,15 @@ interface Node {
   loc?: { start: { line: number } } | null;
   [key: string]: any;
 }
+
+/* The name a call is made by: `f()`, `x.f()`, but not `x[f]()`. */
+const calleeName = (call: Node): string | undefined => {
+  const callee = call.callee as Node | undefined;
+  if (callee?.type === 'Identifier') return callee.name;
+  if (callee?.type === 'MemberExpression' && !callee.computed)
+    return callee.property?.name;
+  return undefined;
+};
 
 const isString = (n: Node | null | undefined): n is Node & { value: string } =>
   !!n &&
@@ -210,6 +226,27 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
     const props = new Set(manifest.colorProps);
     const palette = new Set(manifest.oldPalette);
     const roles = new Set(manifest.roles);
+    /*
+      Names the file's addColors calls define. A spread there can define names
+      the codemod can't read, so unknown names aren't flagged at all.
+    */
+    const themeKeys = new Set<string>();
+    let themeSpread = false;
+    root.find(j.CallExpression).forEach((p) => {
+      const node = p.node as unknown as Node;
+      if (calleeName(node) !== 'addColors') return;
+      for (const arg of node.arguments ?? []) {
+        if (arg.type !== 'ObjectExpression') continue;
+        for (const prop of arg.properties ?? []) {
+          if (prop.type === 'SpreadElement' || prop.type === 'SpreadProperty')
+            themeSpread = true;
+          else {
+            const key = keyName(prop);
+            if (key) themeKeys.add(key);
+          }
+        }
+      }
+    });
     const renamesBackground = (value: string) =>
       roles.has(value) ||
       (!!manifest.aliases[value] && isAutomatic(manifest.aliases[value]));
@@ -228,16 +265,32 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
       for (let at = p.parent; at; at = at.parent) {
         const node = at.node as Node;
         if (node.type !== 'CallExpression') continue;
-        const callee = node.callee as Node;
-        const name =
-          callee?.type === 'Identifier'
-            ? callee.name
-            : callee?.type === 'MemberExpression' && !callee.computed
-            ? callee.property?.name
-            : undefined;
+        const name = calleeName(node);
         return !!name && THEME_CALLS.has(name);
       }
       return false;
+    };
+
+    /*
+      The keys from the theme call's value down to a leaf (`background.warning`),
+      for the message. addColorModes' first key is the mode, which isn't part of it.
+    */
+    const themePath = (p: any) => {
+      const keys: string[] = [];
+      let name: string | undefined;
+      for (let at = p; at; at = at.parent) {
+        const node = at.node as Node;
+        if (node.type === 'CallExpression') {
+          name = calleeName(node);
+          break;
+        }
+        if (node.type !== 'ObjectProperty' && node.type !== 'Property')
+          continue;
+        const key = keyName(node);
+        if (key) keys.unshift(key);
+      }
+      if (name === 'addColorModes') keys.shift();
+      return keys.join('.');
     };
 
     /* Set while visiting a name the codemod can't tie to Gamut: warn only. */
@@ -360,6 +413,8 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
         warn(node, paletteMessage(name, where));
         note('color-roles:palette');
       } else if (
+        !themeSpread &&
+        !themeKeys.has(name) &&
         !roles.has(name) &&
         !NOT_A_ROLE_NAME.has(name) &&
         !BASE_COLORS.has(name) &&
@@ -664,6 +719,26 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
       }
     });
 
+    /*
+      A callback on a createTheme chain (`.addScale('borders', ({ colors }) =>`)
+      gets the theme as its first argument, so its `colors` is the theme's.
+    */
+    const onThemeChain = (call: Node | undefined): boolean => {
+      for (let n = call; n?.type === 'CallExpression'; ) {
+        const callee = n.callee as Node;
+        if (callee?.type === 'Identifier') return callee.name === 'createTheme';
+        if (callee?.type !== 'MemberExpression') return false;
+        n = callee.object as Node;
+      }
+      return false;
+    };
+    root.find(j.Function).forEach((p) => {
+      const parent = p.parent?.node as Node | undefined;
+      if (!onThemeChain(parent)) return;
+      const [param] = (p.node as unknown as Node).params ?? [];
+      if (param?.type === 'ObjectPattern') fromTheme(p, param);
+    });
+
     /* A colors object: `theme.colors`, a mode, or a name bound to one. */
     const isColors = (n: Node | null | undefined, at: Path) =>
       kindOf(n, at) === 'colors';
@@ -752,9 +827,14 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
         isString(value)
           ? value.value
           : undefined;
-      if (background !== undefined && !renamesBackground(background)) {
-        /* Plain CSS: `white` in `background` paints, and a role there would not. */
-        warn(attr, backgroundCssMessage(background));
+      const fill =
+        background !== undefined && !renamesBackground(background)
+          ? whiteFill(background)
+          : null;
+      if (background !== undefined && !renamesBackground(background) && !fill) {
+        /* Plain CSS, which the browser paints as is. A raw color isn't a name to act on. */
+        if (!RAW_CSS.test(background))
+          warn(attr, backgroundCssMessage(background));
         return;
       }
       if (background !== undefined) {
@@ -774,6 +854,14 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
           return;
         }
         edits.push({ start: attr.name.start, end: attr.name.end, text: 'bg' });
+        if (fill && isString(value)) {
+          edits.push({
+            start: value.start + 1,
+            end: value.end - 1,
+            text: fill,
+          });
+          return;
+        }
       }
       if (isString(value)) collect(value, where, attr.start);
       else if (value?.type === 'JSXExpressionContainer') {
@@ -789,9 +877,16 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
         /* A theme's own keys (success, text, …) take Gamut color names as values. */
         if (key && isString(node.value) && inThemeCall(p)) {
           outside = false;
-          collect(node.value, `the \`${key}\` theme color`, node.start);
+          collect(
+            node.value,
+            `the \`${themePath(p)}\` theme color`,
+            node.start
+          );
           return;
         }
+        /* A group's keys are the leaves that take colors; each one is visited itself. */
+        if (key && node.value?.type === 'ObjectExpression' && inThemeCall(p))
+          return;
         if (key && props.has(key)) {
           const owner = ofObject(p);
           if (owner.kind === 'other') return;
@@ -800,8 +895,12 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
             owner.kind === 'gamut' &&
             isString(node.value)
           ) {
-            if (!renamesBackground(node.value.value)) {
-              warn(node, backgroundCssMessage(node.value.value));
+            const fill = renamesBackground(node.value.value)
+              ? null
+              : whiteFill(node.value.value);
+            if (!renamesBackground(node.value.value) && !fill) {
+              if (!RAW_CSS.test(node.value.value))
+                warn(node, backgroundCssMessage(node.value.value));
               return;
             }
             edits.push({
@@ -809,6 +908,14 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
               end: node.key.end,
               text: node.key.type === 'Identifier' ? 'bg' : "'bg'",
             });
+            if (fill) {
+              edits.push({
+                start: node.value.start + 1,
+                end: node.value.end - 1,
+                text: fill,
+              });
+              return;
+            }
           }
           outside =
             owner.kind === 'local' &&

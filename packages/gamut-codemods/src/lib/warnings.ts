@@ -28,12 +28,20 @@ const NAME = /'[\w./-]+'|`[^`\s]+`|"[\w./-]+"/g;
 const withoutFile = (file: string, message: string) =>
   message.startsWith(`${file} `) ? message.slice(file.length + 1) : message;
 
+/* The name inside its quotes or backticks. */
+const inner = (match: string) => match.slice(1, -1);
+
 /*
   Groups warnings by migration and rule text, so `'navy' is an old palette
   color …` and `'yellow' is an old palette color …` print as one rule with
-  each place's name beside its location.
+  each place's names beside its location. Every name in a message is a
+  place-specific detail, except the role names in `keep`, which belong to the
+  rule's text and stay in the template.
 */
-export const groupWarnings = (warnings: Located[]): WarningGroup[] => {
+export const groupWarnings = (
+  warnings: Located[],
+  keep: ReadonlySet<string> = new Set()
+): WarningGroup[] => {
   const groups = new Map<
     string,
     {
@@ -45,17 +53,11 @@ export const groupWarnings = (warnings: Located[]): WarningGroup[] => {
   >();
   for (const w of warnings) {
     const text = withoutFile(w.file, w.message);
-    /*
-      Only the subject, the first name, varies by place. The rest of the
-      message stays, so a rule's own role names (`border-subtle`) still read.
-    */
-    const subject = new RegExp(NAME.source).exec(text);
-    const template = subject
-      ? `${text.slice(0, subject.index)}…${text.slice(
-          subject.index + subject[0].length
-        )}`
-      : text;
-    const names = subject ? subject[0] : '';
+    const found = [...text.matchAll(NAME)].map((m) => m[0]);
+    const names = found.filter((name) => !keep.has(inner(name))).join(', ');
+    const template = text.replace(NAME, (name) =>
+      keep.has(inner(name)) ? name : '…'
+    );
     const key = `${w.migration}\u0000${template}`;
     let group = groups.get(key);
     if (!group) {
