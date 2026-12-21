@@ -78,7 +78,7 @@ describe('palette defaults', () => {
     expect(paletteDefault('hyper-500', 'the `color` prop')).toBe(
       'action-primary'
     );
-    expect(paletteDefault('hyper-400', 'the `bg` prop')).toBeNull();
+    expect(paletteDefault('hyper-400', 'the `bg` prop')).toBe('action-primary');
     expect(paletteDefault('yellow', 'the `bg` prop')).toBeNull();
   });
 
