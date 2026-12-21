@@ -108,19 +108,34 @@ const componentLocals = (
   return locals;
 };
 
-/* The file a relative import names, if it exists (with the usual extensions). */
+const SCRIPT_EXTENSIONS = ['.tsx', '.ts', '.jsx', '.js'];
+
+/*
+  The script file a relative import names, if there is one. Stylesheets and
+  other assets are skipped: they are not TypeScript and can't export wrappers.
+*/
 const resolveImport = (from: string, spec: string): string | undefined => {
   const base = nodePath.resolve(nodePath.dirname(from), spec);
   const candidates = [
     base,
-    `${base}.tsx`,
-    `${base}.ts`,
-    `${base}.jsx`,
-    `${base}.js`,
-    nodePath.join(base, 'index.tsx'),
-    nodePath.join(base, 'index.ts'),
+    ...SCRIPT_EXTENSIONS.map((ext) => `${base}${ext}`),
+    ...SCRIPT_EXTENSIONS.map((ext) => nodePath.join(base, `index${ext}`)),
   ];
-  return candidates.find((c) => fs.existsSync(c) && fs.statSync(c).isFile());
+  return candidates.find(
+    (c) =>
+      SCRIPT_EXTENSIONS.includes(nodePath.extname(c)) &&
+      fs.existsSync(c) &&
+      fs.statSync(c).isFile()
+  );
+};
+
+/* Parses an imported file, or returns undefined if it can't be read or parsed. */
+const parseImport = (j: JSCodeshift, file: string) => {
+  try {
+    return j(fs.readFileSync(file, 'utf8'));
+  } catch {
+    return undefined;
+  }
 };
 
 /*
@@ -143,7 +158,8 @@ const importedWrappers = (
     if (typeof spec !== 'string' || !spec.startsWith('.')) return;
     const file = resolveImport(filePath, spec);
     if (!file) return;
-    const target = j(fs.readFileSync(file, 'utf8'));
+    const target = parseImport(j, file);
+    if (!target) return;
     const targetLocals = componentLocals(j, target, config, () => {});
     const exported = new Map<string, string>();
     target.find(j.ExportNamedDeclaration).forEach((exp) => {
@@ -558,7 +574,6 @@ export const propValues: SpliceMigration = {
     const locals = componentLocals(j, root, config, warn);
     const wrappers = importedWrappers(j, root, config, filePath);
     objectPropWarnings(j, root, config, warn);
-    if (locals.size === 0 && wrappers.size === 0) return [];
 
     const edits: Edit[] = [];
     const linked = new Map<string, Record<string, string>>();
