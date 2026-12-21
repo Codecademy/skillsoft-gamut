@@ -254,3 +254,29 @@ describe('groupWarnings', () => {
     expect(groups[0].files[0].places[0].names).toBe('');
   });
 });
+
+describe('groupWarnings with templates on one line', () => {
+  const TEMPLATE = (t: string, values: string) =>
+    `This template \`${t}\` builds old alignment values (${values}), so it was not converted. Check which ones it can produce, then update it by hand.`;
+
+  it('names each template in its place line', () => {
+    const [group] = groupWarnings([
+      {
+        file: 'useDynamicPopoverPosition.ts',
+        migration: 'prop-values',
+        line: 79,
+        message: TEMPLATE('top-${side}', "'top-left', 'top-right'"),
+      },
+      {
+        file: 'useDynamicPopoverPosition.ts',
+        migration: 'prop-values',
+        line: 79,
+        message: TEMPLATE('bottom-${side}', "'bottom-left', 'bottom-right'"),
+      },
+    ]);
+    expect(group.files[0].places).toEqual([
+      { line: 79, names: "`top-${side}`, 'top-left', 'top-right'" },
+      { line: 79, names: "`bottom-${side}`, 'bottom-left', 'bottom-right'" },
+    ]);
+  });
+});

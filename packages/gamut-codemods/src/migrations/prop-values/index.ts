@@ -108,6 +108,28 @@ const componentLocals = (
   return locals;
 };
 
+/* The comment a warning leaves for a person, found by the leftovers report. */
+export const MARK = 'prop-values:';
+
+/*
+  The marker for a warning at `at`, unless an earlier run left one there. It
+  goes before the node, so the node's own edits still apply to its text.
+*/
+const markEdit = (source: string, at: number, message: string): Edit[] => {
+  const before = source.slice(0, at).trimEnd();
+  const open = before.lastIndexOf('/*');
+  if (before.endsWith('*/') && open !== -1) {
+    if (before.slice(open).includes(MARK)) return [];
+  }
+  return [
+    {
+      start: at,
+      end: at,
+      text: `/* ${MARK} ${message.replace(/\*\//g, '* /')} */ `,
+    },
+  ];
+};
+
 const SCRIPT_EXTENSIONS = ['.tsx', '.ts', '.jsx', '.js'];
 
 /*
@@ -423,6 +445,7 @@ const unconvertedValues = (
   root: Collection,
   config: ComponentPropChanges,
   locals: Map<string, string>,
+  linked: Map<string, Record<string, string>>,
   warn: Warn,
   source: string
 ): Edit[] => {
@@ -440,6 +463,8 @@ const unconvertedValues = (
     root.find(j.TSPropertySignature).forEach((path) => {
       const key = path.node.key as { type: string; name?: string };
       if (key.type !== 'Identifier' || !key.name) return;
+      /* linkedEdits has already rewritten this prop's type and default. */
+      if (linked.has(key.name)) return;
       const values = valuesOf(config, key.name);
       const old: string[] = [];
       j(path)
@@ -522,9 +547,10 @@ const unconvertedValues = (
         k.length > before.length + after.length
     );
     if (matches.length === 0) return;
+    const template = source.slice(path.node.start ?? 0, path.node.end ?? 0);
     warn(
       path.node as any,
-      `This template builds old alignment values (${matches
+      `This template ${template} builds old alignment values (${matches
         .map((m) => `'${m}'`)
         .join(
           ', '
@@ -573,7 +599,18 @@ export const propValues: SpliceMigration = {
 
     const locals = componentLocals(j, root, config, warn);
     const wrappers = importedWrappers(j, root, config, filePath);
-    objectPropWarnings(j, root, config, warn);
+
+    /*
+      A warning also leaves a marker at its node, for the leftovers report.
+      Markers go last, so a rewrite at the same offset applies first.
+    */
+    const marks: Edit[] = [];
+    const flag: Warn = (node, message) => {
+      warn(node, message);
+      const at = (node as { start?: number | null }).start;
+      if (typeof at === 'number') marks.push(...markEdit(source, at, message));
+    };
+    objectPropWarnings(j, root, config, flag);
 
     const edits: Edit[] = [];
     const linked = new Map<string, Record<string, string>>();
@@ -585,7 +622,7 @@ export const propValues: SpliceMigration = {
         const component = locals.get(element.name.name);
         const wrapped = wrappers.get(element.name.name);
         if (wrapped && !component) {
-          warnWrapperCall(element, wrapped, warn, config);
+          warnWrapperCall(element, wrapped, flag, config);
           return;
         }
         if (!component) return;
@@ -604,7 +641,7 @@ export const propValues: SpliceMigration = {
           edits.push(
             ...attributeEdits(attr, change, component, {
               source,
-              warn,
+              warn: flag,
               path,
             })
           );
@@ -622,7 +659,9 @@ export const propValues: SpliceMigration = {
       });
 
     edits.push(...linkedEdits(j, root, linked, source));
-    edits.push(...unconvertedValues(j, root, config, locals, warn, source));
-    return edits;
+    edits.push(
+      ...unconvertedValues(j, root, config, locals, linked, flag, source)
+    );
+    return [...edits, ...marks];
   },
 };

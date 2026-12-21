@@ -25,6 +25,7 @@ interface Case {
   input: string;
   output: string;
   warnings: string[];
+  absent: string[];
 }
 
 const readCases = (dir: string): Case[] => {
@@ -44,6 +45,9 @@ const readCases = (dir: string): Case[] => {
         warnings: fs.existsSync(path.join(dir, warnings))
           ? (JSON.parse(read(warnings)) as string[])
           : [],
+        absent: fs.existsSync(path.join(dir, `${name}.absent.json`))
+          ? (JSON.parse(read(`${name}.absent.json`)) as string[])
+          : [],
       };
     });
 };
@@ -54,6 +58,13 @@ const fixtureDir = (migration: string) =>
 const expectWarnings = (actual: string[], expected: string[]) => {
   for (const needle of expected) {
     expect(actual.join('\n')).toContain(needle);
+  }
+};
+
+/* Substrings that must not appear in any warning: a warning that is false for the output. */
+const expectAbsent = (actual: string[], unexpected: string[]) => {
+  for (const needle of unexpected) {
+    expect(actual.join('\n')).not.toContain(needle);
   }
 };
 
@@ -118,6 +129,7 @@ describe.each(Object.values(presets))('preset $name', (preset) => {
         );
         expect(out.trim()).toBe(c.output.trim());
         expectWarnings(warnings, c.warnings);
+        expectAbsent(warnings, c.absent);
 
         /* Idempotent: a second run over the output changes nothing. */
         expect(

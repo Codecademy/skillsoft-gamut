@@ -145,3 +145,29 @@ export const findLeftovers = (
   }
   return keyRegistered ? hits : [...hits, ...directives];
 };
+
+/*
+  Lines in source files that carry a marker a run left for a person: a
+  preset's own comment, like `color-roles:` or `prop-values:`.
+*/
+export const markerLeftovers = (
+  roots: string[],
+  marker: string,
+  source: RegExp
+): Leftover[] => {
+  const hits: Leftover[] = [];
+  for (const root of roots) {
+    const files = fs.statSync(root).isDirectory() ? walk(root) : [root];
+    for (const file of files) {
+      if (!source.test(file)) continue;
+      fs.readFileSync(file, 'utf8')
+        .split('\n')
+        .forEach((text, i) => {
+          if (text.includes(marker)) {
+            hits.push({ file, line: i + 1, text: text.trim() });
+          }
+        });
+    }
+  }
+  return hits;
+};
