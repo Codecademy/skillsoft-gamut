@@ -136,9 +136,8 @@ export const tagWrapperStates = states({
    * and the chip keeps an edge, inset so disabling it doesn't resize it.
    */
   selectionDisabled: {
-    bg: 'transparent',
-    color: 'action-disabled',
-    boxShadow: `inset 0 0 0 1px ${theme.colors['border-default']}`,
+    bg: 'action-disabled',
+    color: 'surface-raised',
   },
 });
 
@@ -220,9 +219,13 @@ export const dismissButtonStyling = css({
     color: 'text-inverse',
     bg: 'text-default',
   },
+  /*
+   * On a disabled selection tag the X sits on the same disabled fill as the
+   * label, and draws as a knockout like a disabled button label.
+   */
   [InteractiveSelectors.DISABLED]: {
-    bg: 'transparent',
-    color: 'action-disabled',
+    bg: 'action-disabled',
+    color: 'surface-raised',
   },
   ...dismissSharedStyles,
   ...dismissButtonOverrides,

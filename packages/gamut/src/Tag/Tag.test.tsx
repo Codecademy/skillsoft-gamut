@@ -31,15 +31,18 @@ describe('Tag', () => {
     );
   });
 
-  it('gives a disabled selection tag no fill and the disabled ink', () => {
+  it('keeps a disabled selection tag as an action-disabled chip, with its X as a knockout', () => {
     const { view } = renderView({ variant: 'selection', disabled: true });
 
     const fill = fillOf(view.getByText('Python'));
-    expect(fill).toHaveStyleRule('background-color', 'transparent');
-    expect(fill).toHaveStyleRule('color', 'var(--color-action-disabled)');
+    expect(fill).toHaveStyleRule(
+      'background-color',
+      'var(--color-action-disabled)'
+    );
+    expect(fill).toHaveStyleRule('color', 'var(--color-surface-raised)');
     expect(
       view.getByRole('button', { name: 'Dismiss Python Tag' })
-    ).not.toHaveStyleRule('background-color', 'var(--color-action-disabled)', {
+    ).toHaveStyleRule('background-color', 'var(--color-action-disabled)', {
       target: ':disabled',
     });
   });
