@@ -261,25 +261,25 @@ export const TOKEN_MAP: TokenMapping[] = [
     legacy: 'background-secondary',
     kind: 'rename',
     to: ['surface-sunken'],
-    rule: 'A recessed fill behind content, such as a metrics card or a table row band. Set by hand in the platform migration; design to confirm.',
+    rule: 'A recessed fill behind content, such as a metrics card or a table row band.',
   },
   {
     legacy: 'feedback-success-background',
     kind: 'rename',
     to: ['surface-success'],
-    rule: 'The success tint behind an alert or inline confirmation. Set by hand in the platform migration; design to confirm.',
+    rule: 'The success tint behind an alert or inline confirmation.',
   },
   {
     legacy: 'feedback-info-background',
     kind: 'rename',
     to: ['surface-brand-subtle'],
-    rule: 'The fill of an Info Alert. Set by hand in the platform migration; design to confirm. Brand fills need their gradient added by hand (see the color-roles warning).',
+    rule: 'The fill of an Info Alert. Brand fills need their gradient added by hand (see the color-roles warning).',
   },
   {
     legacy: 'text-primary',
     kind: 'rename',
     to: ['action-primary'],
-    rule: 'Primary-colored text or an icon, such as a RadialProgress value. Set by hand in the platform migration; design to confirm.',
+    rule: 'Primary-colored text or an icon, such as a RadialProgress value.',
   },
 
   // ---------------------------------------------------------------- shadow

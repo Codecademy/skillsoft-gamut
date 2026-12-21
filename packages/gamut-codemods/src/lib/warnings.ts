@@ -34,52 +34,67 @@ const inner = (match: string) => match.slice(1, -1);
 /*
   Groups warnings by migration and rule text, so `'navy' is an old palette
   color …` and `'yellow' is an old palette color …` print as one rule with
-  each place's names beside its location. Every name in a message is a
-  place-specific detail, except the role names in `keep`, which belong to the
-  rule's text and stay in the template.
+  each place's names beside its location. A name that differs between places
+  is a place detail and becomes …; one that is the same in every place (a
+  rule's own `"dom"`, `"dark"`, or a role in `keep`) is part of the rule's
+  text and stays in the template.
 */
 export const groupWarnings = (
   warnings: Located[],
   keep: ReadonlySet<string> = new Set()
 ): WarningGroup[] => {
+  const isName = (name: string) => !keep.has(inner(name));
   const groups = new Map<
     string,
     {
       migration: string;
-      template: string;
-      count: number;
-      files: Map<string, { line?: number; names: string }[]>;
+      members: { file: string; line?: number; text: string; names: string[] }[];
     }
   >();
   for (const w of warnings) {
     const text = withoutFile(w.file, w.message);
-    const found = [...text.matchAll(NAME)].map((m) => m[0]);
-    const names = found.filter((name) => !keep.has(inner(name))).join(', ');
-    const template = text.replace(NAME, (name) =>
-      keep.has(inner(name)) ? name : '…'
-    );
-    const key = `${w.migration}\u0000${template}`;
+    const names = [...text.matchAll(NAME)].map((m) => m[0]).filter(isName);
+    const key = `${w.migration}\u0000${text.replace(NAME, (name) =>
+      isName(name) ? '…' : name
+    )}`;
     let group = groups.get(key);
     if (!group) {
-      group = { migration: w.migration, template, count: 0, files: new Map() };
+      group = { migration: w.migration, members: [] };
       groups.set(key, group);
     }
-    group.count += 1;
-    const places = group.files.get(w.file) ?? [];
-    places.push({ line: w.line, names });
-    group.files.set(w.file, places);
+    group.members.push({ file: w.file, line: w.line, text, names });
   }
   return [...groups.values()]
-    .sort((a, b) => b.count - a.count || a.migration.localeCompare(b.migration))
-    .map((group) => ({
-      migration: group.migration,
-      template: group.template,
-      count: group.count,
-      files: [...group.files]
-        .sort(([a], [b]) => a.localeCompare(b))
-        .map(([file, places]) => ({
-          file,
-          places: places.sort((a, b) => (a.line ?? 0) - (b.line ?? 0)),
-        })),
-    }));
+    .map(({ migration, members }) => {
+      const shared = (i: number) =>
+        members.length > 1 &&
+        members.every((m) => m.names[i] === members[0].names[i]);
+      let index = 0;
+      const template = members[0].text.replace(NAME, (name) => {
+        if (!isName(name)) return name;
+        const i = index++;
+        return shared(i) ? name : '…';
+      });
+      const files = new Map<string, { line?: number; names: string }[]>();
+      for (const m of members) {
+        const names = m.names.filter((_, i) => !shared(i)).join(', ');
+        const places = files.get(m.file) ?? [];
+        places.push({ line: m.line, names });
+        files.set(m.file, places);
+      }
+      return {
+        migration,
+        template,
+        count: members.length,
+        files: [...files]
+          .sort(([a], [b]) => a.localeCompare(b))
+          .map(([file, places]) => ({
+            file,
+            places: places.sort((a, b) => (a.line ?? 0) - (b.line ?? 0)),
+          })),
+      };
+    })
+    .sort(
+      (a, b) => b.count - a.count || a.migration.localeCompare(b.migration)
+    );
 };

@@ -877,6 +877,29 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
         /* A theme's own keys (success, text, …) take Gamut color names as values. */
         if (key && isString(node.value) && inThemeCall(p)) {
           outside = false;
+          /*
+            A border key names an old border name (`border.primary` is
+            `border-primary`). Its split or merge decides the role, not the
+            value's palette default, which would give every key border-subtle.
+          */
+          const border = /^border\.(\w+)$/.exec(themePath(p));
+          const alias = border && manifest.aliases[`border-${border[1]}`];
+          if (border && alias) {
+            const name = `border-${border[1]}`;
+            if (isAutomatic(alias)) {
+              edits.push({
+                start: node.value.start + 1,
+                end: node.value.end - 1,
+                text: alias.to[0],
+              });
+              unmark(node.start, name);
+            } else {
+              mark(node.start, name);
+              warn(node, describe(name, alias));
+              note('color-roles:manual');
+            }
+            return;
+          }
           collect(
             node.value,
             `the \`${themePath(p)}\` theme color`,

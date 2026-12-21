@@ -204,4 +204,27 @@ describe('groupWarnings', () => {
       "… splits into 'border-default' | 'action-disabled'."
     );
   });
+
+  it('keeps a name that is the same in every place, and templates the one that differs', () => {
+    const groups = groupWarnings([
+      {
+        file: 'tsconfig.node.json',
+        migration: 'tsconfig-dom',
+        line: 3,
+        message: "Add 'dom' to lib, then 'dark' is read here.",
+      },
+      {
+        file: 'tsconfig.web.json',
+        migration: 'tsconfig-dom',
+        line: 4,
+        message: "Add 'dom' to lib, then 'light' is read here.",
+      },
+    ]);
+    expect(groups).toHaveLength(1);
+    expect(groups[0].template).toBe("Add 'dom' to lib, then … is read here.");
+    expect(groups[0].files.map((f) => f.places[0].names)).toEqual([
+      "'dark'",
+      "'light'",
+    ]);
+  });
 });
