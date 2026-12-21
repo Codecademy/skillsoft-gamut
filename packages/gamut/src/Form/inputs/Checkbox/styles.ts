@@ -47,13 +47,20 @@ export const checkboxElement = system.css({
   borderRadius: '4px' as keyof typeof theme.borderRadii, // hardcoded so that it is not impacted by the theme's border-radius token
   borderStyle: 'solid',
   borderWidth: '2px',
+  /*
+   * The hover ring is always 2px, so it sits in the outline at rest as a
+   * transparent 2px ring. Only its color transitions; animating the width
+   * from 0 made the ring jump in thickness and color on hover.
+   */
+  outline: '2px solid transparent',
+  outlineOffset: '2px',
   transition: transitionConcat(
-    ['transform', 'outline', 'background-color', 'box-shadow'],
+    ['transform', 'outline-color', 'background-color', 'box-shadow'],
     'slow',
     'ease-in-out'
   ),
   [InputSelectors.HOVER]: {
-    outline: `2px solid   ${theme.colors['action-primary']}`,
+    outline: `2px solid ${theme.colors['action-primary']}`,
     outlineOffset: '2px',
   },
 });

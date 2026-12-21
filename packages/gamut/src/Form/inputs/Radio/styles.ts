@@ -126,8 +126,12 @@ export const conditionalRadioInputStyles = variant({
     disabled: {
       ...formFieldBaseDisabledStyles,
       ...currentColorChecked,
+      /*
+       * Keeps the resting `border-default` ring on hover and focus. A bare
+       * `currentColor` here picks up the disabled label's `action-disabled`.
+       */
       [InputSelectors.HOVER_FOCUS_BEFORE]: {
-        boxShadow: `0 0 0 1px currentColor`,
+        boxShadow: `0 0 0 1px ${theme.colors['border-default']}`,
       },
     },
   },

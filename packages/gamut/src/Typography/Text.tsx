@@ -85,9 +85,10 @@ const textStates = states({
     /*
      * `primary-inverse` is retired; design's closest role is `action-primary`.
      * Needs design's eye: a highlight sits under text, not in a dark scope.
+     * TODO: clear this highlight color with Stacey before it ships.
      */
     '&:after': {
-      bg: 'action-primary',
+      bg: 'surface-warning',
       content: '""',
       display: 'block',
       height: '32.5%',
