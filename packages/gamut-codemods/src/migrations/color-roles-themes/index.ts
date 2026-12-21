@@ -387,29 +387,37 @@ export const colorRolesThemes: SpliceMigration<ColorRolesManifest> = {
       if (found.size === 0) return;
       const roleKeys = [...found].filter((k) => manifest.roles.includes(k));
       const oldKeysFound = [...found].filter((k) => !roleKeys.includes(k));
-      const names = [...found].map((k) => `'${k}'`).join(', ');
-      const reasons = [
-        roleKeys.length > 0
-          ? `${roleKeys
-              .map((k) => `'${k}'`)
-              .join(
-                ', '
-              )} replaces that role in every mode, so each surface that uses it changes.`
-          : '',
-        oldKeysFound.length > 0
-          ? `${oldKeysFound
-              .map((k) => `'${k}'`)
-              .join(', ')} is an old color name, not a role.`
-          : '',
-      ].filter(Boolean);
-      const message = `${fn} sets ${names}. ${reasons.join(
-        ' '
-      )} Rename the key, then delete this comment.`;
+      const quote = (keys: string[]) => keys.map((k) => `'${k}'`).join(', ');
+      const sentences = [`${fn} sets ${quote([...found])}.`];
+      if (roleKeys.length > 0) {
+        sentences.push(
+          roleKeys.length > 1
+            ? 'Those roles are replaced in every mode, so each surface that uses them changes.'
+            : 'That role is replaced in every mode, so each surface that uses it changes.'
+        );
+      }
+      if (oldKeysFound.length > 0) {
+        sentences.push(
+          oldKeysFound.length > 1
+            ? 'Those are old color names, not roles.'
+            : 'That is an old color name, not a role.'
+        );
+      }
+      sentences.push('Rename the keys, then delete this comment.');
+      const message = sentences.join(' ');
       warn(node, message);
-      if (!markedBefore(source, node.start)) {
+      /*
+        The marker goes in front of the dot, so each call in a chain gets its
+        own; the chain's start would be shared by all of them.
+      */
+      const anchor =
+        callee?.type === 'MemberExpression'
+          ? source.lastIndexOf('.', callee.property.start)
+          : node.start;
+      if (!markedBefore(source, anchor)) {
         push({
-          start: node.start,
-          end: node.start,
+          start: anchor,
+          end: anchor,
           text: `/* ${MARK} ${message} */ `,
         });
       }

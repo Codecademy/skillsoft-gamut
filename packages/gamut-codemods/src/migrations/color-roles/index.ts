@@ -75,9 +75,24 @@ const NOT_A_ROLE_NAME = new Set([
   'none',
 ]);
 
+/* Base colors the theme still defines: valid values, not roles or old names. */
+const BASE_COLORS = new Set(['black', 'white']);
+
+/* Raw CSS color syntax, and CSS variables that aren't Gamut's. */
+const RAW_CSS =
+  /^(#[0-9a-f]{3,8}|(rgb|rgba|hsl|hsla|oklch|oklab|color-mix|lab|lch)\(|var\((?!\s*--color-))/i;
+
 /* What a name outside Gamut would become, for the warning that leaves it. */
+/*
+  Gamut has no `background` prop, and its style config has no scale for it, so
+  a role there is invalid CSS. A value that is a role (or an alias that maps
+  to one) renames the prop to `bg`. Anything else is plain CSS and stays put.
+*/
+const backgroundCssMessage = (value: string) =>
+  `\`background: '${value}'\` is plain CSS here. Gamut has no \`background\` prop, so the value is left as is. To use a role, set \`bg\` to the role instead.`;
+
 const outsideMessage = (name: string, where: string, then: string) =>
-  `'${name}' is a Gamut color name in ${where}, but the codemod can't tell that Gamut reads it there, so it's left as is. If it reaches a Gamut component, ${then}`;
+  `'${name}' is a Gamut color name in ${where}, but the codemod can't tell that Gamut reads it there, so it's left as is. If it reaches a Gamut component: ${then}`;
 
 /* Babel AST nodes, loosely: positions plus whatever the type carries. */
 interface Node {
@@ -195,11 +210,35 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
     const props = new Set(manifest.colorProps);
     const palette = new Set(manifest.oldPalette);
     const roles = new Set(manifest.roles);
+    const renamesBackground = (value: string) =>
+      roles.has(value) ||
+      (!!manifest.aliases[value] && isAutomatic(manifest.aliases[value]));
     const edits: Edit[] = [];
     const seen = new Set<number>();
 
     const marked = (at: number) => markedBefore(source, at);
     const { ofElement, ofObject } = owners(j, root);
+
+    /*
+      A theme's addColors and addColorModes are read by Gamut, so the values
+      in them are Gamut values even though the object is a plain literal.
+    */
+    const THEME_CALLS = new Set(['addColors', 'addColorModes']);
+    const inThemeCall = (p: any) => {
+      for (let at = p.parent; at; at = at.parent) {
+        const node = at.node as Node;
+        if (node.type !== 'CallExpression') continue;
+        const callee = node.callee as Node;
+        const name =
+          callee?.type === 'Identifier'
+            ? callee.name
+            : callee?.type === 'MemberExpression' && !callee.computed
+            ? callee.property?.name
+            : undefined;
+        return !!name && THEME_CALLS.has(name);
+      }
+      return false;
+    };
 
     /* Set while visiting a name the codemod can't tie to Gamut: warn only. */
     let outside = false;
@@ -323,6 +362,8 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
       } else if (
         !roles.has(name) &&
         !NOT_A_ROLE_NAME.has(name) &&
+        !BASE_COLORS.has(name) &&
+        !RAW_CSS.test(name) &&
         /* The codemod's own palette output (navy's neutral steps) is valid. */
         !name.startsWith('palette-')
       ) {
@@ -711,12 +752,12 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
         isString(value)
           ? value.value
           : undefined;
-      if (
-        background !== undefined &&
-        (roles.has(background) ||
-          (manifest.aliases[background] &&
-            isAutomatic(manifest.aliases[background])))
-      ) {
+      if (background !== undefined && !renamesBackground(background)) {
+        /* Plain CSS: `white` in `background` paints, and a role there would not. */
+        warn(attr, backgroundCssMessage(background));
+        return;
+      }
+      if (background !== undefined) {
         const clash = (opening.attributes ?? []).some(
           (a: Node) => a.type === 'JSXAttribute' && a.name?.name === 'bg'
         );
@@ -745,10 +786,34 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
       const node = p.node as unknown as Node;
       if (node.type === 'ObjectProperty' || node.type === 'Property') {
         const key = keyName(node);
+        /* A theme's own keys (success, text, …) take Gamut color names as values. */
+        if (key && isString(node.value) && inThemeCall(p)) {
+          outside = false;
+          collect(node.value, `the \`${key}\` theme color`, node.start);
+          return;
+        }
         if (key && props.has(key)) {
           const owner = ofObject(p);
           if (owner.kind === 'other') return;
-          outside = owner.kind === 'local' && !GAMUT_ONLY_KEYS.has(key);
+          if (
+            key === 'background' &&
+            owner.kind === 'gamut' &&
+            isString(node.value)
+          ) {
+            if (!renamesBackground(node.value.value)) {
+              warn(node, backgroundCssMessage(node.value.value));
+              return;
+            }
+            edits.push({
+              start: node.key.start,
+              end: node.key.end,
+              text: node.key.type === 'Identifier' ? 'bg' : "'bg'",
+            });
+          }
+          outside =
+            owner.kind === 'local' &&
+            !GAMUT_ONLY_KEYS.has(key) &&
+            !inThemeCall(p);
           collect(
             node.value,
             `the \`${key}\` value`,

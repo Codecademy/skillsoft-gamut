@@ -111,4 +111,31 @@ describe('groupWarnings', () => {
     ]);
     expect(groups.map((g) => g.migration)).toEqual(['two', 'one']);
   });
+
+  it('keeps a rule’s own names in the template, and each place lists only its subject', () => {
+    const groups = groupWarnings([
+      {
+        file: 'a.tsx',
+        migration: 'color-roles',
+        line: 1,
+        message:
+          "'border-tertiary' splits into border-default | action-disabled. A disabled field keeps `border-subtle` and `border-strong`.",
+      },
+      {
+        file: 'a.tsx',
+        migration: 'color-roles',
+        line: 9,
+        message:
+          "'border-secondary' splits into border-default | action-disabled. A disabled field keeps `border-subtle` and `border-strong`.",
+      },
+    ]);
+    expect(groups).toHaveLength(1);
+    expect(groups[0].template).toBe(
+      '… splits into border-default | action-disabled. A disabled field keeps `border-subtle` and `border-strong`.'
+    );
+    expect(groups[0].files[0].places).toEqual([
+      { line: 1, names: "'border-tertiary'" },
+      { line: 9, names: "'border-secondary'" },
+    ]);
+  });
 });

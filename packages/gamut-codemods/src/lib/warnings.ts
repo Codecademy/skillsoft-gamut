@@ -45,8 +45,17 @@ export const groupWarnings = (warnings: Located[]): WarningGroup[] => {
   >();
   for (const w of warnings) {
     const text = withoutFile(w.file, w.message);
-    const template = text.replace(NAME, '…');
-    const names = (text.match(NAME) ?? []).join(' ');
+    /*
+      Only the subject, the first name, varies by place. The rest of the
+      message stays, so a rule's own role names (`border-subtle`) still read.
+    */
+    const subject = new RegExp(NAME.source).exec(text);
+    const template = subject
+      ? `${text.slice(0, subject.index)}…${text.slice(
+          subject.index + subject[0].length
+        )}`
+      : text;
+    const names = subject ? subject[0] : '';
     const key = `${w.migration}\u0000${template}`;
     let group = groups.get(key);
     if (!group) {
