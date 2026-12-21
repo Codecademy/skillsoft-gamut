@@ -81,6 +81,7 @@ export default function transform(
     manifest,
     warnFor,
     note,
+    filePath: file.path,
   });
 
   return source === file.source ? undefined : source;

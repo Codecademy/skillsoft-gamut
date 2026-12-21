@@ -1,3 +1,6 @@
+import fs from 'node:fs';
+import nodePath from 'node:path';
+
 import type {
   ASTPath,
   Collection,
@@ -98,11 +101,75 @@ const componentLocals = (
     if (path.parent?.parent?.node?.type === 'ExportNamedDeclaration') {
       warn(
         node,
-        `${node.id.name} wraps ${component} and is exported. Files that import it aren't checked, so set its ${component} props by hand.`
+        `${node.id.name} wraps ${component} and is exported. Files that import it are checked for its old values.`
       );
     }
   });
   return locals;
+};
+
+/* The file a relative import names, if it exists (with the usual extensions). */
+const resolveImport = (from: string, spec: string): string | undefined => {
+  const base = nodePath.resolve(nodePath.dirname(from), spec);
+  const candidates = [
+    base,
+    `${base}.tsx`,
+    `${base}.ts`,
+    `${base}.jsx`,
+    `${base}.js`,
+    nodePath.join(base, 'index.tsx'),
+    nodePath.join(base, 'index.ts'),
+  ];
+  return candidates.find((c) => fs.existsSync(c) && fs.statSync(c).isFile());
+};
+
+/*
+  Local names this file imports that are exported wrappers of a table
+  component in another file: `export const AccessibleStrokeButton =
+  styled(StrokeButton)…` makes `<AccessibleStrokeButton size="small">` a
+  call to StrokeButton with an old value. Those are warned, not converted:
+  the wrapper may not pass the prop through.
+*/
+const importedWrappers = (
+  j: JSCodeshift,
+  root: Collection,
+  config: ComponentPropChanges,
+  filePath: string | undefined
+) => {
+  const wrappers = new Map<string, { wrapper: string; component: string }>();
+  if (!filePath) return wrappers;
+  root.find(j.ImportDeclaration).forEach((decl) => {
+    const spec = decl.node.source.value;
+    if (typeof spec !== 'string' || !spec.startsWith('.')) return;
+    const file = resolveImport(filePath, spec);
+    if (!file) return;
+    const target = j(fs.readFileSync(file, 'utf8'));
+    const targetLocals = componentLocals(j, target, config, () => {});
+    const exported = new Map<string, string>();
+    target.find(j.ExportNamedDeclaration).forEach((exp) => {
+      const declaration = exp.node.declaration as
+        | { type: string; declarations?: { id?: { name?: string } }[] }
+        | null
+        | undefined;
+      if (declaration?.type !== 'VariableDeclaration') return;
+      for (const d of declaration.declarations ?? []) {
+        const component = d.id?.name && targetLocals.get(d.id.name);
+        if (d.id?.name && component) exported.set(d.id.name, component);
+      }
+    });
+    for (const specifier of decl.node.specifiers ?? []) {
+      if (specifier.type !== 'ImportSpecifier') continue;
+      const wrapper = nameOf(specifier.imported);
+      const component = exported.get(wrapper);
+      if (component) {
+        wrappers.set(nameOf(specifier.local ?? specifier.imported), {
+          wrapper,
+          component,
+        });
+      }
+    }
+  });
+  return wrappers;
 };
 
 /* Only the parts of an expression that can carry the prop's value. */
@@ -452,18 +519,46 @@ const unconvertedValues = (
   return edits;
 };
 
+/* A call of an imported wrapper with an old value: warned, since the wrapper may not pass it on. */
+const warnWrapperCall = (
+  element: JSXOpeningElement,
+  wrapped: { wrapper: string; component: string },
+  warn: Warn,
+  config: ComponentPropChanges
+) => {
+  const props = config.components[wrapped.component] ?? {};
+  for (const attr of element.attributes ?? []) {
+    if (attr.type !== 'JSXAttribute' || attr.name.type !== 'JSXIdentifier') {
+      continue;
+    }
+    const prop = attr.name.name;
+    if (!hasOwn(props, prop) || !isStringLiteral(attr.value)) continue;
+    const values = props[prop].values ?? {};
+    if (!hasOwn(values, attr.value.value)) continue;
+    warn(
+      attr,
+      `${wrapped.wrapper} wraps ${wrapped.component}, and its ${prop} '${
+        attr.value.value
+      }' is now '${
+        values[attr.value.value]
+      }'. The call was not converted, so set it by hand.`
+    );
+  }
+};
+
 export const propValues: SpliceMigration = {
   name: 'prop-values',
   kind: 'splice',
   description:
     'Rename props and convert their string values on Gamut components, as set in the preset manifest: size values, Select sizeVariant, and left/right alignment values.',
-  edits({ j, root, source, manifest, warn }) {
+  edits({ j, root, source, manifest, warn, filePath }) {
     const config = manifest.componentProps;
     if (!config) return [];
 
     const locals = componentLocals(j, root, config, warn);
+    const wrappers = importedWrappers(j, root, config, filePath);
     objectPropWarnings(j, root, config, warn);
-    if (locals.size === 0) return [];
+    if (locals.size === 0 && wrappers.size === 0) return [];
 
     const edits: Edit[] = [];
     const linked = new Map<string, Record<string, string>>();
@@ -473,6 +568,11 @@ export const propValues: SpliceMigration = {
         const element = path.node;
         if (element.name.type !== 'JSXIdentifier') return;
         const component = locals.get(element.name.name);
+        const wrapped = wrappers.get(element.name.name);
+        if (wrapped && !component) {
+          warnWrapperCall(element, wrapped, warn, config);
+          return;
+        }
         if (!component) return;
 
         const props = config.components[component];

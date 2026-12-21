@@ -57,12 +57,17 @@ const expectWarnings = (actual: string[], expected: string[]) => {
   }
 };
 
-const runSource = (preset: string, source: string, only?: string) => {
+const runSource = (
+  preset: string,
+  source: string,
+  only?: string,
+  file = 'fixture.tsx'
+) => {
   const warnings: string[] = [];
   const out = applyTransform(
     transform,
     { preset, only, onWarn: (w: string) => warnings.push(w) },
-    { source, path: 'fixture.tsx' },
+    { source, path: file },
     { parser: 'tsx' }
   );
   return { out: out || source, warnings };
@@ -104,10 +109,12 @@ describe.each(Object.values(presets))('preset $name', (preset) => {
           return;
         }
 
+        /* The real path, so a fixture's relative imports resolve beside it. */
         const { out, warnings } = runSource(
           preset.name,
           c.input,
-          migration.name
+          migration.name,
+          path.join(fixtureDir(migration.name), `${c.name}.input.${c.ext}`)
         );
         expect(out.trim()).toBe(c.output.trim());
         expectWarnings(warnings, c.warnings);

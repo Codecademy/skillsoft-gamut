@@ -28,6 +28,8 @@ export interface SourceContext<M = Manifest> {
   manifest: M;
   warn: Warn;
   note: Note;
+  /* The file being changed, for migrations that read files it imports. */
+  filePath?: string;
 }
 
 export interface Edit {

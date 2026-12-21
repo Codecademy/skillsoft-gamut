@@ -32,6 +32,7 @@ export interface RunSourceOptions<M = Manifest> {
   manifest: M;
   warnFor: (migration: string) => (node: Locatable, message: string) => void;
   note: Note;
+  filePath?: string;
 }
 
 const applyEdits = (source: string, edits: Edit[]) =>
@@ -50,6 +51,7 @@ export const runSourceMigrations = <M = Manifest>({
   manifest,
   warnFor,
   note,
+  filePath,
 }: RunSourceOptions<M>) => {
   let source = original;
 
@@ -84,6 +86,7 @@ export const runSourceMigrations = <M = Manifest>({
       manifest,
       warn: warnFor(m.name),
       note,
+      filePath,
     });
     if (edits.length > 0) source = applyEdits(source, edits);
   }
