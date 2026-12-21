@@ -14,6 +14,9 @@ import {
 } from '../../lib/module-strings';
 import type { Edit, SpliceMigration, Warn } from '../../lib/types';
 
+/* A loosely typed AST node, for the checks that read its fields. */
+type Node = { type: string; [key: string]: any };
+
 /*
   Renames props and rewrites their string values on specific Gamut
   components, from the manifest's componentProps table. The same prop name
@@ -311,6 +314,144 @@ const objectPropWarnings = (
   }
 };
 
+/* The old values a prop takes, across every component that has a change for it. */
+const valuesOf = (config: ComponentPropChanges, prop: string) => {
+  const values: Record<string, string> = {};
+  for (const props of Object.values(config.components)) {
+    if (hasOwn(props, prop)) Object.assign(values, props[prop].values ?? {});
+  }
+  return values;
+};
+
+/*
+  The three places the rewrite can't reach, which the handoff names:
+
+  - A prop type that reaches a Gamut component through a spread
+    (`size?: 'small' | …` with `{...buttonStyleProps}`). Nothing links it to
+    an attribute, so it is warned at the declaration.
+  - A string default typed with an indexed Gamut prop type
+    (`defaultPosition = 'bottom-right'`, typed `PopoverContainerProps['alignment']`).
+    The default takes the new value, since the type is already the new one.
+  - A template literal that builds an old value (`` `top-${side}` ``). Which
+    values it can produce depends on the variable, so it is warned.
+*/
+const unconvertedValues = (
+  j: JSCodeshift,
+  root: Collection,
+  config: ComponentPropChanges,
+  locals: Map<string, string>,
+  warn: Warn,
+  source: string
+): Edit[] => {
+  const edits: Edit[] = [];
+
+  const spreads = root.find(j.JSXOpeningElement).some((path) => {
+    const { name } = path.node;
+    return (
+      name.type === 'JSXIdentifier' &&
+      locals.has(name.name) &&
+      (path.node.attributes ?? []).some((a) => a.type === 'JSXSpreadAttribute')
+    );
+  });
+  if (spreads) {
+    root.find(j.TSPropertySignature).forEach((path) => {
+      const key = path.node.key as { type: string; name?: string };
+      if (key.type !== 'Identifier' || !key.name) return;
+      const values = valuesOf(config, key.name);
+      const old: string[] = [];
+      j(path)
+        .find(j.TSLiteralType)
+        .forEach((literalType) => {
+          const literal = literalType.node.literal as unknown;
+          if (isStringLiteral(literal) && hasOwn(values, literal.value)) {
+            old.push(literal.value);
+          }
+        });
+      if (old.length === 0) return;
+      warn(
+        path.node as any,
+        `${key.name} is typed with old values (${old
+          .map((v) => `'${v}'`)
+          .join(
+            ', '
+          )}), and it reaches a Gamut component through a spread, so it was not converted. Change the type by hand.`
+      );
+    });
+  }
+
+  root.find(j.AssignmentPattern).forEach((path) => {
+    const left = path.node.left as { type: string; name?: string };
+    if (left.type !== 'Identifier' || !left.name) return;
+    if (!isStringLiteral(path.node.right)) return;
+    const owner = path.parent?.node as
+      | { type: string; key?: { name?: string }; value?: unknown }
+      | undefined;
+    if (owner?.type !== 'Property' && owner?.type !== 'ObjectProperty') {
+      return;
+    }
+    if (owner.value !== path.node) return;
+    /* The prop it is destructured from, with the type it is declared with. */
+    const declared = root
+      .find(j.TSPropertySignature, { key: { name: left.name } })
+      .nodes()
+      .map((sig) => sig.typeAnnotation?.typeAnnotation as Node | undefined)
+      .find(
+        (t) =>
+          t?.type === 'TSIndexedAccessType' &&
+          t.objectType?.typeName?.name?.endsWith('Props')
+      );
+    const indexType = declared?.indexType;
+    if (
+      indexType?.type !== 'TSLiteralType' ||
+      !isStringLiteral(indexType.literal)
+    ) {
+      return;
+    }
+    const edit = literalEdit(
+      path.node.right,
+      valuesOf(config, indexType.literal.value),
+      source
+    );
+    if (edit) edits.push(edit);
+  });
+
+  /* Old corner values, the only old values with a dash in them. */
+  const dashed = new Set<string>();
+  for (const props of Object.values(config.components)) {
+    for (const change of Object.values(props)) {
+      for (const k of Object.keys(change.values ?? {})) {
+        if (k.includes('-')) dashed.add(k);
+      }
+    }
+  }
+  root.find(j.TemplateLiteral).forEach((path) => {
+    const { quasis, expressions } = path.node as unknown as {
+      quasis: { value: { cooked: string } }[];
+      expressions: unknown[];
+    };
+    if (expressions.length !== 1 || quasis.length !== 2) return;
+    const [before, after] = quasis.map((q) => q.value.cooked);
+    if (!before && !after) return;
+    const matches = [...dashed].filter(
+      (k) =>
+        k.startsWith(before) &&
+        k.endsWith(after) &&
+        k.length > before.length + after.length
+    );
+    if (matches.length === 0) return;
+    warn(
+      path.node as any,
+      `This template builds old alignment values (${matches
+        .map((m) => `'${m}'`)
+        .join(
+          ', '
+        )}), so it was not converted. Check which ones it can produce, then update it by hand.`
+    );
+  });
+
+  return edits;
+};
+
 export const propValues: SpliceMigration = {
   name: 'prop-values',
   kind: 'splice',
@@ -366,6 +507,7 @@ export const propValues: SpliceMigration = {
       });
 
     edits.push(...linkedEdits(j, root, linked, source));
+    edits.push(...unconvertedValues(j, root, config, locals, warn, source));
     return edits;
   },
 };
