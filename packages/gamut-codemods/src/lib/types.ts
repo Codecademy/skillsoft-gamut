@@ -32,6 +32,15 @@ export interface SourceContext<M = Manifest> {
   filePath?: string;
 }
 
+/* A node from the AST, with the source range recast reports for it. */
+export interface AstNode {
+  type: string;
+  start: number;
+  end: number;
+  loc?: { start: { line: number } } | null;
+  [key: string]: any;
+}
+
 export interface Edit {
   start: number;
   end: number;

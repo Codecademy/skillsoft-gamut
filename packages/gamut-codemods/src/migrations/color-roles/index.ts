@@ -1,4 +1,5 @@
-import type { Edit, SpliceMigration } from '../../lib/types';
+import { markComment } from '../../lib/markers';
+import type { AstNode as Node, Edit, SpliceMigration } from '../../lib/types';
 import {
   COMPONENT_NOTES,
   COMPONENT_VALUES,
@@ -102,13 +103,6 @@ const outsideMessage = (name: string, where: string, then: string) =>
   `'${name}' is a Gamut color name in ${where}, but the codemod can't tell that Gamut reads it there, so it's left as is. If it reaches a Gamut component: ${then}`;
 
 /* Babel AST nodes, loosely: positions plus whatever the type carries. */
-interface Node {
-  type: string;
-  start: number;
-  end: number;
-  loc?: { start: { line: number } } | null;
-  [key: string]: any;
-}
 
 /* The name a call is made by: `f()`, `x.f()`, but not `x[f]()`. */
 const calleeName = (call: Node): string | undefined => {
@@ -428,7 +422,7 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
           edits.push({
             start: markAt,
             end: markAt,
-            text: `/* ${MARK} ${message} */ `,
+            text: markComment(MARK, message),
           });
         }
         warn(node, message);
@@ -464,7 +458,10 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
           edits.push({
             start: a.start,
             end: a.start,
-            text: `/* ${MARK} '${a.value}' is passed to a helper that reads theme.colors, so the codemod can't map it. Check the name the helper looks up. */ `,
+            text: markComment(
+              MARK,
+              `'${a.value}' is passed to a helper that reads theme.colors, so the codemod can't map it. Check the name the helper looks up.`
+            ),
           });
         }
         warn(
@@ -572,7 +569,7 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
             edits.push({
               start: at,
               end: at,
-              text: `/* ${MARK} ${message} */ `,
+              text: markComment(MARK, message),
             });
           }
           warn(expr, message);
@@ -847,7 +844,7 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
             edits.push({
               start: attr.start,
               end: attr.start,
-              text: `/* ${MARK} ${message} */ `,
+              text: markComment(MARK, message),
             });
           }
           warn(attr, message);
@@ -906,7 +903,7 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
                 edits.push({
                   start: node.start,
                   end: node.start,
-                  text: `/* ${MARK} ${text.replace(/\*\//g, '* /')} */ `,
+                  text: markComment(MARK, text),
                 });
               }
               warn(node, text);
@@ -1200,7 +1197,7 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
               edits.push({
                 start: attr.start,
                 end: attr.start,
-                text: `/* ${MARK} ${change.comment} */ `,
+                text: markComment(MARK, change.comment),
               });
             }
             warn(lit, change.comment);

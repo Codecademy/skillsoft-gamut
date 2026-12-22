@@ -1,4 +1,5 @@
-import type { Edit, SpliceMigration } from '../../lib/types';
+import { markComment } from '../../lib/markers';
+import type { AstNode as Node, Edit, SpliceMigration } from '../../lib/types';
 import type { ColorRolesManifest } from '../../presets/color-roles/manifest';
 import { MARK, markedBefore, staleMark } from '../color-roles/cssVars';
 
@@ -65,14 +66,6 @@ const LX_EXPORT_MESSAGES: Record<string, string> = {
 const LX_EXPORTS = new Set(Object.keys(LX_EXPORT_MESSAGES));
 const THEME_EXPORT_MESSAGE =
   '`theme` was coreTheme. It is now gamutTheme, which would change the look, so this imports codecademyTheme, which keeps the Codecademy look. For the Skillsoft look, import gamutTheme instead.';
-
-interface Node {
-  type: string;
-  start: number;
-  end: number;
-  loc?: { start: { line: number } } | null;
-  [key: string]: any;
-}
 
 export const colorRolesThemes: SpliceMigration<ColorRolesManifest> = {
   name: 'color-roles-themes',
@@ -156,7 +149,7 @@ export const colorRolesThemes: SpliceMigration<ColorRolesManifest> = {
             push({
               start: attr.start,
               end: attr.start,
-              text: `/* ${MARK} ${PLATFORM_DARK} */ `,
+              text: markComment(MARK, PLATFORM_DARK),
             });
           }
           return;
@@ -397,14 +390,14 @@ export const colorRolesThemes: SpliceMigration<ColorRolesManifest> = {
       note('color-roles:removed-exports');
       const marked = markedBefore(source, node.start);
       if (removable) {
-        removeSpread(node, marked ? null : `/* ${MARK} ${message} */ `);
+        removeSpread(node, marked ? null : markComment(MARK, message));
         return;
       }
       if (!marked) {
         push({
           start: node.start,
           end: node.start,
-          text: `/* ${MARK} ${message} */ `,
+          text: markComment(MARK, message),
         });
       }
     });
@@ -519,7 +512,7 @@ export const colorRolesThemes: SpliceMigration<ColorRolesManifest> = {
         push({
           start: anchor,
           end: anchor,
-          text: `/* ${MARK} ${message} */ `,
+          text: markComment(MARK, message),
         });
       }
     });

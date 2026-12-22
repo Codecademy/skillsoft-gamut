@@ -1,5 +1,7 @@
 import type { Collection, JSCodeshift } from 'jscodeshift';
 
+import type { AstNode as Node } from '../../lib/types';
+
 /*
   Where a color name sits decides whether Gamut reads it. `bg="navy"` on a
   Gamut Box is a Gamut color; `color="white"` on an <svg>, MUI's
@@ -38,12 +40,6 @@ export type Owner =
   { kind: 'gamut'; component: string } | { kind: 'local' } | { kind: 'other' };
 
 /* Babel AST nodes, loosely. */
-interface Node {
-  type: string;
-  start: number;
-  end: number;
-  [key: string]: any;
-}
 
 /* The scope a name is used in: `lookup` gives the scope that declares it. */
 type Scope = { lookup(name: string): { isGlobal?: boolean } | null } | null;

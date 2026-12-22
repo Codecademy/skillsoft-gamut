@@ -1,3 +1,8 @@
+import {
+  markBefore as markBeforeFor,
+  markComment,
+  markedBefore as markedBeforeFor,
+} from '../../lib/markers';
 import type {
   ColorAlias,
   ColorRolesManifest,
@@ -20,20 +25,14 @@ export const describe = (name: string, { kind, to, rule }: ColorAlias) => {
 
 /* The same, safe inside a block comment. */
 export const commentText = (name: string, alias: ColorAlias) =>
-  `/* ${MARK} ${describe(name, alias).replace(/\*\//g, '* /')} */ `;
+  markComment(MARK, describe(name, alias));
 
 /* The color-roles comment right before `at`: where it opens, and its text. */
-const markBefore = (text: string, at: number) => {
-  const before = text.slice(0, at).trimEnd();
-  if (!before.endsWith('*/')) return null;
-  const open = before.lastIndexOf('/*');
-  if (open === -1 || !before.slice(open).includes(MARK)) return null;
-  return { start: open, text: before.slice(open) };
-};
+const markBefore = (text: string, at: number) => markBeforeFor(text, at, MARK);
 
 /* Already marked by an earlier run: a color-roles comment right before `at`. */
 export const markedBefore = (text: string, at: number) =>
-  markBefore(text, at) !== null;
+  markedBeforeFor(text, at, MARK);
 
 /*
   A comment an earlier run left for `name` at `at`, when this run replaces
@@ -102,4 +101,4 @@ export const paletteMessage = (name: string, where: string) =>
 
 /* The same, as a comment for a person. Safe inside a block comment. */
 export const paletteComment = (name: string, where: string) =>
-  `/* ${MARK} ${paletteMessage(name, where).replace(/\*\//g, '* /')} */ `;
+  markComment(MARK, paletteMessage(name, where));

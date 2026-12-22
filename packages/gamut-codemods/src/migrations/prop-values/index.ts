@@ -10,6 +10,7 @@ import type {
 } from 'jscodeshift';
 
 import type { ComponentPropChanges, PropChange } from '../../lib/manifest';
+import { markComment, markedBefore } from '../../lib/markers';
 import {
   isStringLiteral,
   nameOf,
@@ -109,18 +110,8 @@ export const MARK = 'prop-values:';
   goes before the node, so the node's own edits still apply to its text.
 */
 const markEdit = (source: string, at: number, message: string): Edit[] => {
-  const before = source.slice(0, at).trimEnd();
-  const open = before.lastIndexOf('/*');
-  if (before.endsWith('*/') && open !== -1) {
-    if (before.slice(open).includes(MARK)) return [];
-  }
-  return [
-    {
-      start: at,
-      end: at,
-      text: `/* ${MARK} ${message.replace(/\*\//g, '* /')} */ `,
-    },
-  ];
+  if (markedBefore(source, at, MARK)) return [];
+  return [{ start: at, end: at, text: markComment(MARK, message) }];
 };
 
 const SCRIPT_EXTENSIONS = ['.tsx', '.ts', '.jsx', '.js'];
