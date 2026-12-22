@@ -1,6 +1,6 @@
 ---
 name: gamut-color-roles
-description: Use this skill when running the @skillsoft/gamut-codemods color-roles preset to move Gamut color names onto color roles, or when triaging its warnings and color-roles comments (splits, retired and pending names, palette defaults, dark navy fills, hyper, yellow, blue-500, mode flips, Alert, outside-Gamut colors, theme names). Run scope-swap first. Not for day-to-day color usage (see gamut-color-mode) or for building new UI.
+description: Use this skill when running the @skillsoft/gamut-codemods color-roles preset to move Gamut color names onto color roles, or when triaging its warnings and color-roles comments (splits, retired and pending names, palette defaults, theme values that name palette colors after a lxStudioPalette spread, dark navy fills, hyper, yellow, blue-500, mode flips, Alert, outside-Gamut colors, theme names). Run scope-swap first. Not for day-to-day color usage (see gamut-color-mode) or for building new UI.
 ---
 
 # Gamut Color Roles
@@ -53,6 +53,16 @@ Don't:
 - Pass `--force` to get past the clean-tree check.
 
 The codemod's README (`@skillsoft/gamut-codemods`, "Running color-roles") lists the positions it covers and its limits.
+
+## Theme values that name palette colors
+
+A theme that spread `lxStudioPalette` can use its core swatch names as values (`text._: 'white'`, `feedback.error: 'red-300'`). The palette is removed, so those values stop resolving. Each one needs a role for its slot.
+
+- **What the palette was.** `lxStudioPalette` was `{ ...corePalette, ...lxStudioColors }` in gamut-styles, defined in `variables/colors.ts` before commit `4c31e735f` (`feat(gamut-system)!: one tokens.css per theme`). `corePalette` is the core swatches flattened: `beige`, `blue`, `navy`, `green`, `yellow`, `pink`, `red`, `orange`, `hyper`, `gray` and `white`, each with numeric steps (`red-300`, `yellow-900`). `white-100` to `white-700` and `navy-100` to `navy-900` are translucent overlays, not solid colors, so the same name may need a different role in each use.
+- **Find the values that depend on it.** Compare the theme's values with the palette's keys. The codemod already marks each palette value with a `color-roles:` comment, so the spread's own marker ("pick a role for each color this chain took from it") is the general pointer, and each value's comment names the theme key.
+- **Pick by slot, not by name.** `text._`, `feedback.error` and `background.warning` are different decisions, and one name can fill several slots with different roles. Use design's component map (`COMPONENTS` in `@skillsoft/gamut-system`'s `src/migration.ts`) for each slot. Don't pick by look.
+- **The keys are theme slots, not roles.** `border.primary`, `border.tertiary` and `border.disabled` each split into two roles, and the comment says which uses are which. Pick the role most of that key's uses need, then check the uses that differ.
+- **Check the theme after the change.** A theme value that resolved to a palette name in one mode may resolve to a role in another. Look at both modes.
 
 ## Background or ColorMode
 

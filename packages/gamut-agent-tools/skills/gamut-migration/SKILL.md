@@ -1,6 +1,6 @@
 ---
 name: gamut-migration
-description: Use this skill to start any @skillsoft/gamut-codemods migration (scope-swap, color-roles, or a later preset). It holds the shared workflow and points to the skill for each preset: gamut-scope-swap for scope-swap, gamut-color-roles for color-roles. Load the preset's skill for what that preset reports. Not for day-to-day Gamut usage after a migration (see gamut-review) or for building new UI.
+description: Use this skill to start any @skillsoft/gamut-codemods migration (scope-swap, color-roles, or a later preset). It holds the shared workflow and points to the skill for each preset: gamut-scope-swap for scope-swap, gamut-color-roles for color-roles, including its warnings about a removed `lxStudioPalette` (theme values that named palette colors). Load the preset's skill for what that preset reports. Not for day-to-day Gamut usage after a migration (see gamut-review) or for building new UI.
 ---
 
 # Gamut Migration
@@ -9,11 +9,11 @@ Help an app move with a `@skillsoft/gamut-codemods` preset. The codemod does the
 
 ## Presets
 
-| Preset               | Use it for                                                                 | Run order          | Skill                             |
-| -------------------- | -------------------------------------------------------------------------- | ------------------ | --------------------------------- |
-| `scope-swap`         | Moving from `@codecademy/gamut*` to `@skillsoft/gamut*`                    | First              | `gamut-scope-swap`                |
-| `color-roles`        | Moving Gamut color names onto the roles of the color system                | After `scope-swap` | `gamut-color-roles`               |
-| `size-and-alignment` | Size values to `sm` / `md` / `lg`, and alignment values to `start` / `end` | After `scope-swap` | None yet. Use the codemods README |
+| Preset               | Use it for                                                                                              | Run order          | Skill                             |
+| -------------------- | ------------------------------------------------------------------------------------------------------- | ------------------ | --------------------------------- |
+| `scope-swap`         | Moving from `@codecademy/gamut*` to `@skillsoft/gamut*`                                                 | First              | `gamut-scope-swap`                |
+| `color-roles`        | Moving Gamut color names onto the roles of the color system, and handling the removed `lxStudioPalette` | After `scope-swap` | `gamut-color-roles`               |
+| `size-and-alignment` | Size values to `sm` / `md` / `lg`, and alignment values to `start` / `end`                              | After `scope-swap` | None yet. Use the codemods README |
 
 Sources of truth, in order:
 
