@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { createRequire } from 'node:module';
 import nodePath from 'node:path';
 
 import type * as TypeScript from 'typescript';
@@ -11,13 +12,24 @@ import type * as TypeScript from 'typescript';
 
 type ParsedConfig = TypeScript.ParsedCommandLine;
 
-const loadTypeScript = (): typeof TypeScript | undefined => {
-  try {
+/*
+  TypeScript from the project being migrated, so its own version is used. The
+  codemod's install (an npx cache, say) may not have it, so that's the fallback.
+*/
+export const loadTypeScript = (file: string): typeof TypeScript | undefined => {
+  const loaders = [
+    () => createRequire(nodePath.resolve(file))('typescript'),
     // eslint-disable-next-line @typescript-eslint/no-require-imports
-    return require('typescript') as typeof TypeScript;
-  } catch {
-    return undefined;
+    () => require('typescript'),
+  ];
+  for (const load of loaders) {
+    try {
+      return load() as typeof TypeScript;
+    } catch {
+      /* Try the next place. */
+    }
   }
+  return undefined;
 };
 
 const configs = new Map<string, ParsedConfig | null>();
@@ -84,7 +96,7 @@ const pathsFor = (ts: typeof TypeScript, file: string) => {
   `*` in a pattern matches any text, and the same text fills the target.
 */
 export const aliasBases = (file: string, spec: string): string[] => {
-  const ts = loadTypeScript();
+  const ts = loadTypeScript(file);
   if (!ts) return [];
   const project = pathsFor(ts, file);
   if (!project) return [];

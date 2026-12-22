@@ -16,7 +16,7 @@ import {
   type StringNode,
 } from '../../lib/module-strings';
 import type { Edit, SpliceMigration, Warn } from '../../lib/types';
-import { aliasBases } from './aliases';
+import { aliasBases, loadTypeScript } from './aliases';
 
 /* A loosely typed AST node, for the checks that read its fields. */
 type Node = { type: string; [key: string]: any };
@@ -784,6 +784,22 @@ export const propValues: SpliceMigration = {
       if (typeof at === 'number') marks.push(...markEdit(source, at, message));
     };
     objectPropWarnings(j, root, config, flag);
+    if (filePath && !loadTypeScript(filePath)) {
+      /* Without TypeScript the file's #-prefixed imports can't be followed. */
+      const alias = root
+        .find(j.ImportDeclaration)
+        .filter((d) => {
+          const spec = d.node.source.value;
+          return typeof spec === 'string' && spec.startsWith('#');
+        })
+        .paths()[0];
+      if (alias) {
+        flag(
+          alias.node,
+          'Path aliases (#…) in this file were not followed, because TypeScript could not be loaded for the project. Check the imports from them by hand.'
+        );
+      }
+    }
 
     const edits: Edit[] = [];
     const linked = new Map<string, Record<string, string>>();
