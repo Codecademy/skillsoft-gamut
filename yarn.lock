@@ -7509,12 +7509,12 @@ __metadata:
     jiti: "npm:2.4.2"
     lodash: "npm:^4.17.23"
     polished: "npm:^4.1.2"
+    stylis: "npm:4.2.0"
   peerDependencies:
     "@emotion/cache": ^11.4.0
     "@emotion/react": ^11.4.0
     "@emotion/styled": ^11.3.0
     react: ^17.0.2 || ^18.3.0 || ^19.0.0
-    stylis: ^4.0.7
   languageName: unknown
   linkType: soft
 

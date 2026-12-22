@@ -10,7 +10,8 @@
     "framer-motion": "^12.0.0",
     "get-nonce": "^1.0.0",
     "lodash": "^4.17.23",
-    "polished": "^4.1.2"
+    "polished": "^4.1.2",
+    "stylis": "4.2.0"
   },
   "devDependencies": {
     "@skillsoft/gamut-system": "workspace:*",
@@ -45,8 +46,7 @@
     "@emotion/cache": "^11.4.0",
     "@emotion/react": "^11.4.0",
     "@emotion/styled": "^11.3.0",
-    "react": "^17.0.2 || ^18.3.0 || ^19.0.0",
-    "stylis": "^4.0.7"
+    "react": "^17.0.2 || ^18.3.0 || ^19.0.0"
   },
   "publishConfig": {
     "access": "public"

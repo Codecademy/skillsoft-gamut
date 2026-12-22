@@ -40,4 +40,28 @@ describe(createEmotionCache, () => {
 
     expect(cache.nonce).toBe('csp-nonce-123');
   });
+
+  /*
+    The prefixer must come from the same stylis copy as @emotion/cache's.
+    A newer copy crashes in `lift()` on pseudo-element selectors like
+    `::placeholder`.
+  */
+  it('compiles a ::placeholder selector without throwing', () => {
+    const cache = createEmotionCache();
+    const sheet = { insert: () => undefined };
+
+    expect(() =>
+      cache.insert(
+        '',
+        {
+          name: 'placeholder-test',
+          styles: '.x{&::placeholder{color:red;}}',
+          map: undefined,
+          next: undefined,
+        },
+        sheet as never,
+        false
+      )
+    ).not.toThrow();
+  });
 });
