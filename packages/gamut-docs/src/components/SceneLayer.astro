@@ -1,0 +1,443 @@
+---
+/**
+ * One layer of `ProductScene`: the home page of a learning product drawn with
+ * Gamut's roles in one mode, or the labels that sit over it.
+ *
+ * Every layer has the same markup, so they line up exactly. The label layer
+ * hides everything but its labels, which puts each one on its part at any
+ * width.
+ */
+import { DataAnalyticsIcon, MiniCheckCircleIcon } from '@skillsoft/gamut-icons';
+
+import { iconMaskImage } from '~/lib/gamutIcons';
+
+import './exampleComponents.css';
+
+export type ScenePart =
+  | 'card'
+  | 'title'
+  | 'helper'
+  | 'button'
+  | 'edge'
+  | 'bar'
+  | 'status';
+
+interface Props {
+  layer: 'light' | 'dark' | 'labels';
+  labels?: Partial<Record<ScenePart, string>>;
+}
+
+const { layer, labels = {} } = Astro.props;
+const isLabels = layer === 'labels';
+
+const bars = [
+  { name: 'Data', height: 70 },
+  { name: 'Design', height: 100 },
+  { name: 'AI', height: 45 },
+  { name: 'Cloud', height: 80 },
+  { name: 'Security', height: 60 },
+];
+
+/* The screen is hidden from screen readers, so each label says its part. */
+const PART_NAMES: Record<ScenePart, string> = {
+  card: 'Panel',
+  title: 'Title',
+  helper: 'Helper text',
+  button: 'Buttons',
+  edge: 'Card edge',
+  bar: 'Chart bar',
+  status: 'Success message',
+};
+
+/* Clear of the divider, which starts in the middle. */
+const LABELED_BAR = 2;
+
+const labelFor = (part: ScenePart) => (isLabels ? labels[part] : undefined);
+const attributes = isLabels
+  ? {}
+  : {
+      'data-color-mode': layer,
+      'data-gamut-theme': 'gamut',
+      'aria-hidden': 'true' as const,
+    };
+---
+
+<div
+  class="scene-layer"
+  data-layer={layer}
+  style={`--scene-check: ${iconMaskImage(MiniCheckCircleIcon)}; --scene-course-icon: ${iconMaskImage(DataAnalyticsIcon)}`}
+  {...attributes}
+>
+  <div class="scene-gradient"></div>
+  <span class="scene-mode">{layer === 'dark' ? 'Dark mode' : 'Light mode'}</span>
+  <div class="scene-content">
+    <div class="scene-header">
+      <span class="scene-heading">
+        <span class="scene-title">
+          Keep learning
+          {labelFor('title') && <span class="scene-label" data-part="title"><span class="sr-only">{PART_NAMES.title}: </span>{labelFor('title')}</span>}
+        </span>
+        <span class="scene-helper">
+          2 lessons left this week
+          {labelFor('helper') && <span class="scene-label" data-part="helper"><span class="sr-only">{PART_NAMES.helper}: </span>{labelFor('helper')}</span>}
+        </span>
+      </span>
+      <span class="scene-buttons">
+        <span class="scene-button">Resume course</span>
+        <span class="scene-button scene-button--outline">Browse</span>
+        {labelFor('button') && <span class="scene-label" data-part="button"><span class="sr-only">{PART_NAMES.button}: </span>{labelFor('button')}</span>}
+      </span>
+    </div>
+    <div class="scene-card scene-course">
+      {labelFor('edge') && <span class="scene-label" data-part="edge"><span class="sr-only">{PART_NAMES.edge}: </span>{labelFor('edge')}</span>}
+      <span class="scene-cover"></span>
+      <span class="scene-course-text">
+        <span class="scene-subtitle">Reading data</span>
+        <span class="scene-meta">Course, 4 of 6 lessons done</span>
+        <span class="scene-progress"><span></span></span>
+      </span>
+    </div>
+    <div class="scene-card scene-chart">
+      {labelFor('card') && <span class="scene-label" data-part="card"><span class="sr-only">{PART_NAMES.card}: </span>{labelFor('card')}</span>}
+      <span class="scene-subtitle">Hours by topic</span>
+      <span class="scene-bars">
+        {
+          bars.map(({ name, height }, i) => (
+            <span class="scene-bar">
+              <span
+                style={`height: ${height}%; background: var(--color-viz-${i + 1})`}
+              >
+                {i === LABELED_BAR && labelFor('bar') && <span class="scene-label" data-part="bar"><span class="sr-only">{PART_NAMES.bar}: </span>{labelFor('bar')}</span>}
+              </span>
+              <span>{name}</span>
+            </span>
+          ))
+        }
+      </span>
+    </div>
+    <div class="scene-status">
+      {labelFor('status') && <span class="scene-label" data-part="status"><span class="sr-only">{PART_NAMES.status}: </span>{labelFor('status')}</span>}
+      <span class="scene-status-icon"></span>
+      Lesson 4 complete. Nice work!
+    </div>
+  </div>
+</div>
+
+<style>
+  .scene-layer {
+    position: relative;
+    grid-area: 1 / 1;
+    isolation: isolate;
+    background: var(--color-surface-brand);
+    color: var(--color-text-default);
+    font-size: var(--sl-text-sm);
+    line-height: 1.4;
+    forced-color-adjust: none;
+  }
+
+  /* The dark half starts at the divider. */
+  .scene-layer[data-layer='dark'] {
+    clip-path: inset(0 0 0 var(--split));
+  }
+
+  /* Over the divider, which still takes the pointer. */
+  .scene-layer[data-layer='labels'] {
+    z-index: 2;
+    visibility: hidden;
+    background: none;
+    pointer-events: none;
+  }
+
+  /* The brand gradients are sized in `cqw`, to the scene. */
+  .scene-gradient {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: var(--gradient-surface-brand);
+  }
+
+  .scene-mode {
+    position: absolute;
+    top: 1rem;
+    inset-inline-start: 1.75rem;
+    color: var(--color-text-subtle);
+    font-size: var(--sl-text-xs);
+  }
+
+  .scene-layer[data-layer='dark'] .scene-mode {
+    inset-inline: auto 1.75rem;
+  }
+
+  .scene-content {
+    display: grid;
+    /* Uneven, so the divider starts on the chart and not between the cards. */
+    grid-template-columns: 4fr 5fr;
+    gap: 1.25rem;
+    padding: 2.5rem 1.75rem 3.75rem;
+  }
+
+  .scene-card,
+  .scene-status,
+  .scene-title,
+  .scene-helper,
+  .scene-buttons {
+    position: relative;
+  }
+
+  /* Centered, so the divider starts on the title and a button. */
+  .scene-header {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+  }
+
+  .scene-header,
+  .scene-status {
+    grid-column: 1 / -1;
+  }
+
+  .scene-heading {
+    display: grid;
+    justify-items: center;
+  }
+
+  .scene-title {
+    font-size: var(--sl-text-2xl);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .scene-helper {
+    margin-top: 0.25rem;
+    color: var(--color-text-subtle);
+  }
+
+  .scene-buttons {
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .scene-button {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--color-action-primary);
+    border-radius: var(--example-radius-md);
+    background: var(--color-action-primary);
+    color: var(--color-text-inverse);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .scene-button--outline {
+    background: none;
+    color: var(--color-action-primary);
+  }
+
+  .scene-card {
+    display: grid;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--example-radius-lg);
+    background: var(--color-surface-raised);
+  }
+
+  /* The whole card is a link, so it has a resting shadow and no button. */
+  .scene-course {
+    grid-template-rows: 1fr auto;
+    box-shadow: var(--example-shadow-low);
+  }
+
+  /* Flat, because the card already sits on a gradient. */
+  .scene-cover {
+    display: grid;
+    place-items: center;
+    min-height: 5rem;
+    border-bottom: 1px solid var(--color-border-subtle);
+    /* Inside the card's border. */
+    border-radius: calc(var(--example-radius-lg) - 1px)
+      calc(var(--example-radius-lg) - 1px) 0 0;
+    background: var(--color-surface-default);
+  }
+
+  .scene-cover::before {
+    content: '';
+    width: 2.5rem;
+    height: 2.5rem;
+    background: var(--color-action-primary);
+    mask: var(--scene-course-icon) center / contain no-repeat;
+  }
+
+  .scene-course-text {
+    display: grid;
+    padding: 0.875rem 1.25rem 1.25rem;
+  }
+
+  .scene-subtitle {
+    font-weight: 700;
+  }
+
+  .scene-meta {
+    color: var(--color-text-subtle);
+    font-size: var(--sl-text-xs);
+  }
+
+  .scene-progress {
+    height: 0.375rem;
+    margin-top: 0.75rem;
+    border-radius: var(--example-radius-full);
+    background: var(--color-border-subtle);
+    overflow: hidden;
+  }
+
+  .scene-progress span {
+    display: block;
+    width: 67%;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--color-action-primary);
+  }
+
+  /* A panel, so it's flat. */
+  .scene-chart {
+    grid-template-rows: auto 1fr;
+    padding: 1rem 1.25rem;
+  }
+
+  .scene-bars {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.5rem;
+    min-height: 6.5rem;
+    margin-top: 1rem;
+  }
+
+  .scene-bar {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    align-items: end;
+    gap: 0.25rem;
+    min-width: 0;
+    color: var(--color-text-subtle);
+    font-size: 0.6875rem;
+    text-align: center;
+  }
+
+  .scene-bar > span:first-child {
+    position: relative;
+    border-radius: var(--example-radius-sm) var(--example-radius-sm) 0 0;
+  }
+
+  .scene-status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.875rem 1rem;
+    border-radius: var(--example-radius-md);
+    background: var(--color-surface-success);
+    color: var(--color-text-success);
+  }
+
+  .scene-status-icon {
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+    background: var(--color-text-success);
+    mask: var(--scene-check) center / contain no-repeat;
+  }
+
+  /* A label sits on its part's edge. It's the same in both halves, so it's in
+     fixed palette colors with an outline that shows on either. */
+  .scene-label {
+    position: absolute;
+    z-index: 1;
+    padding: 0.0625rem 0.5rem;
+    border: 1px solid var(--color-white);
+    border-radius: 1rem;
+    background: var(--color-palette-neutral-dark-1100);
+    color: var(--color-white);
+    font-family: var(--sl-font-mono);
+    font-size: 0.6875rem;
+    font-weight: 400;
+    line-height: 1.5;
+    white-space: nowrap;
+    visibility: visible;
+  }
+
+  .scene-label[data-part='card'] {
+    top: 1rem;
+    inset-inline-end: 1.25rem;
+  }
+
+  .scene-label[data-part='status'] {
+    top: 50%;
+    inset-inline-end: 1rem;
+    transform: translateY(-50%);
+  }
+
+  .scene-label[data-part='title'],
+  .scene-label[data-part='helper'],
+  .scene-label[data-part='button'] {
+    top: 50%;
+    inset-inline-start: calc(100% + 0.5rem);
+    transform: translateY(-50%);
+  }
+
+  .scene-label[data-part='bar'] {
+    top: -0.625rem;
+    inset-inline-start: 50%;
+    transform: translateX(-50%);
+  }
+
+  .scene-label[data-part='edge'] {
+    top: 100%;
+    inset-inline-start: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  @container product-scene (max-width: 34rem) {
+    /* There's no room for it next to the text. */
+    .scene-label[data-part='status'] {
+      top: calc(100% - 0.5rem);
+      transform: none;
+    }
+
+    .scene-content {
+      grid-template-columns: 1fr;
+      padding-inline: 1rem;
+    }
+
+    .scene-mode,
+    .scene-layer[data-layer='dark'] .scene-mode {
+      inset-inline: 1rem auto;
+    }
+
+    .scene-layer[data-layer='dark'] .scene-mode {
+      inset-inline: auto 1rem;
+    }
+
+    /* The labels don't fit beside centered text, so they go over and under it. */
+    .scene-content {
+      padding-top: 4rem;
+    }
+
+    .scene-header {
+      gap: 2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .scene-label[data-part='title'],
+    .scene-label[data-part='helper'],
+    .scene-label[data-part='button'] {
+      inset-inline-start: 50%;
+      transform: translateX(-50%);
+    }
+
+    .scene-label[data-part='title'] {
+      top: auto;
+      bottom: calc(100% + 0.125rem);
+    }
+
+    .scene-label[data-part='helper'],
+    .scene-label[data-part='button'] {
+      top: calc(100% + 0.25rem);
+    }
+  }
+</style>

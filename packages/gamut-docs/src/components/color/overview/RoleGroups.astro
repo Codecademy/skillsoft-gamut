@@ -1,0 +1,180 @@
+---
+/**
+ * The 8 role groups, each drawn in use in light mode and linked to its table
+ * on Color > Tokens.
+ */
+import { tokenHref } from '~/lib/colorOverview';
+import type { RoleGroup } from '~/lib/colorTokens';
+
+import '../../exampleComponents.css';
+import './figure.css';
+
+const GROUPS: { group: RoleGroup; use: string; parts: number }[] = [
+  { group: 'surface', use: 'Backgrounds', parts: 1 },
+  { group: 'text', use: 'Text and icons', parts: 1 },
+  { group: 'border', use: 'Outlines and dividers', parts: 1 },
+  { group: 'action', use: 'Buttons and links', parts: 1 },
+  { group: 'state', use: 'Hover, press, and selection', parts: 3 },
+  { group: 'viz', use: 'Chart series with no order', parts: 5 },
+  { group: 'viz-seq', use: 'Chart values, low to high', parts: 4 },
+  { group: 'shadow', use: 'Shadows and overlays', parts: 1 },
+];
+---
+
+<div class="color-figure not-content">
+  <ul class="color-groups" role="list">
+    {
+      GROUPS.map(({ group, use, parts }) => (
+        <li>
+          <div
+            class="color-canvas color-group-sample"
+            data-group={group}
+            data-color-mode="light"
+            data-gamut-theme="gamut"
+            aria-hidden="true"
+          >
+            {Array.from({ length: parts }, (_, i) => (
+              <span style={`--part: var(--color-${group}-${i + 1})`}>
+                {group === 'text' && 'Aa'}
+                {group === 'action' && 'Button'}
+              </span>
+            ))}
+          </div>
+          <a href={tokenHref(group)}>
+            <code>{group}</code>
+          </a>
+          <p class="color-figure-label">{use}</p>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .color-groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+    gap: 1.25rem 1rem;
+  }
+
+  .color-group-sample {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 5.5rem;
+    margin-bottom: 0.5rem;
+    padding: 1rem;
+  }
+
+  [data-group='surface'] span {
+    width: 80%;
+    height: 100%;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--example-radius-md);
+    background: var(--color-surface-raised);
+  }
+
+  [data-group='text'] {
+    font-size: var(--sl-text-2xl);
+    font-weight: 700;
+  }
+
+  [data-group='border'] span {
+    width: 80%;
+    height: 80%;
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--example-radius-md);
+  }
+
+  [data-group='action'] span {
+    padding: 0.375rem 0.75rem;
+    border-radius: var(--example-radius-md);
+    background: var(--color-action-primary);
+    color: var(--color-text-inverse);
+    font-weight: 700;
+  }
+
+  /* Three rows of a list, with the middle one hovered. */
+  [data-group='state'] {
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+
+  [data-group='state'] span {
+    display: flex;
+    align-items: center;
+    width: 90%;
+    height: 1.25rem;
+    padding-inline: 0.5rem;
+    border-radius: var(--example-radius-sm);
+  }
+
+  [data-group='state'] span::before {
+    content: '';
+    width: 60%;
+    height: 2px;
+    background: var(--color-text-subtle);
+  }
+
+  [data-group='state'] span:nth-child(2) {
+    background: var(--color-state-hover);
+  }
+
+  [data-group='viz'],
+  [data-group='viz-seq'] {
+    align-items: end;
+    gap: 0.25rem;
+  }
+
+  [data-group^='viz'] span {
+    width: 0.875rem;
+    border-radius: var(--example-radius-sm) var(--example-radius-sm) 0 0;
+    background: var(--part);
+  }
+
+  [data-group='viz'] span:nth-child(1) {
+    height: 60%;
+  }
+
+  [data-group='viz'] span:nth-child(2) {
+    height: 90%;
+  }
+
+  [data-group='viz'] span:nth-child(3) {
+    height: 45%;
+  }
+
+  [data-group='viz'] span:nth-child(4) {
+    height: 100%;
+  }
+
+  [data-group='viz'] span:nth-child(5) {
+    height: 70%;
+  }
+
+  [data-group='viz-seq'] span:nth-child(1) {
+    height: 40%;
+  }
+
+  [data-group='viz-seq'] span:nth-child(2) {
+    height: 60%;
+  }
+
+  [data-group='viz-seq'] span:nth-child(3) {
+    height: 80%;
+  }
+
+  [data-group='viz-seq'] span:nth-child(4) {
+    height: 100%;
+  }
+
+  /* A popover, which floats over the page. */
+  [data-group='shadow'] span {
+    width: 70%;
+    height: 80%;
+    border-radius: var(--example-radius-md);
+    background: var(--color-surface-raised);
+    border: 1px solid var(--color-border-subtle);
+    box-shadow: var(--example-shadow-medium);
+  }
+</style>

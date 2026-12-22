@@ -111,7 +111,7 @@ A topic can split into several pages that share one heading and a tab bar, such 
 
 | File                           | `tab`      | URL                          |
 | ------------------------------ | ---------- | ---------------------------- |
-| `foundations/color/index.md`   | `overview` | `/foundations/color/`        |
+| `foundations/color/index.mdx`  | `overview` | `/foundations/color/`        |
 | `foundations/color/usage.md`   | `usage`    | `/foundations/color/usage/`  |
 | `foundations/color/tokens.mdx` | `tokens`   | `/foundations/color/tokens/` |
 

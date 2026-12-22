@@ -1,0 +1,22 @@
+/* Corners and shadows for the example components drawn in the docs. They follow
+   the proposed border-radius and elevation scales, which the tokens don't have
+   yet. Once they do, use the tokens and delete this file.
+
+   - Radius goes by an element's shortest side: `sm` to 24px, `md` to 64px, `lg`
+     to 159px, and `xl` above that. `full` is for pills.
+   - A static card is flat, with a border. A card with a `low` shadow is
+     clickable as a whole, so it has no button inside.
+   - Something that floats over the page has a `medium` shadow and a border.
+
+   They're set where a mode is set, so the shadows have that mode's colors. */
+[data-gamut-theme="gamut"] {
+  --example-radius-sm: 0.25rem;
+  --example-radius-md: 0.5rem;
+  --example-radius-lg: 1rem;
+  --example-radius-xl: 1.5rem;
+  --example-radius-full: 999px;
+  --example-shadow-low: 0 1px 4px 0 var(--color-shadow-key),
+    0 2px 7px 0 var(--color-shadow-ambient);
+  --example-shadow-medium: 0 4px 8px 0 var(--color-shadow-key),
+    0 8px 24px 0 var(--color-shadow-ambient);
+}

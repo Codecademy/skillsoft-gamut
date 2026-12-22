@@ -1,0 +1,51 @@
+---
+/**
+ * One card in dark mode twice: built with roles, and with its text and button
+ * in the palette colors that look right in light mode.
+ */
+import { roleNamed, shortName } from '~/lib/colorOverview';
+
+import ColorCard from './ColorCard.astro';
+import './figure.css';
+
+const cards = [
+  {
+    label: 'With roles',
+    inks: 'roles',
+    title: 'text-default',
+  },
+  {
+    label: 'With palette colors',
+    inks: 'palette',
+    title: shortName(roleNamed('text-default').light.ref),
+  },
+] as const;
+---
+
+<figure class="color-figure not-content">
+  <div class="color-compare">
+    {
+      cards.map(({ label, inks, title }) => (
+        <div class="color-compare-item">
+          <p class="color-figure-label">{label}</p>
+          <div
+            class="color-canvas"
+            data-color-mode="dark"
+            data-gamut-theme="gamut"
+            aria-hidden="true"
+          >
+            <ColorCard mode="dark" inks={inks} />
+          </div>
+          <p>
+            Title: <code>{title}</code>
+          </p>
+        </div>
+      ))
+    }
+  </div>
+  <figcaption>
+    Both cards are in dark mode. In light mode, you couldn't tell them apart. The
+    card with palette colors has a title too, but it's the same color as the
+    card.
+  </figcaption>
+</figure>

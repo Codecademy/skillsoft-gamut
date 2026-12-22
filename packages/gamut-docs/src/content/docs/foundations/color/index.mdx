@@ -1,0 +1,136 @@
+---
+title: Color
+description: How Gamut's roles, palette colors, and color modes work together.
+tab: overview
+---
+
+import ColorLimit from '~/components/color/overview/ColorLimit.astro';
+import ContrastSamples from '~/components/color/overview/ContrastSamples.astro';
+import GradeContrast from '~/components/color/overview/GradeContrast.astro';
+import NextSteps from '~/components/NextSteps.astro';
+import PaletteOverview from '~/components/color/overview/PaletteOverview.astro';
+import ProductScene from '~/components/ProductScene.astro';
+import RoleDiagram from '~/components/color/overview/RoleDiagram.astro';
+import RoleGroups from '~/components/color/overview/RoleGroups.astro';
+import RoleName from '~/components/color/overview/RoleName.astro';
+import RolesOrPalette from '~/components/color/overview/RolesOrPalette.astro';
+
+Gamut's color system has two parts. The palette holds every color, and roles give those colors jobs, such as body text or the main action. You style with roles, and each one shows the right color in light and dark mode.
+
+<ProductScene
+  labels={{
+    card: 'surface-raised',
+    title: 'text-default',
+    helper: 'text-subtle',
+    button: 'action-primary',
+    edge: 'border-subtle',
+    bar: 'viz-3',
+    status: 'surface-success',
+  }}
+  caption="Drag the divider, or click the image, to see more of one mode. The labels name some of the screen's roles, which are the same in both modes."
+/>
+
+`text-default` is the role for body text, and `action-primary` is the role for the main action. Behind each role is a palette color for each mode, so you don't have to pick one or check its contrast yourself.
+
+## Style with roles
+
+Gamut components already use roles, so you choose roles only for the parts you build yourself. See [Color usage](/foundations/color/usage/) for how to apply them.
+
+A role names a job, so it keeps working when the mode changes. A palette color is the same in both modes, so text that's easy to read in light mode can disappear in dark mode.
+
+<RolesOrPalette />
+
+## Light and dark mode
+
+Switching the mode switches every role at once. The role names in your code stay the same, and the palette colors behind them change. You can set the mode for a page or part of one, or let it follow each person's system setting. See [Set a color mode](/foundations/color/usage/#set-a-color-mode).
+
+<RoleDiagram />
+
+The two palette colors behind a role are usually a matched pair. See [Dark mode pairs](/foundations/color/tokens/#dark-mode-pairs) for the rule.
+
+## How roles are organized
+
+Roles come in 8 groups, named for what they color. To choose by the part you're building instead, see [Pick a role by its job](/foundations/color/usage/#pick-a-role-by-its-job).
+
+<RoleGroups />
+
+A role name starts with its group and gets more specific:
+
+<RoleName />
+
+Many names stop at the qualifier, such as `surface-raised` and `text-subtle`. An action role with no state is the color at rest. Chart roles have a number as their qualifier, such as `viz-3`.
+
+## Contrast is built in
+
+Gamut checks roles against the minimums in the Web Content Accessibility Guidelines (WCAG). It checks them in both modes, on the surfaces each role is meant for:
+
+- Text reaches 4.5:1, the WCAG [contrast minimum](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html).
+- Borders that carry meaning, actions, and chart colors reach 3:1, the minimum for [non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html).
+
+The same roles meet these minimums on Gamut's two brand gradients, `surface-brand` and `surface-brand-subtle`.
+
+<ContrastSamples />
+
+Roles for decoration and inactive controls have no minimum: `border-subtle` for dividers and card edges, `action-disabled` for disabled controls, and the shadow roles. For a border people need to see, use `border-default`.
+
+## When color isn't enough
+
+Not everyone can tell two colors apart, so these jobs need something besides color.
+
+### Status needs an icon or a label
+
+With tritanopia, a color-vision deficiency that affects blues and yellows, the warning and error backgrounds (`surface-warning` and `surface-error`) look almost the same. The icon and the text still tell these alerts apart, so pair every status color with one or both. See [Pair a status tint with a status ink](/foundations/color/usage/#pair-a-status-tint-with-a-status-ink).
+
+<ColorLimit limit="status" />
+
+### Links need an underline
+
+`action-primary` has strong contrast with the surface, but little with the text around it. Keep the underline on links in text.
+
+<ColorLimit limit="link" />
+
+### Charts need labels
+
+Use `viz-1` to `viz-8` for series with no order, such as one line per course. Each comes from a different color family, because shades of one family look like steps from low to high. The palette has 8 families, so there are 8 chart colors.
+
+Gamut guarantees that each chart color stands out from the background, at 3:1 or more on every surface. It doesn't guarantee that everyone can tell two of them apart. With deuteranopia, which affects reds and greens, `viz-2` and `viz-8` both look gray, so label each series.
+
+For values that run from low to high, such as the hours in a heatmap, use `viz-seq-1` to `viz-seq-4`. They're 4 shades of one family, and each stands out from the page more than the last. See [Use `viz-*` for charts](/foundations/color/usage/#use-viz--for-charts).
+
+<ColorLimit limit="chart" />
+
+## Palette colors and grades
+
+You don't style with palette colors, but they explain where a role's color comes from and why its contrast holds.
+
+The palette has 8 color families with 11 grades each, from `100` (lightest) to `1100` (darkest). A palette color is named for its family and grade, so `palette-primary-800`, or `primary-800` for short, is grade `800` of the `primary` family. White, black, and a few translucent colors complete the [full palette](/foundations/color/tokens/#palette-colors).
+
+<PaletteOverview />
+
+Every family has the same lightness at the same grade, so `primary-600` and `warning-600` look equally light. Gamut builds the palette in [OKLCH](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/oklch), a way to describe color whose lightness follows how light a color looks to people, whatever its hue.
+
+That makes contrast predictable, even across families. Colors 600 grades apart have enough contrast for text (4.5:1). Colors 500 apart have enough for borders and other non-text elements that carry meaning (3:1).
+
+<GradeContrast />
+
+## Next steps
+
+<NextSteps
+  items={[
+    {
+      title: 'Choose a role',
+      href: '/foundations/color/usage/',
+      text: 'Which role to use for each part of a page, and how to apply it.',
+    },
+    {
+      title: 'Look up a color',
+      href: '/foundations/color/tokens/',
+      text: 'Every role and palette color, with its light and dark values.',
+    },
+    {
+      title: 'Set a color mode',
+      href: '/foundations/color/usage/#set-a-color-mode',
+      text: 'The code for light mode, dark mode, and the system setting.',
+    },
+  ]}
+/>

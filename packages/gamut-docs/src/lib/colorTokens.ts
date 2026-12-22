@@ -317,7 +317,8 @@ const ratioOf = (a: Rgb, b: Rgb) => {
 const isOpaque = (srgb: string) => /^#[0-9a-f]{6}$/i.test(srgb);
 
 /* The WCAG 2 contrast ratio between two opaque colors. */
-const contrastRatio = (a: string, b: string) => ratioOf(rgbOf(a), rgbOf(b));
+export const contrastRatio = (a: string, b: string) =>
+  ratioOf(rgbOf(a), rgbOf(b));
 
 /*
  * Text over a brand gradient, sampled as `gradientContrast.ts` in

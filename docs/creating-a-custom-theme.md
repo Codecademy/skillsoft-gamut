@@ -11,7 +11,7 @@ A custom theme has two parts:
 - **A brand**: a few hues, which `@skillsoft/gamut-system` turns into a palette, light and dark roles, and the CSS for them, all checked for contrast.
 - **A theme**: the brand's generated values plus fonts, font weights and shadows, put together by `buildTheme` from `@skillsoft/gamut-styles`.
 
-The result has the same type as Gamut's own themes, so every component, system prop and `css()` call works and stays type-checked. See [Color](../packages/gamut-docs/src/content/docs/foundations/color/index.md) for how the generator works.
+The result has the same type as Gamut's own themes, so every component, system prop and `css()` call works and stays type-checked. See the [`@skillsoft/gamut-system` README](../packages/gamut-system/README.md#how-the-generator-works) for how the generator works.
 
 ## 1. Install the generator
 
