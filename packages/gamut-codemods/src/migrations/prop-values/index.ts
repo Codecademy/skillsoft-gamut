@@ -72,14 +72,13 @@ const wrappedName = (node: any): string | undefined => {
 /*
   Local binding name -> the component it imports, for the table's components.
   A `const X = styled(Component)…` or `const X = Component as …` in the same
-  file is the same component under its new name. An alias that's exported
-  isn't followed into the files that import it, so that gets a warning.
+  file is the same component under its new name. An exported alias is found
+  again by the files that import it (`importedWrappers`).
 */
 const componentLocals = (
   j: JSCodeshift,
   root: Collection,
-  config: ComponentPropChanges,
-  warn: Warn
+  config: ComponentPropChanges
 ) => {
   const locals = new Map<string, string>();
   root
@@ -98,13 +97,6 @@ const componentLocals = (
     const component = wrapped && locals.get(wrapped);
     if (node.id?.type !== 'Identifier' || !component) return;
     locals.set(node.id.name, component);
-    /* The declarator sits in a VariableDeclaration, which may be exported. */
-    if (path.parent?.parent?.node?.type === 'ExportNamedDeclaration') {
-      warn(
-        node,
-        `${node.id.name} wraps ${component} and is exported. Files that import it are checked for its old values.`
-      );
-    }
   });
   return locals;
 };
@@ -292,7 +284,7 @@ const importedWrappers = (
     if (!file) return;
     const target = parseImport(j, file);
     if (!target) return;
-    const targetLocals = componentLocals(j, target, config, () => {});
+    const targetLocals = componentLocals(j, target, config);
 
     /* Exported name -> the table component it wraps, for styled() aliases. */
     const exported = new Map<string, string>();
@@ -889,7 +881,7 @@ export const propValues: SpliceMigration = {
     const config = manifest.componentProps;
     if (!config) return [];
 
-    const locals = componentLocals(j, root, config, warn);
+    const locals = componentLocals(j, root, config);
     const { wrappers, forwarders } = importedWrappers(
       j,
       root,
