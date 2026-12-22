@@ -10,11 +10,12 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
 /* The icon as a `url()` for `mask-image`, so it draws in the element's
-   background color. Emotion's size class and its `<style>` are dropped: the
-   CSS that uses the image sets the size. */
+   background color. Emotion's size class and the `<style>` it renders before
+   the icon are left out: the CSS that uses the image sets the size. */
 export const iconMaskImage = (Icon: ComponentType) => {
-  const svg = renderToStaticMarkup(createElement(Icon))
-    .replace(/<style[^>]*>[\s\S]*?<\/style>/g, '')
+  const markup = renderToStaticMarkup(createElement(Icon));
+  const svg = markup
+    .slice(markup.indexOf('<svg'))
     .replace(/ class="[^"]*"/g, '');
   return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 };
