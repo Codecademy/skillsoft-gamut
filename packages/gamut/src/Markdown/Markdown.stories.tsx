@@ -170,7 +170,7 @@ const elements = {
   CustomElement: {
     component: ({ title }: { title: string }) => {
       return (
-        <Text as="h3" color="action-primary" fontSize={26} m={24}>
+        <Text as="h3" color="action-primary" fontSize={28} m={24}>
           {title}
         </Text>
       );

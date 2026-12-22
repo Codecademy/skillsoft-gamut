@@ -12,7 +12,7 @@ const colorVariants = variant({
   defaultVariant: 'primary',
   base: {
     alignItems: 'center',
-    borderRadius: 'xl',
+    borderRadius: 'full',
     fontFamily: 'accent',
     fontWeight: 400,
     display: 'flex',

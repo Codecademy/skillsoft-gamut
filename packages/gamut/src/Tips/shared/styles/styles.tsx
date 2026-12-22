@@ -316,7 +316,7 @@ export const toolTipBodyCss = {
   color: 'text-default',
   border: 1,
   borderColor: 'border-subtle',
-  borderRadius: 'sm',
+  borderRadius: 'md',
   display: 'inline-block',
   fontSize: 14,
   lineHeight: 'base',

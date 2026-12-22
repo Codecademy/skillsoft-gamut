@@ -45,7 +45,7 @@ export const fillButtonVariants = templateVariants(
   (variant) => ({
     bg: actionFamily[variant],
     color: 'text-inverse',
-    [InteractiveSelectors.OUTLINE]: { borderColor: 'action-primary' },
+    [InteractiveSelectors.OUTLINE]: { outlineColor: 'action-primary' },
     [InteractiveSelectors.HOVER]: {
       bg: hover[variant],
       color: 'text-inverse',
@@ -79,7 +79,7 @@ export const textButtonVariants = templateVariants(
         transition: hoverBackgroundTransition,
       },
       [InteractiveSelectors.OUTLINE]: {
-        borderColor: 'action-primary',
+        outlineColor: 'action-primary',
       },
       [InteractiveSelectors.ACTIVE]: {
         bg: 'state-pressed',
@@ -104,7 +104,7 @@ export const strokeButtonVariants = templateVariants(
       transition: hoverBackgroundTransition,
     },
     [InteractiveSelectors.OUTLINE]: {
-      borderColor: 'action-primary',
+      outlineColor: 'action-primary',
     },
     [InteractiveSelectors.ACTIVE]: {
       bg: 'state-pressed',
@@ -142,9 +142,9 @@ export const ctaButtonVariants = templateVariants(['primary'], (variant) => ({
   px: 24,
   bg: actionFamily[variant],
   [InteractiveSelectors.OUTLINE]: {
-    borderColor: 'action-primary',
-    bottom: -9,
-    left: -9,
+    outlineColor: 'action-primary',
+    bottom: -2,
+    left: -2,
   },
   [InteractiveSelectors.HOVER]: {
     bg: hover[variant],

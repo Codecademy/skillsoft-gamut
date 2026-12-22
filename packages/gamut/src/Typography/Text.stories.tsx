@@ -70,9 +70,11 @@ export const Variants: Story = {
         <Fragment key={variant}>
           <Column alignItems="center" size={1}>
             <Text as="code" fontSize={14}>
-              {typographyStyleVariants[
-                variant as keyof typeof typographyStyleVariants
-              ].fontSize.toString()}
+              {JSON.stringify(
+                typographyStyleVariants[
+                  variant as keyof typeof typographyStyleVariants
+                ].fontSize
+              )}
             </Text>
           </Column>
           <Column size={11}>

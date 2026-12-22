@@ -24,7 +24,7 @@ export const Card: React.FC<CardProps> = ({
   const { borderRadii: themeBorderRadii } = useTheme() as unknown as {
     borderRadii: typeof borderRadii;
   };
-  const defaultBorderRadius: BorderRadiusToken = isInteractive ? 'md' : 'none';
+  const defaultBorderRadius: BorderRadiusToken = 'lg';
   const trueBorderRadius = borderRadius ?? defaultBorderRadius;
   /* The active theme's scale, not the shared export: LX Studio's md differs. */
   const resolvedBorderRadius =

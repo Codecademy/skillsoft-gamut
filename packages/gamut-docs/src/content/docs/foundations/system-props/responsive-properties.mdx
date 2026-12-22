@@ -20,8 +20,8 @@ Every system prop accepts a responsive syntax, so breakpoint-driven behavior is 
 Keyed by breakpoint name; unordered, so it's easiest to read when only a few breakpoints need a value:
 
 ```tsx
-<Text fontSize={{ lg: 26 }} />
-<Text fontSize={{ _: 14, xl: 64 }} />
+<Text fontSize={{ lg: 28 }} />
+<Text fontSize={{ _: 14, xl: 62 }} />
 ```
 
 ## Array syntax
@@ -29,7 +29,7 @@ Keyed by breakpoint name; unordered, so it's easiest to read when only a few bre
 Ordered left to right, matching breakpoint order exactly — easiest to read when every breakpoint gets a value:
 
 ```tsx
-<Text fontSize={[14, 16, 18, 20, 26, 64]} />
+<Text fontSize={[14, 16, 18, 20, 28, 62]} />
 ```
 
 Skip a breakpoint with an empty slot. Unlike the object syntax, a skipped array slot still explicitly sets that breakpoint to `undefined`, rather than falling through to the next set value:

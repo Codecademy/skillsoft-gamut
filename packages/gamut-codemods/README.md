@@ -10,6 +10,7 @@ Each preset is one upgrade. Run them in order if you're more than one behind.
 | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
 | `scope-swap`         | Moving from `@codecademy/gamut*` to `@skillsoft/gamut*`                                                                                 |
 | `size-and-alignment` | Size values move to `sm` / `md` / `lg`, Select's `sizeVariant` becomes `size`, and left / right alignment values become `start` / `end` |
+| `typography-scale`   | Font-size keys 22 / 26 / 44 / 64 move to 24 / 28 / 46 / 62 on `fontSize` props of Gamut components |
 
 `npx @skillsoft/gamut-codemods list` shows every preset and the migrations inside it.
 
@@ -34,6 +35,22 @@ It rewrites JSX attributes on the components listed in `src/presets/size-and-ali
 Only string literals are converted, as `prop="old"` or `prop={'old'}`. Any other expression for a prop that has values to convert gets a warning, so check it by hand.
 
 Not covered, so check these by hand: values in object literals (such as DataList column `justify`), `textAlign` on `Text`, `position` on GridForm fields, and any prop read from a variable.
+
+## Running typography-scale
+
+Run it on code that already imports `@skillsoft/gamut`.
+
+```sh
+# Preview without writing anything
+npx @skillsoft/gamut-codemods typography-scale . --dry
+
+# Run it
+npx @skillsoft/gamut-codemods typography-scale .
+```
+
+It renames the `fontSize` keys on JSX attributes from components imported from `@skillsoft/gamut`: a plain number, a responsive object (`{ _: 14, lg: 26 }`), an array, or a ternary. A local component with a `fontSize` prop is left alone. Object styles (`style={{ fontSize: 22 }}`) and `theme.fontSize[22]` lookups can't be tied to a component, so they warn and keep the old key.
+
+Border radius needs no codemod. Its token names are the same, and the components take their new tiers in Gamut itself.
 
 ## Running scope-swap
 

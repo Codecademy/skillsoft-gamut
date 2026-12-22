@@ -70,6 +70,8 @@ export const tabVariants = variant({
       pb: 11 as 12, // border + padding = 12px
       [TabSelectors.HOVER]: {
         bg: 'state-hover',
+        borderRadiusTop: 'md',
+        borderRadiusBottom: 'none',
       },
       [TabSelectors.SELECTED]: {
         ...tabSelectedStyles,

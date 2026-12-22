@@ -1,11 +1,11 @@
 export const typographyStyleVariants = {
   'title-xxl': {
-    fontSize: 64,
+    fontSize: { _: 50, sm: 62 },
     fontWeight: 'title',
     lineHeight: 'title',
   },
   'title-xl': {
-    fontSize: 44,
+    fontSize: { _: 42, sm: 46 },
     fontWeight: 'title',
     lineHeight: 'title',
   },
@@ -15,12 +15,12 @@ export const typographyStyleVariants = {
     lineHeight: 'spacedTitle',
   },
   'title-md': {
-    fontSize: 26,
+    fontSize: 28,
     fontWeight: 'title',
     lineHeight: 'spacedTitle',
   },
   'title-sm': {
-    fontSize: 22,
+    fontSize: 24,
     fontWeight: 'title',
     lineHeight: 'spacedTitle',
   },
@@ -41,6 +41,11 @@ export const typographyStyleVariants = {
   },
   'p-small': {
     fontSize: 14,
+    fontWeight: 'base',
+    lineHeight: 'base',
+  },
+  'p-xsmall': {
+    fontSize: 12,
     fontWeight: 'base',
     lineHeight: 'base',
   },

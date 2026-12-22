@@ -25,7 +25,7 @@ const layoutVariant = variant({
   prop: 'layout',
   defaultVariant: 'standard',
   base: {
-    borderRadius: 'sm',
+    borderRadius: 'xl',
     p: 24,
     columnGap: 16,
     display: 'grid',

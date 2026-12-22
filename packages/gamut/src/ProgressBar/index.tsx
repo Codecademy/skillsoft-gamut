@@ -62,16 +62,16 @@ const progressBarSizeVariants = variant({
     },
     md: {
       height: '8px',
-      borderRadius: 'md',
+      borderRadius: 'sm',
     },
     lg: {
       height: '18px',
-      borderRadius: 'lg',
+      borderRadius: 'sm',
       fontSize: 14,
     },
     xl: {
       height: '36px',
-      borderRadius: 'xl',
+      borderRadius: 'md',
     },
   },
 });

@@ -16,6 +16,7 @@ const animateFunction = `cubic-bezier(0.075, 0.82, 0.165, 1)`;
 const SkipToContentLink = styled.a`
   color: ${themed('colors.text-default')};
   background-color: ${themed('colors.surface-raised')};
+  border-radius: ${themed('borderRadii.lg')};
   cursor: pointer;
   display: flex;
   font-weight: ${themed('fontWeight.title')};

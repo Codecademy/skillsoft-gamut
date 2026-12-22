@@ -1,4 +1,5 @@
 import styled from '@emotion/styled';
+import { theme } from '@skillsoft/gamut-styles';
 import type { StyleProps } from '@skillsoft/variance';
 import type { ChangeEvent, TextareaHTMLAttributes } from 'react';
 import { forwardRef, useState } from 'react';
@@ -25,7 +26,7 @@ const StyledTextArea = styled.textarea<TextAreaProps>`
   ${formFieldStyles}
   ${conditionalStyles}
   position: initial;
-  border-radius: 'md';
+  border-radius: ${theme.borderRadii.md};
 `;
 
 export const TextArea = forwardRef<HTMLTextAreaElement, TextWrapperProps>(
