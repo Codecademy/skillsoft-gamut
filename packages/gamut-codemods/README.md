@@ -69,7 +69,7 @@ A run ends with three things:
 Every skillsoft-gamut pull request publishes installable previews through pkg.pr.new. To test a migration against one:
 
 1. Get the PR head's full commit SHA: `gh pr view <n> --json headRefOid --jq .headRefOid`.
-2. Run the codemod with `--target=commit:<sha>`. It pins each `@skillsoft/*` package to `https://pkg.pr.new/Codecademy/skillsoft-gamut/<pkg>@<sha>`, the same URL the previews use for each other, so yarn installs one copy of each package. The codemod keeps any `@skillsoft/*` entry that's already there, so you can still pin by hand if you need to.
+2. Run the codemod with `--target=commit:<sha>`, where `<sha>` is the full 40-character PR head (`gh pr view <n> --json headRefOid`). A short SHA is rejected. It pins each `@skillsoft/*` package to `https://pkg.pr.new/Codecademy/skillsoft-gamut/<pkg>@<sha>`, the same URL the previews use for each other, so yarn installs one copy of each package. The codemod keeps any `@skillsoft/*` entry that's already there, so you can still pin by hand if you need to.
 
 Don't pin the PR-number tarball (`@<pr>.tgz`). Its URL is a different string from the one the previews depend on, so yarn installs a second copy of `gamut-styles`, `variance`, and the rest under `@skillsoft/gamut/node_modules`. The codemod rejects `pr:<n>` for this reason.
 
@@ -120,6 +120,8 @@ It maps today's color names (`text`, `primary`, `background-current`, …) onto 
 
 A name left in place is still an old name, so it fails the type check until someone picks its role. The leftovers report lists every `color-roles:` comment still in the code; delete each one once its name is resolved.
 
+The renames can make a line longer than your formatter's limit (`coreTheme` → `codecademyTheme` adds 6 characters). The codemod doesn't format the files it changes, so run your formatter on them afterwards, for example `npx prettier --write <changed files>`.
+
 It looks for color names where a color goes: the color props (`color`, `textColor`, `bg`, `borderColor`, `borderColor{X,Y,Left,Right,Top,Bottom}`, and BarChart's `styleConfig` color keys) on Gamut components and in Gamut's style helpers (`css()`, `variant()`, `states()`), including ternaries, `&&`, and responsive objects and arrays; `theme.colors.x` and `theme.colors['x']`, also through `props.theme`, `useTheme()`, a variable holding `theme.colors`, or `colors` destructured from the theme; a mode's colors (`theme.modes.dark.x`, `modes[mode]['x']`, and the active colors and modes from `useColorModes()`); keys destructured from any of those; `getColorValue('x')` from `useColorModes()` and `theme._getColorValue('x')`; `themed('colors.x')`; and `var(--color-x)` in strings. `variant="primary"` and other strings that only look like color names are left alone.
 
 It only rewrites a color prop where Gamut reads it. A component counts as Gamut's when it's imported from a Gamut package (any subpath, so `@skillsoft/gamut/dist/Card` too) or is a `styled()` wrapper of one in the same file.
@@ -135,7 +137,9 @@ Some component props changed values too (`presets/color-roles/components.ts`):
 - A variant set from a variable gets a warning listing the values that changed.
 - An Alert anywhere adds a checklist item. Its `general`, `success` and `error` fills are light tints now, so custom children with light text need a look.
 
-Platform's code-editor colors (`editor-keyword`, `editor-ui-background`, …) are retired. No role replaces them, so every use gets a comment, stylesheets included. Old themes move to the themes that replace them: `coreTheme`, `platformTheme` and `adminTheme` to `codecademyTheme`, and `percipioTheme` and `lxStudioTheme` to `gamutTheme`. A `<GamutProvider theme={platformTheme}>` becomes `theme={codecademyTheme}` with a comment: `platformTheme` started in dark mode, and `codecademyTheme` starts light.
+Platform's code-editor colors (`editor-keyword`, `editor-ui-background`, …) are retired. No role replaces them, so every use gets a comment, stylesheets included. `lxStudioPalette` is removed. When nothing else in a file uses its import, the import goes, and each `...lxStudioPalette` spread is removed with a `color-roles:` comment in its place. Theme values that named its colors need a role, which the comment says. `lxStudioColors` and `lxStudioBorderRadii` keep their import and warn, because someone has to pick each replacement.
+
+Old themes move to the themes that replace them: `coreTheme`, `platformTheme` and `adminTheme` to `codecademyTheme`, and `percipioTheme` and `lxStudioTheme` to `gamutTheme`. A `<GamutProvider theme={platformTheme}>` becomes `theme={codecademyTheme}` with a comment: `platformTheme` started in dark mode, and `codecademyTheme` starts light.
 
 For an old palette color, the use comes from the prop (`bg` is a fill), the style key (`backgroundColor`), or the CSS property in a template (`border: 1px solid ${…}` is a border). A color inside a function (`linear-gradient(…)`, `rgba(…)`) or under a property that isn't a fill, text or border (`box-shadow`, `fill`) has no known use, so it gets a comment.
 
