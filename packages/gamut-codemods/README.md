@@ -58,6 +58,8 @@ npx @skillsoft/gamut-codemods scope-swap . --target=commit:2141c94e20ffb9ecf7bb4
 npx @skillsoft/gamut-codemods scope-swap . --target=^0.0.1 --only=moved-exports,scope-rename
 ```
 
+The codemod walks every path it's given, apart from build output and caches, and has no exclude option. In a repo with folders that must not change (stubs, scripts, generated output), pass the source folders instead of `.`, for example `npx @skillsoft/gamut-codemods color-roles src app`.
+
 A run ends with three things:
 
 1. **Warnings**, prefixed with the migration name, e.g. `[moved-exports] src/Player.test.tsx:12 mock of '@codecademy/gamut' stubs Video/VideoProps`. Each one says what to do.
