@@ -593,6 +593,8 @@ const unconvertedValues = (
     );
   });
   if (spreads) {
+    /* Set once a declaration is warned: the elements below are marked only then. */
+    let declarationWarned = false;
     root.find(j.TSPropertySignature).forEach((path) => {
       const key = path.node.key as { type: string; name?: string };
       if (key.type !== 'Identifier' || !key.name) return;
@@ -617,7 +619,34 @@ const unconvertedValues = (
             ', '
           )}), and it reaches a Gamut component through a spread, so it was not converted. Change the type by hand.`
       );
+      declarationWarned = true;
     });
+
+    /*
+      Each Gamut element that takes a spread is marked where TypeScript reports
+      its conflict: at a `size` it sets itself, otherwise at the element.
+    */
+    if (declarationWarned)
+      root.find(j.JSXOpeningElement).forEach((path) => {
+        const element = path.node as any;
+        if (element.name?.type !== 'JSXIdentifier') return;
+        if (!locals.has(element.name.name)) return;
+        const attrs = (element.attributes ?? []) as any[];
+        if (!attrs.some((a) => a.type === 'JSXSpreadAttribute')) return;
+        const size = attrs.find(
+          (a) =>
+            a.type === 'JSXAttribute' &&
+            a.name?.type === 'JSXIdentifier' &&
+            a.name.name === 'size'
+        );
+        const { name } = element.name;
+        warn(
+          size ?? element,
+          size
+            ? `<${name}> sets size and also takes a spread, and the spread's size is typed with old values. Check this line by hand.`
+            : `<${name}> takes its props through a spread, and the spread's size is typed with old values. Check this element by hand.`
+        );
+      });
   }
 
   root.find(j.AssignmentPattern).forEach((path) => {

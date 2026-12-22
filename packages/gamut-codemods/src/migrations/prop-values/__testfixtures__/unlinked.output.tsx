@@ -9,5 +9,5 @@ export const Dropdown = ({ size, defaultPosition = 'bottom-end' }: Props) => {
   const buttonStyleProps = { size };
   const side: 'left' | 'right' = 'left';
   const alignment = /* prop-values: This template `top-${side}` builds old alignment values ('top-left', 'top-right'), so it was not converted. Check which ones it can produce, then update it by hand. */ `top-${side}`;
-  return <FillButton {...buttonStyleProps}>{alignment}{defaultPosition}</FillButton>;
+  return /* prop-values: <FillButton> takes its props through a spread, and the spread's size is typed with old values. Check this element by hand. */ <FillButton {...buttonStyleProps}>{alignment}{defaultPosition}</FillButton>;
 };
