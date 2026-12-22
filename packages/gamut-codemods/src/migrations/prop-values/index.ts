@@ -16,6 +16,7 @@ import {
   type StringNode,
 } from '../../lib/module-strings';
 import type { Edit, SpliceMigration, Warn } from '../../lib/types';
+import { aliasBases } from './aliases';
 
 /* A loosely typed AST node, for the checks that read its fields. */
 type Node = { type: string; [key: string]: any };
@@ -132,12 +133,8 @@ const markEdit = (source: string, at: number, message: string): Edit[] => {
 
 const SCRIPT_EXTENSIONS = ['.tsx', '.ts', '.jsx', '.js'];
 
-/*
-  The script file a relative import names, if there is one. Stylesheets and
-  other assets are skipped: they are not TypeScript and can't export wrappers.
-*/
-const resolveImport = (from: string, spec: string): string | undefined => {
-  const base = nodePath.resolve(nodePath.dirname(from), spec);
+/* The script file at `base`, or the index file in it. Stylesheets are not script files. */
+const resolveFile = (base: string): string | undefined => {
   const candidates = [
     base,
     ...SCRIPT_EXTENSIONS.map((ext) => `${base}${ext}`),
@@ -151,6 +148,21 @@ const resolveImport = (from: string, spec: string): string | undefined => {
   );
 };
 
+/*
+  The script file an import names: a relative path, or a path alias from the
+  governing tsconfig. Anything else (a package, a stylesheet) gives none.
+*/
+const resolveImport = (from: string, spec: string): string | undefined => {
+  if (spec.startsWith('.')) {
+    return resolveFile(nodePath.resolve(nodePath.dirname(from), spec));
+  }
+  for (const base of aliasBases(from, spec)) {
+    const file = resolveFile(base);
+    if (file) return file;
+  }
+  return undefined;
+};
+
 /* Parses an imported file, or returns undefined if it can't be read or parsed. */
 const parseImport = (j: JSCodeshift, file: string) => {
   try {
@@ -161,11 +173,107 @@ const parseImport = (j: JSCodeshift, file: string) => {
 };
 
 /*
+  A function component's props that it hands straight to a Gamut prop:
+  `({ inputSize = \'sm\' }) => <DatePicker inputSize={inputSize} />` forwards
+  `inputSize` to DatePicker's `inputSize`. Keyed by the outer prop name.
+*/
+type Forwarded = Map<string, { component: string; prop: string }>;
+
+const isFunction = (node: any) =>
+  !!node &&
+  (node.type === 'ArrowFunctionExpression' ||
+    node.type === 'FunctionExpression' ||
+    node.type === 'FunctionDeclaration');
+
+/* The functions a file exports, by export name ('default' for the default export). */
+const exportedFunctions = (j: JSCodeshift, target: Collection) => {
+  const named = new Map<string, any>();
+  target.find(j.FunctionDeclaration).forEach((path) => {
+    if (path.node.id) named.set(path.node.id.name, path.node);
+  });
+  target.find(j.VariableDeclarator).forEach((path) => {
+    const node = path.node as any;
+    if (node.id?.type === 'Identifier' && isFunction(node.init)) {
+      named.set(node.id.name, node.init);
+    }
+  });
+  const out = new Map<string, any>();
+  target.find(j.ExportNamedDeclaration).forEach((exp) => {
+    const d = exp.node.declaration as any;
+    if (d?.type === 'FunctionDeclaration' && d.id) out.set(d.id.name, d);
+    if (d?.type === 'VariableDeclaration') {
+      for (const v of d.declarations ?? []) {
+        if (v.id?.type === 'Identifier' && isFunction(v.init)) {
+          out.set(v.id.name, v.init);
+        }
+      }
+    }
+  });
+  target.find(j.ExportDefaultDeclaration).forEach((exp) => {
+    const d = exp.node.declaration as any;
+    if (isFunction(d)) out.set('default', d);
+    else if (d?.type === 'Identifier' && named.has(d.name)) {
+      out.set('default', named.get(d.name));
+    }
+  });
+  return out;
+};
+
+/* The Gamut props a function's own props reach unchanged. */
+const forwardedBy = (
+  j: JSCodeshift,
+  fn: any,
+  targetLocals: Map<string, string>,
+  config: ComponentPropChanges
+): Forwarded => {
+  const forwarded: Forwarded = new Map();
+  const first = fn.params?.[0];
+  if (first?.type !== 'ObjectPattern') return forwarded;
+  const outerOf = new Map<string, string>();
+  for (const prop of first.properties ?? []) {
+    if (prop.type !== 'ObjectProperty' || prop.key?.type !== 'Identifier') {
+      continue;
+    }
+    const value =
+      prop.value?.type === 'AssignmentPattern' ? prop.value.left : prop.value;
+    if (value?.type === 'Identifier') outerOf.set(value.name, prop.key.name);
+  }
+  if (outerOf.size === 0) return forwarded;
+  j(fn)
+    .find(j.JSXOpeningElement)
+    .forEach((path) => {
+      const element = path.node;
+      if (element.name.type !== 'JSXIdentifier') return;
+      const component = targetLocals.get(element.name.name);
+      if (!component) return;
+      const props = config.components[component] ?? {};
+      for (const attr of element.attributes ?? []) {
+        if (
+          attr.type !== 'JSXAttribute' ||
+          attr.name.type !== 'JSXIdentifier'
+        ) {
+          continue;
+        }
+        const value = attr.value as any;
+        if (value?.type !== 'JSXExpressionContainer') continue;
+        if (value.expression?.type !== 'Identifier') continue;
+        const outer = outerOf.get(value.expression.name);
+        if (!outer || !hasOwn(props, attr.name.name)) continue;
+        forwarded.set(outer, { component, prop: attr.name.name });
+      }
+    });
+  return forwarded;
+};
+
+/*
   Local names this file imports that are exported wrappers of a table
   component in another file: `export const AccessibleStrokeButton =
   styled(StrokeButton)…` makes `<AccessibleStrokeButton size="small">` a
   call to StrokeButton with an old value. Those are warned, not converted:
   the wrapper may not pass the prop through.
+
+  Imported forwarders (see `Forwarded`) are returned too: their values are
+  converted at the call site, since they pass them on unchanged.
 */
 const importedWrappers = (
   j: JSCodeshift,
@@ -174,15 +282,18 @@ const importedWrappers = (
   filePath: string | undefined
 ) => {
   const wrappers = new Map<string, { wrapper: string; component: string }>();
-  if (!filePath) return wrappers;
+  const forwarders = new Map<string, Forwarded>();
+  if (!filePath) return { wrappers, forwarders };
   root.find(j.ImportDeclaration).forEach((decl) => {
     const spec = decl.node.source.value;
-    if (typeof spec !== 'string' || !spec.startsWith('.')) return;
+    if (typeof spec !== 'string') return;
     const file = resolveImport(filePath, spec);
     if (!file) return;
     const target = parseImport(j, file);
     if (!target) return;
     const targetLocals = componentLocals(j, target, config, () => {});
+
+    /* Exported name -> the table component it wraps, for styled() aliases. */
     const exported = new Map<string, string>();
     target.find(j.ExportNamedDeclaration).forEach((exp) => {
       const declaration = exp.node.declaration as
@@ -195,19 +306,40 @@ const importedWrappers = (
         if (d.id?.name && component) exported.set(d.id.name, component);
       }
     });
+    target.find(j.ExportDefaultDeclaration).forEach((exp) => {
+      const d = exp.node.declaration as any;
+      const component =
+        d?.type === 'Identifier' ? targetLocals.get(d.name) : wrappedName(d);
+      if (component) exported.set('default', component);
+    });
+
+    const forwardingFns = exportedFunctions(j, target);
+    const forwardedOf = new Map<string, Forwarded>();
+    for (const [name, fn] of forwardingFns) {
+      const forwarded = forwardedBy(j, fn, targetLocals, config);
+      if (forwarded.size > 0) forwardedOf.set(name, forwarded);
+    }
+
     for (const specifier of decl.node.specifiers ?? []) {
-      if (specifier.type !== 'ImportSpecifier') continue;
-      const wrapper = nameOf(specifier.imported);
-      const component = exported.get(wrapper);
+      let exportName: string | undefined;
+      if (specifier.type === 'ImportDefaultSpecifier') exportName = 'default';
+      else if (specifier.type === 'ImportSpecifier') {
+        exportName = nameOf(specifier.imported);
+      }
+      if (!exportName) continue;
+      const local = nameOf(specifier.local ?? specifier.imported);
+      const forwarded = forwardedOf.get(exportName);
+      if (forwarded) {
+        forwarders.set(local, forwarded);
+        continue;
+      }
+      const component = exported.get(exportName);
       if (component) {
-        wrappers.set(nameOf(specifier.local ?? specifier.imported), {
-          wrapper,
-          component,
-        });
+        wrappers.set(local, { wrapper: local, component });
       }
     }
   });
-  return wrappers;
+  return { wrappers, forwarders };
 };
 
 /* Only the parts of an expression that can carry the prop's value. */
@@ -588,6 +720,40 @@ const warnWrapperCall = (
   }
 };
 
+/*
+  Attributes of a forwarder: converted like the Gamut prop each one feeds,
+  under the forwarder's own prop name. A rename of the Gamut prop doesn't
+  apply, since the forwarder keeps its name.
+*/
+const forwardedEdits = (
+  element: JSXOpeningElement,
+  forwarded: Forwarded,
+  config: ComponentPropChanges,
+  source: string,
+  warn: Warn,
+  path: ASTPath<JSXOpeningElement>
+): Edit[] => {
+  const name = element.name.type === 'JSXIdentifier' ? element.name.name : '';
+  const edits: Edit[] = [];
+  for (const attr of element.attributes ?? []) {
+    if (attr.type !== 'JSXAttribute' || attr.name.type !== 'JSXIdentifier') {
+      continue;
+    }
+    const target = forwarded.get(attr.name.name);
+    if (!target) continue;
+    const change = config.components[target.component]?.[target.prop];
+    if (!change?.values) continue;
+    edits.push(
+      ...attributeEdits(attr, { values: change.values }, name, {
+        source,
+        warn,
+        path,
+      })
+    );
+  }
+  return edits;
+};
+
 export const propValues: SpliceMigration = {
   name: 'prop-values',
   kind: 'splice',
@@ -598,7 +764,12 @@ export const propValues: SpliceMigration = {
     if (!config) return [];
 
     const locals = componentLocals(j, root, config, warn);
-    const wrappers = importedWrappers(j, root, config, filePath);
+    const { wrappers, forwarders } = importedWrappers(
+      j,
+      root,
+      config,
+      filePath
+    );
 
     /*
       A warning also leaves a marker at its node, for the leftovers report.
@@ -621,6 +792,13 @@ export const propValues: SpliceMigration = {
         if (element.name.type !== 'JSXIdentifier') return;
         const component = locals.get(element.name.name);
         const wrapped = wrappers.get(element.name.name);
+        const forwarded = forwarders.get(element.name.name);
+        if (forwarded && !component) {
+          edits.push(
+            ...forwardedEdits(element, forwarded, config, source, flag, path)
+          );
+          return;
+        }
         if (wrapped && !component) {
           warnWrapperCall(element, wrapped, flag, config);
           return;
