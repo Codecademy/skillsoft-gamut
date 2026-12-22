@@ -112,14 +112,15 @@ export const ROLES: Role[] = [
     group: 'surface',
     light: at('neutral-light', 200),
     dark: boundary('black'),
-    usage: 'Wells, insets, code blocks — anything recessed into the page.',
+    usage:
+      'Areas recessed into the page, such as wells, insets, code blocks, and disabled fields.',
   },
   {
     token: 'surface-default',
     group: 'surface',
     light: at('neutral-light', 100),
     dark: at('neutral-dark', 1100),
-    usage: 'The page background — the base every other surface elevates from.',
+    usage: 'The page background, under every other surface.',
   },
   {
     token: 'surface-raised',
@@ -127,36 +128,38 @@ export const ROLES: Role[] = [
     light: boundary('white'),
     dark: at('neutral-dark', 1000),
     usage:
-      'The lighter surface step, not a depth: cards, menus, dialogs, fields, and flat bordered sections. Shadow, not the fill, says how high something sits.',
+      'Cards, menus, dialogs, fields, and flat bordered sections. The color alone is too faint to look raised, so pair it with a border, and add a shadow if it floats over the page.',
   },
   {
     token: 'surface-success',
     group: 'surface',
     light: at('success', 200),
     dark: at('success', 1000),
-    usage: 'The success tint behind an alert or inline confirmation.',
+    usage:
+      'The background of a success message, such as an alert or an inline confirmation.',
   },
   {
     token: 'surface-warning',
     group: 'surface',
     light: at('warning', 200),
     dark: at('warning', 1000),
-    usage: 'The warning tint behind an alert or inline caution.',
+    usage:
+      'The background of a warning message, such as an alert or an inline caution.',
   },
   {
     token: 'surface-error',
     group: 'surface',
     light: at('danger', 200),
     dark: at('danger', 1000),
-    usage: 'The error tint behind an alert or inline validation message.',
+    usage:
+      'The background of an error message, such as an alert or inline validation.',
   },
   {
     token: 'surface-brand',
     group: 'surface',
     light: at('neutral-light', 100),
     dark: at('neutral-dark', 1100),
-    usage:
-      'The two-color brand gradient. The color is the flat fallback; the gradient ships as --gradient-surface-brand.',
+    usage: 'The two-color brand gradient. This color is its flat fallback.',
     gradient: {
       light: {
         circles: [
@@ -178,7 +181,7 @@ export const ROLES: Role[] = [
     light: at('neutral-light', 100),
     dark: at('neutral-dark', 1100),
     usage:
-      'The one-color brand gradient, for backgrounds behind real text. Ships as --gradient-surface-brand-subtle.',
+      'The one-color brand gradient, for backgrounds behind body text. This color is its flat fallback.',
     gradient: {
       light: {
         circles: [
@@ -207,7 +210,7 @@ export const ROLES: Role[] = [
     group: 'text',
     light: at('neutral-dark', 1000),
     dark: at('neutral-light', 200),
-    usage: 'Body copy and headings.',
+    usage: 'Body text and headings.',
     floor: AA_TEXT,
     against: ALL_SURFACES,
   },
@@ -216,7 +219,8 @@ export const ROLES: Role[] = [
     group: 'text',
     light: at('neutral-dark', 800),
     dark: at('neutral-light', 400),
-    usage: 'Secondary text — descriptions, metadata, helper copy.',
+    usage:
+      'Secondary text, such as descriptions, metadata, placeholders, and helper text.',
     floor: AA_TEXT,
     against: ALL_SURFACES,
   },
@@ -225,7 +229,8 @@ export const ROLES: Role[] = [
     group: 'text',
     light: at('neutral-light', 200),
     dark: at('neutral-dark', 1000),
-    usage: 'Labels on a filled control — action-primary, -neutral, -danger.',
+    usage:
+      'Labels on a control filled with action-primary, action-neutral, or action-danger.',
     floor: AA_TEXT,
     against: ['action-primary', 'action-neutral', 'action-danger'],
   },
@@ -243,7 +248,7 @@ export const ROLES: Role[] = [
     group: 'text',
     light: at('warning', 900),
     dark: at('warning', 300),
-    usage: 'Warning text and icons. Always with an icon.',
+    usage: 'Warning text and icons. Always pair warning text with an icon.',
     floor: AA_TEXT,
     against: [...ELEVATION, 'surface-warning'],
   },
@@ -263,7 +268,7 @@ export const ROLES: Role[] = [
     group: 'border',
     light: at('neutral-dark', 1100),
     dark: at('neutral-light', 100),
-    usage: 'Emphasis — an active field, a selected row.',
+    usage: 'Emphasized borders, such as a hovered field or a selected item.',
     floor: AA_NON_TEXT,
     against: ALL_SURFACES,
   },
@@ -272,7 +277,8 @@ export const ROLES: Role[] = [
     group: 'border',
     light: at('neutral-dark', 600),
     dark: at('neutral-light', 600),
-    usage: 'Any border that carries meaning — control outlines, field borders.',
+    usage:
+      'Borders that carry meaning, such as control outlines and field borders.',
     floor: AA_NON_TEXT,
     against: ALL_SURFACES,
   },
@@ -281,7 +287,8 @@ export const ROLES: Role[] = [
     group: 'border',
     light: at('neutral-dark', 300),
     dark: at('neutral-light', 900),
-    usage: 'Decorative hairlines — table rules, dividers. Contrast-exempt.',
+    usage:
+      'Decorative lines, such as table rules, dividers, and card edges. No contrast minimum.',
   },
 
   /* actions */
@@ -295,8 +302,8 @@ export const ROLES: Role[] = [
         dark: at(slot, 400),
         usage:
           slot === 'primary'
-            ? 'Primary interactive fills, strokes, links and focus rings.'
-            : 'Destructive actions — delete, remove, revoke.',
+            ? 'Fills, strokes, links, and focus rings for primary actions.'
+            : 'Destructive actions, such as delete, remove, and revoke.',
         floor: AA_NON_TEXT,
         against: ELEVATION,
       },
@@ -305,7 +312,7 @@ export const ROLES: Role[] = [
         group: 'action',
         light: at(slot, 900),
         dark: at(slot, 300),
-        usage: `Hover for ${token}.`,
+        usage: `The hover state of ${token}.`,
         floor: AA_NON_TEXT,
         against: ELEVATION,
       },
@@ -314,7 +321,7 @@ export const ROLES: Role[] = [
         group: 'action',
         light: at(slot, 1000),
         dark: at(slot, 200),
-        usage: `Pressed for ${token}.`,
+        usage: `The pressed state of ${token}.`,
         floor: AA_NON_TEXT,
         against: ELEVATION,
       },
@@ -325,7 +332,7 @@ export const ROLES: Role[] = [
     group: 'action',
     light: at('neutral-dark', 1000),
     dark: at('neutral-light', 200),
-    usage: 'The neutral action fill. Button variant="secondary" resolves here.',
+    usage: 'Neutral actions, such as Button variant="secondary".',
     floor: AA_NON_TEXT,
     against: ELEVATION,
   },
@@ -334,7 +341,7 @@ export const ROLES: Role[] = [
     group: 'action',
     light: at('neutral-dark', 1100),
     dark: at('neutral-light', 100),
-    usage: 'Hover for action-neutral.',
+    usage: 'The hover state of action-neutral.',
     floor: AA_NON_TEXT,
     against: ELEVATION,
   },
@@ -343,7 +350,7 @@ export const ROLES: Role[] = [
     group: 'action',
     light: boundary('black'),
     dark: boundary('white'),
-    usage: 'Pressed for action-neutral.',
+    usage: 'The pressed state of action-neutral.',
     floor: AA_NON_TEXT,
     against: ELEVATION,
   },
@@ -353,7 +360,7 @@ export const ROLES: Role[] = [
     light: at('neutral-light', 400),
     dark: at('neutral-dark', 800),
     usage:
-      'The disabled fill for every action variant. Contrast-exempt (inactive control).',
+      'The fill of a disabled button, and the label and outline of a disabled field. No contrast minimum.',
   },
 
   /* state veils: one hue, three strengths */
@@ -364,9 +371,10 @@ export const ROLES: Role[] = [
       light: veil('primary', 600, STATE_ALPHA[token]),
       dark: veil('primary', 600, STATE_ALPHA[token]),
       usage: {
-        'state-hover': 'Rest → hover on rows, tabs, chips, menu items.',
-        'state-pressed': 'Hover → pressed on the same elements.',
-        'state-selected': 'The persistent "this one is chosen" tint.',
+        'state-hover': 'Hovered rows, tabs, chips, and menu items.',
+        'state-pressed': 'Pressed rows, tabs, chips, and menu items.',
+        'state-selected':
+          'Selected items, such as the current page in pagination or a chosen option in a menu.',
       }[token],
     })
   ),
@@ -393,7 +401,7 @@ export const ROLES: Role[] = [
       group: 'viz',
       light,
       dark,
-      usage: `Categorical series ${i + 1}.`,
+      usage: `Chart series ${i + 1} of 8, for series with no order.`,
       floor: AA_NON_TEXT,
       against: ['surface-default'],
     })
@@ -411,7 +419,7 @@ export const ROLES: Role[] = [
       group: 'viz',
       light: at('primary', light),
       dark: at('primary', dark),
-      usage: `Sequential step ${i + 1}, low to high.`,
+      usage: `Step ${i + 1} of 4 for ordered chart values, from low to high.`,
       floor: AA_NON_TEXT,
       against: ['surface-default'],
     })
@@ -421,7 +429,8 @@ export const ROLES: Role[] = [
    * Shadows: depth colors, all alpha and contrast-exempt. Key and ambient are
    * the two box-shadow layers every elevation composes; depth comes from the
    * elevation's geometry, so the color is the same at every level. The scrim
-   * is a fill for the element behind a modal, not a box-shadow color.
+   * is a fill for the element behind a modal, not a box-shadow color. Ambient
+   * is transparent where a theme has no soft falloff.
    */
   {
     token: 'shadow-key',
@@ -429,7 +438,7 @@ export const ROLES: Role[] = [
     light: veil('neutral-dark', 1100, SHADOW_ALPHA['shadow-key'].light),
     dark: { ref: 'black', alpha: SHADOW_ALPHA['shadow-key'].dark },
     usage:
-      'The tight, darker layer of an elevation shadow. Box-shadow color only; the elevation supplies offset and blur.',
+      'The tight, darker layer of an elevation shadow. The elevation supplies the offset and blur.',
   },
   {
     token: 'shadow-ambient',
@@ -437,14 +446,14 @@ export const ROLES: Role[] = [
     light: veil('neutral-dark', 1100, SHADOW_ALPHA['shadow-ambient'].light),
     dark: { ref: 'black', alpha: SHADOW_ALPHA['shadow-ambient'].dark },
     usage:
-      'The wide, soft layer of an elevation shadow, always paired with shadow-key. Transparent where a theme has no soft falloff.',
+      'The wide, soft layer of an elevation shadow. Always pair it with shadow-key.',
   },
   {
     token: 'shadow-scrim',
     group: 'shadow',
     light: { ref: 'black', alpha: SHADOW_ALPHA['shadow-scrim'].light },
     dark: { ref: 'black', alpha: SHADOW_ALPHA['shadow-scrim'].dark },
-    usage: 'The scrim behind modals and dialogs. Mode-independent.',
+    usage: "The layer behind a modal or dialog. It's the same in both modes.",
   },
 ];
 
