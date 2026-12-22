@@ -105,7 +105,9 @@ export const aliasBases = (file: string, spec: string): string[] => {
     }
     if (captured === undefined) continue;
     for (const target of targets) {
-      bases.push(nodePath.resolve(project.base, target.replace('*', captured)));
+      bases.push(
+        nodePath.resolve(project.base, target.split('*').join(captured))
+      );
     }
   }
   return bases;

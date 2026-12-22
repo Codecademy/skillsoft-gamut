@@ -7420,6 +7420,11 @@ __metadata:
     "@skillsoft/gamut": "workspace:*"
     "@types/jscodeshift": "npm:^17.3.0"
     jscodeshift: "npm:^17.3.0"
+  peerDependencies:
+    typescript: ">=5.0.0"
+  peerDependenciesMeta:
+    typescript:
+      optional: true
   bin:
     gamut-codemods: ./dist/bin.js
   languageName: unknown
