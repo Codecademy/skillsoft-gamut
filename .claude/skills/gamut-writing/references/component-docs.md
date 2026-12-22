@@ -17,9 +17,9 @@ Conventions for component pages on the docs site (`packages/gamut-docs`), plus t
 
 A component page lives at `packages/gamut-docs/src/content/docs/components/<category>/<component-name>.mdx`, named in kebab case (`radial-progress.mdx`).
 
-Categories group components by what they do, not by atomic-design tier: `actions`, `containers`, `data-display`, `feedback`, `inputs-and-forms`, `media-and-assets`, `navigation`, `overlays`, `status`, `typography`, `utilities`. A component family can get its own folder inside a category, such as `actions/Buttons/`.
+Categories group components by what they do, not by atomic-design tier: `actions`, `containers`, `data-display`, `feedback`, `inputs-and-forms`, `media`, `navigation`, `overlays`, `status`, `typography`, `utilities`. A component family can get its own folder inside a category, such as `actions/Buttons/`.
 
-A page added under a `components/` category appears in the sidebar automatically. A page added under `guides/` needs its slug added to the `Guides` section of `packages/gamut-docs/astro.config.mjs`.
+A page added under a `components/` category appears in the sidebar automatically, except in Data display and Inputs & forms, which list their pages by hand. A page added elsewhere needs its slug added to its section in `packages/gamut-docs/astro.config.mjs`, unless that section autogenerates its sidebar from a folder.
 
 ## Pages and stories
 
@@ -41,30 +41,33 @@ Storybook also generates a docs page for each story group from the component's p
 
 ## Frontmatter and header
 
-Frontmatter takes only `title` and `description`. The `description` says what the component is, in one sentence.
+Frontmatter takes `title`, `description`, `status` and `source`. The `description` says what the component is, in one sentence.
 
-The header is a plain-text line directly after the imports, not a component:
+The site shows `status` and `source` as the header line, directly under the page title and above any tab bar. Don't write a status line in the page body.
 
 ```mdx
 ---
 title: Badge
 description: A small, read-only label for statuses, attributes, or emphasized information.
+status: Current
+source: https://github.com/Codecademy/skillsoft-gamut/blob/main/packages/gamut/src/Badge
 ---
 
-import FigmaEmbed from '~/components/FigmaEmbed.astro';
 import StoryEmbed from '~/components/StoryEmbed.astro';
 
-**Status:** Current · [Figma](https://www.figma.com/file/…?node-id=29959-39721) · [Source](https://github.com/Codecademy/gamut/blob/main/packages/gamut/src/Badge)
+## Usage
 ```
 
-Status values carry a promise to the reader, so pick deliberately rather than defaulting:
+A component split into tabs, such as GridForm, is a folder whose pages each set `tab` (`overview`, `usage`, `tokens` or `reference`), with the Overview as its `index` page. Set `status` and `source` on the Overview only; every tab shows the Overview's values. See the "Pages split into tabs" section of `docs/contributing-components.md` for titles and the sidebar.
+
+Status values carry a promise to the reader, so pick deliberately rather than defaulting. The build rejects any other value:
 
 - `Current`: stable, recommended for use
 - `Updating`: in progress, the API may change
 - `Deprecated`: still supported but slated for deletion; do not use for new work
 - `Static`: reference material, no active development
 
-Drop the Figma link when the component has no design file. The Source link points at the component's directory or file on `main`. Build it from the real path on disk.
+`source` is the GitHub URL of the component's directory or file on `main`: `https://github.com/Codecademy/skillsoft-gamut/blob/main/` followed by its real path on disk.
 
 ## Section backbone for a component page
 
@@ -85,7 +88,7 @@ Every component page follows the same order, described for readers in `getting-s
 
 Some existing pages nest Anatomy as `### Anatomy` under Usage. Match the neighboring pages in the same category.
 
-Do not add a heading to hold two sentences, and do not include a section because the skeleton lists it. An Anatomy section with no diagram is worse than its absence.
+Do not add a heading to hold two sentences, and do not include a section because the skeleton lists it.
 
 ## Writing each section
 
@@ -108,16 +111,12 @@ The **When NOT to use** list is the highest-value part of the page and the one m
 
 Writing this section requires knowing the neighboring components. Look at what else lives in the category and in adjacent categories before claiming a boundary.
 
-**`## Anatomy`** is a Figma frame followed by a numbered list of its parts:
+**`## Anatomy`** is a numbered list of the component's parts:
 
-```mdx
-<FigmaEmbed url="https://www.figma.com/file/…?node-id=29959-39721" />
-
+```markdown
 1. **Leading icon** (optional) — reinforces the badge's message and improves scannability.
 2. **Label** — 1–2 words of read-only status or attribute text.
 ```
-
-The Figma URL must include a `node-id` for the frame. If there is no frame yet, leave a `TODO:` noting that a designer needs to provide one.
 
 **`## Usage examples`** holds goal-first recipes, each an `###` heading named for what the reader is trying to do ("Handling dismissal", "Removing a tag from a list"). Give each one a sentence on when and why, then its embed. A heading followed only by an embed makes the reader guess.
 
@@ -125,12 +124,11 @@ The Figma URL must include a `node-id` for the frame. If there is no frame yet, 
 
 ## Embeds and asides
 
-| Element      | Import                                                   | Use                                                    |
-| ------------ | -------------------------------------------------------- | ------------------------------------------------------ |
-| `StoryEmbed` | `import StoryEmbed from '~/components/StoryEmbed.astro'` | Show a story's live canvas on the page                 |
-| `StoryLink`  | `import StoryLink from '~/components/StoryLink.astro'`   | Link from prose to a story in Storybook                |
-| `FigmaEmbed` | `import FigmaEmbed from '~/components/FigmaEmbed.astro'` | An anatomy diagram; takes a Figma `url` with `node-id` |
-| `Aside`      | `import { Aside } from '@astrojs/starlight/components'`  | A tip or caveat worth interrupting for                 |
+| Element      | Import                                                   | Use                                     |
+| ------------ | -------------------------------------------------------- | --------------------------------------- |
+| `StoryEmbed` | `import StoryEmbed from '~/components/StoryEmbed.astro'` | Show a story's live canvas on the page  |
+| `StoryLink`  | `import StoryLink from '~/components/StoryLink.astro'`   | Link from prose to a story in Storybook |
+| `Aside`      | `import { Aside } from '@astrojs/starlight/components'`  | A tip or caveat worth interrupting for  |
 
 Components work only in `.mdx` pages. In `.md` pages, which cannot import them, use Starlight's `:::tip` or `:::caution` blocks instead of `Aside`, and a page that needs a story embed or link has to be `.mdx`.
 
@@ -175,7 +173,7 @@ Pick the link by where it goes:
 **Another docs page**: link to the page's path on the docs site, with a leading and trailing slash.
 
 ```markdown
-[ColorMode](/concepts/color-modes/)
+[ColorMode](/foundations/color/)
 [Checkbox](/components/inputs-and-forms/checkbox/)
 ```
 

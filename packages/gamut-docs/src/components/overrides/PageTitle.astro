@@ -1,0 +1,48 @@
+---
+/*
+ * Starlight's page title, then the page's status line (`status` and `source`
+ * in frontmatter), then the topic tab bar on a topic page (see
+ * `src/lib/topicTabs.ts`).
+ *
+ * Every tab shows the topic's name as its heading and the Overview's status.
+ * Search indexes the page's own title instead ("Color: Usage"), so a result
+ * names the tab it lands on.
+ */
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+
+import PageStatus from '../PageStatus.astro';
+import { TopicTabs } from '../TopicTabs';
+
+const { topicTabs, starlightRoute } = Astro.locals;
+const { status, source } = topicTabs ?? starlightRoute.entry.data;
+---
+
+{
+  topicTabs ? (
+    <>
+      <h1
+        id="_top"
+        data-pagefind-meta={`title:${starlightRoute.entry.data.title}`}
+      >
+        {topicTabs.topic}
+      </h1>
+      <PageStatus status={status} source={source} />
+      <TopicTabs {...topicTabs} />
+    </>
+  ) : (
+    <>
+      <Default />
+      <PageStatus status={status} source={source} />
+    </>
+  )
+}
+
+<style>
+  h1 {
+    margin-top: 1rem;
+    font-size: var(--sl-text-h1);
+    line-height: var(--sl-line-height-headings);
+    font-weight: 600;
+    color: var(--sl-color-white);
+  }
+</style>

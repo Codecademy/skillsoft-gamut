@@ -1,9 +1,11 @@
 ---
 title: Patterns
 description: Reusable ways of combining two or more components to solve one recurring interaction problem.
+sidebar:
+  label: Overview
 ---
 
-A pattern documents how to combine two or more components to solve one recurring interaction problem — for example, a `FillButton` paired with a `Menu` to build a dropdown. It's not a component on its own, and it's not a [guide](/guides/): it exists because getting the combination right (focus order, ARIA wiring, keyboard behavior) takes more care than assembling two components and hoping.
+A pattern documents how to combine two or more components to solve one recurring interaction problem — for example, a `FillButton` paired with a `Menu` to build a dropdown. It's not a component on its own. It exists because getting the combination right (focus order, ARIA wiring, keyboard behavior) takes more care than assembling two components and hoping.
 
 ## What makes something a pattern
 
@@ -15,4 +17,7 @@ A composition earns a page here only once it clears all three:
 
 A pattern that keeps needing to be documented is usually a missing component. When that's true, the goal is to fold the behavior into the component it's built from and retire the pattern page — not to keep writing about the workaround.
 
-No patterns are documented yet. This section stays empty until a composition clears the bar above.
+## Documented patterns
+
+- [Floating menu](/patterns/floating-menu/)
+- [Forms](/patterns/forms/)

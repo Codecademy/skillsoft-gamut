@@ -1,0 +1,21 @@
+---
+title: 'Color: Tokens'
+description: Every color role on the colors key, with its Gamut theme value in light and dark mode.
+tab: tokens
+---
+
+import DesignTokenTable from '~/components/DesignTokenTable.astro';
+
+**Key**: `colors`
+
+These tables show the Gamut theme's roles. Style with roles; palette colors are what roles point to, and are covered in [Palette](/foundations/color/#palette). See [Usage](/foundations/color/usage/) to pick a role for a job.
+
+Each role is on the `colors` key of the theme object, such as `theme.colors['surface-raised']`, and is also a CSS custom property with a `--color-` prefix, such as `var(--color-surface-raised)`, for stylesheets and pages without React.
+
+## Light mode
+
+<DesignTokenTable token="lightMode" />
+
+## Dark mode
+
+<DesignTokenTable token="darkMode" />

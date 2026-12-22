@@ -12,6 +12,6 @@ Form fields, the scaffolding around them, and the wiring that connects them to f
 - [Form scaffolding](/components/inputs-and-forms/form/) — Form, FormGroup, FormGroupLabel, FormGroupDescription, FormRequiredText
 - [GridForm](/components/inputs-and-forms/gridform/)
 
-See [Building forms](/guides/building-forms/) for a task-oriented walkthrough instead of the per-component reference.
+See the [Forms pattern](/patterns/forms/) for a walkthrough instead of the per-component reference.
 
 `Toggle` lives in [Actions](/components/actions/) instead of here — it's most effective as an immediate on/off action rather than a value collected on form submission.

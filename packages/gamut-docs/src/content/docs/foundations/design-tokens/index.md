@@ -6,14 +6,15 @@ sidebar:
   order: 0
 ---
 
-Every theme exposes the same token categories, each accessible on the Emotion theme object via its own key. The tables on these pages list the Core theme's values. Other themes share the same keys with their own values — see [Themes](/foundations/themes/) for the available themes, or open Storybook's Theme Switcher (paintbrush icon in the toolbar) to browse live values for any theme and color mode.
+Every theme exposes the same token categories, each accessible on the Emotion theme object via its own key. The tables on these pages list the Gamut theme's values. The Codecademy theme uses the same keys with its own values. See [Themes](/foundations/design-tokens/themes/) for both themes, or use Storybook's **Theme** menu (paintbrush icon) to see live values for either theme and color mode.
 
-- [Colors](/foundations/design-tokens/colors/) — `colors`: standard colors, swatches, and color mode aliases.
-- [Typography](/foundations/design-tokens/typography/) — `fontFamily`, `fontSize`, `fontWeight`, and `lineHeight`.
-- [Space](/foundations/design-tokens/space/) — `spacing`.
-- [Layout](/foundations/design-tokens/layout/) — `breakpoints`.
-- [Border radius](/foundations/design-tokens/border-radius/) — `borderRadii`.
-- [Elevation](/foundations/design-tokens/elevation/) — `elevation`: shadow and lift for surfaces like Card.
+- [Themes](/foundations/design-tokens/themes/) — what a theme sets, and the Gamut and Codecademy themes.
+- [Color](/foundations/color/tokens/) — `colors`: every color role in light and dark mode.
+- [Typography](/foundations/typography/tokens/) — `fontFamily`, `fontSize`, `fontWeight`, and `lineHeight`.
+- [Space](/foundations/space/tokens/) — `spacing`.
+- [Layout](/foundations/layout/tokens/) — `breakpoints`.
+- [Border radius](/foundations/border-radius/tokens/) — `borderRadii`.
+- [Elevation](/foundations/elevation/tokens/) — `elevation`: shadow and lift for surfaces like Card.
 
 ## Accessing tokens directly
 
