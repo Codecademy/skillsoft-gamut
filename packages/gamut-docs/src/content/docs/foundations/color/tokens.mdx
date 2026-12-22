@@ -1,21 +1,88 @@
 ---
 title: 'Color: Tokens'
-description: Every color role on the colors key, with its Gamut theme value in light and dark mode.
+description: Every color role and palette color in the Gamut theme, with its light and dark values.
 tab: tokens
 ---
 
-import DesignTokenTable from '~/components/DesignTokenTable.astro';
+import ColorDetailsDark from '~/components/color/ColorDetailsDark.astro';
+import ColorIcons from '~/components/color/ColorIcons.astro';
+import ColorPaletteGrid from '~/components/color/ColorPaletteGrid.astro';
+import ColorRoleFilter from '~/components/color/ColorRoleFilter.astro';
+import ColorRoleTable from '~/components/color/ColorRoleTable.astro';
+
+<ColorDetailsDark />
+<ColorIcons />
 
 **Key**: `colors`
 
-These tables show the Gamut theme's roles. Style with roles; palette colors are what roles point to, and are covered in [Palette](/foundations/color/#palette). See [Usage](/foundations/color/usage/) to pick a role for a job.
+Style with roles, which change with color mode. Palette colors are the colors that roles point to, so don't use them directly.
 
-Each role is on the `colors` key of the theme object, such as `theme.colors['surface-raised']`, and is also a CSS custom property with a `--color-` prefix, such as `var(--color-surface-raised)`, for stylesheets and pages without React.
+A role is written differently depending on where you use it:
 
-## Light mode
+- [System props](/foundations/system-props/): `bg="surface-raised"`
+- Emotion styles: `theme.colors['surface-raised']`
+- CSS: `var(--color-surface-raised)`
 
-<DesignTokenTable token="lightMode" />
+## Roles
 
-## Dark mode
+<ColorRoleFilter />
 
-<DesignTokenTable token="darkMode" />
+### Surface
+
+Backgrounds for the page and containers, such as cards, menus, and alerts.
+
+<ColorRoleTable group="surface" />
+
+### Text
+
+Text and icons. Each one has enough contrast for text on the surfaces it's meant for.
+
+<ColorRoleTable group="text" />
+
+### Border
+
+Control outlines, dividers, and card edges.
+
+<ColorRoleTable group="border" />
+
+### Action
+
+Button fills, links, and focus rings. Most have a hover and a pressed step.
+
+<ColorRoleTable group="action" />
+
+### State
+
+Translucent layers that mark hover, press, and selection on elements with no fill of their own, such as table rows.
+
+<ColorRoleTable group="state" />
+
+### Viz
+
+Chart colors for series with no order, such as one line per course. Use at most 8, and label each series.
+
+<ColorRoleTable group="viz" />
+
+### Viz-seq
+
+Chart colors for ordered values, from low to high.
+
+<ColorRoleTable group="viz-seq" />
+
+### Shadow
+
+The colors in a shadow, and the scrim behind modals.
+
+<ColorRoleTable group="shadow" />
+
+## Palette colors
+
+8 color families with 11 grades each, from `100` (lightest) to `1100` (darkest). See the [Color overview](/foundations/color/) for how grades work.
+
+<ColorPaletteGrid part="grid" />
+
+### Other palette colors
+
+White, black, and translucent steps.
+
+<ColorPaletteGrid part="other" />

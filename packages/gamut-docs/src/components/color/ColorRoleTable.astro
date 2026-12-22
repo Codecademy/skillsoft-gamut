@@ -1,0 +1,421 @@
+---
+/**
+ * One role group's table on Color > Tokens. Each row is a role: its token
+ * name and usage line, then a light and a dark specimen. Every row is
+ * an anchor named for its token (`#surface-default`), so other pages can link
+ * to a single role.
+ *
+ * The token name, which system props take, copies itself when clicked. A
+ * brand surface's name gives only its flat fallback, so its row points to the
+ * details, which have the gradient's CSS. A specimen shows the role the way it's used, on that mode's
+ * `surface-default`: text as text, a border as a border, an action as a
+ * button, a shadow under a raised surface. Clicking it opens that mode's
+ * details: the specimen at full size, the theme path and CSS variables to
+ * copy, its value, the palette color it points to, and its measured contrast.
+ * The names under a specimen link to its palette color, or to the palette
+ * colors in its gradient.
+ *
+ * In a narrow column each row stacks: the role, then its two specimens side
+ * by side.
+ */
+import {
+  BACKDROPS,
+  MODE_LABELS,
+  MODES,
+  cssVariable,
+  gradientCss,
+  gradientVariable,
+  paletteColorValue,
+  roleColor,
+  roleContrast,
+  rolesInGroup,
+  themePath,
+  type Mode,
+  type Role,
+  type RoleGroup,
+} from '~/lib/colorTokens';
+
+import ColorDetails from './ColorDetails.astro';
+import CopyCode from './CopyCode.astro';
+import InlineCode from './InlineCode.astro';
+import './swatch.css';
+
+interface Props {
+  group: RoleGroup;
+}
+
+const { group } = Astro.props;
+const rows = rolesInGroup(group);
+
+type Kind = 'fill' | 'text' | 'border' | 'action' | 'shadow';
+
+const kindFor = (role: Role): Kind => {
+  if (role.token === 'shadow-scrim') return 'fill';
+  if (role.group === 'text') return 'text';
+  if (role.group === 'border') return 'border';
+  if (role.group === 'action') return 'action';
+  if (role.group === 'shadow') return 'shadow';
+  return 'fill';
+};
+
+/* The colors a specimen is drawn with, in its own mode. */
+const specimenStyle = (role: Role, mode: Mode, kind: Kind) => {
+  const value = role[mode];
+  const fill = value.gradient ? `${value.gradient}, ${value.oklch}` : value.oklch;
+  /* text-inverse is for labels on a filled control, so it's shown on one. */
+  const backdrop =
+    role.token === 'text-inverse'
+      ? roleColor(mode, 'action-primary')
+      : BACKDROPS[mode];
+  /* A button's label is text-inverse. A disabled button's label is
+     surface-raised, as in the `Button` component. */
+  const ink =
+    kind === 'action'
+      ? roleColor(
+          mode,
+          role.token === 'action-disabled' ? 'surface-raised' : 'text-inverse'
+        )
+      : roleColor(mode, 'text-default');
+  return [
+    `--backdrop: ${backdrop}`,
+    `--fill: ${fill}`,
+    `--ink: ${ink}`,
+    `--raised: ${roleColor(mode, 'surface-raised')}`,
+  ].join('; ');
+};
+
+/* What's drawn inside a specimen. Only text and actions carry a label: on a
+   fill, sample text would read as a text color. */
+const sampleText = (kind: Kind) => {
+  if (kind === 'text') return 'Aa';
+  if (kind === 'action') return 'Button';
+  return '';
+};
+
+/* The short palette color name under a specimen: `primary-800` for
+   `palette-primary-800`. */
+const shortRef = (ref: string) => ref.replace(/^palette-/, '');
+
+/* The palette colors a specimen is drawn with: a gradient's, or the role's
+   one. */
+const drawnWith = (value: Role[Mode]) => value.gradientRefs ?? [value.ref];
+
+const linkTo = (ref: string) => ({
+  text: ref,
+  href: `#${ref}`,
+  color: paletteColorValue(ref),
+});
+
+/* The details' values. A brand surface leads with its gradient, and its flat
+   fallback is plain text, so what copies is what the specimen shows. */
+const sectionsFor = (role: Role, mode: Mode) => {
+  const value = role[mode];
+  const copy = !value.gradient;
+  const color = [
+    { label: 'Theme', value: themePath(role.token), copy },
+    { label: 'CSS', value: cssVariable(role.token), copy },
+    { label: 'Value', value: value.srgb },
+    { label: 'OKLCH', value: value.oklch },
+    { label: 'Points to', links: [linkTo(value.ref)] },
+  ];
+  if (!value.gradient) return [{ items: color }];
+  return [
+    {
+      label: 'Gradient',
+      items: [
+        { label: 'CSS', value: gradientVariable(role.token), copy: true },
+        {
+          label: 'Full CSS',
+          value: gradientCss(role.token),
+          copy: true,
+          copyLabel: `.${role.token} { … }`,
+        },
+        { label: 'Colors', links: drawnWith(value).map(linkTo) },
+      ],
+      note: `The class sizes the gradient to its element and puts the fallback color behind it.${
+        role.token === 'surface-brand'
+          ? ' `Card variant="brand"` has the gradient built in.'
+          : ''
+      }`,
+    },
+    { label: 'Flat fallback color', items: color },
+  ];
+};
+
+/* What the role filter matches a row on. */
+const filterText = (role: Role) =>
+  [role.token, role.usage, ...MODES.flatMap((mode) => [role[mode].ref, ...drawnWith(role[mode])])]
+    .join(' ')
+    .replaceAll('`', '')
+    .toLowerCase();
+---
+
+<div class="color-role-table">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Token</th>
+        {
+          MODES.map((mode) => (
+            <th class="color-role-mode-col" scope="col">
+              {MODE_LABELS[mode]}
+            </th>
+          ))
+        }
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((role) => {
+          const kind = kindFor(role);
+          return (
+            <tr id={role.token} data-filter={filterText(role)}>
+              <td class="color-role-info">
+                <CopyCode value={role.token} />
+                <p class="color-role-usage">
+                  <InlineCode text={role.usage} />
+                  {role.light.gradient &&
+                    " Click an example to copy the gradient's CSS."}
+                </p>
+              </td>
+              {MODES.map((mode) => {
+                const value = role[mode];
+                const detailsId = `${role.token}-${mode}-details`;
+                const style = specimenStyle(role, mode, kind);
+                const sample = sampleText(kind);
+                return (
+                  <td class="color-role-mode" data-mode={MODE_LABELS[mode]}>
+                    <button
+                      class="color-specimen"
+                      data-kind={kind}
+                      data-token={role.token}
+                      type="button"
+                      popovertarget={detailsId}
+                      data-pagefind-ignore
+                      style={style}
+                      aria-label={`${role.token} in ${MODE_LABELS[mode].toLowerCase()} mode: ${value.srgb}. Show details`}
+                    >
+                      <span class="color-specimen-sample" aria-hidden="true">
+                        {sample}
+                      </span>
+                    </button>
+                    {drawnWith(value).map((ref) => (
+                      <a class="color-swatch-ref" href={`#${ref}`}>
+                        {shortRef(ref)}
+                      </a>
+                    ))}
+                    <ColorDetails
+                      id={detailsId}
+                      title={role.token}
+                      subtitle={`${MODE_LABELS[mode]} mode`}
+                      contrast={roleContrast(role, mode)}
+                      sections={sectionsFor(role, mode)}
+                    >
+                      <div
+                        slot="preview"
+                        class="color-specimen color-specimen--preview"
+                        data-kind={kind}
+                        data-token={role.token}
+                        style={style}
+                      >
+                        <span class="color-specimen-sample">{sample}</span>
+                      </div>
+                    </ColorDetails>
+                  </td>
+                );
+              })}
+            </tr>
+          );
+        })
+      }
+    </tbody>
+  </table>
+</div>
+
+<style is:global>
+  /* As in DesignTokenTable, the table spans the content width instead of
+     Starlight's shrink-to-fit scrolling block. It's a query container, so
+     rows stack when the column is narrow. */
+  .color-role-table {
+    container: color-roles / inline-size;
+  }
+
+  /* Fixed columns, so every group's table lines up with the next. */
+  .color-role-table table {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+  }
+
+  .color-role-mode-col {
+    width: 11rem;
+  }
+
+  .color-role-table :is(th, td) {
+    vertical-align: top;
+    padding: 0.75rem 0.5rem;
+  }
+
+  .color-role-table :is(th, td):first-child {
+    padding-inline-start: 0;
+  }
+
+  .color-role-table :is(th, td):last-child {
+    padding-inline-end: 0;
+  }
+
+  .color-role-usage {
+    margin: 0.375rem 0 0 !important;
+    font-size: var(--sl-text-sm);
+    overflow-wrap: break-word;
+  }
+
+  /* Starlight spaces out sibling elements in content; the chips sit close. */
+  .color-role-info .copy-code {
+    margin-top: 0 !important;
+  }
+
+  /* Rows are scroll targets: keep them clear of the sticky header, and mark
+     the one a link landed on. */
+  .color-role-table tr[id] {
+    scroll-margin-top: calc(var(--sl-nav-height) + 1rem);
+  }
+
+  .color-role-table tr:target {
+    /* state-selected */
+    background: var(--color-palette-primary-600-a8);
+  }
+
+  /* A specimen: the role in use, on its mode's page color. `container-type`
+     lets the brand gradients, which are sized in `cqw`, scale to it. */
+  .color-specimen {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 5rem;
+    margin: 0 !important;
+    padding: 0;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.375rem;
+    background: var(--backdrop);
+    overflow: hidden;
+    container-type: inline-size;
+    /* High contrast mode would replace the color being shown. */
+    forced-color-adjust: none;
+  }
+
+  button.color-specimen {
+    cursor: pointer;
+  }
+
+  button.color-specimen:hover {
+    outline: 2px solid var(--sl-color-gray-4);
+    outline-offset: 1px;
+  }
+
+  button.color-specimen:focus-visible {
+    outline: 2px solid var(--sl-color-text-accent);
+    outline-offset: 2px;
+  }
+
+  /* In the details popover, the specimen at full size. */
+  .color-specimen--preview {
+    height: 6rem;
+    border-color: var(--color-border-subtle);
+    border-radius: 0.5rem;
+  }
+
+  .color-specimen-sample {
+    display: grid;
+    place-items: center;
+    font-family: var(--sl-font);
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  /* Surfaces, states, data colors and the scrim fill the specimen. */
+  .color-specimen[data-kind='fill'] .color-specimen-sample {
+    width: 100%;
+    height: 100%;
+    background: var(--fill);
+  }
+
+  .color-specimen[data-kind='text'] .color-specimen-sample {
+    color: var(--fill);
+    font-size: var(--sl-text-2xl);
+  }
+
+  .color-specimen[data-kind='border'] .color-specimen-sample {
+    width: 70%;
+    height: 55%;
+    border: 1px solid var(--fill);
+    border-radius: 0.25rem;
+  }
+
+  .color-specimen[data-kind='action'] .color-specimen-sample {
+    padding: 0.5rem 1rem;
+    border-radius: 0.25rem;
+    background: var(--fill);
+    color: var(--ink);
+    font-size: var(--sl-text-sm);
+  }
+
+  /* Each shadow role is one layer of the elevation shadow, at its hover
+     geometry so it reads at this size. */
+  .color-specimen[data-kind='shadow'] .color-specimen-sample {
+    width: 70%;
+    height: 55%;
+    border-radius: 0.25rem;
+    background: var(--raised);
+  }
+
+  .color-specimen[data-token='shadow-key'] .color-specimen-sample {
+    box-shadow: 0 2px 6px 0 var(--fill);
+  }
+
+  .color-specimen[data-token='shadow-ambient'] .color-specimen-sample {
+    box-shadow: 0 6px 16px 0 var(--fill);
+  }
+
+  /* Narrow: each row stacks, the role over its two specimens, each labeled
+     with its mode in place of the column headers. */
+  @container color-roles (max-width: 34rem) {
+    .color-role-table :is(table, tbody, tr, td) {
+      display: block;
+    }
+
+    .color-role-table thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .color-role-table tr {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 0.75rem;
+      padding-block: 0.75rem;
+      border-bottom: 1px solid var(--sl-color-gray-5);
+    }
+
+    .color-role-table td {
+      padding: 0 !important;
+      border: 0;
+    }
+
+    .color-role-table td.color-role-info {
+      grid-column: 1 / -1;
+      margin-bottom: 0.75rem !important;
+    }
+
+    .color-role-mode::before {
+      content: attr(data-mode);
+      display: block;
+      margin-bottom: 0.25rem;
+      color: var(--sl-color-gray-3);
+      font-size: var(--sl-text-xs);
+    }
+  }
+</style>

@@ -1,0 +1,141 @@
+---
+/**
+ * A code chip that copies itself: click a token name or code value and
+ * it's on the clipboard. The copy icon turns into a check for a moment, and a
+ * live region tells screen reader users what was copied. If the browser
+ * blocks the clipboard, the chip says so. A page that uses it includes
+ * `ColorIcons` once, for the icons.
+ */
+interface Props {
+  value: string;
+  /* Shown and announced in place of the value, when it's too long to show. */
+  label?: string;
+}
+
+const { value, label } = Astro.props;
+---
+
+<button
+  class="copy-code"
+  type="button"
+  data-copy={value}
+  data-copy-name={label ?? value}
+  aria-label={`Copy ${label ?? value}`}
+>
+  <code>{label ?? value}</code>
+  <span class="copy-code-icon" aria-hidden="true"></span>
+</button>
+
+<script>
+  /* One handler and one live region for every chip on the page. */
+  const status = document.createElement('div');
+  status.className = 'sr-only';
+  status.setAttribute('role', 'status');
+  document.body.append(status);
+
+  const timers = new WeakMap<HTMLElement, number>();
+
+  document.addEventListener('click', async (event) => {
+    const chip = (event.target as HTMLElement).closest<HTMLButtonElement>(
+      '.copy-code'
+    );
+    if (!chip) return;
+
+    const value = chip.dataset.copy ?? '';
+    const name = chip.dataset.copyName ?? value;
+    let result: 'copied' | 'failed' = 'copied';
+    try {
+      await navigator.clipboard.writeText(value);
+    } catch {
+      result = 'failed';
+    }
+
+    chip.dataset.copyResult = result;
+    /* Cleared first, so copying the same thing twice is announced twice. */
+    status.textContent = '';
+    window.setTimeout(() => {
+      status.textContent =
+        result === 'copied' ? `Copied ${name}` : `Couldn't copy ${name}`;
+    }, 50);
+    clearTimeout(timers.get(chip));
+    timers.set(
+      chip,
+      window.setTimeout(
+        () => delete chip.dataset.copyResult,
+        result === 'copied' ? 1500 : 4000
+      )
+    );
+  });
+</script>
+
+<style is:global>
+  .copy-code {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    max-width: 100%;
+    padding: 0.125rem 0.375rem;
+    border: 1px solid transparent;
+    border-radius: 0.25rem;
+    background: var(--sl-color-gray-6);
+    color: var(--sl-color-white);
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .copy-code code {
+    padding: 0;
+    background: none;
+    border: 0;
+    color: inherit;
+    font-size: 0.8125rem;
+    white-space: nowrap;
+  }
+
+  /* Gamut's `MiniCopyIcon`, `CheckIcon` and `MiniDeleteIcon`, drawn as masks
+     in the chip's color. `ColorIcons` sets the variables once for the page. */
+  .copy-code-icon {
+    flex-shrink: 0;
+    width: 0.75rem;
+    height: 0.75rem;
+    background: var(--sl-color-gray-3);
+    mask: var(--gamut-icon-copy) center / contain no-repeat;
+  }
+
+  .copy-code[data-copy-result='copied'] .copy-code-icon {
+    background: var(--sl-color-text-accent);
+    mask-image: var(--gamut-icon-check);
+  }
+
+  .copy-code[data-copy-result='failed'] .copy-code-icon {
+    mask-image: var(--gamut-icon-close);
+  }
+
+  .copy-code[data-copy-result='failed']::after {
+    content: "Couldn't copy";
+    font-size: var(--sl-text-xs);
+    white-space: nowrap;
+  }
+
+  /* High contrast mode would paint over the masks' background. */
+  @media (forced-colors: active) {
+    .copy-code .copy-code-icon {
+      forced-color-adjust: none;
+      background: ButtonText !important;
+    }
+  }
+
+  .copy-code:hover {
+    border-color: var(--sl-color-gray-4);
+  }
+
+  .copy-code:hover .copy-code-icon {
+    background: var(--sl-color-white);
+  }
+
+  .copy-code:focus-visible {
+    outline: 2px solid var(--sl-color-text-accent);
+    outline-offset: 1px;
+  }
+</style>

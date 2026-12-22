@@ -7436,6 +7436,7 @@ __metadata:
     "@skillsoft/gamut": "workspace:*"
     "@skillsoft/gamut-icons": "workspace:*"
     "@skillsoft/gamut-styles": "workspace:*"
+    "@skillsoft/gamut-system": "workspace:*"
     "@types/react": "npm:^18.3.12"
     "@types/react-dom": "npm:^18.3.1"
     astro: "npm:^7.2.6"

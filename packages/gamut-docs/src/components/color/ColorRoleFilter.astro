@@ -1,0 +1,163 @@
+---
+/**
+ * A filter for the role tables on Color > Tokens. It matches each row's token
+ * name, usage line and the palette colors it's drawn with, so `primary-800` finds
+ * every role that uses that palette color. Words match in any order, and pasted
+ * code such as `var(--color-text-default)` matches its token. A group with no
+ * matching roles hides, heading and all. The count of matches is announced as
+ * it changes. Following a link to something the filter hides clears it.
+ */
+---
+
+<div class="color-role-filter not-content">
+  <label for="color-role-filter-input">Filter roles</label>
+  <input
+    id="color-role-filter-input"
+    type="search"
+    placeholder="Token, usage, or palette color, such as hover"
+    autocomplete="off"
+    spellcheck="false"
+  />
+  <p class="color-role-filter-status" role="status"></p>
+</div>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>(
+    '#color-role-filter-input'
+  );
+  const status = document.querySelector<HTMLElement>(
+    '.color-role-filter-status'
+  );
+
+  /* A table's group: the table, its h3 and anything between them. */
+  const groupOf = (table: HTMLElement) => {
+    const parts: HTMLElement[] = [table];
+    let node = table.previousElementSibling as HTMLElement | null;
+    while (node) {
+      parts.push(node);
+      if (node.matches('.sl-heading-wrapper, h3')) break;
+      node = node.previousElementSibling as HTMLElement | null;
+    }
+    return parts;
+  };
+
+  const groups = [
+    ...document.querySelectorAll<HTMLElement>('.color-role-table'),
+  ].map((table) => ({
+    rows: [...table.querySelectorAll<HTMLElement>('tr[data-filter]')],
+    parts: groupOf(table),
+  }));
+
+  /* The words to match. Around a token, code is dropped: `bg=`, `color:`,
+     `var(--color-…)` and `theme.colors['…']`. */
+  const wordsIn = (query: string) =>
+    query
+      .toLowerCase()
+      .replace(/[\w-]+\s*[:=](?=\s*\S)/g, ' ')
+      .replace(/(theme\.)?colors\s*[.[]|var\(|--(color|gradient)-/g, ' ')
+      .replace(/[[\](){}'"`;,]/g, ' ')
+      .split(/\s+/)
+      .filter(Boolean);
+
+  const applyFilter = () => {
+    const words = wordsIn(input?.value ?? '');
+    let matches = 0;
+    for (const { rows, parts } of groups) {
+      let shown = 0;
+      for (const row of rows) {
+        const match = words.every((word) => row.dataset.filter?.includes(word));
+        row.hidden = !match;
+        if (match) shown += 1;
+      }
+      matches += shown;
+      for (const part of parts) part.hidden = shown === 0;
+    }
+    if (status) {
+      status.textContent =
+        words.length === 0
+          ? ''
+          : matches === 0
+            ? 'No roles match.'
+            : `${matches} ${matches === 1 ? 'role matches' : 'roles match'}.`;
+    }
+  };
+
+  /* Clears the filter if it hides the element a hash names. */
+  const showTarget = (hash: string) => {
+    const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (!input || !target?.closest('[hidden]')) return undefined;
+    input.value = '';
+    applyFilter();
+    if (status) status.textContent = 'Filter cleared to show the linked item.';
+    return target;
+  };
+
+  input?.addEventListener('input', applyFilter);
+
+  /* Before the browser follows the link, so it scrolls to a visible target. */
+  document.addEventListener('click', (event) => {
+    const link = (event.target as HTMLElement).closest<HTMLAnchorElement>(
+      'a[href*="#"]'
+    );
+    const opensElsewhere =
+      event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
+    if (link && !opensElsewhere && link.pathname === location.pathname)
+      showTarget(link.hash);
+  });
+
+  /* Back, forward and an edited URL. */
+  window.addEventListener('hashchange', () => {
+    showTarget(location.hash)?.scrollIntoView();
+  });
+</script>
+
+<style is:global>
+  .color-role-filter {
+    display: grid;
+    gap: 0.25rem;
+    margin-top: 1rem;
+  }
+
+  .color-role-filter label {
+    font-size: var(--sl-text-sm);
+  }
+
+  .color-role-filter input {
+    width: 100%;
+    max-width: 28rem;
+    padding: 0.375rem 0.625rem;
+    border: 1px solid var(--sl-color-gray-4);
+    /* Inputs take 8px corners in Gamut's upcoming radius tokens. */
+    border-radius: 8px;
+    background: var(--sl-color-black);
+    color: var(--sl-color-white);
+    font: inherit;
+    font-size: var(--sl-text-sm);
+  }
+
+  /* text-subtle in italics, as Gamut's `Input` draws it. */
+  .color-role-filter input::placeholder {
+    color: var(--sl-color-gray-3);
+    font-style: italic;
+    opacity: 1;
+  }
+
+  .color-role-filter input:focus-visible {
+    outline: 2px solid var(--sl-color-text-accent);
+    outline-offset: 1px;
+  }
+
+  .color-role-filter-status {
+    min-height: 1.25rem;
+    margin: 0;
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-xs);
+  }
+
+  /* `hidden` has to beat the display Starlight and the tables set on
+     headings, rows and wrappers. */
+  .sl-markdown-content > [hidden],
+  .color-role-table tr[hidden] {
+    display: none !important;
+  }
+</style>
