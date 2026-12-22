@@ -3,9 +3,10 @@ import os from 'node:os';
 import path from 'node:path';
 
 import { applyTransform } from 'jscodeshift/src/testUtils';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 
 import * as transform from '../../transform';
+import { setTypeScriptFor } from './aliases';
 
 /*
   A small project shaped like the platform's: a root tsconfig that doesn't
@@ -89,5 +90,24 @@ describe('path aliases', () => {
     );
     const { warnings } = run(file);
     expect(warnings).toEqual([]);
+  });
+});
+
+describe('without TypeScript', () => {
+  afterEach(() => setTypeScriptFor());
+
+  it('warns once and marks once, on the first # import, and follows no alias', () => {
+    setTypeScriptFor(() => undefined);
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'alias-missing-'));
+    const file = path.join(dir, 'page.tsx');
+    fs.writeFileSync(
+      file,
+      "import { Box } from '@skillsoft/gamut';\nimport { Btn } from '#app/Btn';\nimport { Card } from '#app/Card';\n\nexport const Page = () => <Btn size=\"small\"><Box /><Card /></Btn>;\n"
+    );
+    const { out, warnings } = run(file);
+    const notes = warnings.filter((w) => w.includes('Path aliases (#…)'));
+    expect(notes).toHaveLength(1);
+    expect(out.split('/* prop-values: Path aliases').length - 1).toBe(1);
+    expect(out).toContain("import { Btn } from '#app/Btn';");
   });
 });

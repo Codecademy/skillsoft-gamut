@@ -16,7 +16,7 @@ type ParsedConfig = TypeScript.ParsedCommandLine;
   TypeScript from the project being migrated, so its own version is used. The
   codemod's install (an npx cache, say) may not have it, so that's the fallback.
 */
-export const loadTypeScript = (file: string): typeof TypeScript | undefined => {
+const findTypeScript = (file: string): typeof TypeScript | undefined => {
   const loaders = [
     () => createRequire(nodePath.resolve(file))('typescript'),
     // eslint-disable-next-line @typescript-eslint/no-require-imports
@@ -30,6 +30,17 @@ export const loadTypeScript = (file: string): typeof TypeScript | undefined => {
     }
   }
   return undefined;
+};
+
+type TypeScriptFor = (file: string) => typeof TypeScript | undefined;
+
+/* Tests replace this to run the path where TypeScript can't be loaded. */
+let typeScriptFor: TypeScriptFor = findTypeScript;
+
+export const loadTypeScript = (file: string) => typeScriptFor(file);
+
+export const setTypeScriptFor = (load?: TypeScriptFor) => {
+  typeScriptFor = load ?? findTypeScript;
 };
 
 const configs = new Map<string, ParsedConfig | null>();

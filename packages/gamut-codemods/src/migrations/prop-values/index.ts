@@ -372,8 +372,31 @@ const attributeExpression = (attr: JSXAttribute) =>
     ? (attr.value.expression as unknown as ValueExpression)
     : undefined;
 
-/* Where a value's identifier was declared, so the warning says where to look. */
-const declarationNote = (path: ASTPath, name: string) => {
+/* The old values a declaration's initializer sets: its string literal, or the literal branches of a ternary. */
+const declaredOld = (
+  node: unknown,
+  values: Record<string, string>
+): string[] => {
+  const n = node as
+    | { type?: string; consequent?: unknown; alternate?: unknown }
+    | undefined;
+  if (!n) return [];
+  if (isStringLiteral(n)) return hasOwn(values, n.value) ? [n.value] : [];
+  if (n.type === 'ConditionalExpression') {
+    return [
+      ...declaredOld(n.consequent, values),
+      ...declaredOld(n.alternate, values),
+    ];
+  }
+  return [];
+};
+
+/* Where a value's identifier was declared, so the warning says where to look, and which old values it holds. */
+const declarationNote = (
+  path: ASTPath,
+  name: string,
+  values: Record<string, string>
+) => {
   const binding = path.scope?.lookup(name)?.getBindings()[name]?.[0];
   if (!binding) return `${name} is not declared in this file`;
   if (binding.parent?.node.type.startsWith('Import')) {
@@ -382,15 +405,28 @@ const declarationNote = (path: ASTPath, name: string) => {
   const { loc } = binding.node as {
     loc?: { start: { line: number } } | null;
   };
-  return loc
+  const where = loc
     ? `${name} is declared at line ${loc.start.line}`
     : `${name} is declared in this file`;
+  const init = (binding.parent?.node as { init?: unknown } | undefined)?.init;
+  const old = [...new Set(declaredOld(init, values))];
+  return old.length > 0
+    ? `${where} with old values ${old.map((v) => `'${v}'`).join(', ')}`
+    : where;
 };
+
+/* A warning about a prop whose value is set by a name, held until the file's links are known. */
+interface Deferred {
+  prop: string;
+  run: () => void;
+}
 
 interface Context {
   source: string;
   warn: Warn;
   path: ASTPath<JSXOpeningElement>;
+  /* When set, a non-literal warning waits here until linkedEdits has run. */
+  later?: Deferred[];
 }
 
 /* The new text for a literal, keeping the source's quote style. */
@@ -412,7 +448,7 @@ const attributeEdits = (
   attr: JSXAttribute,
   change: PropChange,
   component: string,
-  { source, warn, path }: Context
+  { source, warn, path, later }: Context
 ): Edit[] => {
   const edits: Edit[] = [];
   const name = attr.name as unknown as {
@@ -449,12 +485,17 @@ const attributeEdits = (
 
   if (branches.every(isStringLiteral)) return edits;
 
-  const notes = valueNames(expression).map((n) => declarationNote(path, n));
+  const notes = valueNames(expression).map((n) =>
+    declarationNote(path, n, values)
+  );
   const sourceNote = notes.length > 0 ? ` Source: ${notes.join('; ')}.` : '';
   const what = isTernary
     ? `${component} ${name.name} has a branch that is not a string literal, so that branch was not converted.`
     : `${component} ${name.name} is not a string literal, so it was not converted.`;
-  warn(path.node, `${what} Check its value by hand.${sourceNote}`);
+  const emit = () =>
+    warn(path.node, `${what} Check its value by hand.${sourceNote}`);
+  if (later) later.push({ prop: name.name, run: emit });
+  else emit();
   return edits;
 };
 
@@ -467,8 +508,14 @@ const linkedEdits = (
   root: Collection,
   linked: Map<string, Record<string, string>>,
   source: string
-): Edit[] => {
+) => {
   const edits: Edit[] = [];
+  /*
+    The props this file declares with a string literal, as a type or a default.
+    Those are converted where they're declared, whether this run changed them
+    or an earlier run already did, so a warning on them would be false.
+  */
+  const declared = new Set<string>();
 
   root.find(j.TSPropertySignature).forEach((path) => {
     const key = path.node.key as { type: string; name?: string };
@@ -480,6 +527,7 @@ const linkedEdits = (
       .forEach((literalType) => {
         const literal = literalType.node.literal as unknown;
         if (!isStringLiteral(literal)) return;
+        declared.add(key.name!);
         const edit = literalEdit(literal, values, source);
         if (edit) edits.push(edit);
       });
@@ -499,11 +547,12 @@ const linkedEdits = (
     if (!isProp || owner.value !== path.node || owner.key?.name !== left.name) {
       return;
     }
+    declared.add(left.name!);
     const edit = literalEdit(path.node.right, values, source);
     if (edit) edits.push(edit);
   });
 
-  return edits;
+  return { edits, declared };
 };
 
 /*
@@ -713,7 +762,7 @@ const unconvertedValues = (
     const template = source.slice(node.start ?? 0, node.end ?? 0);
     warn(
       path.node as any,
-      `This template ${template} builds old alignment values (${matches
+      `${template} builds old alignment values (${matches
         .map((m) => `'${m}'`)
         .join(
           ', '
@@ -832,6 +881,7 @@ export const propValues: SpliceMigration = {
 
     const edits: Edit[] = [];
     const linked = new Map<string, Record<string, string>>();
+    const later: Deferred[] = [];
     root
       .find(j.JSXOpeningElement)
       .forEach((path: ASTPath<JSXOpeningElement>) => {
@@ -868,6 +918,7 @@ export const propValues: SpliceMigration = {
               source,
               warn: flag,
               path,
+              later,
             })
           );
 
@@ -883,7 +934,13 @@ export const propValues: SpliceMigration = {
         }
       });
 
-    edits.push(...linkedEdits(j, root, linked, source));
+    const linkedDone = linkedEdits(j, root, linked, source);
+    const linkedDeclared = linkedDone.declared;
+    edits.push(...linkedDone.edits);
+    /* A prop whose declaration linkedEdits rewrote is already converted there. */
+    for (const w of later) {
+      if (!linkedDeclared.has(w.prop)) w.run();
+    }
     edits.push(
       ...unconvertedValues(j, root, config, locals, linked, flag, source)
     );

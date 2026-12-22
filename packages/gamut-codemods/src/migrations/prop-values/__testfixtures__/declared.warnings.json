@@ -1,1 +1,5 @@
-["FillButton size is not a string literal", "textSize is declared at line 3"]
+[
+  "FillButton size is not a string literal",
+  "textSize is declared at line 3",
+  "with old values 'normal'"
+]
