@@ -1,9 +1,9 @@
-import get from 'lodash/get';
-import identity from 'lodash/identity';
-import isArray from 'lodash/isArray';
-import isObject from 'lodash/isObject';
-import isUndefined from 'lodash/isUndefined';
-import merge from 'lodash/merge';
+import get from 'lodash/get.js';
+import identity from 'lodash/identity.js';
+import isArray from 'lodash/isArray.js';
+import isObject from 'lodash/isObject.js';
+import isUndefined from 'lodash/isUndefined.js';
+import merge from 'lodash/merge.js';
 
 import { createScaleLookup } from './scales/createScaleLookup';
 import type {

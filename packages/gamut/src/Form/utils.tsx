@@ -1,5 +1,5 @@
-import each from 'lodash/each';
-import isObject from 'lodash/isObject';
+import each from 'lodash/each.js';
+import isObject from 'lodash/isObject.js';
 
 import type {
   ExtendedOption,

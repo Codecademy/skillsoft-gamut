@@ -1,5 +1,5 @@
 import type { GamutIconProps } from '@skillsoft/gamut-icons';
-import isString from 'lodash/isString';
+import isString from 'lodash/isString.js';
 import type { ComponentProps, MouseEventHandler, Ref } from 'react';
 import { forwardRef, useId } from 'react';
 

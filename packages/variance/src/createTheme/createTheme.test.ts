@@ -1,4 +1,4 @@
-import mapValues from 'lodash/mapValues';
+import mapValues from 'lodash/mapValues.js';
 import { describe, expect, it } from 'vitest';
 
 import { createTheme } from './createTheme';

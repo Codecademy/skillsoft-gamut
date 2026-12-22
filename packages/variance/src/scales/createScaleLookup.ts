@@ -1,7 +1,7 @@
-import get from 'lodash/get';
-import isArray from 'lodash/isArray';
-import isObject from 'lodash/isObject';
-import isString from 'lodash/isString';
+import get from 'lodash/get.js';
+import isArray from 'lodash/isArray.js';
+import isObject from 'lodash/isObject.js';
+import isString from 'lodash/isString.js';
 
 import type { Prop } from '../types/config';
 import type { ThemeProps } from '../types/props';

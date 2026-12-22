@@ -1,4 +1,4 @@
-import isNumber from 'lodash/isNumber';
+import isNumber from 'lodash/isNumber.js';
 
 export const percentageOrAbsolute = (coordinate: number) => {
   if (coordinate === 0) {

@@ -1,6 +1,6 @@
 import type { Theme } from '@emotion/react';
 import type { Path, PathValue } from '@skillsoft/variance';
-import get from 'lodash/get';
+import get from 'lodash/get.js';
 
 /**
  * Creates a function that will look up the a design token from the `theme` context of a

@@ -1,4 +1,4 @@
-import isObject from 'lodash/isObject';
+import isObject from 'lodash/isObject.js';
 
 /**
  * Returns an exhaustive list of all possible paths of an object T for keys K.

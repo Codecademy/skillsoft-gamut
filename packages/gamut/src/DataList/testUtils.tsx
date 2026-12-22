@@ -4,7 +4,7 @@ import {
   SparkleOutlineIcon,
 } from '@skillsoft/gamut-icons';
 import { BlueprintWhite } from '@skillsoft/gamut-illustrations';
-import uniq from 'lodash/uniq';
+import uniq from 'lodash/uniq.js';
 import { useRef, useState } from 'react';
 
 import { Box, FlexBox } from '../Box';

@@ -1,5 +1,5 @@
-import intersection from 'lodash/intersection';
-import omit from 'lodash/omit';
+import intersection from 'lodash/intersection.js';
+import omit from 'lodash/omit.js';
 
 import type { AbstractPropTransformer } from '../types/config';
 import type {

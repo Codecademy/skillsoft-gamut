@@ -1,4 +1,4 @@
-import orderBy from 'lodash/orderBy';
+import orderBy from 'lodash/orderBy.js';
 import { useCallback, useMemo, useState } from 'react';
 
 import type {

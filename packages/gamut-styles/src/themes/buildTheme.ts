@@ -1,6 +1,6 @@
 import { createTheme } from '@skillsoft/variance';
-import mapValues from 'lodash/mapValues';
-import pickBy from 'lodash/pickBy';
+import mapValues from 'lodash/mapValues.js';
+import pickBy from 'lodash/pickBy.js';
 
 import type * as defaults from '../tokens/generated/gamut/values';
 import type {

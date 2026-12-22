@@ -1,7 +1,7 @@
 import styled from '@emotion/styled';
 import { FilterIcon } from '@skillsoft/gamut-icons';
 import { states } from '@skillsoft/gamut-styles';
-import kebabCase from 'lodash/kebabCase';
+import kebabCase from 'lodash/kebabCase.js';
 import type * as React from 'react';
 import { useRef, useState } from 'react';
 
