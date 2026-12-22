@@ -70,8 +70,10 @@ const pathsFor = (ts: typeof TypeScript, file: string) => {
     if (!parsed?.options.paths) continue;
     if (!parsed.fileNames.includes(nodePath.resolve(file))) continue;
     return {
-      paths: parsed.options.paths,
-      base: parsed.options.pathsBasePath ?? nodePath.dirname(configPath),
+      paths: parsed.options.paths as Record<string, string[]>,
+      base:
+        (parsed.options.pathsBasePath as string | undefined) ??
+        nodePath.dirname(configPath),
     };
   }
   return undefined;

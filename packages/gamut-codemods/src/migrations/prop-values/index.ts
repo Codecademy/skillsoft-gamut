@@ -189,7 +189,8 @@ const isFunction = (node: any) =>
 const exportedFunctions = (j: JSCodeshift, target: Collection) => {
   const named = new Map<string, any>();
   target.find(j.FunctionDeclaration).forEach((path) => {
-    if (path.node.id) named.set(path.node.id.name, path.node);
+    const { id } = path.node;
+    if (id?.type === 'Identifier') named.set(id.name, path.node);
   });
   target.find(j.VariableDeclarator).forEach((path) => {
     const node = path.node as any;
@@ -327,7 +328,7 @@ const importedWrappers = (
         exportName = nameOf(specifier.imported);
       }
       if (!exportName) continue;
-      const local = nameOf(specifier.local ?? specifier.imported);
+      const local = specifier.local ? nameOf(specifier.local) : exportName;
       const forwarded = forwardedOf.get(exportName);
       if (forwarded) {
         forwarders.set(local, forwarded);
@@ -679,7 +680,8 @@ const unconvertedValues = (
         k.length > before.length + after.length
     );
     if (matches.length === 0) return;
-    const template = source.slice(path.node.start ?? 0, path.node.end ?? 0);
+    const node = path.node as { start?: number | null; end?: number | null };
+    const template = source.slice(node.start ?? 0, node.end ?? 0);
     warn(
       path.node as any,
       `This template ${template} builds old alignment values (${matches
