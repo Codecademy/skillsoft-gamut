@@ -39,6 +39,8 @@ export type { ColorSystem } from './system';
 export { createColorSystem } from './system';
 export type { Check } from './validate';
 export { validate } from './validate';
+export type { GradientContrast } from './gradientContrast';
+export { worstGradientContrast } from './gradientContrast';
 export { TOKEN_MAP, validateMigration } from './migration';
 export { probeTenant } from './probe';
 export type { GeneratedTheme } from './generate';
