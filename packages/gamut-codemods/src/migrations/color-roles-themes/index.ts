@@ -384,7 +384,7 @@ export const colorRolesThemes: SpliceMigration<ColorRolesManifest> = {
       const removable =
         name === 'lxStudioPalette' && paletteDrop.has(node.argument.name);
       const message = removable
-        ? `${name} spread was removed, since the palette no longer exists. Theme values in this chain that named its colors stop resolving after that, so pick a role for each.`
+        ? `${name} was spread into this theme, and the palette is removed. Pick a gamutTheme color role for each color this chain took from it, then delete this comment.`
         : `${name} spreads a palette that's been removed. Delete the spread. Theme values in this chain that named its colors stop resolving after that, so pick a role for each.`;
       warn(node, message);
       note('color-roles:removed-exports');
