@@ -232,6 +232,34 @@ export const colorRolesThemes: SpliceMigration<ColorRolesManifest> = {
       return usedNames.has(name);
     };
 
+    /*
+      `lxStudioPalette` whose only uses are spreads into a theme. Its import
+      goes, and each spread is removed with a marker in its place.
+    */
+    const paletteLocals = new Set<string>(
+      specifiers
+        .filter((s) => s.imported?.name === 'lxStudioPalette')
+        .map((s) => s.local?.name)
+    );
+    const paletteSpreads: Node[] = [];
+    root.find(j.SpreadElement).forEach((p) => {
+      const node = p.node as unknown as Node;
+      if (paletteLocals.has(node.argument?.name)) paletteSpreads.push(node);
+    });
+    const spreadArgs = new Set(paletteSpreads.map((n) => n.argument.start));
+    const paletteUsed = new Set<string>();
+    if (paletteLocals.size > 0) {
+      root.find(j.Identifier).forEach((p) => {
+        const id = p.node as unknown as Node;
+        if (!paletteLocals.has(id.name) || inImports(id)) return;
+        if (spreadArgs.has(id.start) || !isReference(p)) return;
+        paletteUsed.add(id.name);
+      });
+    }
+    const paletteDrop = new Set<string>(
+      [...paletteLocals].filter((n) => n && !paletteUsed.has(n))
+    );
+
     for (const decl of imports) {
       const specs: Node[] = decl.specifiers ?? [];
       const dropped = new Set<Node>();
@@ -242,6 +270,10 @@ export const colorRolesThemes: SpliceMigration<ColorRolesManifest> = {
         const name: string = spec.imported?.name;
         const to = RENAMES[name];
         if (unused.has(finalName(spec))) {
+          dropped.add(spec);
+          continue;
+        }
+        if (name === 'lxStudioPalette' && paletteDrop.has(spec.local?.name)) {
           dropped.add(spec);
           continue;
         }
@@ -323,9 +355,29 @@ export const colorRolesThemes: SpliceMigration<ColorRolesManifest> = {
     }
 
     /*
+      Takes a spread out, with the comma that separates it from a neighbour,
+      so the object stays valid. `marker` goes in its place, if given.
+    */
+    const removeSpread = (node: Node, marker: string | null) => {
+      let { start, end } = node;
+      let k = end;
+      while (k < source.length && /\s/.test(source[k])) k += 1;
+      if (source[k] === ',') {
+        end = k + 1;
+      } else {
+        let b = start - 1;
+        while (b >= 0 && /\s/.test(source[b])) b -= 1;
+        if (source[b] === ',') start = b;
+      }
+      push({ start, end, text: marker ?? '' });
+    };
+
+    /*
       A removed export spread into a theme (`...lxStudioPalette`) is used
       where the build fails, so it gets its own marker there, not just the
-      import's. The spread stays: there is no value to put in its place.
+      import's. When the import has no other use, the spread is removed and
+      the marker takes its place. Otherwise the spread stays, since there is
+      no value to put in its place.
     */
     const lxLocals = new Map(
       specifiers
@@ -336,10 +388,19 @@ export const colorRolesThemes: SpliceMigration<ColorRolesManifest> = {
       const node = p.node as unknown as Node;
       const name = lxLocals.get(node.argument?.name);
       if (!name) return;
-      const message = `${name} spreads a palette that's been removed. Delete the spread. Theme values in this chain that named its colors stop resolving after that, so pick a role for each.`;
+      const removable =
+        name === 'lxStudioPalette' && paletteDrop.has(node.argument.name);
+      const message = removable
+        ? `${name} spread was removed, since the palette no longer exists. Theme values in this chain that named its colors stop resolving after that, so pick a role for each.`
+        : `${name} spreads a palette that's been removed. Delete the spread. Theme values in this chain that named its colors stop resolving after that, so pick a role for each.`;
       warn(node, message);
       note('color-roles:removed-exports');
-      if (!markedBefore(source, node.start)) {
+      const marked = markedBefore(source, node.start);
+      if (removable) {
+        removeSpread(node, marked ? null : `/* ${MARK} ${message} */ `);
+        return;
+      }
+      if (!marked) {
         push({
           start: node.start,
           end: node.start,
