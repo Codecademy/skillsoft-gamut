@@ -415,18 +415,12 @@ const declarationNote = (
     : where;
 };
 
-/* A warning about a prop whose value is set by a name, held until the file's links are known. */
-interface Deferred {
-  prop: string;
-  run: () => void;
-}
-
 interface Context {
   source: string;
   warn: Warn;
   path: ASTPath<JSXOpeningElement>;
-  /* When set, a non-literal warning waits here until linkedEdits has run. */
-  later?: Deferred[];
+  /* The members of each object type in the file, by type or interface name. */
+  members: Map<string, any[]>;
 }
 
 /* The new text for a literal, keeping the source's quote style. */
@@ -444,11 +438,64 @@ const literalEdit = (
   };
 };
 
+/* Whether a type is a string literal, or a union holding one. */
+const holdsStringLiteral = (type: any): boolean => {
+  if (!type) return false;
+  if (type.type === 'TSLiteralType') return isStringLiteral(type.literal);
+  if (type.type === 'TSUnionType') return type.types.some(holdsStringLiteral);
+  return false;
+};
+
+/*
+  Whether a name's own declaration sets a string literal for it: its default
+  in the destructuring (`{ size = 'small' }`), or a string literal in the type
+  of the parameter it's destructured from. Such a prop is converted where it is
+  declared, so a warning at its use would be false. Other bindings don't count.
+*/
+const declaredLiteral = (
+  path: ASTPath<any>,
+  name: string,
+  members: Map<string, any[]>
+): boolean => {
+  const binding = path.scope?.lookup(name)?.getBindings()[name]?.[0];
+  if (!binding) return false;
+  const chain: any[] = [];
+  for (let at: any = binding; at; at = at.parent) chain.push(at.node);
+  const fnAt = chain.findIndex((n) => isFunction(n));
+  if (fnAt === -1) return false;
+  const param = chain[fnAt].params?.[0];
+  const above = chain.slice(0, fnAt);
+  if (!param || !above.includes(param)) return false;
+  const isDefault = above.some(
+    (n) =>
+      n?.type === 'AssignmentPattern' &&
+      n.left?.type === 'Identifier' &&
+      n.left.name === name &&
+      isStringLiteral(n.right)
+  );
+  if (isDefault) return true;
+  const annotation = param.typeAnnotation?.typeAnnotation;
+  const props =
+    annotation?.type === 'TSTypeLiteral'
+      ? annotation.members
+      : annotation?.type === 'TSTypeReference' &&
+        annotation.typeName?.type === 'Identifier'
+      ? members.get(annotation.typeName.name)
+      : undefined;
+  return (props ?? []).some(
+    (m: any) =>
+      m.type === 'TSPropertySignature' &&
+      m.key?.type === 'Identifier' &&
+      m.key.name === name &&
+      holdsStringLiteral(m.typeAnnotation?.typeAnnotation)
+  );
+};
+
 const attributeEdits = (
   attr: JSXAttribute,
   change: PropChange,
   component: string,
-  { source, warn, path, later }: Context
+  { source, warn, path, members }: Context
 ): Edit[] => {
   const edits: Edit[] = [];
   const name = attr.name as unknown as {
@@ -492,10 +539,15 @@ const attributeEdits = (
   const what = isTernary
     ? `${component} ${name.name} has a branch that is not a string literal, so that branch was not converted.`
     : `${component} ${name.name} is not a string literal, so it was not converted.`;
-  const emit = () =>
-    warn(path.node, `${what} Check its value by hand.${sourceNote}`);
-  if (later) later.push({ prop: name.name, run: emit });
-  else emit();
+  /* A prop declared with a string literal is converted where it's declared. */
+  const names = valueNames(expression);
+  if (
+    names.length > 0 &&
+    names.every((n) => declaredLiteral(path, n, members))
+  ) {
+    return edits;
+  }
+  warn(path.node, `${what} Check its value by hand.${sourceNote}`);
   return edits;
 };
 
@@ -510,12 +562,6 @@ const linkedEdits = (
   source: string
 ) => {
   const edits: Edit[] = [];
-  /*
-    The props this file declares with a string literal, as a type or a default.
-    Those are converted where they're declared, whether this run changed them
-    or an earlier run already did, so a warning on them would be false.
-  */
-  const declared = new Set<string>();
 
   root.find(j.TSPropertySignature).forEach((path) => {
     const key = path.node.key as { type: string; name?: string };
@@ -527,7 +573,6 @@ const linkedEdits = (
       .forEach((literalType) => {
         const literal = literalType.node.literal as unknown;
         if (!isStringLiteral(literal)) return;
-        declared.add(key.name!);
         const edit = literalEdit(literal, values, source);
         if (edit) edits.push(edit);
       });
@@ -547,12 +592,11 @@ const linkedEdits = (
     if (!isProp || owner.value !== path.node || owner.key?.name !== left.name) {
       return;
     }
-    declared.add(left.name!);
     const edit = literalEdit(path.node.right, values, source);
     if (edit) edits.push(edit);
   });
 
-  return { edits, declared };
+  return edits;
 };
 
 /*
@@ -811,7 +855,8 @@ const forwardedEdits = (
   config: ComponentPropChanges,
   source: string,
   warn: Warn,
-  path: ASTPath<JSXOpeningElement>
+  path: ASTPath<JSXOpeningElement>,
+  members: Map<string, any[]>
 ): Edit[] => {
   const name = element.name.type === 'JSXIdentifier' ? element.name.name : '';
   const edits: Edit[] = [];
@@ -828,6 +873,7 @@ const forwardedEdits = (
         source,
         warn,
         path,
+        members,
       })
     );
   }
@@ -881,7 +927,17 @@ export const propValues: SpliceMigration = {
 
     const edits: Edit[] = [];
     const linked = new Map<string, Record<string, string>>();
-    const later: Deferred[] = [];
+    const members = new Map<string, any[]>();
+    root.find(j.TSTypeAliasDeclaration).forEach((path) => {
+      const node = path.node as any;
+      if (node.typeAnnotation?.type === 'TSTypeLiteral') {
+        members.set(node.id.name, node.typeAnnotation.members);
+      }
+    });
+    root.find(j.TSInterfaceDeclaration).forEach((path) => {
+      const node = path.node as any;
+      members.set(node.id.name, node.body.body);
+    });
     root
       .find(j.JSXOpeningElement)
       .forEach((path: ASTPath<JSXOpeningElement>) => {
@@ -892,7 +948,15 @@ export const propValues: SpliceMigration = {
         const forwarded = forwarders.get(element.name.name);
         if (forwarded && !component) {
           edits.push(
-            ...forwardedEdits(element, forwarded, config, source, flag, path)
+            ...forwardedEdits(
+              element,
+              forwarded,
+              config,
+              source,
+              flag,
+              path,
+              members
+            )
           );
           return;
         }
@@ -918,7 +982,7 @@ export const propValues: SpliceMigration = {
               source,
               warn: flag,
               path,
-              later,
+              members,
             })
           );
 
@@ -934,13 +998,8 @@ export const propValues: SpliceMigration = {
         }
       });
 
-    const linkedDone = linkedEdits(j, root, linked, source);
-    const linkedDeclared = linkedDone.declared;
-    edits.push(...linkedDone.edits);
+    edits.push(...linkedEdits(j, root, linked, source));
     /* A prop whose declaration linkedEdits rewrote is already converted there. */
-    for (const w of later) {
-      if (!linkedDeclared.has(w.prop)) w.run();
-    }
     edits.push(
       ...unconvertedValues(j, root, config, locals, linked, flag, source)
     );
