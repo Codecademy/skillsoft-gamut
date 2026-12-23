@@ -11,20 +11,13 @@ import ColorRoleFilter from '~/components/color/ColorRoleFilter.astro';
 import ColorRoleTable from '~/components/color/ColorRoleTable.astro';
 import MirroredRamps from '~/components/color/overview/MirroredRamps.astro';
 
-<ColorDetailsDark />
-<ColorIcons />
+## Roles
 
-**Key**: `colors`
-
-Style with roles, which change with color mode. Palette colors are the colors that roles point to, so don't use them directly.
-
-A role is written differently depending on where you use it:
+Style with roles, which change with color mode. A role is written differently depending on where you use it:
 
 - [System props](/foundations/system-props/): `bg="surface-raised"`
-- Emotion styles: `theme.colors['surface-raised']`
+- Emotion styles, from the theme's `colors` key: `theme.colors['surface-raised']`
 - CSS: `var(--color-surface-raised)`
-
-## Roles
 
 <ColorRoleFilter />
 
@@ -78,7 +71,7 @@ The colors in a shadow, and the scrim behind modals.
 
 ## Palette colors
 
-8 color families with 11 grades each, from `100` (lightest) to `1100` (darkest). See [Palette colors and grades](/foundations/color/#palette-colors-and-grades) for how grades work.
+Palette colors are the colors that roles point to, so don't use them directly. There are 8 color families with 11 grades each, from `100` (lightest) to `1100` (darkest). See [Palette colors and grades](/foundations/color/#palette-colors-and-grades) for how grades work.
 
 <ColorPaletteGrid part="grid" />
 
@@ -95,3 +88,8 @@ A few roles don't use the pair, such as [`surface-raised`](#surface-raised), whi
 White, black, and translucent steps.
 
 <ColorPaletteGrid part="other" />
+
+{/* Styles only. They're last because an element before the first heading adds a gap under the tabs. */}
+
+<ColorDetailsDark />
+<ColorIcons />

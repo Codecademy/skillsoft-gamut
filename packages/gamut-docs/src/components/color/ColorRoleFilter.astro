@@ -115,7 +115,11 @@
   .color-role-filter {
     display: grid;
     gap: 0.25rem;
-    margin-top: 1rem;
+    margin-top: 1.5rem;
+    /* The status line keeps its space when it's empty, so the tables don't move
+       as it fills. This takes that space (and the grid gap) back out of the
+       gap before the next heading. */
+    margin-bottom: -1.5rem;
   }
 
   .color-role-filter label {
