@@ -304,6 +304,104 @@
 }
 
 /*
+ * Vertical spacing. A heading sits much closer to its own section than to the
+ * one before it, and the higher its level, the wider the gap. A heading right
+ * under another keeps Starlight's smaller gap. A filled block, such as code,
+ * sits closer to the text that introduces it than to what comes next.
+ */
+.sl-markdown-content
+  > :not(h1, h2, h3, h4, h5, h6, .sl-heading-wrapper)
+  + :is(h2, .level-h2) {
+  margin-top: 3.5rem;
+}
+
+.sl-markdown-content
+  > :not(h1, h2, h3, h4, h5, h6, .sl-heading-wrapper)
+  + :is(h3, .level-h3) {
+  margin-top: 2.5rem;
+}
+
+.sl-markdown-content
+  > :not(h1, h2, h3, h4, h5, h6, .sl-heading-wrapper)
+  + :is(h4, .level-h4) {
+  margin-top: 2rem;
+}
+
+.sl-markdown-content
+  > :is(.expressive-code, details, table)
+  + :not(h1, h2, h3, h4, h5, h6, .sl-heading-wrapper) {
+  margin-top: 1.5rem;
+}
+
+/*
+ * Code blocks are recessed into the page, so they're surface-sunken, title bar
+ * included. The syntax colors keep 4.5:1 or more on it in both modes.
+ *
+ * Corners follow the proposed radius scale (exampleComponents.css), which goes
+ * by an element's shortest side. For a code block that's its height, so it goes
+ * by the number of lines: 1 is under 64px (md), up to 5 is under 160px (lg), and
+ * more than that is taller (xl). A title bar adds about 1.5 lines. Expressive
+ * Code adds the 1px border to the radius it's given.
+ */
+.expressive-code .frame {
+  /* surface-sunken */
+  --code-surface: var(--color-palette-neutral-light-200);
+  --ec-frm-edBg: var(--code-surface);
+  --ec-frm-trmBg: var(--code-surface);
+  --ec-frm-edTabBarBg: var(--code-surface);
+  --ec-frm-trmTtbBg: var(--code-surface);
+  --ec-frm-edActTabBg: transparent;
+  --ec-frm-edActTabIndTopCol: transparent;
+  --ec-codePadBlk: 1rem;
+  --ec-codePadInl: 1.25rem;
+  --ec-uiPadInl: 1.25rem;
+  /* md */
+  --ec-brdRad: calc(0.5rem - 1px);
+}
+
+:root[data-theme="dark"] .expressive-code .frame {
+  /* surface-sunken */
+  --code-surface: var(--color-black);
+}
+
+.expressive-code
+  .frame:is(:has(.ec-line:nth-child(2)), .has-title, .is-terminal) {
+  /* lg */
+  --ec-brdRad: calc(1rem - 1px);
+}
+
+.expressive-code
+  .frame:is(
+    :has(.ec-line:nth-child(6)),
+    .has-title:has(.ec-line:nth-child(4)),
+    .is-terminal:has(.ec-line:nth-child(4))
+  ) {
+  /* xl */
+  --ec-brdRad: calc(1.5rem - 1px);
+}
+
+/* Clear of the rounded corner. */
+.expressive-code .frame .copy {
+  inset-inline-end: 0.75rem;
+}
+
+.expressive-code .frame:not(.has-title, .is-terminal) .copy {
+  inset-block-start: 0.6875rem;
+}
+
+.expressive-code .frame .copy button,
+.expressive-code .frame .copy button div {
+  /* md */
+  border-radius: 0.5rem;
+}
+
+/* Short names in code, such as `border-default`, don't break at a hyphen
+   (rehypeShortCode in astro.config.mjs). */
+.sl-markdown-content code.short-code {
+  white-space: nowrap;
+}
+
+/*
  * Topic tab bar (src/components/TopicTabs.tsx). Gamut's role variables only
  * switch mode under `data-color-mode`, which Starlight doesn't set, so the
  * roles the tabs use point at the Starlight variables mapped to those same

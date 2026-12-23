@@ -61,11 +61,35 @@ function rehypeBaseUrls() {
   };
 }
 
+// A browser can break a line at a hyphen, which splits a name such as
+// `border-default` in two. This marks the names short enough to fit on one line
+// of a phone, and gamut-theme.css keeps those whole. Tables are left alone,
+// because a column that can't shrink makes the table scroll sideways.
+const SHORT_CODE_LENGTH = 30;
+
+function rehypeShortCode() {
+  const walk = (node) => {
+    if (node.tagName === 'pre' || node.tagName === 'table') return;
+    if (node.tagName === 'code') {
+      const text = node.children.map((child) => child.value ?? '').join('');
+      if (text.length <= SHORT_CODE_LENGTH && !text.includes(' ')) {
+        node.properties = {
+          ...node.properties,
+          className: [...(node.properties?.className ?? []), 'short-code'],
+        };
+      }
+      return;
+    }
+    node.children?.forEach(walk);
+  };
+  return walk;
+}
+
 export default defineConfig({
   site: 'https://codecademy.github.io',
   base: BASE,
   markdown: {
-    rehypePlugins: [rehypeBaseUrls],
+    rehypePlugins: [rehypeBaseUrls, rehypeShortCode],
   },
   server: {
     port: 3333,
@@ -77,6 +101,10 @@ export default defineConfig({
       // generate the named-export interop; without this the dev server fails
       // with "[vite] Named export '…' not found".
       noExternal: ['react-use'],
+    },
+    // The build renders pages in its own environment, which needs the same.
+    environments: {
+      prerender: { resolve: { noExternal: ['react-use'] } },
     },
   },
   integrations: [
