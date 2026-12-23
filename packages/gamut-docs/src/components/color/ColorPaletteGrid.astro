@@ -202,8 +202,9 @@ const familyLabel = (family: string) => {
   }
 
   /* Neighbouring grades are close in lightness, so the page's own outline
-     marks the swatch under the pointer or a link. */
+     marks the swatch under the pointer, a link, or an open popover. */
   .color-palette-swatch:hover,
+  td:has(> .color-details:popover-open) > .color-palette-swatch,
   td:target > .color-palette-swatch {
     outline: 2px solid var(--sl-color-gray-2);
     outline-offset: 1px;
@@ -219,7 +220,6 @@ const familyLabel = (family: string) => {
   .color-palette-preview {
     height: 6rem;
     border: 1px solid var(--color-border-subtle);
-    border-radius: 0.5rem;
     background:
       linear-gradient(var(--fill), var(--fill)),
       repeating-conic-gradient(#ccc 0 25%, #fff 0 50%) 0 0 / 1rem 1rem;

@@ -314,6 +314,12 @@ const filterText = (role: Role) =>
     outline-offset: 1px;
   }
 
+  /* Marks the example whose details are open. */
+  .color-role-mode:has(> .color-details:popover-open) > .color-specimen {
+    outline: 2px solid var(--sl-color-gray-2);
+    outline-offset: 2px;
+  }
+
   button.color-specimen:focus-visible {
     outline: 2px solid var(--sl-color-text-accent);
     outline-offset: 2px;
@@ -323,7 +329,13 @@ const filterText = (role: Role) =>
   .color-specimen--preview {
     height: 6rem;
     border-color: var(--color-border-subtle);
-    border-radius: 0.5rem;
+  }
+
+  /* The popover is surface-raised too, and the usual edge is too faint in dark
+     mode to show where this one starts and ends. */
+  :root[data-theme='dark']
+    .color-specimen--preview[data-token='surface-raised'] {
+    border-color: var(--color-border-default);
   }
 
   .color-specimen-sample {
