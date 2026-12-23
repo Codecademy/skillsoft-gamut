@@ -28,7 +28,7 @@ export const GENERATED_FILES = new Set([
   'worker-configuration.d.ts',
   'next-env.d.ts',
 ]);
-const SKIP_FILES =
+export const SKIP_FILES =
   /(^|\/)(yarn\.lock|package-lock\.json|pnpm-lock\.yaml|CHANGELOG\.md)$/;
 /* .mdc is Cursor rules; .code-snippets is VS Code snippets (JSONC). */
 const TEXT_EXT =

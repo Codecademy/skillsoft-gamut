@@ -371,6 +371,12 @@ describe('main: --target', () => {
     expect(read(dir, 'package.json')).toBe(PACKAGE);
   });
 
+  it('does not ask for a target from a preset that adds no packages', async () => {
+    const dir = project({ 'package.json': PACKAGE });
+    expect(await main(['size-and-alignment', dir, '--force'])).toBe(0);
+    expect(errors.join('\n')).not.toMatch(/no --target was given/);
+  });
+
   it('shows the default pin on a dry run without a --target', async () => {
     const dir = project({ 'package.json': PACKAGE });
     expect(await main(['scope-swap', dir, '--dry'])).toBe(0);

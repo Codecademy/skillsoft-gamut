@@ -247,6 +247,8 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
       (!!manifest.aliases[value] && isAutomatic(manifest.aliases[value]));
     const edits: Edit[] = [];
     const seen = new Set<number>();
+    /* One comment per old name in a literal: `node.start` alone hid the second. */
+    const markedNames = new Set<string>();
 
     const marked = (at: number) => markedBefore(source, at);
     const { ofElement, ofObject } = owners(j, root);
@@ -433,7 +435,9 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
       }
     };
 
-    const visitString = (lit: Node, markAt: number, where: string) =>
+    const visitString = (lit: Node, markAt: number, where: string) => {
+      /* A CSS variable is the var pass's, not a color name. */
+      if (mentionsOldVar(lit.value)) return;
       visit(
         lit,
         lit.value,
@@ -441,6 +445,7 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
         markAt,
         where
       );
+    };
 
     /*
       An old name passed to a helper with `theme` (washBg('background-success',
@@ -1106,8 +1111,9 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
         }
         open = true;
         if (hit.alias) {
-          if (!marked(markAt) && !seen.has(node.start)) {
-            seen.add(node.start);
+          const key = `${node.start}:${hit.name}`;
+          if (!marked(markAt) && !markedNames.has(key)) {
+            markedNames.add(key);
             edits.push({
               start: markAt,
               end: markAt,
@@ -1118,8 +1124,9 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
           note('color-roles:manual');
         } else if (hit.palette) {
           const cssName = `--color-${hit.name}`;
-          if (!marked(markAt) && !seen.has(node.start)) {
-            seen.add(node.start);
+          const key = `${node.start}:${hit.name}`;
+          if (!marked(markAt) && !markedNames.has(key)) {
+            markedNames.add(key);
             edits.push({
               start: markAt,
               end: markAt,

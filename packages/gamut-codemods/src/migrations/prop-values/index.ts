@@ -727,7 +727,10 @@ const unconvertedValues = (
 
   root.find(j.AssignmentPattern).forEach((path) => {
     const left = path.node.left as { type: string; name?: string };
-    if (left.type !== 'Identifier' || !left.name) return;
+    /* linkedEdits has already converted a linked prop's default. */
+    if (left.type !== 'Identifier' || !left.name || linked.has(left.name)) {
+      return;
+    }
     if (!isStringLiteral(path.node.right)) return;
     const owner = path.parent?.node as
       | { type: string; key?: { name?: string }; value?: unknown }

@@ -1,3 +1,4 @@
+import { SKIP_FILES } from '../../lib/leftovers';
 import type { FileMigration } from '../../lib/types';
 import type { ColorRolesManifest } from '../../presets/color-roles/manifest';
 
@@ -61,7 +62,8 @@ export const pluginFlags: FileMigration<ColorRolesManifest> = {
   kind: 'file',
   description:
     'Drop --theme and --force from `gamut plugin install` and `update`, which no longer take them.',
-  appliesTo: (file) => !SOURCE.test(file),
+  /* Changelogs and lockfiles are history and generated, so they stay as they are. */
+  appliesTo: (file) => !SOURCE.test(file) && !SKIP_FILES.test(file),
   run({ source, warn, note }) {
     let changed = false;
     const out = source.split('\n').map((line) => {

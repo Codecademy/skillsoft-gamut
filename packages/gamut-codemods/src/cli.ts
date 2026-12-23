@@ -234,7 +234,13 @@ export const main = async (argv: string[]) => {
     }
   }
 
-  if (!opts.target && needsTarget(opts.paths, preset.manifest)) {
+  /* Only a preset that adds packages to package.json needs a target. */
+  const addsPackages = preset.migrations.some((m) => m.name === 'package-json');
+  if (
+    addsPackages &&
+    !opts.target &&
+    needsTarget(opts.paths, preset.manifest)
+  ) {
     const message =
       'This run adds @skillsoft packages to package.json, and no --target was given. Ask the user which version to migrate to, then re-run with --target=<range> or --target=commit:<sha>.';
     if (!opts.dry) {
