@@ -7,7 +7,7 @@ sidebar:
 
 import SystemPropTable from '~/components/SystemPropTable.astro';
 
-Border props add and style borders on any side of an element, with directional props and horizontal/vertical shorthands. `borderRadius` references the theme's `borderRadii` scale.
+Border props add and style borders on any side of an element, with directional props and horizontal/vertical shorthands. `borderRadius` takes one of the [radius tokens](/foundations/border-radius/tokens/). Pick one by the [length of the element's shortest side](/foundations/border-radius/usage/#pick-a-token).
 
 ```tsx
 const BorderExample = styled.div(system.border);

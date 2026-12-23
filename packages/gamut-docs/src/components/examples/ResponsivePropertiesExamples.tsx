@@ -19,7 +19,7 @@ export const MediaQueries = () => (
       <Box
         bg={{ _: 'surface-brand-subtle', md: 'surface-warning' }}
         border={1}
-        borderRadius="sm"
+        borderRadius="md"
         p={16}
       >
         My background color will change at the medium media-query breakpoint.
@@ -34,7 +34,7 @@ export const ContainerQueries = () => (
       <Box
         bg={{ _: 'surface-brand-subtle', c_md: 'surface-warning' }}
         border={1}
-        borderRadius="sm"
+        borderRadius="md"
         p={16}
       >
         My background color will change at the medium container-query
@@ -54,7 +54,7 @@ export const CombinedQueries = () => (
           c_lg: 'action-primary',
         }}
         border={1}
-        borderRadius="sm"
+        borderRadius="md"
         color={{ _: 'text-default', c_lg: 'text-inverse' }}
         p={16}
       >
