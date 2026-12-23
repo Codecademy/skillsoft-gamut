@@ -173,9 +173,10 @@ const filterText = (role: Role) =>
               <td class="color-role-info">
                 <CopyCode value={role.token} />
                 <p class="color-role-usage">
-                  <InlineCode text={role.usage} />
+                  {/* Curled, as in the page's text. */}
+                  <InlineCode text={role.usage.replaceAll("'", '’')} />
                   {role.light.gradient &&
-                    " Click an example to copy the gradient's CSS."}
+                    " Click an example to copy the gradient’s CSS."}
                 </p>
               </td>
               {MODES.map((mode) => {

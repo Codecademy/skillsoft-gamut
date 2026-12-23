@@ -1,0 +1,119 @@
+---
+/**
+ * A filled control and one with no fill, in each interaction, with the role
+ * that colors it. The role's name says which interaction it is.
+ */
+import SiteModeRoles from '../../SiteModeRoles.astro';
+
+import '../../exampleComponents.css';
+import '../overview/figure.css';
+
+const controls = [
+  {
+    kind: 'filled',
+    title: 'With a fill',
+    label: '9:00 AM',
+    roles: [
+      'action-primary',
+      'action-primary-hover',
+      'action-primary-pressed',
+      'action-disabled',
+    ],
+  },
+  {
+    kind: 'plain',
+    title: 'With no fill',
+    label: 'Lesson 3',
+    roles: [undefined, 'state-hover', 'state-pressed'],
+  },
+];
+---
+
+<SiteModeRoles />
+<figure class="color-figure not-content">
+  <div
+    class="color-canvas control-states site-mode"
+    data-gamut-theme="gamut"
+  >
+    {
+      controls.map(({ kind, title, label, roles }) => (
+        <div>
+          <p>{title}</p>
+          <ul role="list" data-kind={kind}>
+            {roles.map((role) => (
+              <li>
+                <span
+                  class="control-state"
+                  data-role={role}
+                  style={role && `background: var(--color-${role})`}
+                  aria-hidden="true"
+                >
+                  {label}
+                </span>
+                {role ? <code>{role}</code> : <span>No role at rest</span>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</figure>
+
+<style>
+  .control-states {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .control-states p {
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+  }
+
+  .control-states ul {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem 0.75rem;
+  }
+
+  .control-states li {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: 0.125rem;
+    font-size: var(--sl-text-xs);
+    line-height: 1.25rem;
+  }
+
+  .control-states code {
+    padding: 0;
+    background: none;
+    font-size: 0.6875rem;
+    line-height: inherit;
+  }
+
+  .control-state {
+    width: 100%;
+    margin-bottom: 0.25rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--example-radius-md);
+    font-size: var(--sl-text-sm);
+  }
+
+  [data-kind='filled'] .control-state {
+    color: var(--color-text-inverse);
+    text-align: center;
+  }
+
+  /* As on Gamut's buttons. */
+  [data-kind='filled'] [data-role='action-disabled'] {
+    color: var(--color-surface-raised);
+  }
+
+  @container color-figure (max-width: 38rem) {
+    .control-states ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

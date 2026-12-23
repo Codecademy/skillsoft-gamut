@@ -1,8 +1,9 @@
 ---
 /**
- * A limit of color on its own, drawn in light mode: two alerts with
- * tritanopia, a selected item with only its tint, a link without its
- * underline, or the chart colors with deuteranopia.
+ * A limit of color on its own: two alerts with tritanopia, or the chart colors
+ * with deuteranopia. Overview has the alerts, and Usage has the chart colors.
+ * The chart colors follow the site's mode. The alerts stay in light mode,
+ * because their backgrounds only look alike there.
  */
 import {
   MiniRemoveCircleIcon,
@@ -12,11 +13,13 @@ import {
 import { roleNamed, withDeficiency } from '~/lib/colorOverview';
 import { iconMaskImage } from '~/lib/gamutIcons';
 
+import SiteModeRoles from '../../SiteModeRoles.astro';
+
 import '../../exampleComponents.css';
 import './figure.css';
 
 interface Props {
-  limit: 'status' | 'selected' | 'link' | 'chart';
+  limit: 'status' | 'chart';
 }
 
 const { limit } = Astro.props;
@@ -30,7 +33,7 @@ const alerts = [
   {
     name: 'error',
     icon: MiniRemoveCircleIcon,
-    text: "Your changes didn't save",
+    text: 'Your changes didn’t save',
   },
 ].map(({ name, icon, text }) => ({
   text,
@@ -42,18 +45,6 @@ const alerts = [
 const visions = [
   { label: 'Full color vision', see: ({ srgb }: { srgb: string }) => srgb },
   { label: 'Tritanopia', see: (color: { srgb: string }) => withDeficiency('tritanopia', color) },
-];
-
-const menus = [
-  { label: 'Tint only', bar: false },
-  { label: 'Tint and a bar', bar: true },
-];
-const menuItems = ['Home', 'My courses', 'Assignments'];
-const selectedItem = 'My courses';
-
-const links = [
-  { label: 'No underline', underline: 'none' },
-  { label: 'Underline', underline: 'underline' },
 ];
 
 const roles = (prefix: string, count: number) =>
@@ -71,14 +62,15 @@ const charts = [
 const mode = { 'data-color-mode': 'light', 'data-gamut-theme': 'gamut' };
 ---
 
+<SiteModeRoles />
 <figure class="color-figure not-content">
   {
     limit === 'status' && (
-      <div class="color-compare">
+      <div class="color-compare color-compare-sunken" {...mode}>
         {visions.map(({ label, see }) => (
           <div class="color-compare-item">
             <p class="color-figure-label">{label}</p>
-            <div class="color-canvas color-limit-status" {...mode}>
+            <div class="color-limit-status">
               {alerts.map(({ text, mask, surface, ink }) => (
                 <p
                   style={`background: ${see(surface)}; color: ${see(
@@ -95,63 +87,21 @@ const mode = { 'data-color-mode': 'light', 'data-gamut-theme': 'gamut' };
     )
   }
   {
-    limit === 'selected' && (
-      <div class="color-compare">
-        {menus.map(({ label, bar }) => (
-          <div class="color-compare-item">
-            <p class="color-figure-label">{label}</p>
-            <div class="color-canvas" {...mode}>
-              <ul class="color-limit-menu" role="list">
-                {menuItems.map((item) => (
-                  <li
-                    data-selected={item === selectedItem}
-                    data-bar={item === selectedItem && bar}
-                  >
-                    {item}
-                    {item === selectedItem && (
-                      <span class="sr-only"> (selected)</span>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        ))}
-      </div>
-    )
-  }
-  {
-    limit === 'link' && (
-      <div class="color-compare">
-        {links.map(({ label, underline }) => (
-          <div class="color-compare-item">
-            <p class="color-figure-label">{label}</p>
-            <p class="color-canvas" {...mode}>
-              Finish the lesson, then{' '}
-              <span
-                class="color-limit-link"
-                style={`text-decoration: ${underline}`}
-              >
-                review your answers
-              </span>{' '}
-              before the quiz.
-            </p>
-          </div>
-        ))}
-      </div>
-    )
-  }
-  {
     limit === 'chart' && (
-      <div class="color-canvas color-limit-charts" {...mode}>
+      <div
+        class="color-canvas color-limit-charts site-mode"
+        data-gamut-theme="gamut"
+      >
         {charts.map(({ label, roles, see }) => (
           <div>
             <p>{label}</p>
             <ul class="color-limit-chart" role="list">
-              {roles.map(({ token, light }) => (
+              {roles.map(({ token, light, dark }) => (
                 <li>
                   <span
-                    style={`background: ${see?.(light) ?? light.oklch}`}
+                    style={`--light: ${see?.(light) ?? light.oklch}; --dark: ${
+                      see?.(dark) ?? dark.oklch
+                    }`}
                     aria-hidden="true"
                   />
                   <code>{token}</code>
@@ -166,9 +116,15 @@ const mode = { 'data-color-mode': 'light', 'data-gamut-theme': 'gamut' };
 </figure>
 
 <style>
+  /* The alerts are as light as surface-sunken, so they're on a card. */
   .color-limit-status {
     display: grid;
     gap: 0.75rem;
+    padding: 1.25rem;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--example-radius-lg);
+    background: var(--color-surface-raised);
+    forced-color-adjust: none;
   }
 
   .color-limit-status p {
@@ -188,34 +144,13 @@ const mode = { 'data-color-mode': 'light', 'data-gamut-theme': 'gamut' };
     mask: var(--icon) center / contain no-repeat;
   }
 
-  /* The tint and bar of a selected link in Gamut's `Menu`. */
-  .color-limit-menu li {
-    position: relative;
-    padding: 0.5rem 1rem;
-    border-radius: var(--example-radius-md);
-    overflow: hidden;
-  }
-
-  .color-limit-menu [data-selected='true'] {
-    background: var(--color-state-selected);
-  }
-
-  .color-limit-menu [data-bar='true']::before {
-    content: '';
-    position: absolute;
-    inset: 0 auto 0 0;
-    width: 0.375rem;
-    background: var(--color-action-primary);
-  }
-
-  .color-limit-link {
-    color: var(--color-action-primary);
-    text-underline-offset: 0.2em;
-  }
-
   .color-limit-charts {
     display: grid;
     gap: 1.25rem;
+  }
+
+  .color-limit-charts p {
+    font-weight: 700;
   }
 
   .color-limit-chart {
@@ -229,7 +164,13 @@ const mode = { 'data-color-mode': 'light', 'data-gamut-theme': 'gamut' };
   .color-limit-chart span {
     display: block;
     height: 2.5rem;
+    margin-bottom: 0.25rem;
     border-radius: var(--example-radius-md);
+    background: var(--light);
+  }
+
+  :global([data-theme='dark']) .color-limit-chart span {
+    background: var(--dark);
   }
 
   .color-limit-chart code {

@@ -23,17 +23,16 @@ const cards = [
 ---
 
 <figure class="color-figure not-content">
-  <div class="color-compare">
+  <div
+    class="color-compare color-compare-sunken"
+    data-color-mode="dark"
+    data-gamut-theme="gamut"
+  >
     {
       cards.map(({ label, inks, title }) => (
         <div class="color-compare-item">
           <p class="color-figure-label">{label}</p>
-          <div
-            class="color-canvas"
-            data-color-mode="dark"
-            data-gamut-theme="gamut"
-            aria-hidden="true"
-          >
+          <div aria-hidden="true">
             <ColorCard mode="dark" inks={inks} />
           </div>
           <p>
@@ -44,8 +43,8 @@ const cards = [
     }
   </div>
   <figcaption>
-    Both cards are in dark mode. In light mode, you couldn't tell them apart. The
-    card with palette colors has a title too, but it's the same color as the
+    Both cards are in dark mode. In light mode, you couldn’t tell them apart. The
+    card with palette colors has a title too, but it’s the same color as the
     card.
   </figcaption>
 </figure>

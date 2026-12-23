@@ -50,7 +50,7 @@
 .color-canvas {
   padding: 1.25rem;
   border: 1px solid var(--sl-color-gray-5);
-  border-radius: 1rem;
+  border-radius: 1.5rem;
   background: var(--color-surface-default);
   color: var(--color-text-default);
   /* The same gray, in the canvas's mode and not the site's. */
@@ -69,6 +69,24 @@
   display: grid;
   align-content: start;
   gap: 0.375rem;
+}
+
+/* A comparison in one mode, on one recessed surface like a do and don't pair
+   (DoDont.astro), with its labels. Each side needs a surface of its own, such
+   as a card. */
+.color-compare-sunken {
+  gap: 1.5rem;
+  padding: 1.5rem;
+  /* Shows only in forced colors, which drop the background. */
+  border: 1px solid transparent;
+  border-radius: 1.5rem;
+  background: var(--color-surface-sunken);
+  color: var(--color-text-default);
+  --code-background: var(--color-surface-raised);
+}
+
+.color-compare-sunken .color-figure-label {
+  color: inherit;
 }
 
 /* A palette color. The faint edge keeps the lightest and darkest grades from

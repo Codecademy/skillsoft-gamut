@@ -1,116 +1,505 @@
 ---
 title: 'Color: Usage'
-description: Pick a color role for each job, set a color mode, and check that a page works in light and dark mode.
+description: Choose a color role for each part of a page, apply it in code, and set light or dark mode.
 tab: usage
 ---
 
-import StoryLink from '~/components/StoryLink.astro';
+import BrandGradients from '~/components/color/usage/BrandGradients.astro';
+import CodeField from '~/components/color/usage/CodeField.astro';
+import ColorLimit from '~/components/color/overview/ColorLimit.astro';
+import ControlStates from '~/components/color/usage/ControlStates.astro';
+import DoDont from '~/components/DoDont.astro';
+import {
+  FinishedLessons,
+  FinishedLessonsInBox,
+} from '~/components/color/usage/FinishedLessons';
+import LessonCard from '~/components/color/usage/LessonCard.astro';
+import LessonPicker from '~/components/color/usage/LessonPicker.astro';
+import LinkInText from '~/components/color/usage/LinkInText.astro';
+import ModeSection from '~/components/color/usage/ModeSection.astro';
+import RoleGroupName from '~/components/color/RoleGroupName.astro';
+import SeriesChart from '~/components/color/usage/SeriesChart.astro';
+import StatusList from '~/components/color/usage/StatusList.astro';
+import TimeSlots from '~/components/color/usage/TimeSlots.astro';
+import { ratioOn } from '~/lib/colorUsage';
 
-Gamut components are built on color roles, so most of them work in both color modes with no extra work. This page covers picking a role and the parts of color modes that need you to do something. See [Color](/foundations/color/) for how roles and modes work.
-
-## Set a color mode
-
-Wrap a subtree in `<ColorMode>` to force a specific mode, or let it follow the reader's OS-level preference:
-
-```tsx
-import { ColorMode } from '@skillsoft/gamut-styles';
-
-const Page = ({ children }) => <ColorMode mode="light">{children}</ColorMode>;
-```
-
-```tsx
-// Follows the reader's OS-level light/dark preference automatically
-const Page = ({ children }) => <ColorMode mode="system">{children}</ColorMode>;
-```
-
-### Read the current mode in code
-
-Use these only when you need the mode value itself, not just correctly themed styles:
-
-- `useColorModes()` returns `[mode, modeColors, modes, getColorValue]`, for when you need every mode's values, not just the active one.
-- `useCurrentMode(mode?)` returns just the active mode key, or lets you override it.
-- `usePrefersDarkMode()` returns a boolean from the reader's OS-level `prefers-color-scheme: dark` media query, independent of whatever `<ColorMode>` is active.
+Gamut components already use color roles, so this page is for the parts you build yourself. See [Color](/foundations/color/) for how roles and modes work, and [Color tokens](/foundations/color/tokens/) for every role's values.
 
 ## Pick a role by its job
 
-| Job                                         | Role                                             |
-| ------------------------------------------- | ------------------------------------------------ |
-| The page, a nav or a header                 | `surface-default`                                |
-| A card, popover, menu, modal panel or field | `surface-raised`                                 |
-| An inset well, code block or disabled field | `surface-sunken`                                 |
-| Body text and headings                      | `text-default`                                   |
-| Descriptions, metadata and helper text      | `text-subtle`                                    |
-| Anything clickable                          | `action-*`                                       |
-| A disabled label, value or field outline    | `action-disabled`                                |
-| Hover and press on something with no fill   | `state-hover`, `state-pressed`, `state-selected` |
-| A border that carries meaning, like a field | `border-default`                                 |
-| A divider, or the edge of a floating panel  | `border-subtle`                                  |
-| A shadow's two layers                       | `shadow-key`, `shadow-ambient`                   |
-| The dimmed layer behind a modal             | `shadow-scrim`                                   |
+Don't pick a role by how it looks. `text-default` and `action-neutral` are the same color today, but if Gamut changes one of them, only the role that matches the job will still be right.
+
+Find the group, then follow its link to see its roles. The second column says how to choose one:
+
+| Group                                                                 | Choose the role by                                                                        |
+| --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| <RoleGroupName group="surface" purpose="Backgrounds" />               | What it's behind: the page, a card, a recessed area, a status message, or a brand section |
+| <RoleGroupName group="text" purpose="Text and icons" />               | What it's for: main text, secondary text, a status, or a label on a filled control        |
+| <RoleGroupName group="border" purpose="Outlines and dividers" />      | How much people need to see it: decoration, a control's outline, or emphasis              |
+| <RoleGroupName group="action" purpose="Buttons and links" />          | What the action does: main, secondary, or destructive                                     |
+| <RoleGroupName group="state" purpose="Controls with no fill" />       | What's happening to it: hovered, pressed, or selected                                     |
+| <RoleGroupName group="viz" purpose="Chart series with no order" />    | Which series it is, with a different color for each                                       |
+| <RoleGroupName group="viz-seq" purpose="Chart values, low to high" /> | How high the value is, from 1 to 4                                                        |
+
+The last group, [`shadow`](/foundations/color/tokens/#shadow), is for shadows and the layer behind a modal. You rarely need it, because [Elevation](/foundations/elevation/) and [Overlay](/components/overlays/overlay/) already use it.
+
+For example, a field's outline is a border, and people need it to find the field, so it's `border-default`. When someone hovers over the field, the outline needs emphasis, so it changes to `border-strong`.
+
+## Apply a role in code
+
+Style with roles, and never use `palette-*` colors in components. A palette color is the same in both modes, so it can't adapt when the mode changes.
+
+<DoDont
+  mode="dark"
+  doText="The card is `surface-raised`, which is dark in dark mode."
+  dontText="The card is `palette-neutral-light-100`, which stays light in dark mode and hides the text."
+>
+  <LessonCard slot="do" />
+  <LessonCard slot="dont" surface="palette-neutral-light-100" />
+</DoDont>
+
+On a Gamut layout component, such as [Box](/components/containers/boxes/box/), use a [color prop](/foundations/system-props/prop-groups/color/):
+
+```tsx
+import { Box } from '@skillsoft/gamut';
+
+const Panel = ({ children }) => <Box bg="surface-raised">{children}</Box>;
+```
+
+In an Emotion style, read the role from the theme:
+
+```tsx
+import styled from '@emotion/styled';
+
+const Panel = styled.div`
+  background: ${({ theme }) => theme.colors['surface-raised']};
+`;
+```
+
+In plain CSS, use the role's variable:
+
+```css
+.panel {
+  background: var(--color-surface-raised);
+}
+```
+
+The rest of this page uses color props. Where a style needs a selector, such as `&:hover`, it uses `css()` from `@skillsoft/gamut-styles`, which takes the same props. The examples and their contrast ratios follow this site's light or dark mode, unless a caption says otherwise.
+
+## Color the UI
+
+### Color a surface and the text on it
+
+Use `surface-default` for the page, `surface-raised` for a card with a border, and `surface-sunken` for a recessed area.
+
+For text and icons, use [`text-default`](/foundations/color/tokens/#text-default) for the main ones and [`text-subtle`](/foundations/color/tokens/#text-subtle) for secondary ones. Both work on every surface, and so do the status text roles in [Show status](#show-status).
+
+<DoDont
+  doText={(mode) =>
+    'The helper text is `text-subtle`, at ' +
+    ratioOn(mode, 'text-subtle', 'surface-raised') +
+    ' on the card.'
+  }
+  dontText={(mode) =>
+    'The helper text is `border-subtle`, a color for decorative lines. At ' +
+    ratioOn(mode, 'border-subtle', 'surface-raised') +
+    ", it's too faint to read."
+  }
+>
+  <LessonCard slot="do" />
+  <LessonCard slot="dont" helper="border-subtle" />
+</DoDont>
+
+### Add a brand gradient
+
+Each brand surface has a gradient. [`surface-brand`](/foundations/color/tokens/#surface-brand) has two colors, and [`surface-brand-subtle`](/foundations/color/tokens/#surface-brand-subtle) has one, which suits longer text:
+
+<BrandGradients />
+
+The role on its own is a flat color, the same as the page's, so add the gradient as a background image. The gradient is sized to the nearest container, so wrap the element in one:
 
 ```tsx
 import { Box, Text } from '@skillsoft/gamut';
 
-const Card = () => (
-  <Box
-    bg="surface-raised"
-    color="text-default"
-    border={1}
-    borderColor="border-subtle"
-    p={16}
-  >
-    <Text as="h3">Course progress</Text>
-    <Text color="text-subtle">Updated 2 hours ago</Text>
+const FeaturedCourses = () => (
+  <Box containerType="inline-size">
+    <Box
+      backgroundImage="var(--gradient-surface-brand)"
+      bg="surface-brand"
+      color="text-default"
+      p={32}
+    >
+      <Text as="h2">Learn to work with AI</Text>
+      <Text as="p" color="text-subtle">
+        4 courses, about 6 hours
+      </Text>
+    </Box>
   </Box>
 );
 ```
 
-## Use roles, never palette colors
+Without the container, the gradient is sized to the browser window. For the other gradient, use `surface-brand-subtle` and `var(--gradient-surface-brand-subtle)`.
 
-Write `bg="surface-raised"`, not `bg="palette-neutral-light-100"`. A palette color is the same in every mode, so it doesn't change when the mode does, and it breaks dark mode.
+### Match a section's background
 
-## Give raised surfaces a hairline
+Use `Background` for a section that's a different color from the page when something inside has to match the section, such as the header of Gamut's [DataTable](/components/data-display/data-table/). `Background` paints the section and sets [`surface-current`](/foundations/color/tokens/#surface-current), the role the header uses, to the same color.
 
-In light mode `surface-raised` is too close to the page to see on its own, so anything on it takes a `border-subtle` hairline. Floating surfaces, such as menus, popovers, tooltips and toasts, add a shadow that separates them from whatever is underneath. Field outlines and control strokes carry meaning, so they stay `border-default`.
+<DoDont
+  doText="The section is a `Background`, so the table's header matches it."
+  dontText="The section is a `Box`, so the table's header stays `surface-sunken`, the color behind the section."
+>
+  <FinishedLessons slot="do" />
+  <FinishedLessonsInBox slot="dont" />
+</DoDont>
 
-`Card` has two variants: `default` on `surface-raised`, and `brand`, the featured card on the brand gradient. Every card has the hairline. An interactive card adds the raised shadow at rest and, on hover, the `state-hover` layer and a deeper shadow; its border doesn't change.
-
-## Use `text-inverse` on filled controls
-
-A label on a filled action, such as `action-primary`, uses `text-inverse` in either mode. `text-inverse` is only checked against `action-primary`, `action-neutral` and `action-danger`.
-
-```tsx
-<Box bg="action-primary" color="text-inverse" px={16} py={8}>
-  Start lesson
-</Box>
-```
-
-## Pair a status tint with a status ink
-
-A status message has two parts: a tint, the background color, and an ink, the color of the icon and text on top of it. An error box uses `surface-error` for the background and `text-error` for the icon and the message; each status ink clears text contrast on its own tint. A floating `Alert` takes the same ink on its border. Show warnings with an icon, not color alone.
-
-## Color a section with `Background`
-
-Use `<Background>` instead of picking a color mode by hand for a section's background. It paints the color you give it and switches the mode inside to whichever one's text reads better on that color. Inside, every role resolves in the new mode, so `text-default` stays readable:
+The table needs no color props of its own:
 
 ```tsx
+import { DataTable, Text } from '@skillsoft/gamut';
 import { Background } from '@skillsoft/gamut-styles';
 
-const PromoBand = ({ children }) => (
-  <Background bg="action-primary" p={32}>
-    {children}
+const FinishedThisWeek = ({ columns, lessons }) => (
+  <Background bg="surface-default" p={24}>
+    <Text as="h2">You finished 3 lessons this week</Text>
+    <DataTable
+      columns={columns}
+      id="finished-this-week"
+      idKey="name"
+      rows={lessons}
+    />
   </Background>
 );
 ```
 
-`<Background>` starts a new color context for everything inside it, so one background can sit inside another. A dark section can contain its own lighter card, and each resolves its own roles.
+In anything you build, use `surface-current` for a part that has to match the section.
 
-The color a `<Background>` paints is the `surface-current` role (`--color-surface-current` in CSS). Use it when a descendant needs its ancestor's background, for example to simulate transparency against it.
+With a surface role, the section stays in the page's mode. For a dark section on a light page, use [`ColorMode`](#set-a-color-mode), which also sets `surface-current` when you give it a `bg`.
 
-## Use `viz-*` for charts
+### Draw borders and dividers
 
-Use `viz-1` to `viz-8` for categorical series and `viz-seq-1` to `viz-seq-4` for ordered steps from low to high. Don't rely on color alone to tell series apart; add labels, patterns or markers ([WCAG use of color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)). For the same reason, links keep their underline.
+Use [`border-subtle`](/foundations/color/tokens/#border-subtle) for decoration, and [`border-default`](/foundations/color/tokens/#border-default) or [`border-strong`](/foundations/color/tokens/#border-strong) when people need to see the border. A field's outline shows where to type, so it needs 3:1 against the surface. `border-default` and `border-strong` reach that on every surface, but `border-subtle` doesn't.
 
-## Check both modes
+<DoDont
+  doText={(mode) =>
+    'The boxes are outlined in `border-default`, at ' +
+    ratioOn(mode, 'border-default', 'surface-raised') +
+    '.'
+  }
+  dontText={(mode) =>
+    'The boxes are outlined in `border-subtle`. At ' +
+    ratioOn(mode, 'border-subtle', 'surface-raised') +
+    ", some people can't see where to type."
+  }
+>
+  <CodeField slot="do" />
+  <CodeField slot="dont" outline="border-subtle" />
+</DoDont>
 
-Toggle color mode with Storybook's **ColorMode** menu (circle icon) while reviewing a component or page, for example on the <StoryLink file="Card/Card.stories.tsx" story="Default">Card story</StoryLink>. A component built entirely from roles and system props needs no other changes to read correctly in both modes. If something looks wrong in one mode only, it's usually a palette color or a raw value that should have been a role.
+Gamut's [form inputs](/components/inputs-and-forms/) already have the right outline. For a custom field, use `border-default`, and change it to `border-strong` on hover:
+
+<details>
+<summary>Code for the digit boxes</summary>
+
+```tsx
+import styled from '@emotion/styled';
+import { css, theme } from '@skillsoft/gamut-styles';
+
+const CodeDigit = styled.input(
+  css({
+    bg: 'surface-raised',
+    border: 1,
+    borderColor: 'border-default',
+    color: 'text-default',
+    '&:hover': { borderColor: 'border-strong' },
+    '&:focus-visible': {
+      outline: `2px solid ${theme.colors['action-primary']}`,
+      outlineOffset: '2px',
+    },
+  })
+);
+```
+
+</details>
+
+For a divider, use `border-subtle`:
+
+```tsx
+import { Box } from '@skillsoft/gamut';
+
+const Divider = () => <Box borderColorTop="border-subtle" borderTop={1} />;
+```
+
+Always set the color with the width. On its own, `border={1}` draws `border-strong`.
+
+### Color a custom control
+
+Fill a custom control with an `action-*` role, and label it with `text-inverse`. Choose the fill by what the control does: [`action-primary`](/foundations/color/tokens/#action-primary) for the main action, [`action-neutral`](/foundations/color/tokens/#action-neutral) for a secondary one, or [`action-danger`](/foundations/color/tokens/#action-danger) for a destructive one.
+
+For a control that's on or off, such as a toggle or a time slot, use `action-primary` when it's on. When it's off, use `border-default` for its track or outline.
+
+<DoDont
+  doText={(mode) =>
+    "The selected slot's label is `text-inverse`, at " +
+    ratioOn(mode, 'text-inverse', 'action-primary') +
+    ' on `action-primary`.'
+  }
+  dontText={(mode) =>
+    "The selected slot's label is `text-default`, at " +
+    ratioOn(mode, 'text-default', 'action-primary') +
+    ' on `action-primary`.'
+  }
+>
+  <TimeSlots slot="do" />
+  <TimeSlots slot="dont" label="text-default" />
+</DoDont>
+
+Each fill has one role for hover and one for press. A control with no fill, such as a row, uses `state-hover` and `state-pressed` instead, which tint the surface behind it.
+
+<ControlStates />
+
+Gamut's [buttons](/components/actions/buttons/) already do this. For a control Gamut doesn't have, such as a time slot picker, style each state yourself:
+
+<details>
+<summary>Code for the time slot picker</summary>
+
+```tsx
+import styled from '@emotion/styled';
+import { css, theme } from '@skillsoft/gamut-styles';
+
+const TimeSlot = styled.button(
+  css({
+    bg: 'surface-raised',
+    border: 1,
+    borderColor: 'border-default',
+    color: 'text-default',
+    px: 12,
+    py: 8,
+    '&:hover': { borderColor: 'border-strong' },
+    '&[aria-pressed="true"]': {
+      bg: 'action-primary',
+      borderColor: 'transparent',
+      color: 'text-inverse',
+    },
+    '&[aria-pressed="true"]:hover': { bg: 'action-primary-hover' },
+    '&[aria-pressed="true"]:active': { bg: 'action-primary-pressed' },
+    '&:focus-visible': {
+      outline: `2px solid ${theme.colors['action-primary']}`,
+      outlineOffset: '2px',
+    },
+  })
+);
+
+const TimeSlots = ({ slots, selected, onSelect }) =>
+  slots.map((slot) => (
+    <TimeSlot
+      aria-pressed={slot === selected}
+      key={slot}
+      onClick={() => onSelect(slot)}
+    >
+      {slot}
+    </TimeSlot>
+  ));
+```
+
+`aria-pressed` tells screen readers which slot is selected, and the styles follow it.
+
+</details>
+
+The focus ring is `action-primary` on every control, whatever its fill. A disabled fill is `action-disabled` with a `surface-raised` label, as on Gamut's buttons.
+
+### Show what's selected
+
+Pair `state-selected` with a second cue, such as a bar, a border, or a checkmark. On its own, it's a faint tint that some people won't notice.
+
+<DoDont
+  doText="The selected lesson has the `state-selected` tint and a bar in `action-primary`."
+  dontText="The selected lesson has only the `state-selected` tint."
+>
+  <LessonPicker slot="do" />
+  <LessonPicker slot="dont" bar={false} />
+</DoDont>
+
+For navigation, use Gamut's [Menu](/components/actions/menu/), which marks the current page with a tint and a bar. In anything you build, mark the selected item for screen readers too, such as with `aria-current="page"` on the link to the current page.
+
+### Style a link
+
+Use `action-primary` for links, and keep the underline in text. The color has strong contrast with the surface, but little with the text around it, so the underline is what shows that it's a link.
+
+<DoDont
+  doText="The link is `action-primary` with an underline."
+  dontText={(mode) =>
+    'The link has no underline. Its color is only ' +
+    ratioOn(mode, 'action-primary', 'text-default') +
+    ' against the text around it.'
+  }
+>
+  <LinkInText slot="do" />
+  <LinkInText slot="dont" underline={false} />
+</DoDont>
+
+Use Gamut's [Anchor](/components/navigation/anchor/), which does this by default. For a link in text, keep its `inline` variant: `standard` shows the underline only on hover, and `interface` never does.
+
+### Show status
+
+Pair every status color with an icon or a text label. Without one, people who can't tell the colors apart can't tell the statuses apart.
+
+<DoDont
+  doText="Each colored dot has a label: Overdue, Due today, or Done."
+  dontText="Each status is a colored dot alone."
+>
+  <StatusList slot="do" />
+  <StatusList slot="dont" labels={false} />
+</DoDont>
+
+Use Gamut's [Alert](/components/feedback/alert/) for messages. For a short label, use [Badge](/components/status/badge/) with `variant="custom"` and a status surface, because its other variants have no status color:
+
+```tsx
+import { Badge } from '@skillsoft/gamut';
+
+const Done = () => (
+  <Badge bg="surface-success" variant="custom">
+    Done
+  </Badge>
+);
+```
+
+If you build something else, use [`text-success`](/foundations/color/tokens/#text-success), [`text-warning`](/foundations/color/tokens/#text-warning), or [`text-error`](/foundations/color/tokens/#text-error) for the text and icon. They work on every surface. On a status surface, use the one with the same name, such as `text-warning` on `surface-warning`, so the message shows one status.
+
+## Color a chart
+
+Label every series in a chart, and use 8 series at most, because Gamut has 8 colors for them. Each one stands out from every surface, at 3:1 or more, but some people can't tell two of them apart.
+
+<DoDont
+  doText="Each line has a label: Data, Design, or Cloud."
+  dontText="Color is the only way to tell the lines apart, and nothing says what each one is."
+>
+  <SeriesChart slot="do" />
+  <SeriesChart slot="dont" labels={false} />
+</DoDont>
+
+Choose the roles by whether the values have an order:
+
+- **No order**, such as one line per course: [`viz-1`](/foundations/color/tokens/#viz-1) to [`viz-8`](/foundations/color/tokens/#viz-8). Each comes from a different color family, because shades of one family look like steps from low to high.
+- **Low to high**, such as the hours in a heatmap: [`viz-seq-1`](/foundations/color/tokens/#viz-seq-1) to [`viz-seq-4`](/foundations/color/tokens/#viz-seq-4). They're 4 shades of one family, and each stands out from the page more than the last.
+
+With deuteranopia, a color-vision deficiency that affects reds and greens, `viz-2` and `viz-8` both look gray:
+
+<ColorLimit limit="chart" />
+
+Other pairs can look alike too, such as `viz-2` and `viz-7` in dark mode, so label the series even when there are only a few. The numbers don't rank the colors. Use any of them, and give a series the same color in every chart.
+
+Gamut's [BarChart](/components/data-display/bar-chart/) draws bar charts and labels them. For another kind of chart, take the colors from the theme:
+
+```tsx
+import { theme } from '@skillsoft/gamut-styles';
+
+const series = [
+  { label: 'Data', color: theme.colors['viz-1'] },
+  { label: 'Design', color: theme.colors['viz-2'] },
+  { label: 'Cloud', color: theme.colors['viz-3'] },
+];
+```
+
+These are CSS variables, so they work in HTML and SVG. A chart drawn on a `<canvas>` needs the values themselves. See [Read the current mode in code](#read-the-current-mode-in-code).
+
+## Light and dark mode
+
+### Set a color mode
+
+Set a color mode on a whole section with its own background, never on a single control. Gamut checks contrast within a mode, not across the two.
+
+<DoDont
+  mode="light"
+  doText="The whole section is in dark mode, with its own background."
+  dontText={
+    'Only the button is in dark mode. Its label is ' +
+    ratioOn('dark', 'action-primary', 'surface-default', 'light') +
+    ' on the light section.'
+  }
+>
+  <ModeSection slot="do" section="dark" />
+  <ModeSection slot="dont" section="light" button="dark" />
+</DoDont>
+
+Use `ColorMode`, which paints a background only if you give it `bg`:
+
+```tsx
+import { ColorMode } from '@skillsoft/gamut-styles';
+
+const NewCourses = ({ children }) => (
+  <ColorMode bg="surface-default" mode="dark" p={24}>
+    {children}
+  </ColorMode>
+);
+```
+
+A page starts in light mode. To follow each person's system setting, wrap the page in `mode="system"`:
+
+```tsx
+import { ColorMode } from '@skillsoft/gamut-styles';
+
+const Page = ({ children }) => (
+  <ColorMode bg="surface-default" minHeight="100vh" mode="system">
+    {children}
+  </ColorMode>
+);
+```
+
+If your app renders on the server, `mode="system"` starts in light mode and switches once the page loads in the browser.
+
+Modes nest, so a dark section can hold a light card. Each one also sets [`color-scheme`](https://developer.mozilla.org/en-US/docs/Web/CSS/color-scheme), so scrollbars and the browser's own form controls match.
+
+#### Read the current mode in code
+
+Roles change with the mode on their own. Use a hook only when your code needs the mode or a color's value:
+
+- `useCurrentMode()` returns the mode around the component, `'light'` or `'dark'`. Use it to choose between two images, for example.
+- `usePrefersDarkMode()` returns `true` if the person's system is set to dark, whatever mode the page is in.
+- `useColorModes()` returns the mode, its roles, every mode's roles, and a function that gets a color's value.
+
+A `<canvas>` can't read CSS variables, so give it the value:
+
+```tsx
+import { useColorModes } from '@skillsoft/gamut-styles';
+
+const useSeriesColor = () => {
+  const [, roles, , getColorValue] = useColorModes();
+  return getColorValue(roles['viz-1']);
+};
+```
+
+### Check both modes
+
+Look at every page in light and dark mode before you ship it. Check in your own app, because Gamut's Storybook shows only Gamut's components:
+
+- If your app uses `mode="system"`, change your system's setting, or [emulate it in the browser's dev tools](https://developer.chrome.com/docs/devtools/rendering/emulate-css).
+- If your app sets the mode itself, change the `mode` you pass to `ColorMode`.
+
+If something looks wrong in only one mode, it's usually a palette color or a raw value that should be a role.
+
+## Use the tokens without React
+
+Load the theme's CSS file, then use each role's variable:
+
+```css
+@import '@skillsoft/gamut-styles/tokens/gamut.css';
+
+.panel {
+  background: var(--color-surface-default);
+  color: var(--color-text-default);
+}
+```
+
+A page starts in light mode. To set the mode for a page or a section, put both attributes on the same element:
+
+```html
+<section class="panel" data-color-mode="dark" data-gamut-theme="gamut">
+  <h2>New this week</h2>
+</section>
+```
+
+Give a section in its own mode a background and a text color, as `.panel` does, because the attributes only change what the variables mean. The file doesn't follow the system setting, so set `data-color-mode` with a script if you want it to.
+
+The file needs Chrome or Edge 111, Safari 16.2, Firefox 113, or later. Older browsers don't show its colors, and that's also true in React, where Gamut loads the same CSS.
+
+For places that can't use CSS variables, such as an HTML email, take the hex values from the JSON files. `@skillsoft/gamut-styles/tokens/gamut/light.tokens.json` and `dark.tokens.json` name the palette color for each role, and `palette.tokens.json` has its value.

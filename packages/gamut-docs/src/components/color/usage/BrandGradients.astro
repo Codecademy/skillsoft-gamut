@@ -1,0 +1,59 @@
+---
+/** The two brand surfaces with text on them, each painted as in the page's code. */
+import SiteModeRoles from '../../SiteModeRoles.astro';
+
+import '../../exampleComponents.css';
+import '../overview/figure.css';
+
+const surfaces = ['surface-brand', 'surface-brand-subtle'];
+---
+
+<SiteModeRoles />
+<figure class="color-figure not-content">
+  <div class="color-compare">
+    {
+      surfaces.map((surface) => (
+        <div class="color-compare-item">
+          <p class="color-figure-label">
+            <code>{surface}</code>
+          </p>
+          <div
+            class="brand-gradient site-mode"
+            data-gamut-theme="gamut"
+          >
+            <div
+              style={`background: var(--gradient-${surface}), var(--color-${surface})`}
+            >
+              <p>Learn to work with AI</p>
+              <p>4 courses, about 6 hours</p>
+            </div>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</figure>
+
+<style>
+  .brand-gradient {
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 1rem;
+    overflow: hidden;
+    container-type: inline-size;
+    forced-color-adjust: none;
+  }
+
+  .brand-gradient > div {
+    padding: 2rem 1.25rem;
+    color: var(--color-text-default);
+  }
+
+  .brand-gradient p:first-child {
+    font-size: var(--sl-text-lg);
+    font-weight: 700;
+  }
+
+  .brand-gradient p + p {
+    color: var(--color-text-subtle);
+  }
+</style>

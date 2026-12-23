@@ -1,0 +1,49 @@
+---
+/**
+ * A custom field for a sign-in code, one box per digit, outlined in the border
+ * role it's given.
+ */
+import { cssVariable } from '~/lib/colorTokens';
+
+interface Props {
+  outline?: string;
+}
+
+const { outline = 'border-default' } = Astro.props;
+const digits = ['4', '0', '', ''];
+---
+
+<div class="code-field" style={`--outline: ${cssVariable(outline)}`}>
+  <p>Enter your 4-digit code</p>
+  <div>{digits.map((digit) => <span>{digit}</span>)}</div>
+</div>
+
+<style>
+  .code-field {
+    padding: 1rem;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--example-radius-lg);
+    background: var(--color-surface-raised);
+  }
+
+  .code-field p {
+    margin: 0 0 0.5rem;
+    font-weight: 700;
+  }
+
+  .code-field div {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .code-field span {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 3rem;
+    border: 1px solid var(--outline);
+    border-radius: var(--example-radius-md);
+    background: var(--color-surface-raised);
+    font-size: var(--sl-text-lg);
+  }
+</style>

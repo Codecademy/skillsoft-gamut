@@ -236,6 +236,11 @@ export const DARK_ROLE_CSS = GENERATED_ROLES.map(
   ({ token, dark }) => `--color-${token}: var(--color-${dark.ref});`
 ).join(' ');
 
+/* The same for the brand gradients. */
+export const DARK_GRADIENT_CSS = Object.entries(gradients.dark)
+  .map(([token, value]) => `--gradient-${token}: ${value};`)
+  .join(' ');
+
 /*
  * Contrast. Each role's floor and the surfaces it's held against mirror
  * `floor` and `against` in `packages/gamut-system/src/roles.ts`, which the
