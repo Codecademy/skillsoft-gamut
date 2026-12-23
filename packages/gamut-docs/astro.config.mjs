@@ -64,12 +64,14 @@ function rehypeBaseUrls() {
 // A browser can break a line at a hyphen, which splits a name such as
 // `border-default` in two. This marks the names short enough to fit on one line
 // of a phone, and gamut-theme.css keeps those whole. Tables are left alone,
-// because a column that can't shrink makes the table scroll sideways.
+// because a column that can't shrink makes the table scroll sideways. So are
+// headings, whose larger text can make even a short name wider than a phone.
 const SHORT_CODE_LENGTH = 30;
+const BREAKABLE_CODE_PARENTS = ['pre', 'table', 'h2', 'h3', 'h4'];
 
 function rehypeShortCode() {
   const walk = (node) => {
-    if (node.tagName === 'pre' || node.tagName === 'table') return;
+    if (BREAKABLE_CODE_PARENTS.includes(node.tagName)) return;
     if (node.tagName === 'code') {
       const text = node.children.map((child) => child.value ?? '').join('');
       if (text.length <= SHORT_CODE_LENGTH && !text.includes(' ')) {
