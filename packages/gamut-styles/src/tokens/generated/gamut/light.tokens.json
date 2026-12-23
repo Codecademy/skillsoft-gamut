@@ -150,7 +150,7 @@
   "text-warning": {
     "$type": "color",
     "$value": "{palette.warning.900}",
-    "$description": "Warning text and icons. Always pair warning text with an icon."
+    "$description": "Warning text and icons."
   },
   "text-error": {
     "$type": "color",

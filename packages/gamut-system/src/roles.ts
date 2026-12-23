@@ -248,7 +248,7 @@ export const ROLES: Role[] = [
     group: 'text',
     light: at('warning', 900),
     dark: at('warning', 300),
-    usage: 'Warning text and icons. Always pair warning text with an icon.',
+    usage: 'Warning text and icons.',
     floor: AA_TEXT,
     against: [...ELEVATION, 'surface-warning'],
   },

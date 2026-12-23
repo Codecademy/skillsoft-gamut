@@ -121,7 +121,7 @@
     --color-text-subtle: var(--color-palette-neutral-dark-800); /** Secondary text, such as descriptions, metadata, placeholders, and helper text. */
     --color-text-inverse: var(--color-palette-neutral-light-200); /** Labels on a control filled with action-primary, action-neutral, or action-danger. */
     --color-text-success: var(--color-palette-success-900); /** Success text and icons. */
-    --color-text-warning: var(--color-palette-warning-900); /** Warning text and icons. Always pair warning text with an icon. */
+    --color-text-warning: var(--color-palette-warning-900); /** Warning text and icons. */
     --color-text-error: var(--color-palette-danger-900); /** Error text and icons. */
     --color-border-strong: var(--color-palette-neutral-dark-1100); /** Emphasized borders, such as a hovered field or a selected item. */
     --color-border-default: var(--color-palette-neutral-dark-600); /** Borders that carry meaning, such as control outlines and field borders. */
@@ -174,7 +174,7 @@
     --color-text-subtle: var(--color-palette-neutral-light-400); /** Secondary text, such as descriptions, metadata, placeholders, and helper text. */
     --color-text-inverse: var(--color-palette-neutral-dark-1000); /** Labels on a control filled with action-primary, action-neutral, or action-danger. */
     --color-text-success: var(--color-palette-success-300); /** Success text and icons. */
-    --color-text-warning: var(--color-palette-warning-300); /** Warning text and icons. Always pair warning text with an icon. */
+    --color-text-warning: var(--color-palette-warning-300); /** Warning text and icons. */
     --color-text-error: var(--color-palette-danger-300); /** Error text and icons. */
     --color-border-strong: var(--color-palette-neutral-light-100); /** Emphasized borders, such as a hovered field or a selected item. */
     --color-border-default: var(--color-palette-neutral-light-600); /** Borders that carry meaning, such as control outlines and field borders. */
