@@ -8,6 +8,7 @@ Adds a `color-roles` preset that moves Gamut color names onto the color system's
 - Renames and merges are applied. Split, retired and pending names keep a `/* color-roles: … */` comment and fail the type check until a role is picked.
 - Color props change only on Gamut components, their `styled()` wrappers, and `css()`, `variant()` and `states()`. HTML, SVG, `style`, `css` and `sx` props, and other libraries' components, are left alone.
 - Old palette names and runtime-built names get a warning that says where the color is used.
+- A warning for an old palette color names the component slots that use it, from the component map shipped in the package as `componentMap.js`, and points to the Color system page in the Gamut docs. Rerunning the codemod updates the pointer in comments an earlier run left.
 - Old `--color-*` variables are renamed in `.css`, `.scss` and `.less` files and in JS strings. The leftovers report lists each stylesheet hit.
 - Card, ProgressBar and Tabs variants that changed are renamed, removed or commented.
 - `backdrop` is renamed `shadow-scrim`, in code and in `--color-backdrop`.

@@ -10,9 +10,10 @@
 
   Run from packages/gamut-codemods:
 
-    ../../node_modules/.bin/jiti scripts/gen-color-roles.ts [--out <file>]
+    ../../node_modules/.bin/jiti scripts/gen-color-roles.ts [--check] [--out <file>]
 
-  Without --out it writes aliases.ts. Then run prettier on the output.
+  Without --out it writes aliases.ts. The output is formatted with prettier.
+  --check writes nothing and exits 1 when the checked-in file is out of date.
 */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -20,13 +21,11 @@ import path from 'node:path';
 import { TOKEN_MAP } from '../../gamut-system/src/migration';
 import { ROLES } from '../../gamut-system/src/roles';
 
-const ALIAS_KINDS = new Set(['rename', 'merge', 'split', 'retire']);
-const PKG = path.resolve(__dirname, '..');
-const DEFAULT_OUT = path.join(PKG, 'src/presets/color-roles/aliases.ts');
+import { PKG, parseArgs, writeGenerated } from './lib/generate';
 
-const outFlag = process.argv.indexOf('--out');
-const out =
-  outFlag === -1 ? DEFAULT_OUT : path.resolve(process.argv[outFlag + 1]);
+const ALIAS_KINDS = new Set(['rename', 'merge', 'split', 'retire']);
+const DEFAULT_OUT = path.join(PKG, 'src/presets/color-roles/aliases.ts');
+const { out, check } = parseArgs(process.argv, DEFAULT_OUT);
 
 const oldPalette: string[] = JSON.parse(
   fs.readFileSync(
@@ -54,8 +53,7 @@ const rows = aliasRows
   .join('\n');
 const roles = withCurrent(ROLES.map((r) => r.token));
 
-fs.writeFileSync(
-  out,
+writeGenerated(
   `import type { ColorAlias, ColorRolesManifest } from './manifest';
 
 /*
@@ -83,8 +81,12 @@ export const roles: ColorRolesManifest['roles'] = ${JSON.stringify(roles)};
 export const oldPalette: ColorRolesManifest['oldPalette'] = ${JSON.stringify(
     oldPalette
   )};
-`
-);
-console.log(
-  `${aliasRows.length} aliases, ${roles.length} roles, ${oldPalette.length} old palette names -> ${out}`
-);
+`,
+  { out, check, regenerate: 'scripts/gen-color-roles.ts' }
+).then(() => {
+  if (!check) {
+    console.log(
+      `${aliasRows.length} aliases, ${roles.length} roles, ${oldPalette.length} old palette names -> ${out}`
+    );
+  }
+});

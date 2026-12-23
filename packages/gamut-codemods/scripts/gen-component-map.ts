@@ -9,22 +9,15 @@
     ../../node_modules/.bin/jiti scripts/gen-component-map.ts [--check] [--out <file>]
 
   --check writes nothing and exits 1 when the checked-in file is out of date.
-  The output is formatted with prettier.
 */
-import fs from 'node:fs';
 import path from 'node:path';
-
-import prettier from 'prettier';
 
 import { COMPONENTS } from '../../gamut-system/src/migration';
 
-const PKG = path.resolve(__dirname, '..');
-const DEFAULT_OUT = path.join(PKG, 'src/presets/color-roles/componentMap.ts');
+import { PKG, parseArgs, writeGenerated } from './lib/generate';
 
-const args = process.argv.slice(2);
-const check = args.includes('--check');
-const outFlag = args.indexOf('--out');
-const out = outFlag === -1 ? DEFAULT_OUT : path.resolve(args[outFlag + 1]);
+const DEFAULT_OUT = path.join(PKG, 'src/presets/color-roles/componentMap.ts');
+const { out, check } = parseArgs(process.argv, DEFAULT_OUT);
 
 const generated = `/*
   Generated from design's component map: COMPONENTS in @skillsoft/gamut-system
@@ -64,21 +57,10 @@ export const componentMap: ComponentMapping[] = ${JSON.stringify(
 )};
 `;
 
-(async () => {
-  const source = await prettier.format(generated, {
-    parser: 'typescript',
-    ...(await prettier.resolveConfig(out)),
-  });
-
-  if (check) {
-    const current = fs.existsSync(out) ? fs.readFileSync(out, 'utf8') : '';
-    if (current !== source) {
-      console.error(`${out} is out of date; run scripts/gen-component-map.ts`);
-      process.exit(1);
-    }
-    console.log(`${out} is up to date`);
-  } else {
-    fs.writeFileSync(out, source);
-    console.log(`${COMPONENTS.length} components -> ${out}`);
-  }
-})();
+writeGenerated(generated, {
+  out,
+  check,
+  regenerate: 'scripts/gen-component-map.ts',
+}).then(() => {
+  if (!check) console.log(`${COMPONENTS.length} components -> ${out}`);
+});

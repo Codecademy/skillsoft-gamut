@@ -13,7 +13,32 @@ import * as transform from './transform';
   `<case>.output.<ext>`. An optional `<case>.warnings.json` lists substrings
   that must each appear in some warning. `{{version}}` in an output stands
   for this package's version. Adding a case means adding files, not code.
+
+  To accept new output after a deliberate change, run with UPDATE_FIXTURES=1:
+  each case's `.output.` file is rewritten from the current output, and the
+  test passes. Review the git diff, then run again without it.
 */
+const UPDATE = process.env.UPDATE_FIXTURES === '1';
+
+/*
+  Rewrites an output fixture from `actual`. The version becomes {{version}}
+  only on a line the fixture already templates, so a version that happens to
+  match elsewhere (a dependency pinned to the same number) stays literal.
+*/
+const updateFixture = (file: string, actual: string) => {
+  const original = fs.readFileSync(file, 'utf8');
+  const templated = original.split('\n');
+  const text = actual
+    .split('\n')
+    .map((line, i) =>
+      templated[i]?.includes('{{version}}')
+        ? line.split(version).join('{{version}}')
+        : line
+    )
+    .join('\n')
+    .trimEnd();
+  fs.writeFileSync(file, original.endsWith('\n') ? `${text}\n` : text);
+};
 
 const { version } = JSON.parse(
   fs.readFileSync(path.join(__dirname, '../package.json'), 'utf8')
@@ -91,6 +116,10 @@ describe.each(Object.values(presets))('preset $name', (preset) => {
 
     describe(migration.name, () => {
       it.each(cases)('$name', (c) => {
+        const outFile = path.join(
+          fixtureDir(migration.name),
+          `${c.name}.output.${c.ext}`
+        );
         if (migration.kind === 'file') {
           const warnings: string[] = [];
           const out = migration.run({
@@ -103,6 +132,7 @@ describe.each(Object.values(presets))('preset $name', (preset) => {
             usesVideo: () => true,
             transformSource: (code) => runSource(preset.name, code).out,
           });
+          if (UPDATE) return updateFixture(outFile, out ?? c.input);
           expect((out ?? c.input).trim()).toBe(c.output.trim());
           expectWarnings(warnings, c.warnings);
 
@@ -127,6 +157,7 @@ describe.each(Object.values(presets))('preset $name', (preset) => {
           migration.name,
           path.join(fixtureDir(migration.name), `${c.name}.input.${c.ext}`)
         );
+        if (UPDATE) return updateFixture(outFile, out);
         expect(out.trim()).toBe(c.output.trim());
         expectWarnings(warnings, c.warnings);
         expectAbsent(warnings, c.absent);
@@ -140,16 +171,22 @@ describe.each(Object.values(presets))('preset $name', (preset) => {
   }
 
   /* scope-swap's end-to-end cases sit at the top; other presets' in a folder named for them. */
-  const endToEnd = readCases(
-    path.join(
-      __dirname,
-      '__testfixtures__',
-      preset.name === 'scope-swap' ? '' : preset.name
-    )
+  const endToEndDir = path.join(
+    __dirname,
+    '__testfixtures__',
+    preset.name === 'scope-swap' ? '' : preset.name
   );
+  const endToEnd = readCases(endToEndDir);
   if (endToEnd.length > 0) {
     it.each(endToEnd)('every migration: $name', (c) => {
-      expect(runSource(preset.name, c.input).out.trim()).toBe(c.output.trim());
+      const out = runSource(preset.name, c.input).out;
+      if (UPDATE) {
+        return updateFixture(
+          path.join(endToEndDir, `${c.name}.output.${c.ext}`),
+          out
+        );
+      }
+      expect(out.trim()).toBe(c.output.trim());
     });
   }
 });
