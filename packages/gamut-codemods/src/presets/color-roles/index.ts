@@ -5,6 +5,7 @@ import { walk } from '../../lib/leftovers';
 import type { Preset } from '../../lib/types';
 import { colorRoles } from '../../migrations/color-roles';
 import { colorRolesRefresh } from '../../migrations/color-roles-refresh';
+import { LEGACY_PHRASE } from '../../migrations/color-roles-refresh/refresh';
 import { pluginFlags } from '../../migrations/color-roles-plugin-flags';
 import { colorRolesStylesheets } from '../../migrations/color-roles-stylesheets';
 import { colorRolesThemes } from '../../migrations/color-roles-themes';
@@ -26,7 +27,9 @@ const OLD_NAMES = new RegExp(
     .map(escape)
     .join(
       '|'
-    )})['"\`]|colors\\.[A-Za-z]|\\.modes\\b|\\b(?:_?getColorValue|useColorModes)\\b|--color-[A-Za-z0-9]|\\blxStudio(?:BorderRadii|Colors|Palette)\\b|\\btheme\\b(?=[^;]*from\\s*['"][^'"]*gamut-styles)|\\b(?:Card|Tabs|ProgressBar|Alert)\\b|design['’]s component map|\\b(?:percipio|core|admin|platform|lxStudio|Percipio|Core|Admin|Platform|LxStudio)Theme(?:Shape)?\\b|theme=\\{\\s*gamutTheme\\s*\\}|\\.colors\\b|\\badd(?:Colors|ColorModes)\\(|\\b(?:bg|color|textColor|borderColor\\w*)=\\{\\s*\`[^\`]*\\$\\{`
+    )})['"\`]|colors\\.[A-Za-z]|\\.modes\\b|\\b(?:_?getColorValue|useColorModes)\\b|--color-[A-Za-z0-9]|\\blxStudio(?:BorderRadii|Colors|Palette)\\b|\\btheme\\b(?=[^;]*from\\s*['"][^'"]*gamut-styles)|\\b(?:Card|Tabs|ProgressBar|Alert)\\b|${
+    LEGACY_PHRASE.source
+  }|\\b(?:percipio|core|admin|platform|lxStudio|Percipio|Core|Admin|Platform|LxStudio)Theme(?:Shape)?\\b|theme=\\{\\s*gamutTheme\\s*\\}|\\.colors\\b|\\badd(?:Colors|ColorModes)\\(|\\b(?:bg|color|textColor|borderColor\\w*)=\\{\\s*\`[^\`]*\\$\\{`
 );
 
 /* Source files, and the stylesheets color-roles-stylesheets rewrites. */

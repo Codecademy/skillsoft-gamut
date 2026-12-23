@@ -1,17 +1,6 @@
 import { expect, it } from 'vitest';
 
-import { componentMap } from './componentMap';
-import { pointer } from './componentRows';
-
-const slotCount = (legacy: string) =>
-  componentMap.reduce(
-    (n, c) =>
-      n +
-      [...c.variants.flatMap((v) => v.slots), ...(c.shared ?? [])].filter(
-        (s) => s.legacy === legacy
-      ).length,
-    0
-  );
+import { pointer, rowsFor } from './componentRows';
 
 it('names the component slot that uses a palette color', () => {
   expect(pointer('red-600')).toContain(
@@ -20,7 +9,7 @@ it('names the component slot that uses a palette color', () => {
 });
 
 it('counts the rows past the first three', () => {
-  const total = slotCount('primary');
+  const total = rowsFor('primary').length;
   expect(total).toBeGreaterThan(3);
   expect(pointer('primary')).toContain(`; and ${total - 3} more.`);
 });

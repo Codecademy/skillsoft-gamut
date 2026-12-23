@@ -1,5 +1,6 @@
 import type { FileMigration } from '../../lib/types';
-import { applyEdits, refreshEdits } from '../color-roles-refresh/refresh';
+import { applyEdits } from '../../lib/run-source';
+import { refreshEdits } from '../color-roles-refresh/refresh';
 import {
   cssPropertyBefore,
   paletteDefault,

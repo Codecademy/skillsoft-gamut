@@ -35,7 +35,7 @@ export interface RunSourceOptions<M = Manifest> {
   filePath?: string;
 }
 
-const applyEdits = (source: string, edits: Edit[]) =>
+export const applyEdits = (source: string, edits: Edit[]) =>
   [...edits]
     .sort((a, b) => b.start - a.start)
     .reduce(

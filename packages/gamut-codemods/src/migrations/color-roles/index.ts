@@ -1110,10 +1110,11 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
           continue;
         }
         open = true;
+        const key = `${node.start}:${hit.name}`;
+        const fresh = !marked(markAt) && !markedNames.has(key);
+        if (fresh) markedNames.add(key);
         if (hit.alias) {
-          const key = `${node.start}:${hit.name}`;
-          if (!marked(markAt) && !markedNames.has(key)) {
-            markedNames.add(key);
+          if (fresh) {
             edits.push({
               start: markAt,
               end: markAt,
@@ -1123,17 +1124,14 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
           warn(node, describe(hit.name, hit.alias));
           note('color-roles:manual');
         } else if (hit.palette) {
-          const cssName = `--color-${hit.name}`;
-          const key = `${node.start}:${hit.name}`;
-          if (!marked(markAt) && !markedNames.has(key)) {
-            markedNames.add(key);
+          if (fresh) {
             edits.push({
               start: markAt,
               end: markAt,
               text: paletteComment(hit.name, where),
             });
           }
-          warn(node, paletteMessage(cssName, where));
+          warn(node, paletteMessage(`--color-${hit.name}`, where));
           note('color-roles:palette');
         }
       }

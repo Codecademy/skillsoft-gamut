@@ -8,6 +8,9 @@ import { pointer } from '../../presets/color-roles/componentRows';
   updates the comments already in the code. The name is the one the marker
   opens with.
 */
+/* The sentence an earlier run wrote; also what `mentions` looks for. */
+export const LEGACY_PHRASE = /design['’]s component map/;
+
 const LEGACY =
   /(\/\* color-roles: '([^']+)'(?:(?!\*\/)[\s\S])*?)(Pick the role from design['’]s component map(?: \(@skillsoft\/gamut-system src\/migration\.ts, COMPONENTS\)\.|, then delete this comment\.))/g;
 
@@ -23,9 +26,3 @@ export const refreshEdits = (source: string): Edit[] =>
       text,
     };
   });
-
-/* The text with `edits` applied; edits don't overlap. */
-export const applyEdits = (source: string, edits: Edit[]) =>
-  [...edits]
-    .sort((a, b) => b.start - a.start)
-    .reduce((s, e) => s.slice(0, e.start) + e.text + s.slice(e.end), source);
