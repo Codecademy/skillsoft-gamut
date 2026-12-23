@@ -1,0 +1,64 @@
+---
+/** A list of assignments with a status dot, with or without its label. */
+import { cssVariable } from '~/lib/colorTokens';
+
+interface Props {
+  labels?: boolean;
+}
+
+const { labels = true } = Astro.props;
+
+const assignments = [
+  { name: 'SQL basics', status: 'Overdue', role: 'text-error' },
+  { name: 'Reading data', status: 'Due today', role: 'text-warning' },
+  { name: 'Charts', status: 'Done', role: 'text-success' },
+];
+---
+
+<ul class="status-list">
+  {
+    assignments.map(({ name, status, role }) => (
+      <li>
+        <span>{name}</span>
+        <span class="status" style={`color: ${cssVariable(role)}`}>
+          {labels && status}
+        </span>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .status-list {
+    margin: 0;
+    padding: 0 1rem;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--example-radius-lg);
+    background: var(--color-surface-raised);
+    list-style: none;
+  }
+
+  .status-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.625rem 0;
+  }
+
+  .status-list li + li {
+    border-top: 1px solid var(--color-border-subtle);
+  }
+
+  .status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .status::before {
+    content: '';
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 50%;
+    background: currentColor;
+  }
+</style>

@@ -1,0 +1,257 @@
+---
+/**
+ * The palette colors grid on Color > Tokens: every family by every grade, then
+ * the palette colors outside the grid (white, black and the translucent steps).
+ * Every swatch is an anchor named for its token (`#palette-primary-800`),
+ * which the role tables' "Points to" links use.
+ *
+ * A swatch opens its details: the color at full size, its CSS variable, its
+ * value and OKLCH, its dark mode pair, its contrast on the page
+ * background in each mode, and the roles that use it. The grid's headers
+ * name the grade, so the swatches carry no label.
+ */
+import {
+  BACKDROPS,
+  GRADES,
+  MODE_LABELS,
+  OTHER_PALETTE_COLORS,
+  PALETTE_GRID,
+  cssVariable,
+  darkModePair,
+  paletteColorValue,
+  paletteContrast,
+  type PaletteColor,
+} from '~/lib/colorTokens';
+
+import ColorDetails from './ColorDetails.astro';
+import './swatch.css';
+
+interface Props {
+  /* The 8 × 11 grid, or the palette colors outside it. */
+  part: 'grid' | 'other';
+}
+
+const { part } = Astro.props;
+
+const details = (color: PaletteColor) => {
+  const { token, family, grade } = color;
+  const pair = family && grade ? darkModePair(family, grade) : undefined;
+  return {
+    id: `${token}-details`,
+    title: token,
+    contrast: paletteContrast(color),
+    sections: [
+      {
+        items: [
+          /* Plain text, not a copy chip: components style with roles, not
+             palette colors. */
+          { label: 'CSS', value: cssVariable(token) },
+          { label: 'Value', value: color.srgb },
+          { label: 'OKLCH', value: color.oklch },
+          ...(pair && pair !== token
+            ? [
+                {
+                  label: 'Dark mode pair',
+                  links: [
+                    {
+                      text: pair,
+                      href: `#${pair}`,
+                      color: paletteColorValue(pair),
+                    },
+                  ],
+                },
+              ]
+            : []),
+        ],
+      },
+    ],
+    links: {
+      label: 'Roles that use it',
+      items: color.usedBy.map(({ token: role, mode, gradient }) => ({
+        text: `${role}${gradient ? ' gradient' : ''} (${MODE_LABELS[
+          mode
+        ].toLowerCase()})`,
+        href: `#${role}`,
+      })),
+    },
+  };
+};
+
+/* Sentence case: `neutral-light` → "Neutral light". */
+const familyLabel = (family: string) => {
+  const words = family.replace('-', ' ');
+  return words[0].toUpperCase() + words.slice(1);
+};
+---
+
+{part === 'grid' && (
+<div class="color-palette not-content">
+  <table class="color-palette-grid">
+    <thead>
+      <tr>
+        <td></td>
+        {GRADES.map((grade) => <th scope="col">{grade}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {
+        PALETTE_GRID.map(({ family, colors }) => (
+          <tr>
+            <th scope="row">{familyLabel(family)}</th>
+            {colors.map((color) => (
+              <td id={color.token}>
+                <button
+                  class="color-palette-swatch"
+                  type="button"
+                  popovertarget={`${color.token}-details`}
+                  style={`background: ${color.oklch}`}
+                  aria-label={`${color.token}: ${color.srgb}. Show details`}
+                />
+                <ColorDetails {...details(color)} level={3}>
+                  <div
+                    slot="preview"
+                    class="color-palette-preview"
+                    style={`--fill: ${color.oklch}`}
+                  />
+                </ColorDetails>
+              </td>
+            ))}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+)}
+
+{part === 'other' && (
+<div class="color-palette-other not-content">
+  {
+    OTHER_PALETTE_COLORS.map((color) => (
+      <div class="color-palette-other-item" id={color.token}>
+        <button
+          class="color-swatch"
+          type="button"
+          popovertarget={`${color.token}-details`}
+          style={`--backdrop: ${BACKDROPS.light}; --fill: ${color.oklch}`}
+          aria-label={`${color.token}: ${color.srgb}. Show details`}
+        >
+          <span class="color-swatch-fill" />
+        </button>
+        <code>{color.token}</code>
+        <ColorDetails {...details(color)}>
+          <div
+            slot="preview"
+            class="color-palette-preview"
+            style={`--fill: ${color.oklch}`}
+          />
+        </ColorDetails>
+      </div>
+    ))
+  }
+</div>
+)}
+
+<style is:global>
+  .color-palette {
+    overflow-x: auto;
+    margin-top: 1rem;
+  }
+
+  .color-palette-grid {
+    border-collapse: separate;
+    border-spacing: 2px;
+    width: 100%;
+    min-width: 40rem;
+    font-size: var(--sl-text-xs);
+  }
+
+  .color-palette-grid th {
+    padding: 0.25rem;
+    font-weight: normal;
+    color: var(--sl-color-gray-3);
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .color-palette-grid tbody th {
+    text-align: end;
+    padding-inline-end: 0.5rem;
+  }
+
+  .color-palette-grid td {
+    padding: 0;
+    scroll-margin-top: calc(var(--sl-nav-height) + 1rem);
+  }
+
+  .color-palette-swatch {
+    display: block;
+    width: 100%;
+    min-width: 2.75rem;
+    height: 3rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.25rem;
+    /* A faint edge, so the grades nearest the page color don't vanish into
+       it. */
+    box-shadow: inset 0 0 0 1px
+      color-mix(in srgb, var(--sl-color-gray-3) 25%, transparent);
+    cursor: pointer;
+    /* High contrast mode would replace the color being shown. */
+    forced-color-adjust: none;
+  }
+
+  /* Neighbouring grades are close in lightness, so the page's own outline
+     marks the swatch under the pointer, a link, or an open popover. */
+  .color-palette-swatch:hover,
+  td:has(> .color-details:popover-open) > .color-palette-swatch,
+  td:target > .color-palette-swatch {
+    outline: 2px solid var(--sl-color-gray-2);
+    outline-offset: 1px;
+  }
+
+  .color-palette-swatch:focus-visible {
+    outline: 2px solid var(--sl-color-text-accent);
+    outline-offset: 2px;
+  }
+
+  /* The color at full size in its details. It sits on a checkerboard, so a
+     translucent step shows how much shows through it. */
+  .color-palette-preview {
+    height: 6rem;
+    border: 1px solid var(--color-border-subtle);
+    background:
+      linear-gradient(var(--fill), var(--fill)),
+      repeating-conic-gradient(#ccc 0 25%, #fff 0 50%) 0 0 / 1rem 1rem;
+    forced-color-adjust: none;
+  }
+
+  .color-palette-other {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+    gap: 0.75rem 1rem;
+    margin-top: 1rem;
+  }
+
+  .color-palette-other-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    scroll-margin-top: calc(var(--sl-nav-height) + 1rem);
+  }
+
+  .color-palette-other-item .color-swatch {
+    width: 3rem;
+    flex-shrink: 0;
+  }
+
+  .color-palette-other-item:target .color-swatch {
+    outline: 2px solid var(--sl-color-gray-2);
+    outline-offset: 1px;
+  }
+
+  .color-palette-other-item code {
+    font-size: 0.75rem;
+    overflow-wrap: anywhere;
+  }
+</style>

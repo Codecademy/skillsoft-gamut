@@ -1,0 +1,39 @@
+---
+/**
+ * A custom card for the pairs on Color > Usage. The background takes any color
+ * token and the helper text any role, so a pair can change just one of them.
+ */
+import { cssVariable } from '~/lib/colorTokens';
+
+interface Props {
+  surface?: string;
+  helper?: string;
+}
+
+const { surface = 'surface-raised', helper = 'text-subtle' } = Astro.props;
+---
+
+<div class="lesson-card" style={`background: ${cssVariable(surface)}`}>
+  <p>Reading data</p>
+  <p style={`color: ${cssVariable(helper)}`}>
+    You finished 4 of 6 lessons. The next one takes 12 minutes.
+  </p>
+</div>
+
+<style>
+  .lesson-card {
+    padding: 1.25rem;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--example-radius-lg);
+  }
+
+  .lesson-card p {
+    margin: 0;
+  }
+
+  .lesson-card p:first-child {
+    margin-bottom: 0.25rem;
+    font-size: var(--sl-text-lg);
+    font-weight: 700;
+  }
+</style>

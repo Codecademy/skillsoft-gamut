@@ -3,37 +3,37 @@
   "surface-sunken": {
     "$type": "color",
     "$value": "{palette.neutral-light.200}",
-    "$description": "Wells, insets, code blocks — anything recessed into the page."
+    "$description": "Areas recessed into the page, such as wells, insets, code blocks, and disabled fields."
   },
   "surface-default": {
     "$type": "color",
     "$value": "{palette.neutral-light.100}",
-    "$description": "The page background — the base every other surface elevates from."
+    "$description": "The page background, under every other surface."
   },
   "surface-raised": {
     "$type": "color",
     "$value": "{white}",
-    "$description": "The lighter surface step, not a depth: cards, menus, dialogs, fields, and flat bordered sections. Shadow, not the fill, says how high something sits."
+    "$description": "Cards, menus, dialogs, fields, and flat bordered sections. The color alone is too faint to look raised, so pair it with a border, and add a shadow if it floats over the page."
   },
   "surface-success": {
     "$type": "color",
     "$value": "{palette.success.200}",
-    "$description": "The success tint behind an alert or inline confirmation."
+    "$description": "The background of a success message, such as an alert or an inline confirmation."
   },
   "surface-warning": {
     "$type": "color",
     "$value": "{palette.warning.200}",
-    "$description": "The warning tint behind an alert or inline caution."
+    "$description": "The background of a warning message, such as an alert or an inline caution."
   },
   "surface-error": {
     "$type": "color",
     "$value": "{palette.danger.200}",
-    "$description": "The error tint behind an alert or inline validation message."
+    "$description": "The background of an error message, such as an alert or inline validation."
   },
   "surface-brand": {
     "$type": "color",
     "$value": "{palette.neutral-light.100}",
-    "$description": "The two-color brand gradient. The color is the flat fallback; the gradient ships as --gradient-surface-brand.",
+    "$description": "The two-color brand gradient. This color is its flat fallback.",
     "$extensions": {
       "com.skillsoft.gamut": {
         "gradient": {
@@ -84,7 +84,7 @@
   "surface-brand-subtle": {
     "$type": "color",
     "$value": "{palette.neutral-light.100}",
-    "$description": "The one-color brand gradient, for backgrounds behind real text. Ships as --gradient-surface-brand-subtle.",
+    "$description": "The one-color brand gradient, for backgrounds behind body text. This color is its flat fallback.",
     "$extensions": {
       "com.skillsoft.gamut": {
         "gradient": {
@@ -130,17 +130,17 @@
   "text-default": {
     "$type": "color",
     "$value": "{palette.neutral-dark.1000}",
-    "$description": "Body copy and headings."
+    "$description": "Body text and headings."
   },
   "text-subtle": {
     "$type": "color",
     "$value": "{palette.neutral-dark.800}",
-    "$description": "Secondary text — descriptions, metadata, helper copy."
+    "$description": "Secondary text, such as descriptions, metadata, placeholders, and helper text."
   },
   "text-inverse": {
     "$type": "color",
     "$value": "{palette.neutral-light.200}",
-    "$description": "Labels on a filled control — action-primary, -neutral, -danger."
+    "$description": "Labels on a control filled with action-primary, action-neutral, or action-danger."
   },
   "text-success": {
     "$type": "color",
@@ -150,7 +150,7 @@
   "text-warning": {
     "$type": "color",
     "$value": "{palette.warning.900}",
-    "$description": "Warning text and icons. Always with an icon."
+    "$description": "Warning text and icons."
   },
   "text-error": {
     "$type": "color",
@@ -160,156 +160,156 @@
   "border-strong": {
     "$type": "color",
     "$value": "{palette.neutral-dark.1100}",
-    "$description": "Emphasis — an active field, a selected row."
+    "$description": "Emphasized borders, such as a hovered field or a selected item."
   },
   "border-default": {
     "$type": "color",
     "$value": "{palette.neutral-dark.600}",
-    "$description": "Any border that carries meaning — control outlines, field borders."
+    "$description": "Borders that carry meaning, such as control outlines and field borders."
   },
   "border-subtle": {
     "$type": "color",
     "$value": "{palette.neutral-dark.300}",
-    "$description": "Decorative hairlines — table rules, dividers. Contrast-exempt."
+    "$description": "Decorative lines, such as table rules, dividers, and card edges. No contrast minimum."
   },
   "action-primary": {
     "$type": "color",
     "$value": "{palette.primary.800}",
-    "$description": "Primary interactive fills, strokes, links and focus rings."
+    "$description": "Fills, strokes, links, and focus rings for primary actions."
   },
   "action-primary-hover": {
     "$type": "color",
     "$value": "{palette.primary.900}",
-    "$description": "Hover for action-primary."
+    "$description": "The hover state of action-primary."
   },
   "action-primary-pressed": {
     "$type": "color",
     "$value": "{palette.primary.1000}",
-    "$description": "Pressed for action-primary."
+    "$description": "The pressed state of action-primary."
   },
   "action-danger": {
     "$type": "color",
     "$value": "{palette.danger.800}",
-    "$description": "Destructive actions — delete, remove, revoke."
+    "$description": "Destructive actions, such as delete, remove, and revoke."
   },
   "action-danger-hover": {
     "$type": "color",
     "$value": "{palette.danger.900}",
-    "$description": "Hover for action-danger."
+    "$description": "The hover state of action-danger."
   },
   "action-danger-pressed": {
     "$type": "color",
     "$value": "{palette.danger.1000}",
-    "$description": "Pressed for action-danger."
+    "$description": "The pressed state of action-danger."
   },
   "action-neutral": {
     "$type": "color",
     "$value": "{palette.neutral-dark.1000}",
-    "$description": "The neutral action fill. Button variant=\"secondary\" resolves here."
+    "$description": "Neutral actions, such as Button variant=\"secondary\"."
   },
   "action-neutral-hover": {
     "$type": "color",
     "$value": "{palette.neutral-dark.1100}",
-    "$description": "Hover for action-neutral."
+    "$description": "The hover state of action-neutral."
   },
   "action-neutral-pressed": {
     "$type": "color",
     "$value": "{black}",
-    "$description": "Pressed for action-neutral."
+    "$description": "The pressed state of action-neutral."
   },
   "action-disabled": {
     "$type": "color",
     "$value": "{palette.neutral-light.400}",
-    "$description": "The disabled fill for every action variant. Contrast-exempt (inactive control)."
+    "$description": "The fill of a disabled button, and the label and outline of a disabled field. No contrast minimum."
   },
   "state-hover": {
     "$type": "color",
     "$value": "{palette.primary.600-a6}",
-    "$description": "Rest → hover on rows, tabs, chips, menu items."
+    "$description": "Hovered rows, tabs, chips, and menu items."
   },
   "state-pressed": {
     "$type": "color",
     "$value": "{palette.primary.600-a9}",
-    "$description": "Hover → pressed on the same elements."
+    "$description": "Pressed rows, tabs, chips, and menu items."
   },
   "state-selected": {
     "$type": "color",
     "$value": "{palette.primary.600-a8}",
-    "$description": "The persistent \"this one is chosen\" tint."
+    "$description": "Selected items, such as the current page in pagination or a chosen option in a menu."
   },
   "viz-1": {
     "$type": "color",
     "$value": "{palette.primary.800}",
-    "$description": "Categorical series 1."
+    "$description": "Chart series 1 of 8, for series with no order."
   },
   "viz-2": {
     "$type": "color",
     "$value": "{palette.accent.700}",
-    "$description": "Categorical series 2."
+    "$description": "Chart series 2 of 8, for series with no order."
   },
   "viz-3": {
     "$type": "color",
     "$value": "{palette.warning.700}",
-    "$description": "Categorical series 3."
+    "$description": "Chart series 3 of 8, for series with no order."
   },
   "viz-4": {
     "$type": "color",
     "$value": "{palette.accent-alt.600}",
-    "$description": "Categorical series 4."
+    "$description": "Chart series 4 of 8, for series with no order."
   },
   "viz-5": {
     "$type": "color",
     "$value": "{palette.success.600}",
-    "$description": "Categorical series 5."
+    "$description": "Chart series 5 of 8, for series with no order."
   },
   "viz-6": {
     "$type": "color",
     "$value": "{palette.danger.600}",
-    "$description": "Categorical series 6."
+    "$description": "Chart series 6 of 8, for series with no order."
   },
   "viz-7": {
     "$type": "color",
     "$value": "{palette.neutral-dark.1000}",
-    "$description": "Categorical series 7."
+    "$description": "Chart series 7 of 8, for series with no order."
   },
   "viz-8": {
     "$type": "color",
     "$value": "{palette.neutral-light.600}",
-    "$description": "Categorical series 8."
+    "$description": "Chart series 8 of 8, for series with no order."
   },
   "viz-seq-1": {
     "$type": "color",
     "$value": "{palette.primary.600}",
-    "$description": "Sequential step 1, low to high."
+    "$description": "Step 1 of 4 for ordered chart values, from low to high."
   },
   "viz-seq-2": {
     "$type": "color",
     "$value": "{palette.primary.700}",
-    "$description": "Sequential step 2, low to high."
+    "$description": "Step 2 of 4 for ordered chart values, from low to high."
   },
   "viz-seq-3": {
     "$type": "color",
     "$value": "{palette.primary.800}",
-    "$description": "Sequential step 3, low to high."
+    "$description": "Step 3 of 4 for ordered chart values, from low to high."
   },
   "viz-seq-4": {
     "$type": "color",
     "$value": "{palette.primary.900}",
-    "$description": "Sequential step 4, low to high."
+    "$description": "Step 4 of 4 for ordered chart values, from low to high."
   },
   "shadow-key": {
     "$type": "color",
     "$value": "{palette.neutral-dark.1100-a16}",
-    "$description": "The tight, darker layer of an elevation shadow. Box-shadow color only; the elevation supplies offset and blur."
+    "$description": "The tight, darker layer of an elevation shadow. The elevation supplies the offset and blur."
   },
   "shadow-ambient": {
     "$type": "color",
     "$value": "{palette.neutral-dark.1100-a12}",
-    "$description": "The wide, soft layer of an elevation shadow, always paired with shadow-key. Transparent where a theme has no soft falloff."
+    "$description": "The wide, soft layer of an elevation shadow. Always pair it with shadow-key."
   },
   "shadow-scrim": {
     "$type": "color",
     "$value": "{black-a60}",
-    "$description": "The scrim behind modals and dialogs. Mode-independent."
+    "$description": "The layer behind a modal or dialog. It's the same in both modes."
   }
 }

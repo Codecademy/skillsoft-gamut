@@ -1,0 +1,32 @@
+---
+/** A link in a sentence, with or without its underline. */
+interface Props {
+  underline?: boolean;
+}
+
+const { underline = true } = Astro.props;
+---
+
+<p class="link-in-text">
+  Finish the lesson, then{' '}
+  <span style={underline ? 'text-decoration: underline' : undefined}>
+    review your answers
+  </span>{' '}
+  before the quiz.
+</p>
+
+<style>
+  .link-in-text {
+    margin: 0;
+    padding: 1rem;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--example-radius-lg);
+    background: var(--color-surface-raised);
+    font-size: var(--sl-text-base);
+  }
+
+  .link-in-text span {
+    color: var(--color-action-primary);
+    text-underline-offset: 0.2em;
+  }
+</style>

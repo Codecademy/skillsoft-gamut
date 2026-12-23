@@ -1,0 +1,74 @@
+---
+/**
+ * A line chart with 3 series in `viz-1` to `viz-3`, with or without a label at
+ * the end of each line.
+ */
+interface Props {
+  labels?: boolean;
+}
+
+const { labels = true } = Astro.props;
+
+const series = [
+  { name: 'Data', points: [30, 44, 52, 70, 84] },
+  { name: 'Design', points: [58, 50, 60, 54, 58] },
+  { name: 'Cloud', points: [12, 20, 18, 30, 34] },
+];
+const WIDTH = 280;
+const HEIGHT = 130;
+/* Where the lines stop, which leaves room for the labels. */
+const END = 220;
+const y = (value: number) => HEIGHT - 10 - value * 1.2;
+---
+
+<svg class="series-chart" viewBox={`0 0 ${WIDTH} ${HEIGHT}`}>
+  {
+    [0, 50, 100].map((value) => (
+      <line class="grid-line" x1="0" x2={END} y1={y(value)} y2={y(value)} />
+    ))
+  }
+  {
+    series.map(({ name, points }, i) => (
+      <g style={`--series: var(--color-viz-${i + 1})`}>
+        <polyline
+          points={points
+            .map((value, at) => `${(at * END) / (points.length - 1)},${y(value)}`)
+            .join(' ')}
+        />
+        {labels && (
+          <text x={END + 8} y={y(points[points.length - 1]) + 4}>
+            {name}
+          </text>
+        )}
+      </g>
+    ))
+  }
+</svg>
+
+<style>
+  .series-chart {
+    display: block;
+    width: 100%;
+    padding: 1rem;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--example-radius-xl);
+    background: var(--color-surface-raised);
+  }
+
+  .grid-line {
+    stroke: var(--color-border-subtle);
+  }
+
+  polyline {
+    fill: none;
+    stroke: var(--series);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  text {
+    fill: var(--color-text-default);
+    font-size: 14px;
+  }
+</style>

@@ -1,0 +1,107 @@
+---
+/**
+ * What the tokens guarantee, as measured pairs: a role on a surface in both
+ * modes, with its ratio. The page's text gives the minimums. On a brand gradient
+ * the ratio is the lowest one across it.
+ */
+import { measuredOn } from '~/lib/colorOverview';
+import { MODES, MODE_LABELS } from '~/lib/colorTokens';
+
+import './figure.css';
+
+const samples = [
+  { token: 'text-subtle', on: 'surface-brand', draw: 'text' },
+  { token: 'border-default', on: 'surface-raised', draw: 'border' },
+].map((sample) => ({
+  ...sample,
+  modes: MODES.map((mode) => ({
+    mode,
+    ...measuredOn(sample.token, sample.on, mode),
+  })),
+}));
+---
+
+<div class="color-figure not-content">
+  <ul class="color-samples" role="list">
+    {
+      samples.map(({ token, on, draw, modes }) => (
+        <li>
+          <p>
+            <code>{token}</code>{' '}
+            <span class="color-sample-on">
+              on <code>{on}</code>
+            </span>
+          </p>
+          <div class="color-samples-modes">
+            {modes.map(({ mode, ink, ground, ratio }) => (
+              <div>
+                <div
+                  class="color-sample"
+                  data-draw={draw}
+                  style={`--ink: ${ink}; --ground: ${ground}`}
+                  aria-hidden="true"
+                >
+                  <span>{draw === 'text' && 'Helper text'}</span>
+                </div>
+                <p>
+                  <span class="color-figure-label">{MODE_LABELS[mode]}</span>{' '}
+                  {ratio.toFixed(2)}:1
+                </p>
+              </div>
+            ))}
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  /* Moves to the next line whole when the pair doesn't fit on one. */
+  .color-sample-on {
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  .color-samples {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(11.5rem, 100%), 1fr));
+    gap: 1.5rem 1.25rem;
+  }
+
+  .color-samples-modes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+
+  /* A container, so a brand gradient, sized in `cqw`, scales to it. */
+  .color-sample {
+    display: grid;
+    height: 4rem;
+    margin-bottom: 0.25rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.5rem;
+    overflow: hidden;
+    container-type: inline-size;
+    forced-color-adjust: none;
+  }
+
+  .color-sample span {
+    display: grid;
+    place-items: center;
+    background: var(--ground);
+    color: var(--ink);
+    font-size: var(--sl-text-base);
+  }
+
+  .color-sample[data-draw='border'] span::before {
+    content: '';
+    width: 60%;
+    height: 50%;
+    border: 1px solid var(--ink);
+    border-radius: 0.5rem;
+  }
+
+</style>

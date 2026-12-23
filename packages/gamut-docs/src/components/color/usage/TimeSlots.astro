@@ -1,0 +1,57 @@
+---
+/**
+ * A custom time slot picker. The selected slot is filled, and its label is in
+ * the text role it's given.
+ */
+import { cssVariable } from '~/lib/colorTokens';
+
+interface Props {
+  label?: string;
+}
+
+const { label = 'text-inverse' } = Astro.props;
+
+const slots = ['9:00 AM', '10:30 AM', '1:00 PM'];
+const selected = '10:30 AM';
+---
+
+<div class="time-slots">
+  <p>Book a coaching session</p>
+  <div style={`--label: ${cssVariable(label)}`}>
+    {slots.map((slot) => <span data-selected={slot === selected}>{slot}</span>)}
+  </div>
+</div>
+
+<style>
+  .time-slots {
+    padding: 1rem;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--example-radius-lg);
+    background: var(--color-surface-raised);
+  }
+
+  .time-slots p {
+    margin: 0 0 0.5rem;
+    font-weight: 700;
+  }
+
+  .time-slots div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .time-slots span {
+    padding: 0.5rem;
+    border-radius: var(--example-radius-md);
+    border: 1px solid var(--color-border-default);
+    background: var(--color-surface-raised);
+    white-space: nowrap;
+  }
+
+  .time-slots [data-selected='true'] {
+    border-color: transparent;
+    background: var(--color-action-primary);
+    color: var(--label);
+  }
+</style>

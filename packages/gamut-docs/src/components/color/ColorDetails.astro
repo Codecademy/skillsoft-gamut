@@ -1,0 +1,677 @@
+---
+/**
+ * The details a color swatch opens: a native popover (the `popover`
+ * attribute), so it needs no framework on the page. The swatch is its
+ * `popovertarget` button. Escape or a click outside closes it.
+ *
+ * It's styled with Gamut's role tokens. Starlight sets its color mode with
+ * `data-theme`, not Gamut's `data-color-mode`, so `ColorDetailsDark` gives
+ * those roles their dark values when the site is dark. A page that uses it
+ * includes `ColorDetailsDark` and `ColorIcons` once.
+ *
+ * Its corners are 16px, the size Gamut's upcoming radius scale gives popovers.
+ * Its shadow is the `medium` depth that scale's elevation counterpart gives
+ * them.
+ *
+ * The title is a heading one level under the page heading it follows. Its `id`
+ * is on the text inside, since the table of contents tracks headings with an
+ * `id`. Lists with no
+ * bullets have `role="list"`, since Safari stops calling them lists.
+ *
+ * Site search skips it, so its values don't crowd the page's search result.
+ *
+ * On a wide screen with CSS anchor positioning, the popover opens beside its
+ * swatch. Elsewhere it opens in the middle of the viewport. The swatch stays
+ * outlined while it's open (`swatch.css` and the tables' styles).
+ */
+import type { ContrastReport } from '~/lib/colorTokens';
+
+import CopyCode from './CopyCode.astro';
+import InlineCode from './InlineCode.astro';
+
+interface Item {
+  label: string;
+  value: string;
+  /* Makes the value a chip that copies itself. */
+  copy?: boolean;
+  /* The chip's text, for a value too long to show. */
+  copyLabel?: string;
+}
+
+interface TokenLink {
+  text: string;
+  href: string;
+  /* Shown as a dot, for a link to a palette color. */
+  color?: string;
+}
+
+interface Section {
+  label?: string;
+  items: (Item | { label: string; links: TokenLink[] })[];
+  note?: string;
+}
+
+interface Props {
+  id: string;
+  title: string;
+  subtitle?: string;
+  /* The title's heading level: one under the page heading before it. */
+  level?: 3 | 4;
+  /* The values, in one or more labeled lists. */
+  sections: Section[];
+  /* Measured contrast, listed after the values. */
+  contrast?: ContrastReport[];
+  /* Tokens listed with links at the end, e.g. the roles that use a palette
+     color. */
+  links?: { label: string; items: TokenLink[] };
+}
+
+const {
+  id,
+  title,
+  subtitle,
+  level = 4,
+  sections,
+  contrast = [],
+  links,
+} = Astro.props;
+const Title = `h${level}` as 'h3' | 'h4';
+const Label = `h${level + 1}` as 'h4' | 'h5';
+const headingId = `${id}-heading`;
+const subtitleId = `${id}-subtitle`;
+
+/* A report with a minimum gives its result once, beside its heading, so a row
+   is marked only if it fails. With no minimum of its own, a color is rated by
+   the highest WCAG minimum it meets. */
+const rating = (ratio: number, passes?: boolean) => {
+  if (passes !== undefined) return passes ? undefined : 'Fail';
+  if (ratio >= 4.5) return 'Meets 4.5:1';
+  if (ratio >= 3) return 'Meets 3:1';
+  return 'Under 3:1';
+};
+---
+
+<div
+  class="color-details not-content"
+  id={id}
+  popover
+  autofocus
+  data-pagefind-ignore
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby={subtitle ? `${headingId} ${subtitleId}` : headingId}
+>
+  <div class="color-details-header">
+    <div>
+      <Title class="color-details-title">
+        <code id={headingId}>{title}</code>
+      </Title>
+      {
+        subtitle && (
+          <p class="color-details-subtitle" id={subtitleId}>
+            {subtitle}
+          </p>
+        )
+      }
+    </div>
+    <button
+      class="color-details-close"
+      type="button"
+      popovertarget={id}
+      popovertargetaction="hide"
+      aria-label="Close"
+    >
+      <span class="color-details-close-icon" aria-hidden="true"></span>
+    </button>
+  </div>
+  {
+    Astro.slots.has('preview') && (
+      <div class="color-details-preview" aria-hidden="true">
+        <slot name="preview" />
+      </div>
+    )
+  }
+  {
+    sections.map(({ label: sectionLabel, items, note }) => (
+      <div class="color-details-section">
+        {sectionLabel && <Label class="color-details-label">{sectionLabel}</Label>}
+        <dl>
+          {items.map((item) => (
+            <div class="color-details-row">
+              <dt>{item.label}</dt>
+              <dd>
+                {'links' in item ? (
+                  <ul class="color-details-links" role="list">
+                    {item.links.map(({ text, href, color }) => (
+                      <li>
+                        <a class="color-details-tag" href={href}>
+                          {color && (
+                            <span
+                              class="color-details-dot"
+                              style={`background: ${color}`}
+                            />
+                          )}
+                          <code>{text}</code>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                ) : item.copy ? (
+                  <CopyCode value={item.value} label={item.copyLabel} />
+                ) : (
+                  <code>{item.value}</code>
+                )}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        {note && (
+          <p class="color-details-note">
+            <InlineCode text={note} />
+          </p>
+        )}
+      </div>
+    ))
+  }
+  {
+    contrast.map(({ label, floor, sample, pairs, note }) => {
+      const allPass = pairs.every(({ passes }) => passes);
+      return (
+        <div class="color-details-section color-details-measured">
+          <div class="color-details-heading">
+            <Label class="color-details-label">
+              <InlineCode text={label} />
+            </Label>
+            {floor && (
+              <p class="color-details-result" data-passes={String(allPass)}>
+                {allPass ? `Passes ${floor}:1` : `Minimum ${floor}:1`}
+              </p>
+            )}
+          </div>
+          <ul class="color-details-contrast" role="list">
+            {pairs.map(({ token, label: rowLabel, ink, ground, ratio, passes }) => (
+              <li>
+                <span
+                  class="color-details-sample"
+                  data-sample={sample}
+                  style={`--ink: ${ink}; --ground: ${ground}`}
+                  aria-hidden="true"
+                >
+                  <span>{sample === 'text' && 'Aa'}</span>
+                </span>
+                <span class="color-details-pair">
+                  {token ? <code>{token}</code> : rowLabel}
+                </span>
+                <span class="color-details-ratio">{ratio.toFixed(2)}:1</span>
+                {rating(ratio, passes) && (
+                  <span
+                    class="color-details-rating"
+                    data-fails={passes === false ? '' : undefined}
+                  >
+                    {rating(ratio, passes)}
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+          {note && <p class="color-details-note">{note}</p>}
+        </div>
+      );
+    })
+  }
+  {
+    links && links.items.length > 0 && (
+      <div class="color-details-section">
+        <Label class="color-details-label">{links.label}</Label>
+        <ul class="color-details-links" role="list">
+          {links.items.map(({ text, href }) => (
+            <li>
+              <a class="color-details-tag" href={href}>
+                <code>{text}</code>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+</div>
+
+<script>
+  /* Close the popover when one of its links jumps to another token on the
+     page. */
+  document.addEventListener('click', (event) => {
+    const link = (event.target as HTMLElement).closest<HTMLAnchorElement>(
+      '.color-details a'
+    );
+    if (link) link.closest<HTMLElement>('[popover]')?.hidePopover();
+  });
+</script>
+
+<style is:global>
+  .color-details {
+    --details-padding: 1.5rem;
+    width: min(30rem, calc(100vw - 2rem));
+    /* Scrolls inside itself when the window is too short for it. */
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    /* Keeps a focused link clear of the sticky header. */
+    scroll-padding-top: 5rem;
+    margin: auto;
+    padding: 0 var(--details-padding) var(--details-padding);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 1rem;
+    background: var(--color-surface-raised);
+    color: var(--color-text-default);
+    box-shadow:
+      0 4px 8px 0 var(--color-shadow-key),
+      0 8px 24px 0 var(--color-shadow-ambient);
+    font-size: var(--sl-text-sm);
+    line-height: 1.5;
+  }
+
+  @media (max-width: 30rem) {
+    .color-details {
+      --details-padding: 1rem;
+    }
+  }
+
+  /* It takes focus when it opens, so its own edge marks where focus is. */
+  .color-details:focus {
+    outline: none;
+  }
+
+  /* Beside its swatch, where the window is wide enough to fit it there. In a
+     narrower one it can run off the screen, so it stays centered. */
+  @media (min-width: 64rem) and (min-height: 30rem) {
+    @supports (position-area: bottom) {
+      .color-details {
+        position-area: bottom span-right;
+        /* Below, then above, then beside the swatch, then centered on it. */
+        position-try-fallbacks:
+          flip-block,
+          flip-inline,
+          flip-block flip-inline,
+          right span-all,
+          left span-all;
+        margin: 0.5rem;
+      }
+    }
+  }
+
+  /* The site keeps scroll targets clear of its header, but a popover sits over
+     the header. Without this, tabbing to a control near the top of one
+     scrolls the page, and the popover with it. */
+  html:has(.color-details:popover-open) {
+    scroll-padding-top: 0;
+  }
+
+  /* Stays in view, so a long popover can always be named and closed. */
+  .color-details-header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-inline: calc(-1 * var(--details-padding));
+    padding: 1.25rem var(--details-padding) 0.75rem;
+    background: var(--color-surface-raised);
+  }
+
+  .color-details :is(h3, h4, h5, p) {
+    margin: 0;
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  .color-details code {
+    padding: 0;
+    background: none;
+    color: inherit;
+    font-size: 0.8125rem;
+    overflow-wrap: anywhere;
+  }
+
+  .color-details .color-details-title code {
+    font-size: var(--sl-text-lg);
+    font-weight: 600;
+  }
+
+  .color-details-subtitle {
+    color: var(--color-text-subtle);
+  }
+
+  /* The label column fits its longest label, and is wide enough for the short
+     ones that two lists in the same popover line up. */
+  .color-details dl {
+    display: grid;
+    grid-template-columns: minmax(4.5rem, max-content) minmax(0, 1fr);
+    gap: 0.5rem 0.75rem;
+    margin: 0;
+  }
+
+  .color-details-row {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: baseline;
+  }
+
+  .color-details dt {
+    color: var(--color-text-subtle);
+  }
+
+  .color-details dd {
+    margin: 0;
+  }
+
+  /* Lines up with the text in the copy fields. */
+  .color-details dd > code {
+    display: block;
+    padding-inline-start: calc(0.5rem + 1px);
+  }
+
+  /* On a phone each label goes over its value, so most code fits on a line. */
+  @media (max-width: 30rem) {
+    .color-details dl {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 0.625rem;
+    }
+
+    .color-details-row {
+      row-gap: 0.125rem;
+    }
+
+    .color-details dd > code {
+      padding-inline-start: 0;
+    }
+  }
+
+  .color-details button {
+    cursor: pointer;
+    font: inherit;
+  }
+
+  /* The copy chip, as a field the width of the column. It's filled, like the
+     chips in the role tables, so what copies stands apart from the plain
+     values. The icons line up at the end. */
+  .color-details .copy-code {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0.1875rem 0.5rem;
+    background: var(--color-surface-sunken);
+    color: var(--color-text-default);
+  }
+
+  .color-details .copy-code:hover {
+    border-color: var(--color-border-default);
+  }
+
+  .color-details .copy-code:active {
+    border-color: var(--color-border-strong);
+  }
+
+  /* The popover is narrow, so a long variable wraps here. */
+  .color-details .copy-code code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .color-details .copy-code-icon,
+  .color-details .copy-code:hover .copy-code-icon {
+    background: var(--color-text-subtle);
+  }
+
+  .color-details .copy-code[data-copy-result='copied'] .copy-code-icon {
+    background: var(--color-action-primary);
+  }
+
+  /* Its icon lines up with the edge of the content below. */
+  .color-details-close {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    margin: -0.125rem -0.5rem 0 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0.25rem;
+    background: transparent;
+    color: var(--color-text-subtle);
+  }
+
+  .color-details-close:hover {
+    background: var(--color-state-hover);
+    color: var(--color-text-default);
+  }
+
+  .color-details-close:active {
+    background: var(--color-state-pressed);
+  }
+
+  /* Gamut's `MiniDeleteIcon`, drawn as `CopyCode` draws its icons. */
+  .color-details-close-icon {
+    width: 1rem;
+    height: 1rem;
+    background: currentColor;
+    mask: var(--gamut-icon-close) center / contain no-repeat;
+  }
+
+  @media (forced-colors: active) {
+    .color-details-close-icon {
+      forced-color-adjust: none;
+      background: ButtonText;
+    }
+  }
+
+  .color-details :is(button, a):focus-visible {
+    outline: 2px solid var(--color-action-primary);
+    outline-offset: 2px;
+  }
+
+  /* The color at full size, above its values. It runs edge to edge, so it
+     isn't a box inside a box. */
+  .color-details-preview {
+    margin: 0 calc(-1 * var(--details-padding)) 1.25rem;
+  }
+
+  .color-details .color-details-preview > * {
+    border-width: 1px 0;
+    border-radius: 0;
+  }
+
+  @media (max-width: 30rem) {
+    .color-details .color-details-preview > * {
+      height: 4.5rem;
+    }
+  }
+
+  .color-details-section + .color-details-section {
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-border-subtle);
+  }
+
+  /* Contrast is one topic, so space separates its lists, not lines. */
+  .color-details-measured + .color-details-measured {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  /* Section headings are heavier than the row labels under them. */
+  .color-details .color-details-label {
+    margin-bottom: 0.625rem;
+    color: var(--color-text-default);
+    font-weight: 700;
+  }
+
+  .color-details-heading {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: 1rem;
+  }
+
+  .color-details-result {
+    color: var(--color-text-subtle);
+  }
+
+  .color-details-result[data-passes='true'] {
+    display: flex;
+    align-items: baseline;
+    gap: 0.375rem;
+    color: var(--color-text-success);
+  }
+
+  /* Gamut's `CheckIcon`, drawn as `CopyCode` draws its icons. */
+  .color-details-result[data-passes='true']::before {
+    content: '';
+    width: 0.75rem;
+    height: 0.75rem;
+    background: currentColor;
+    mask: var(--gamut-icon-check) center / contain no-repeat;
+    forced-color-adjust: none;
+  }
+
+  .color-details .color-details-note {
+    color: var(--color-text-subtle);
+    font-size: var(--sl-text-xs);
+  }
+
+  .color-details .color-details-section > .color-details-note {
+    margin-top: 0.75rem;
+  }
+
+  .color-details .color-details-note code {
+    font-size: inherit;
+  }
+
+  .color-details-section ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .color-details-contrast {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .color-details-contrast li {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    margin: 0;
+  }
+
+  .color-details-pair {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* The measured pair, drawn as it's used: text, a border, or a solid shape
+     on its background. A brand gradient is sized in `cqw`, so the sample is a
+     container and the gradient goes on the element inside. */
+  .color-details-sample {
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: 1.75rem;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 0.25rem;
+    overflow: hidden;
+    container-type: inline-size;
+    forced-color-adjust: none;
+  }
+
+  .color-details-sample > span {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    background: var(--ground);
+    color: var(--ink);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .color-details-sample:not([data-sample='text']) > span::before {
+    content: '';
+    box-sizing: border-box;
+    width: 1.5rem;
+    height: 0.875rem;
+    border: 1px solid var(--ink);
+    border-radius: 2px;
+  }
+
+  .color-details-sample[data-sample='fill'] > span::before {
+    background: var(--ink);
+  }
+
+  .color-details-ratio {
+    font-family: var(--sl-font-mono);
+    font-size: 0.8125rem;
+  }
+
+  .color-details-rating {
+    min-width: 5rem;
+    color: var(--color-text-subtle);
+    text-align: end;
+  }
+
+  .color-details-rating[data-fails] {
+    min-width: 0;
+    color: var(--color-text-error);
+    font-weight: 700;
+  }
+
+  .color-details-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .color-details-links li {
+    margin: 0;
+  }
+
+  /* Drawn like Gamut's navigation `Tag`: no fill, a border-default edge,
+     and hover and press as veils. */
+  .color-details a.color-details-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.0625rem 0.5rem;
+    border: 1px solid var(--color-border-default);
+    border-radius: 0.25rem;
+    color: var(--color-text-default);
+    text-decoration: none;
+  }
+
+  .color-details a.color-details-tag:hover {
+    background: var(--color-state-hover);
+  }
+
+  .color-details a.color-details-tag:active {
+    background: var(--color-state-pressed);
+  }
+
+  .color-details .color-details-tag code {
+    font-size: 0.75rem;
+  }
+
+  .color-details-dot {
+    flex-shrink: 0;
+    width: 0.75rem;
+    height: 0.75rem;
+    border: 1px solid var(--color-border-default);
+    border-radius: 999px;
+    forced-color-adjust: none;
+  }
+</style>

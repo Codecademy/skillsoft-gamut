@@ -1,0 +1,180 @@
+---
+/**
+ * A do and don't pair, for a Usage tab. Each side is a live example with a
+ * caption, side by side while they fit:
+ *
+ *   <DoDont doText="Helper text in `text-subtle`." dontText="…">
+ *     <LessonCard slot="do" />
+ *     <LessonCard slot="dont" helper="border-subtle" />
+ *   </DoDont>
+ *
+ * Draw the same custom UI on both sides, with only the rule's subject changed.
+ * The examples are hidden from screen readers, because a don't can be hard to
+ * make sense of without seeing it, so each caption has to say what its example
+ * shows. Draw controls as plain elements, not as ones that take focus.
+ *
+ * The pair follows the site's color mode, unless `mode` fixes it because the
+ * mode is the point. It's on `surface-sunken`, so give each example a surface
+ * of its own, such as a card. Backticks in a caption set code. A caption with a
+ * contrast ratio is a function of the mode, because the ratio changes with it:
+ *
+ *   doText={(mode) => 'At ' + ratioOn(mode, 'text-subtle', 'surface-raised')}
+ */
+import {
+  CheckFilledIcon,
+  DeleteFilledIcon,
+} from '@skillsoft/gamut-icons';
+
+import { type Mode, MODES } from '~/lib/colorTokens';
+import { iconMaskImage } from '~/lib/gamutIcons';
+
+import SiteModeRoles from './SiteModeRoles.astro';
+
+import './exampleComponents.css';
+
+type Caption = string | ((mode: Mode) => string);
+
+interface Props {
+  doText: Caption;
+  dontText: Caption;
+  mode?: Mode;
+}
+
+const { doText, dontText, mode } = Astro.props;
+
+/* Splitting on a capture group puts the code at the odd indexes. Apostrophes
+   are curled, as they are in the page's text. */
+const parts = (caption: string) =>
+  caption.replaceAll("'", '’').split(/`([^`]+)`/);
+
+/* A caption once for every mode the pair can be in. */
+const versions = (caption: Caption) =>
+  typeof caption === 'string'
+    ? [{ text: caption, shownIn: undefined }]
+    : (mode ? [mode] : MODES).map((each) => ({
+        text: caption(each),
+        shownIn: mode ? undefined : each,
+      }));
+---
+
+<SiteModeRoles />
+<div
+  class:list={['do-dont', 'not-content', { 'site-mode': !mode }]}
+  data-color-mode={mode}
+  data-gamut-theme="gamut"
+  style={`--do-icon: ${iconMaskImage(
+    CheckFilledIcon
+  )}; --dont-icon: ${iconMaskImage(DeleteFilledIcon)}`}
+>
+  <figure data-verdict="do">
+    <div class="do-dont-example" aria-hidden="true">
+      <slot name="do" />
+    </div>
+    <figcaption>
+      <strong>Do</strong>
+      {
+        versions(doText).map(({ text, shownIn }) => (
+          <span data-site-mode={shownIn}>
+            {parts(text).map((part, i) => (i % 2 ? <code>{part}</code> : part))}
+          </span>
+        ))
+      }
+    </figcaption>
+  </figure>
+  <figure data-verdict="dont">
+    <div class="do-dont-example" aria-hidden="true">
+      <slot name="dont" />
+    </div>
+    <figcaption>
+      <strong>Don’t</strong>
+      {
+        versions(dontText).map(({ text, shownIn }) => (
+          <span data-site-mode={shownIn}>
+            {parts(text).map((part, i) => (i % 2 ? <code>{part}</code> : part))}
+          </span>
+        ))
+      }
+    </figcaption>
+  </figure>
+</div>
+
+<style>
+  .do-dont {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+    gap: 2rem 1.5rem;
+    margin: 1.5rem 0;
+    padding: 1.5rem;
+    /* Shows only in forced colors, which drop the background. */
+    border: 1px solid transparent;
+    border-radius: var(--example-radius-xl);
+    background: var(--color-surface-sunken);
+    color: var(--color-text-default);
+    font-size: var(--sl-text-sm);
+    line-height: 1.5;
+  }
+
+  /* Both examples are as tall as the taller one, so the captions line up. */
+  .do-dont figure {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    gap: 1rem;
+    margin: 0;
+  }
+
+  .do-dont-example {
+    display: grid;
+    align-items: center;
+    forced-color-adjust: none;
+  }
+
+  .do-dont figcaption {
+    display: grid;
+    align-content: start;
+    gap: 0.125rem;
+  }
+
+  .do-dont strong {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    color: var(--verdict);
+    font-weight: 700;
+  }
+
+  .do-dont strong::before {
+    content: '';
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+    background: currentColor;
+    mask: var(--icon) center / contain no-repeat;
+  }
+
+  [data-verdict='do'] {
+    --verdict: var(--color-text-success);
+    --icon: var(--do-icon);
+  }
+
+  [data-verdict='dont'] {
+    --verdict: var(--color-text-error);
+    --icon: var(--dont-icon);
+  }
+
+  .do-dont code {
+    padding: 0.125rem 0.375rem;
+    background: var(--color-surface-raised);
+    font-family: var(--sl-font-mono);
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+
+  /* Forced colors would paint the masked icons in the background color. */
+  @media (forced-colors: active) {
+    .do-dont strong::before {
+      background: CanvasText;
+      forced-color-adjust: none;
+    }
+  }
+</style>

@@ -8,6 +8,13 @@
     "lint": {
       "executor": "@nx/eslint:lint"
     },
+    "test": {
+      "executor": "nx:run-commands",
+      "outputs": ["{workspaceRoot}/coverage/vitest/gamut-docs"],
+      "options": {
+        "command": "vitest run --project=node packages/gamut-docs/"
+      }
+    },
     "dev": {
       "executor": "nx:run-commands",
       "options": {

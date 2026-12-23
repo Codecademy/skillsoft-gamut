@@ -1,0 +1,77 @@
+---
+/**
+ * The grade rule on one ramp: a bracket 600 grades wide and one 500 wide, each
+ * labeled with what that much contrast is enough for. The page states the same
+ * rule in text, so the drawing is hidden from screen readers.
+ */
+import { familyRamp } from '~/lib/colorOverview';
+
+import './figure.css';
+
+const ramp = familyRamp('primary');
+const FROM = 200;
+
+const rules = [
+  { gap: 600, label: '600 apart: text (4.5:1)' },
+  { gap: 500, label: '500 apart: borders (3:1)' },
+].map(({ gap, label }) => ({
+  label,
+  /* Grid lines: grade 100 is column 1. */
+  columns: `${FROM / 100} / ${(FROM + gap) / 100 + 1}`,
+}));
+---
+
+<div class="color-figure not-content" aria-hidden="true">
+  <div>
+    <div class="color-ramp">
+      {
+        ramp.map(({ grade }) => (
+          <span class="color-ramp-grade">{grade}</span>
+        ))
+      }
+      {
+        ramp.map(({ oklch }) => (
+          <span class="color-chip" style={`--fill: ${oklch}`} />
+        ))
+      }
+    </div>
+    {
+      rules.map(({ label, columns }) => (
+        <div class="color-ramp">
+          <span class="color-bracket" style={`grid-column: ${columns}`}>
+            <span>{label}</span>
+          </span>
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .color-bracket {
+    margin-top: 0.375rem;
+    /* Its ends sit at the middle of the first and last swatch. */
+    margin-inline: 1rem;
+    height: 0.625rem;
+    margin-bottom: 0.75rem;
+    border: 1px solid var(--sl-color-gray-3);
+    border-top: 0;
+    text-align: center;
+  }
+
+  .color-bracket span {
+    position: relative;
+    display: inline-block;
+    padding-inline: 0.5rem;
+    background: var(--sl-color-bg);
+    color: var(--sl-color-gray-2);
+    font-size: var(--sl-text-xs);
+    line-height: 1.25rem;
+  }
+
+  @container color-figure (max-width: 34rem) {
+    .color-bracket {
+      margin-inline: 0.75rem;
+    }
+  }
+</style>

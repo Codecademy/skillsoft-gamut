@@ -1,0 +1,64 @@
+---
+/**
+ * A custom list for picking a lesson. The selected one has a tint, and a bar
+ * unless it's turned off.
+ */
+interface Props {
+  bar?: boolean;
+}
+
+const { bar = true } = Astro.props;
+
+const lessons = [
+  { name: 'Read a table', minutes: 8 },
+  { name: 'Filter rows', minutes: 12 },
+  { name: 'Join two tables', minutes: 15 },
+];
+const selected = 'Filter rows';
+---
+
+<ol class="lesson-picker">
+  {
+    lessons.map(({ name, minutes }) => (
+      <li data-selected={name === selected} data-bar={bar}>
+        <span>{name}</span>
+        <span>{minutes} min</span>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .lesson-picker {
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--example-radius-lg);
+    background: var(--color-surface-raised);
+    list-style: none;
+    overflow: hidden;
+  }
+
+  .lesson-picker li {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.625rem 1rem;
+    border-left: 4px solid transparent;
+  }
+
+  .lesson-picker li + li {
+    border-top: 1px solid var(--color-border-subtle);
+  }
+
+  .lesson-picker span:last-child {
+    color: var(--color-text-subtle);
+  }
+
+  .lesson-picker [data-selected='true'] {
+    background: var(--color-state-selected);
+  }
+
+  .lesson-picker [data-selected='true'][data-bar='true'] {
+    border-left-color: var(--color-action-primary);
+  }
+</style>
