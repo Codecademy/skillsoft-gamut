@@ -1,4 +1,5 @@
 import type { FileMigration } from '../../lib/types';
+import { applyEdits, refreshEdits } from '../color-roles-refresh/refresh';
 import {
   cssPropertyBefore,
   paletteDefault,
@@ -42,10 +43,12 @@ export const colorRolesStylesheets: FileMigration<ColorRolesManifest> = {
   description:
     'Rename old `--color-*` variables in stylesheets; mark the ones a person has to pick.',
   appliesTo: (file) => /\.(css|scss|less)$/.test(file),
-  run({ source, manifest, warn, note }) {
-    if (!mentionsOldVar(source)) return null;
+  run({ source: original, manifest, warn, note }) {
+    const source = applyEdits(original, refreshEdits(original));
+    const done = (text: string) => (text === original ? null : text);
+    if (!mentionsOldVar(source)) return done(source);
     const hits = findOldVars(source, manifest);
-    if (hits.length === 0) return null;
+    if (hits.length === 0) return done(source);
 
     let out = '';
     let last = 0;
@@ -100,6 +103,6 @@ export const colorRolesStylesheets: FileMigration<ColorRolesManifest> = {
     }
     out += source.slice(last);
     note('color-roles:stylesheets');
-    return out === source ? null : out;
+    return done(out);
   },
 };

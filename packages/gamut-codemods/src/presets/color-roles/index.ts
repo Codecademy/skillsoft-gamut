@@ -4,6 +4,7 @@ import type { Leftover } from '../../lib/leftovers';
 import { walk } from '../../lib/leftovers';
 import type { Preset } from '../../lib/types';
 import { colorRoles } from '../../migrations/color-roles';
+import { colorRolesRefresh } from '../../migrations/color-roles-refresh';
 import { pluginFlags } from '../../migrations/color-roles-plugin-flags';
 import { colorRolesStylesheets } from '../../migrations/color-roles-stylesheets';
 import { colorRolesThemes } from '../../migrations/color-roles-themes';
@@ -25,7 +26,7 @@ const OLD_NAMES = new RegExp(
     .map(escape)
     .join(
       '|'
-    )})['"\`]|colors\\.[A-Za-z]|\\.modes\\b|\\b(?:_?getColorValue|useColorModes)\\b|--color-[A-Za-z0-9]|\\blxStudio(?:BorderRadii|Colors|Palette)\\b|\\btheme\\b(?=[^;]*from\\s*['"][^'"]*gamut-styles)|\\b(?:Card|Tabs|ProgressBar|Alert)\\b|\\b(?:percipio|core|admin|platform|lxStudio|Percipio|Core|Admin|Platform|LxStudio)Theme(?:Shape)?\\b|theme=\\{\\s*gamutTheme\\s*\\}|\\.colors\\b|\\badd(?:Colors|ColorModes)\\(|\\b(?:bg|color|textColor|borderColor\\w*)=\\{\\s*\`[^\`]*\\$\\{`
+    )})['"\`]|colors\\.[A-Za-z]|\\.modes\\b|\\b(?:_?getColorValue|useColorModes)\\b|--color-[A-Za-z0-9]|\\blxStudio(?:BorderRadii|Colors|Palette)\\b|\\btheme\\b(?=[^;]*from\\s*['"][^'"]*gamut-styles)|\\b(?:Card|Tabs|ProgressBar|Alert)\\b|design['’]s component map|\\b(?:percipio|core|admin|platform|lxStudio|Percipio|Core|Admin|Platform|LxStudio)Theme(?:Shape)?\\b|theme=\\{\\s*gamutTheme\\s*\\}|\\.colors\\b|\\badd(?:Colors|ColorModes)\\(|\\b(?:bg|color|textColor|borderColor\\w*)=\\{\\s*\`[^\`]*\\$\\{`
 );
 
 /* Source files, and the stylesheets color-roles-stylesheets rewrites. */
@@ -56,6 +57,7 @@ export const colorRolesPreset: Preset<ColorRolesManifest> = {
     return hits;
   },
   migrations: [
+    colorRolesRefresh,
     colorRoles,
     colorRolesThemes,
     colorRolesStylesheets,
@@ -64,7 +66,7 @@ export const colorRolesPreset: Preset<ColorRolesManifest> = {
   checklist: [
     'Run your formatter (prettier --write). The `color-roles:` comments can make lines long.',
     'Type-check. Every name the codemod left in place is still an old name, so it fails until someone picks its role.',
-    'Work through the leftovers: each `color-roles:` comment carries design’s rule for choosing. Replace the name, then delete the comment.',
+    'Work through the leftovers: each `color-roles:` comment gives the rule for choosing. Replace the name, then delete the comment.',
   ],
   conditionalChecklist: {
     'color-roles:theme-export':
@@ -92,7 +94,7 @@ export const colorRolesPreset: Preset<ColorRolesManifest> = {
     'color-roles:palette-default':
       'Some old palette colors were replaced by the defaults in presets/color-roles/decisions.ts: red becomes an error role, green a success role, white a surface or ink, and navy the nearest one by brightness. Check each one in context. A red button fill should be `action-danger`, not `surface-error`.',
     'color-roles:palette':
-      'Some code uses old palette colors (navy, hyper-500, …) directly. No role replaces them by name. Pick each one from design’s component map, in @skillsoft/gamut-system src/migration.ts (COMPONENTS).',
+      'Some code uses old palette colors (navy, hyper-500, …) directly. No role replaces them by name. Pick each one for its job: the Color system page in the Gamut docs, “Pick a role by its job”, or the component map in @skillsoft/gamut-codemods (dist/presets/color-roles/componentMap.js).',
     'color-roles:runtime':
       'Some color names are built at runtime, like `${variant}-hover`. The codemod can’t see their values; check each name the template can produce.',
   },

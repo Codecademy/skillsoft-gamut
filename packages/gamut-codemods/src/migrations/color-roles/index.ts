@@ -24,6 +24,7 @@ import {
   paletteMessage,
   staleMark,
 } from './cssVars';
+import { pointer } from '../../presets/color-roles/componentRows';
 import { GAMUT_ONLY_KEYS, owners } from './owners';
 
 /*
@@ -215,7 +216,7 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
   name: 'color-roles',
   kind: 'splice',
   description:
-    'Rename Gamut color names to roles; mark splits, retirements and pending names with design’s rule.',
+    'Rename Gamut color names to roles; mark splits, retirements and pending names with the rule for each.',
   edits({ j, root, source, manifest, warn, note }) {
     const props = new Set(manifest.colorProps);
     const palette = new Set(manifest.oldPalette);
@@ -417,7 +418,9 @@ export const colorRoles: SpliceMigration<ColorRolesManifest> = {
         !name.startsWith('palette-')
       ) {
         /* A name the codemod has no rule for: flag it rather than pass it on. */
-        const message = `'${name}' isn't a color role or a known old color name, so the codemod doesn't map it. Pick the role from design's component map, then delete this comment.`;
+        const message = `'${name}' isn't a color role or a known old color name, so the codemod doesn't map it. ${pointer(
+          name
+        )} Then delete this comment.`;
         if (!marked(markAt)) {
           edits.push({
             start: markAt,

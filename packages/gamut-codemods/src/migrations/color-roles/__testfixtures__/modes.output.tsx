@@ -16,7 +16,7 @@ export const Hooked = () => {
     heading: text,
     contrast: getColorValue('text-subtle'),
     raw: useTheme()._getColorValue('action-primary'),
-    hex: /* color-roles: 'navy-900' is an old palette color with no role of its own, used as a getColorValue() lookup for `hex`. Pick the role from design's component map (@skillsoft/gamut-system src/migration.ts, COMPONENTS). */ getColorValue('navy-900'),
+    hex: /* color-roles: 'navy-900' is an old palette color with no role of its own, used as a getColorValue() lookup for `hex`. Pick the role for its job: the Color system page in the Gamut docs, “Pick a role by its job”, or the component map in @skillsoft/gamut-codemods (dist/presets/color-roles/componentMap.js). */ getColorValue('navy-900'),
     other: /* color-roles: 'background' splits into surface-raised | surface-default. Anything that sits on the page (card, input, menu, popover, dialog) takes `surface-raised`. Where `background` fills the page itself, it is `surface-default`. */ useColorModes()[1]['background'],
     mode,
   };

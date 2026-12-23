@@ -111,13 +111,13 @@ npx @skillsoft/gamut-codemods color-roles . --dry
 npx @skillsoft/gamut-codemods color-roles .
 ```
 
-It maps today's color names (`text`, `primary`, `background-current`, …) onto the roles of the generated color system, using design's migration map (`aliases.ts`, generated from `src/migration.ts` in `@skillsoft/gamut-system`).
+It maps today's color names (`text`, `primary`, `background-current`, …) onto the roles of the generated color system, using the migration map in `src/presets/color-roles/aliases.ts`.
 
-| Design's kind     | What the codemod does                                                                                                                                                                                                                                                                                         |
+| Kind              | What the codemod does                                                                                                                                                                                                                                                                                         |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Rename, merge     | Replaces the name: `bg="background-primary"` → `bg="surface-default"`, `theme.colors.text` → `theme.colors['text-default']`                                                                                                                                                                                   |
 | Split             | Leaves the name and puts `/* color-roles: 'background' splits into surface-raised \| surface-default. <rule> */` in front of it                                                                                                                                                                               |
-| Retire, pending   | The same, with design's rule for what to do instead                                                                                                                                                                                                                                                           |
+| Retire, pending   | The same, with the rule for what to do instead                                                                                                                                                                                                                                                                |
 | Old palette color | Takes a default role when its use is known (`decisions.ts`): `bg="red-500"` → `surface-error`, `color: ${theme.colors.hyper}` → `action-primary`. Otherwise marks the site with a `color-roles:` comment and warns, naming the use. Dark navy fills and other names design hasn't mapped always need a person |
 
 A name left in place is still an old name, so it fails the type check until someone picks its role. The leftovers report lists every `color-roles:` comment still in the code; delete each one once its name is resolved.
@@ -133,7 +133,7 @@ It only rewrites a color prop where Gamut reads it. A component counts as Gamut'
 
 Some component props changed values too (`presets/color-roles/components.ts`):
 
-- Card's `variant` moves onto design's two: `white`, `beige` and `navy` become `default`; `yellow` and `hyper` become `brand`.
+- Card's `variant` moves onto the two `default` and `brand` roles: `white`, `beige` and `navy` become `default`; `yellow` and `hyper` become `brand`.
 - Variants that used to force dark mode now follow the page, so they render light. Card `navy` and `hyper`, Tabs `block`, and ProgressBar `blue` each get a `color-roles:` comment that says how to keep them dark: `<ColorMode mode="dark">`.
 - ProgressBar's `variant` prop is removed, so the codemod deletes it. A `blue` bar's comment takes its place. A `variant` set from an expression is left with a warning.
 - A variant set from a variable gets a warning listing the values that changed.
