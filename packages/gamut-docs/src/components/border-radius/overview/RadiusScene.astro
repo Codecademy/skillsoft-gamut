@@ -1,0 +1,237 @@
+---
+/**
+ * The opening picture on Border radius > Overview: a course panel drawn with
+ * Gamut's roles, with a label for each part's radius token. It follows the
+ * site's color mode. Each label sits clear of its corner, so the corner shows.
+ *
+ * Its corners nest, so keep the spacing if you change it. The cover (`lg`) is
+ * 8px inside the panel (`xl`), the Preview button (`md`) is 8px inside the
+ * cover, and the buttons (`md`) are 16px inside the panel. It isn't called a
+ * dialog, because Gamut's has 24px of padding, too much to nest.
+ *
+ * The drawing is hidden from screen readers, which get the parts as a list.
+ */
+import { CheckIcon, DataAnalyticsIcon } from '@skillsoft/gamut-icons';
+
+import { iconMaskImage } from '~/lib/gamutIcons';
+
+import SiteModeRoles from '../../SiteModeRoles.astro';
+
+import '../../color/overview/figure.css';
+import '../../exampleComponents.css';
+
+const parts = [
+  { name: 'Course panel', token: 'xl' },
+  { name: 'Cover image', token: 'lg' },
+  { name: 'Buttons', token: 'md' },
+  { name: 'Checkbox', token: 'sm' },
+  { name: 'Badge', token: 'full' },
+];
+---
+
+<SiteModeRoles />
+<figure class="color-figure not-content">
+  <div
+    class="radius-scene site-mode"
+    data-gamut-theme="gamut"
+    aria-hidden="true"
+    style={`--check: ${iconMaskImage(CheckIcon)}; --cover-icon: ${iconMaskImage(DataAnalyticsIcon)}`}
+  >
+    <div class="radius-scene-gradient">
+      <div class="radius-course">
+        <span class="radius-label" data-part="course">xl</span>
+        <div class="radius-cover">
+          <span class="radius-label" data-part="cover">lg</span>
+          <span class="radius-row radius-preview">
+            <span class="radius-label">md</span>
+            <span class="radius-button radius-button--quiet">Preview</span>
+          </span>
+        </div>
+        <div class="radius-body">
+          <div>
+            <div class="radius-row">
+              <span class="radius-title">Reading data</span>
+              <span class="radius-badge">New</span>
+              <span class="radius-label">full</span>
+            </div>
+            <span class="radius-subtle">Course, 6 lessons</span>
+          </div>
+          <div class="radius-row">
+            <span class="radius-checkbox"></span>
+            <span>Email me reminders</span>
+            <span class="radius-label">sm</span>
+          </div>
+          <div class="radius-row radius-buttons">
+            <span class="radius-label">md</span>
+            <span class="radius-button radius-button--outline">Not now</span>
+            <span class="radius-button">Start</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <ul class="sr-only">
+    {parts.map(({ name, token }) => <li>{name}: {token}</li>)}
+  </ul>
+  <figcaption>
+    Each label names a part’s radius token. The course panel is the largest part,
+    so it has the largest radius. The cover and the buttons sit near a corner, so
+    their smaller radius lines up with the curve outside it.
+  </figcaption>
+</figure>
+
+<style>
+  /* The brand gradient is sized in `cqw`, to the scene. */
+  .radius-scene {
+    container-type: inline-size;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: var(--example-radius-xl);
+    background: var(--color-surface-brand);
+    color: var(--color-text-default);
+    overflow: hidden;
+    forced-color-adjust: none;
+  }
+
+  .radius-scene-gradient {
+    display: grid;
+    justify-items: center;
+    padding: 2.5rem 1rem;
+    background-image: var(--gradient-surface-brand);
+  }
+
+  .radius-course {
+    position: relative;
+    display: grid;
+    width: 100%;
+    max-width: 23rem;
+    /* 8px to the cover, with the border. */
+    padding: calc(0.5rem - 1px);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--example-radius-xl);
+    background: var(--color-surface-raised);
+    box-shadow: var(--example-shadow-medium);
+  }
+
+  .radius-cover {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 9rem;
+    border-radius: var(--example-radius-lg);
+    background: var(--color-surface-sunken);
+  }
+
+  .radius-cover::before {
+    content: '';
+    width: 3.5rem;
+    height: 3.5rem;
+    background: var(--color-action-primary);
+    mask: var(--cover-icon) center / contain no-repeat;
+  }
+
+  .radius-preview {
+    position: absolute;
+    inset-block-end: 0.5rem;
+    inset-inline-end: 0.5rem;
+  }
+
+  /* With the panel's padding, 16px to its buttons. */
+  .radius-body {
+    display: grid;
+    gap: 1.5rem;
+    padding: 1rem 0.5rem 0.5rem;
+  }
+
+  .radius-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .radius-title {
+    font-size: var(--sl-text-xl);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .radius-badge {
+    margin-inline-start: 0.25rem;
+    padding: 0.125rem 0.625rem;
+    border-radius: var(--example-radius-full);
+    /* Not the default dark badge, which would look like a label. */
+    background: var(--color-text-subtle);
+    color: var(--color-text-inverse);
+    font-size: var(--sl-text-xs);
+  }
+
+  .radius-subtle {
+    color: var(--color-text-subtle);
+  }
+
+  .radius-checkbox {
+    display: grid;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: var(--example-radius-sm);
+    background: var(--color-action-primary);
+  }
+
+  .radius-checkbox::before {
+    content: '';
+    margin: 0.1875rem;
+    background: var(--color-text-inverse);
+    mask: var(--check) center / contain no-repeat;
+  }
+
+  .radius-buttons {
+    justify-content: flex-end;
+  }
+
+  .radius-button {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--color-action-primary);
+    border-radius: var(--example-radius-md);
+    background: var(--color-action-primary);
+    color: var(--color-text-inverse);
+    font-weight: 700;
+  }
+
+  .radius-button--outline {
+    background: none;
+    color: var(--color-action-primary);
+  }
+
+  .radius-button--quiet {
+    padding-block: 0.375rem;
+    border-color: var(--color-border-subtle);
+    background: var(--color-surface-raised);
+    color: var(--color-text-default);
+  }
+
+  /* As on Color's opening picture. */
+  .radius-label {
+    padding: 0.0625rem 0.5rem;
+    border: 1px solid var(--color-white);
+    border-radius: 1rem;
+    background: var(--color-palette-neutral-dark-1100);
+    color: var(--color-white);
+    font-family: var(--sl-font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.5;
+  }
+
+  .radius-label[data-part] {
+    position: absolute;
+  }
+
+  .radius-label[data-part='course'] {
+    bottom: 0;
+    inset-inline-start: 2.5rem;
+    transform: translateY(50%);
+  }
+
+  .radius-label[data-part='cover'] {
+    top: 1rem;
+    inset-inline-start: 1rem;
+  }
+</style>

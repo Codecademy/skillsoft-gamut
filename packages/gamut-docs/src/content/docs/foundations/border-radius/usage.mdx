@@ -1,0 +1,159 @@
+---
+title: 'Border radius: Usage'
+description: Pick a border radius token for a custom element, apply it in code, and nest one rounded element in another.
+tab: usage
+---
+
+import CourseCard from '~/components/border-radius/usage/CourseCard.astro';
+import CoursePanel from '~/components/border-radius/usage/CoursePanel.astro';
+import DoDont from '~/components/DoDont.astro';
+import PanelScreen from '~/components/border-radius/PanelScreen.astro';
+import ShortestSide from '~/components/border-radius/usage/ShortestSide.astro';
+
+Gamut components already have the right radius, so this page is for the parts you build yourself. Some components accept `borderRadius`, such as `FillButton` and `Menu`, but don't change theirs, or they won't match the rest of the page.
+
+See [Border radius](/foundations/border-radius/) for why radius follows size, and [Border radius tokens](/foundations/border-radius/tokens/) for every token's value.
+
+## Pick a token
+
+Measure the element's shortest side, then use the token whose range it's in.
+
+<ShortestSide />
+
+Some elements don't have one fixed size:
+
+- **It comes in several sizes.** Pick a token for each one. Gamut's [Tag](/components/actions/tag/) is `sm` by default and `md` when it's large.
+- **It grows with its content.** Use its smallest realistic size: its padding plus the least content you'd put in it. A card with a title and one line of text is about 88px tall, so it's `lg`, even when a longer one is taller.
+
+<DoDont
+  doText="The card is `lg`, so it's rounder than the button inside it."
+  dontText="The card is `sm`. It's the bigger element, but the button looks rounder."
+>
+  <CourseCard slot="do" radius="lg" />
+  <CourseCard slot="dont" radius="sm" />
+</DoDont>
+
+A focus ring doesn't need a token. Draw it with `outline` and `outline-offset`, and it follows the element's corners. See [Color a custom control](/foundations/color/usage/#color-a-custom-control) for an example.
+
+## Apply a token in code
+
+Always use a token, never a raw value such as `8px`.
+
+On a Gamut layout component, such as [Box](/components/containers/boxes/box/), use the [`borderRadius` prop](/foundations/system-props/prop-groups/border/):
+
+```tsx
+import { Box } from '@skillsoft/gamut';
+
+const LessonCard = ({ children }) => (
+  <Box bg="surface-raised" borderRadius="lg" p={16}>
+    {children}
+  </Box>
+);
+```
+
+In an Emotion style, read the token from the theme:
+
+```tsx
+import styled from '@emotion/styled';
+
+const LessonCard = styled.div`
+  border-radius: ${({ theme }) => theme.borderRadii.lg};
+`;
+```
+
+TypeScript reports a raw value in the prop, but not in an Emotion style like this one. To find those, search your code for `border-radius`.
+
+## Square flush corners
+
+A corner is flush when it sits in a corner of the screen or against the layout around it. Leave flush corners square. To round only the others, use a prop for one side, such as `borderRadiusLeft` or `borderRadiusTop`. This panel overlays the page from the right edge of the screen:
+
+```tsx
+import { Box } from '@skillsoft/gamut';
+
+const NotesPanel = ({ children }) => (
+  <Box
+    bg="surface-raised"
+    borderRadiusLeft="xl"
+    bottom={0}
+    p={24}
+    position="fixed"
+    right={0}
+    top={0}
+    width="20rem"
+  >
+    {children}
+  </Box>
+);
+```
+
+<DoDont
+  doText="Only the corners facing the page are rounded, so the panel fits the corners of the screen."
+  dontText="All four corners are rounded, which leaves gaps in the corners of the screen."
+>
+  <PanelScreen slot="do" kind="overlay" />
+  <PanelScreen slot="dont" kind="rounded" />
+</DoDont>
+
+On a panel that pushes the page aside, every corner is flush, so leave them all square.
+
+### Clip flush corners in a rounded element
+
+An image along the top of a card has square corners, which stick out past the card's curve. Set `overflow="hidden"` on the card to clip them:
+
+```tsx
+import { Box } from '@skillsoft/gamut';
+
+const CourseCard = ({ children }) => (
+  <Box bg="surface-raised" borderRadius="lg" overflow="hidden">
+    <Box bg="surface-sunken" height="9rem" />
+    <Box p={16}>{children}</Box>
+  </Box>
+);
+```
+
+Do the same for a [ProgressBar](/components/status/progress-bar/) along the edge of a card, and set its `flat` prop to `flat-top` or `flat-bottom` to square the corners on that edge.
+
+Clipping also cuts off focus rings and menus that extend past the card, so check them after you add it.
+
+## Nest corners
+
+When the padding is smaller than the outer radius, the inner radius is the outer radius minus the padding. So an `xl` panel (24px) with 8px of padding holds an `lg` image (16px):
+
+```tsx
+import { Box } from '@skillsoft/gamut';
+
+const CoursePanel = ({ children }) => (
+  <Box bg="surface-raised" borderRadius="xl" p={8}>
+    <Box bg="surface-sunken" borderRadius="lg" height="9rem" />
+    {children}
+  </Box>
+);
+```
+
+<DoDont
+  doText="The image is `lg`, so the gap around it is the same width at the corners."
+  dontText="The image is `xl`, the same as the panel, so the gap gets wider at the corners."
+>
+  <CoursePanel slot="do" cover="lg" />
+  <CoursePanel slot="dont" cover="xl" />
+</DoDont>
+
+When the padding is the same as the outer radius or bigger, pick the inner token by size instead. For example, a card is `lg` (16px) with 16px of padding, so a button inside it keeps its own `md`.
+
+See [Nested corners](/foundations/border-radius/tokens/#nested-corners) for the inner token for each outer token and padding.
+
+If the result isn't a token, change the padding to one in that table. For example, `xl` (24px) with 12px of padding gives 12px, which isn't a token, so use 8px or 16px of padding instead. If you can't change the padding, use the next smaller token, which here is `md` (8px).
+
+## Make a pill or a circle
+
+Use `full` for a pill or a circle, whatever its size. An element with equal width and height becomes a circle, and any other becomes a pill. The `dimensions` prop sets both to the same size:
+
+```tsx
+import { Box } from '@skillsoft/gamut';
+
+const Avatar = () => (
+  <Box bg="surface-sunken" borderRadius="full" dimensions={40} />
+);
+```
+
+Don't use `xl` to make a pill. It looks like one on a short element, but the straight sides come back when the text wraps or gets bigger.

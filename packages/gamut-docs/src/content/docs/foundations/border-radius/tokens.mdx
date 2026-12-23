@@ -1,11 +1,36 @@
 ---
 title: 'Border radius: Tokens'
-description: The border radius scale on the borderRadii key.
+description: Every border radius token in the Gamut theme, with its value and the sizes it's for.
 tab: tokens
 ---
 
-import DesignTokenTable from '~/components/DesignTokenTable.astro';
+import ColorIcons from '~/components/color/ColorIcons.astro';
+import NestedPairsTable from '~/components/border-radius/NestedPairsTable.astro';
+import RadiusTokenTable from '~/components/border-radius/RadiusTokenTable.astro';
 
-**Key**: `borderRadii`
+## Radius tokens
 
-<DesignTokenTable token="borderRadii" />
+A radius token is written differently depending on where you use it:
+
+- [System props](/foundations/system-props/prop-groups/border/): `borderRadius="md"`, or a prop for one side or corner, such as `borderRadiusTop="md"`
+- Emotion styles, from the theme's `borderRadii` key: `theme.borderRadii.md`
+
+Radius tokens don't have CSS variables.
+
+To pick a token, find the element's shortest side in the table. Click a token name to copy it.
+
+<RadiusTokenTable />
+
+If an element comes in several sizes or grows with its content, see [Pick a token](/foundations/border-radius/usage/#pick-a-token).
+
+## Nested corners
+
+When one rounded element sits just inside another, the outer token and the padding between them pick the inner token. These are all the pairs that work with Gamut's [spacing tokens](/foundations/space/tokens/):
+
+<NestedPairsTable />
+
+For any other padding, see [Nest corners](/foundations/border-radius/usage/#nest-corners).
+
+{/* Styles only. It's last because an element before the first heading adds a gap under the tabs. */}
+
+<ColorIcons />

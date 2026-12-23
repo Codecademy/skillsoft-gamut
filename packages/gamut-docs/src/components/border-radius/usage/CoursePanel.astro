@@ -1,0 +1,62 @@
+---
+/**
+ * A custom panel (`xl`) with a cover image 8px inside it. The cover has the
+ * token it's given.
+ */
+import { DataAnalyticsIcon } from '@skillsoft/gamut-icons';
+
+import { iconMaskImage } from '~/lib/gamutIcons';
+
+interface Props {
+  cover: 'lg' | 'xl';
+}
+
+const { cover } = Astro.props;
+---
+
+<div
+  class="course-panel"
+  style={`--radius: var(--example-radius-${cover}); --cover-icon: ${iconMaskImage(DataAnalyticsIcon)}`}
+>
+  <span class="course-panel-cover"></span>
+  <span class="course-panel-text">
+    <strong>Reading data</strong>
+    <span>Course, 6 lessons</span>
+  </span>
+</div>
+
+<style>
+  .course-panel {
+    display: grid;
+    /* 8px to the cover, with the border. */
+    padding: calc(0.5rem - 1px);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--example-radius-xl);
+    background: var(--color-surface-raised);
+  }
+
+  .course-panel-cover {
+    display: grid;
+    place-items: center;
+    height: 7rem;
+    border-radius: var(--radius);
+    background: var(--color-action-primary);
+  }
+
+  .course-panel-cover::before {
+    content: '';
+    width: 2.5rem;
+    height: 2.5rem;
+    background: var(--color-text-inverse);
+    mask: var(--cover-icon) center / contain no-repeat;
+  }
+
+  .course-panel-text {
+    display: grid;
+    padding: 0.75rem 0.5rem 0.5rem;
+  }
+
+  .course-panel-text span {
+    color: var(--color-text-subtle);
+  }
+</style>

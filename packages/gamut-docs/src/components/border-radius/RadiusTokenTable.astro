@@ -1,0 +1,50 @@
+---
+/**
+ * The token table on Border radius > Tokens. Each row is an anchor named for its
+ * token (`#md`), so other pages can link to it. The token name copies itself
+ * when clicked. The example is drawn at a size the token is for.
+ *
+ * In a narrow column each row stacks, with the example beside the text. The page
+ * includes `ColorIcons` once, for the copy icon.
+ */
+import { radiusTokens } from '~/lib/borderRadius';
+
+import CopyCode from '../color/CopyCode.astro';
+import SiteModeRoles from '../SiteModeRoles.astro';
+
+import './radiusTable.css';
+---
+
+<SiteModeRoles />
+<div class="radius-table site-mode">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Token</th>
+        <th scope="col">Value</th>
+        <th scope="col">Shortest side</th>
+        <th scope="col">Example</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        radiusTokens.map(({ token, value, text, example }) => (
+          <tr id={token}>
+            <td>
+              <CopyCode value={token} />
+            </td>
+            <td data-label="Value">{value}</td>
+            <td data-label="Shortest side">{text}</td>
+            <td class="radius-table-example">
+              <span
+                class="radius-table-shape"
+                aria-hidden="true"
+                style={`width: ${example.width}px; height: ${example.height}px; border-radius: ${value}`}
+              />
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
