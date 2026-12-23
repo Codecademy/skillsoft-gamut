@@ -3,8 +3,8 @@ import { ThemeProvider, useTheme } from '@emotion/react';
 import styled from '@emotion/styled';
 import type { StyleProps, ThemeProps } from '@skillsoft/variance';
 import { serializeTokens, variance } from '@skillsoft/variance';
-import mapValues from 'lodash/mapValues';
-import pick from 'lodash/pick';
+import mapValues from 'lodash/mapValues.js';
+import pick from 'lodash/pick.js';
 import type { ComponentProps } from 'react';
 import {
   createContext,

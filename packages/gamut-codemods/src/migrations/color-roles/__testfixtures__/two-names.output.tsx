@@ -1,0 +1,3 @@
+import { Box } from '@skillsoft/gamut';
+
+export const B = () => <Box /* color-roles: 'hyper-500' is an old palette color with no role of its own, used as a CSS variable. Pick the role for its job: the Color system page in the Gamut docs, “Pick a role by its job”, or the component map in @skillsoft/gamut-codemods (dist/presets/color-roles/componentMap.js). */ /* color-roles: 'navy-800' is an old palette color with no role of its own, used as a CSS variable. Pick the role for its job: the Color system page in the Gamut docs, “Pick a role by its job”, or the component map in @skillsoft/gamut-codemods (dist/presets/color-roles/componentMap.js). */ fill="var(--color-navy-800) var(--color-hyper-500)" />;

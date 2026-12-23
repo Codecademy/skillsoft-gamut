@@ -1,0 +1,16 @@
+{
+  "name": "app",
+  "dependencies": {
+    "@skillsoft/gamut": "^{{version}}",
+    "@skillsoft/gamut-icons": "^{{version}}",
+    "@skillsoft/gamut-illustrations": "^{{version}}",
+    "@skillsoft/gamut-patterns": "^{{version}}",
+    "@skillsoft/gamut-styles": "^{{version}}",
+    "@skillsoft/variance": "^{{version}}",
+    "@vidstack/react": "~1.12.12",
+    "react-player": "^3.4.0"
+  },
+  "devDependencies": {
+    "@skillsoft/gamut-tests": "^0.0.1"
+  }
+}

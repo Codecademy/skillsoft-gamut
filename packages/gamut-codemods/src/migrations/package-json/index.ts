@@ -15,6 +15,9 @@ import type { FileMigration } from '../../lib/types';
 
   A range newer than manifest.sourceVersions gets a warning: the code may
   already use APIs that only exist upstream, which no rename can fix.
+
+  An app that depends on a package in manifest.requiredPeers also gets that
+  peer, at the range the package declares, when it doesn't list one.
 */
 
 const FIELDS = [
@@ -37,9 +40,13 @@ export const packageJson: FileMigration = {
   kind: 'file',
   description: 'Rename dependencies in package.json.',
   appliesTo: (file) => /(^|\/)package\.json$/.test(file),
-  run({ source, manifest, warn, note }) {
+  run({ source, manifest, warn, note, usesVideo }) {
     const pkg = JSON.parse(source) as Record<string, unknown>;
     let changed = false;
+
+    /* A package already listed in any section, under either name, stays as it is. */
+    const listedAnywhere = (name: string) =>
+      FIELDS.some((f) => name in ((pkg[f] ?? {}) as object));
 
     for (const field of FIELDS) {
       const deps = pkg[field] as Record<string, string> | undefined;
@@ -47,14 +54,32 @@ export const packageJson: FileMigration = {
       const next = { ...deps };
       let touched = false;
 
-      for (const [removed, { expandTo, note: why }] of Object.entries(
-        manifest.removedPackages
-      )) {
+      for (const [
+        removed,
+        { expandTo, mfSharedAs, note: why },
+      ] of Object.entries(manifest.removedPackages)) {
         if (!(removed in next)) continue;
         delete next[removed];
         for (const old of expandTo) {
-          const renamed = manifest.packages[old]?.to;
-          if (!(old in next) && !(renamed && renamed in next)) next[old] = '*';
+          const to = manifest.packages[old]?.to ?? old;
+          if (listedAnywhere(old) || listedAnywhere(to)) continue;
+          if (mfSharedAs.includes(old)) {
+            next[old] = '*';
+          } else {
+            /*
+              Test-only packages belong in devDependencies. When that's the
+              section being rebuilt below, add to it here; otherwise write
+              it now, since devDependencies is read fresh when its turn comes.
+            */
+            const version = manifest.targetVersions[to] ?? '*';
+            if (field === 'devDependencies') {
+              next[to] = version;
+            } else {
+              const dev = (pkg.devDependencies ?? {}) as Record<string, string>;
+              pkg.devDependencies = sortKeys({ ...dev, [to]: version });
+              changed = true;
+            }
+          }
         }
         warn(
           `${field}: replaced '${removed}' with its individual packages. ${why}`
@@ -85,6 +110,34 @@ export const packageJson: FileMigration = {
         pkg[field] = sortKeys(next);
         changed = true;
       }
+    }
+
+    /*
+      Peers the new packages need at runtime but no longer install. Each is
+      added once, to the first field that lists a package that needs it.
+    */
+    const listed = (name: string) =>
+      FIELDS.some((field) => name in ((pkg[field] ?? {}) as object));
+    const dependsOn = (deps: Record<string, string>, old: string) =>
+      old in deps || (manifest.packages[old]?.to ?? old) in deps;
+    for (const [name, { range, when, video }] of Object.entries(
+      manifest.requiredPeers
+    )) {
+      if (listed(name)) continue;
+      if (video && !usesVideo()) continue;
+      const owner = (
+        ['dependencies', 'peerDependencies', 'devDependencies'] as const
+      ).find((field) => {
+        const deps = pkg[field] as Record<string, string> | undefined;
+        return deps !== undefined && when.some((old) => dependsOn(deps, old));
+      });
+      if (!owner) continue;
+      pkg[owner] = sortKeys({
+        ...(pkg[owner] as Record<string, string>),
+        [name]: range,
+      });
+      note('required-peers');
+      changed = true;
     }
 
     if (!changed) return null;

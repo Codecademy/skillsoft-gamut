@@ -1,6 +1,6 @@
 import { DotLoose } from '@skillsoft/gamut-patterns';
 import { timingValues } from '@skillsoft/gamut-styles';
-import isArray from 'lodash/isArray';
+import isArray from 'lodash/isArray.js';
 import type { ComponentProps } from 'react';
 import type * as React from 'react';
 import { forwardRef, useEffect } from 'react';

@@ -9,9 +9,12 @@ Each preset is one upgrade. Run them in order if you're more than one behind.
 | Preset               | What it's for                                                                                                                           |
 | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
 | `scope-swap`         | Moving from `@codecademy/gamut*` to `@skillsoft/gamut*`                                                                                 |
+| `color-roles`        | Moving Gamut color names onto the generated color system's roles                                                                        |
 | `size-and-alignment` | Size values move to `sm` / `md` / `lg`, Select's `sizeVariant` becomes `size`, and left / right alignment values become `start` / `end` |
 
 `npx @skillsoft/gamut-codemods list` shows every preset and the migrations inside it.
+
+The `gamut-migration` agent skill in [`@skillsoft/gamut-agent-tools`](../gamut-agent-tools/README.md) runs the steps every preset shares. Presets with a skill have one for what they report and what they leave for a person: `gamut-scope-swap` and `gamut-color-roles`. Read it alongside the preset's section here. `size-and-alignment` has no skill yet.
 
 ## Running size-and-alignment
 
@@ -39,16 +42,23 @@ Not covered, so check these by hand: values in object literals (such as DataList
 
 Start from a clean working tree. The codemod won't write into uncommitted changes (pass `--force` to override), so `git checkout .` always undoes a run.
 
+Pass `--target` with the version to pin the new `@skillsoft/*` packages to: a range such as `^0.0.1`, or `commit:<sha>` for the pkg.pr.new preview of a commit (see [Trying it against a preview build](#trying-it-against-a-preview-build)). A real run that adds them refuses to write without it. Without `--target`, a dry run shows the manifest's default pin.
+
 ```sh
 # Preview without writing anything
-npx @skillsoft/gamut-codemods scope-swap . --dry
+npx @skillsoft/gamut-codemods scope-swap . --dry --target=^0.0.1
 
 # Run it
-npx @skillsoft/gamut-codemods scope-swap .
+npx @skillsoft/gamut-codemods scope-swap . --target=^0.0.1
+
+# Run it against a preview build
+npx @skillsoft/gamut-codemods scope-swap . --target=commit:2141c94e20ffb9ecf7bb4e3a6aabf1be3b281c69
 
 # Run only some migrations
-npx @skillsoft/gamut-codemods scope-swap . --only=moved-exports,scope-rename
+npx @skillsoft/gamut-codemods scope-swap . --target=^0.0.1 --only=moved-exports,scope-rename
 ```
+
+The codemod walks every path it's given, apart from build output and caches, and has no exclude option. In a repo with folders that must not change (stubs, scripts, generated output), pass the source folders instead of `.`, for example `npx @skillsoft/gamut-codemods color-roles src app`.
 
 A run ends with three things:
 
@@ -60,18 +70,12 @@ A run ends with three things:
 
 Every skillsoft-gamut pull request publishes installable previews through pkg.pr.new. To test a migration against one:
 
-1. Add the `@skillsoft/*` packages to your root `package.json` first, pointed at the preview URLs. The codemod keeps any `@skillsoft/*` entry that's already there.
-2. Preview packages point at each other through commit-pinned URLs, so without help yarn installs a second copy of `gamut-styles`, `variance`, and so on under `@skillsoft/gamut/node_modules`. Pin every `@skillsoft/*` package you use with `resolutions`:
+1. Get the PR head's full commit SHA: `gh pr view <n> --json headRefOid --jq .headRefOid`.
+2. Run the codemod with `--target=commit:<sha>`, where `<sha>` is the full 40-character PR head (`gh pr view <n> --json headRefOid`). A short SHA is rejected. It pins each `@skillsoft/*` package to `https://pkg.pr.new/Codecademy/skillsoft-gamut/<pkg>@<sha>`, the same URL the previews use for each other, so yarn installs one copy of each package. The codemod keeps any `@skillsoft/*` entry that's already there, so you can still pin by hand if you need to.
 
-   ```json
-   "resolutions": {
-     "@skillsoft/gamut": "https://pkg.pr.new/@skillsoft/gamut@<pr>",
-     "@skillsoft/gamut-styles": "https://pkg.pr.new/@skillsoft/gamut-styles@<pr>",
-     "@skillsoft/variance": "https://pkg.pr.new/@skillsoft/variance@<pr>"
-   }
-   ```
+Don't pin the PR-number tarball (`@<pr>.tgz`). Its URL is a different string from the one the previews depend on, so yarn installs a second copy of `gamut-styles`, `variance`, and the rest under `@skillsoft/gamut/node_modules`. The codemod rejects `pr:<n>` for this reason.
 
-   Published releases don't need this. The packages share one version through the changesets `fixed` group, so their dependencies on each other line up.
+Published releases don't need any of this. The packages share one version through the changesets `fixed` group, so their dependencies on each other line up.
 
 3. Commit, then run the codemod (or pass `--force`).
 
@@ -85,7 +89,7 @@ Every skillsoft-gamut pull request publishes installable previews through pkg.pr
 | `mf-shared`                | Replaces `@codecademy/gamut-kit` in Module Federation `shared` config with the packages it bundled. Gamut becomes a real singleton, so test the host and remotes together.                                                                                                                                                                                                                                                                                                                                                                 |
 | `eslint-comments`          | `// eslint-disable-next-line gamut/x` → `@skillsoft/gamut/x`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | `scope-rename`             | Every `@codecademy/gamut*` module string becomes `@skillsoft/gamut*`: imports, exports, `require`, `import()`, `jest.mock`/`vi.mock`, `declare module`, and `import('x').T`. Also exact package-name strings elsewhere, like `transpilePackages`, with one warning per file, and package names in comments (`/dist` paths and removed packages are left for the leftovers).                                                                                                                                                                |
-| `package-json`             | Renames dependencies and sets their versions. A new package that's already listed keeps its value (a preview URL, say), and a `*` peer range stays `*`. Replaces `@codecademy/gamut-kit` with the individual packages.                                                                                                                                                                                                                                                                                                                     |
+| `package-json`             | Renames dependencies and sets their versions. A new package that's already listed keeps its value (a preview URL, say), and a `*` peer range stays `*`. It also adds the peers the new packages need and don't install: `@vidstack/react` and `react-player`, only when the app imports `Video` from gamut and doesn't list the peer. It doesn't add `stylis`: `@emotion/cache` brings its own copy, and a second root copy can break emotion's style inserts. Replaces `@codecademy/gamut-kit` with the individual packages.              |
 | `eslint-config`            | `.eslintrc` / `.eslintrc.json`: plugin name, `plugin:` extends, and rule keys.                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | `mdx-imports`              | Runs the migrations above over `import`/`export` statements in `.mdx` files. Fenced code blocks are left alone.                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | `yarnrc`                   | `.yarnrc.yml` list items, like `npmPreapprovedPackages`: renames old package names, or drops them if a glob like `'@skillsoft/*'` already covers the new one.                                                                                                                                                                                                                                                                                                                                                                              |
@@ -96,8 +100,59 @@ Every skillsoft-gamut pull request publishes installable previews through pkg.pr
 
 - The codemod doesn't change how Gamut loads at runtime. Next.js apps with `experimental.esmExternals: false` can fail at build or prerender on `@emotion/*` or `react-select` default imports, with errors like `Element type is invalid ... got: object` or `c(...) is not a function`. `next-config` warns about the flag; remove it, along with any `@emotion/*` aliases that were working around it.
 - Flat ESLint configs (`eslint.config.*`) and `.eslintrc.js` aren't rewritten. In a flat config the rule prefix is whatever key you register the plugin under, so renaming rule keys blindly would break it. They show up in the leftovers.
-- Every file is parsed with the `tsx` parser, so Flow-typed JS won't parse.
+- Every file is parsed with the `tsx` parser, so Flow-typed JS won't parse. A file the parser rejects is reported as an error and left as is, and the run exits 1. Generated `.d.ts` files can hit this: Babel rejects `export { x as y }` of a `let` inside `declare module`.
+- Build output and caches (`node_modules`, `dist`, `build`, `coverage`, `.next`, `.nx`, `tmp`) are never read, so minified bundles don't reach the parser.
 - The leftovers report uses regex, not an AST, so expect some false positives.
+
+## Running color-roles
+
+```sh
+npx @skillsoft/gamut-codemods color-roles . --dry
+npx @skillsoft/gamut-codemods color-roles .
+```
+
+It maps today's color names (`text`, `primary`, `background-current`, …) onto the roles of the generated color system, using the migration map in `src/presets/color-roles/aliases.ts`.
+
+| Kind              | What the codemod does                                                                                                                                                                                                                                                                                         |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Rename, merge     | Replaces the name: `bg="background-primary"` → `bg="surface-default"`, `theme.colors.text` → `theme.colors['text-default']`                                                                                                                                                                                   |
+| Split             | Leaves the name and puts `/* color-roles: 'background' splits into surface-raised \| surface-default. <rule> */` in front of it                                                                                                                                                                               |
+| Retire, pending   | The same, with the rule for what to do instead                                                                                                                                                                                                                                                                |
+| Old palette color | Takes a default role when its use is known (`decisions.ts`): `bg="red-500"` → `surface-error`, `color: ${theme.colors.hyper}` → `action-primary`. Otherwise marks the site with a `color-roles:` comment and warns, naming the use. Dark navy fills and other names design hasn't mapped always need a person |
+
+A name left in place is still an old name, so it fails the type check until someone picks its role. The leftovers report lists every `color-roles:` comment still in the code; delete each one once its name is resolved.
+
+The renames can make a line longer than your formatter's limit (`coreTheme` → `codecademyTheme` adds 6 characters). The codemod doesn't format the files it changes, so run your formatter on them afterwards, for example `npx prettier --write <changed files>`.
+
+It looks for color names where a color goes: the color props (`color`, `textColor`, `bg`, `borderColor`, `borderColor{X,Y,Left,Right,Top,Bottom}`, and BarChart's `styleConfig` color keys) on Gamut components and in Gamut's style helpers (`css()`, `variant()`, `states()`), including ternaries, `&&`, and responsive objects and arrays; `theme.colors.x` and `theme.colors['x']`, also through `props.theme`, `useTheme()`, a variable holding `theme.colors`, or `colors` destructured from the theme; a mode's colors (`theme.modes.dark.x`, `modes[mode]['x']`, and the active colors and modes from `useColorModes()`); keys destructured from any of those; `getColorValue('x')` from `useColorModes()` and `theme._getColorValue('x')`; `themed('colors.x')`; and `var(--color-x)` in strings. `variant="primary"` and other strings that only look like color names are left alone.
+
+It only rewrites a color prop where Gamut reads it. A component counts as Gamut's when it's imported from a Gamut package (any subpath, so `@skillsoft/gamut/dist/Card` too) or is a `styled()` wrapper of one in the same file.
+
+- HTML and SVG elements, `style`, `css` and `sx` props, other libraries' components (MUI's `<Button color="primary">`) and their style calls (Emotion's `css()`) are left alone.
+- A component from a relative import or defined in the file, and an object that isn't passed anywhere, are only partly rewritten. Gamut-only keys (`bg`, `textColor`, `borderColorX`, …) are rewritten, since nothing else reads them. `color` and `borderColor` could be CSS colors, so they only get a warning.
+
+Some component props changed values too (`presets/color-roles/components.ts`):
+
+- Card's `variant` moves onto the two `default` and `brand` roles: `white`, `beige` and `navy` become `default`; `yellow` and `hyper` become `brand`.
+- Variants that used to force dark mode now follow the page, so they render light. Card `navy` and `hyper`, Tabs `block`, and ProgressBar `blue` each get a `color-roles:` comment that says how to keep them dark: `<ColorMode mode="dark">`.
+- ProgressBar's `variant` prop is removed, so the codemod deletes it. A `blue` bar's comment takes its place. A `variant` set from an expression is left with a warning.
+- A variant set from a variable gets a warning listing the values that changed.
+- An Alert anywhere adds a checklist item. Its `general`, `success` and `error` fills are light tints now, so custom children with light text need a look.
+
+Platform's code-editor colors (`editor-keyword`, `editor-ui-background`, …) are retired. No role replaces them, so every use gets a comment, stylesheets included. `lxStudioPalette` is removed. When nothing else in a file uses its import, the import goes, and each `...lxStudioPalette` spread is removed with a `color-roles:` comment in its place. Theme values that named its colors need a role, which the comment says. `lxStudioColors` and `lxStudioBorderRadii` keep their import and warn, because someone has to pick each replacement.
+
+Old themes move to the themes that replace them: `coreTheme`, `platformTheme` and `adminTheme` to `codecademyTheme`, and `percipioTheme` and `lxStudioTheme` to `gamutTheme`. A `<GamutProvider theme={platformTheme}>` becomes `theme={codecademyTheme}` with a comment: `platformTheme` started in dark mode, and `codecademyTheme` starts light.
+
+For an old palette color, the use comes from the prop (`bg` is a fill), the style key (`backgroundColor`), or the CSS property in a template (`border: 1px solid ${…}` is a border). A color inside a function (`linear-gradient(…)`, `rgba(…)`) or under a property that isn't a fill, text or border (`box-shadow`, `fill`) has no known use, so it gets a comment.
+
+Limits:
+
+- A name held in a variable before it reaches a color prop (`const bg = 'background'`) isn't seen.
+- Card, Tabs and ProgressBar variants spread in from an object (`{...cardProps}`) aren't seen.
+- Names built at runtime (`` `${variant}-hover` ``) only warn.
+- MDX bodies aren't rewritten.
+
+On gamut's own source (branch `cass-color-brands`), a run changes 60 files and 273 lines, warns 171 times (about 120 splits, retirements and pending names, 50 old palette colors, 3 runtime names), and takes the type errors from 284 to 145. A second run changes nothing.
 
 ## Contributing
 
@@ -138,6 +193,17 @@ Two rules hold it together:
 
 `manifest.test.ts` type-checks every export a manifest points at against the built packages, so a row can't promise an export that doesn't exist.
 
+### Regenerating the color-roles data
+
+`src/presets/color-roles/aliases.ts` is generated from design's migration map, `packages/gamut-system/src/migration.ts` (`TOKEN_MAP`) and `src/roles.ts` (`ROLES`). Its rename, merge, split and retire rows become aliases. Regenerate it when the map changes:
+
+```sh
+../../node_modules/.bin/jiti scripts/gen-color-roles.ts
+npx prettier --write src/presets/color-roles/aliases.ts
+```
+
+Don't edit `aliases.ts` by hand. `old-palette.json` is a one-time snapshot of the old themes' palette names. Those themes are gone from gamut-styles, so the generator can't rebuild it. `components.ts`, `decisions.ts`, `added.ts` and `retired.ts` are hand-written.
+
 ### Adding a migration
 
 1. Create `src/migrations/<name>/index.ts` exporting an `AstMigration`, `SpliceMigration`, or `FileMigration` (see `src/lib/types.ts`).
@@ -149,6 +215,8 @@ Two rules hold it together:
 ### Adding a preset
 
 Create `src/presets/<name>/` with a manifest and an `index.ts`, register it in `src/presets/index.ts`, and reuse migrations from `src/migrations`.
+
+Then document it: add a `gamut-<name>` skill under `packages/gamut-agent-tools/skills/`, and a row for it in the Presets table of the `gamut-migration` skill (`packages/gamut-agent-tools/skills/gamut-migration/SKILL.md`). Add the same preset to the table at the top of this README. The `gamut-migration` skill's "Adding a preset" section lists what to cover.
 
 ### recast gotchas already hit
 

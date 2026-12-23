@@ -13,7 +13,32 @@ import * as transform from './transform';
   `<case>.output.<ext>`. An optional `<case>.warnings.json` lists substrings
   that must each appear in some warning. `{{version}}` in an output stands
   for this package's version. Adding a case means adding files, not code.
+
+  To accept new output after a deliberate change, run with UPDATE_FIXTURES=1:
+  each case's `.output.` file is rewritten from the current output, and the
+  test passes. Review the git diff, then run again without it.
 */
+const UPDATE = process.env.UPDATE_FIXTURES === '1';
+
+/*
+  Rewrites an output fixture from `actual`. The version becomes {{version}}
+  only on a line the fixture already templates, so a version that happens to
+  match elsewhere (a dependency pinned to the same number) stays literal.
+*/
+const updateFixture = (file: string, actual: string) => {
+  const original = fs.readFileSync(file, 'utf8');
+  const templated = original.split('\n');
+  const text = actual
+    .split('\n')
+    .map((line, i) =>
+      templated[i]?.includes('{{version}}')
+        ? line.split(version).join('{{version}}')
+        : line
+    )
+    .join('\n')
+    .trimEnd();
+  fs.writeFileSync(file, original.endsWith('\n') ? `${text}\n` : text);
+};
 
 const { version } = JSON.parse(
   fs.readFileSync(path.join(__dirname, '../package.json'), 'utf8')
@@ -25,6 +50,7 @@ interface Case {
   input: string;
   output: string;
   warnings: string[];
+  absent: string[];
 }
 
 const readCases = (dir: string): Case[] => {
@@ -44,6 +70,9 @@ const readCases = (dir: string): Case[] => {
         warnings: fs.existsSync(path.join(dir, warnings))
           ? (JSON.parse(read(warnings)) as string[])
           : [],
+        absent: fs.existsSync(path.join(dir, `${name}.absent.json`))
+          ? (JSON.parse(read(`${name}.absent.json`)) as string[])
+          : [],
       };
     });
 };
@@ -57,12 +86,24 @@ const expectWarnings = (actual: string[], expected: string[]) => {
   }
 };
 
-const runSource = (preset: string, source: string, only?: string) => {
+/* Substrings that must not appear in any warning: a warning that is false for the output. */
+const expectAbsent = (actual: string[], unexpected: string[]) => {
+  for (const needle of unexpected) {
+    expect(actual.join('\n')).not.toContain(needle);
+  }
+};
+
+const runSource = (
+  preset: string,
+  source: string,
+  only?: string,
+  file = 'fixture.tsx'
+) => {
   const warnings: string[] = [];
   const out = applyTransform(
     transform,
     { preset, only, onWarn: (w: string) => warnings.push(w) },
-    { source, path: 'fixture.tsx' },
+    { source, path: file },
     { parser: 'tsx' }
   );
   return { out: out || source, warnings };
@@ -75,6 +116,10 @@ describe.each(Object.values(presets))('preset $name', (preset) => {
 
     describe(migration.name, () => {
       it.each(cases)('$name', (c) => {
+        const outFile = path.join(
+          fixtureDir(migration.name),
+          `${c.name}.output.${c.ext}`
+        );
         if (migration.kind === 'file') {
           const warnings: string[] = [];
           const out = migration.run({
@@ -82,20 +127,40 @@ describe.each(Object.values(presets))('preset $name', (preset) => {
             manifest: preset.manifest,
             warn: (w) => warnings.push(w),
             note: () => {},
+            /* Fixtures test the text; the project check is the CLI's. */
+            usesGamut: () => true,
+            usesVideo: () => true,
             transformSource: (code) => runSource(preset.name, code).out,
           });
+          if (UPDATE) return updateFixture(outFile, out ?? c.input);
           expect((out ?? c.input).trim()).toBe(c.output.trim());
           expectWarnings(warnings, c.warnings);
+
+          /* Idempotent: a second run over the output changes nothing. */
+          const again = migration.run({
+            source: c.output,
+            manifest: preset.manifest,
+            warn: () => {},
+            note: () => {},
+            usesGamut: () => true,
+            usesVideo: () => true,
+            transformSource: (code) => runSource(preset.name, code).out,
+          });
+          expect((again ?? c.output).trim()).toBe(c.output.trim());
           return;
         }
 
+        /* The real path, so a fixture's relative imports resolve beside it. */
         const { out, warnings } = runSource(
           preset.name,
           c.input,
-          migration.name
+          migration.name,
+          path.join(fixtureDir(migration.name), `${c.name}.input.${c.ext}`)
         );
+        if (UPDATE) return updateFixture(outFile, out);
         expect(out.trim()).toBe(c.output.trim());
         expectWarnings(warnings, c.warnings);
+        expectAbsent(warnings, c.absent);
 
         /* Idempotent: a second run over the output changes nothing. */
         expect(
@@ -105,17 +170,23 @@ describe.each(Object.values(presets))('preset $name', (preset) => {
     });
   }
 
-  /*
-    The top-level fixtures walk the whole scope-swap upgrade. Other presets
-    have their own migrations, so they don't run these.
-  */
-  const endToEnd =
-    preset.name === 'scope-swap'
-      ? readCases(path.join(__dirname, '__testfixtures__'))
-      : [];
+  /* scope-swap's end-to-end cases sit at the top; other presets' in a folder named for them. */
+  const endToEndDir = path.join(
+    __dirname,
+    '__testfixtures__',
+    preset.name === 'scope-swap' ? '' : preset.name
+  );
+  const endToEnd = readCases(endToEndDir);
   if (endToEnd.length > 0) {
     it.each(endToEnd)('every migration: $name', (c) => {
-      expect(runSource(preset.name, c.input).out.trim()).toBe(c.output.trim());
+      const out = runSource(preset.name, c.input).out;
+      if (UPDATE) {
+        return updateFixture(
+          path.join(endToEndDir, `${c.name}.output.${c.ext}`),
+          out
+        );
+      }
+      expect(out.trim()).toBe(c.output.trim());
     });
   }
 });

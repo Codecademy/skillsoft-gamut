@@ -49,6 +49,9 @@ export * from './Tips/InfoTip';
 export * from './Tips/PreviewTip';
 export * from './Tips/ToolTip';
 export * from './Tips/shared/types';
+/* Named by the props of components that take these, so consumers can type their own wrappers. */
+export type { InfoTipSubComponentProps } from './Tips/InfoTip/type-utils';
+export type { AppendedIconProps } from './helpers/appendIconToContent';
 export * from './typings/responsive-properties';
 export * from './Typography/Text';
 export type { HeadingTags } from './Typography/types';

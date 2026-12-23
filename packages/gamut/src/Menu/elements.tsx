@@ -7,7 +7,7 @@ import {
 } from '@skillsoft/gamut-styles';
 import type { StyleProps } from '@skillsoft/variance';
 import { variance } from '@skillsoft/variance';
-import isObject from 'lodash/isObject';
+import isObject from 'lodash/isObject.js';
 import type { ComponentProps } from 'react';
 import { forwardRef } from 'react';
 

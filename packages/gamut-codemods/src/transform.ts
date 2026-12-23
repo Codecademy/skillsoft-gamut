@@ -3,12 +3,9 @@ import path from 'node:path';
 
 import type { API, FileInfo } from 'jscodeshift';
 
-import {
-  activeSourceMigrations,
-  mentionsOldNames,
-  runSourceMigrations,
-} from './lib/run-source';
+import { activeSourceMigrations, runSourceMigrations } from './lib/run-source';
 import type { Locatable } from './lib/types';
+import { appendWarning, type RecordedWarning } from './lib/warning-store';
 import { getPreset } from './presets';
 
 /*
@@ -23,17 +20,13 @@ import { getPreset } from './presets';
     notesDir: directory the CLI reads checklist notes back from. jscodeshift
               only aggregates api.stats in --dry runs, so workers leave an
               empty marker file per note key instead.
-    warningsDir: directory each file's warnings are appended to, as JSON
-              lines, so the CLI can print them grouped by file. Without it,
-              warnings go to api.report.
+    warningsDir: directory the warnings are appended to, as JSON lines (see
+              lib/warning-store.ts), so the CLI can print them grouped by
+              file. Without it, warnings go to api.report.
     onWarn:   (message) => void, for tests; otherwise warnings go to api.report
 */
 
-export interface RecordedWarning {
-  migration: string;
-  line?: number;
-  message: string;
-}
+export type { RecordedWarning };
 
 export interface TransformOptions {
   preset?: string;
@@ -51,7 +44,7 @@ export default function transform(
 ) {
   const preset = getPreset(options.preset ?? 'scope-swap');
   const { manifest } = preset;
-  if (!mentionsOldNames(manifest, file.source)) return undefined;
+  if (!preset.mentions(file.source)) return undefined;
 
   const note = (key: string) => {
     if (options.notesDir) {
@@ -64,11 +57,12 @@ export default function transform(
   const warnFor = (name: string) => (node: Locatable, message: string) => {
     const line = node?.loc ? node.loc.start.line : undefined;
     if (options.warningsDir) {
-      const warning: RecordedWarning = { migration: name, line, message };
-      fs.appendFileSync(
-        path.join(options.warningsDir, encodeURIComponent(file.path)),
-        `${JSON.stringify(warning)}\n`
-      );
+      appendWarning(options.warningsDir, {
+        file: file.path,
+        migration: name,
+        line,
+        message,
+      });
       return;
     }
     const text = `[${name}] ${file.path}${line ? `:${line}` : ''} ${message}`;
@@ -87,6 +81,7 @@ export default function transform(
     manifest,
     warnFor,
     note,
+    filePath: file.path,
   });
 
   return source === file.source ? undefined : source;

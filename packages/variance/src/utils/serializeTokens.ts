@@ -1,6 +1,6 @@
 import type { Theme } from '@emotion/react';
-import isObject from 'lodash/isObject';
-import merge from 'lodash/merge';
+import isObject from 'lodash/isObject.js';
+import merge from 'lodash/merge.js';
 
 import type { CSSObject } from '../types/props';
 

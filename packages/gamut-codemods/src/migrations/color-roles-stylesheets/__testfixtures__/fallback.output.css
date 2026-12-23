@@ -1,0 +1,3 @@
+.x {
+  color: var(--other, /* color-roles: 'navy-500' is an old palette color with no role of its own, used as a CSS variable. Pick the role for its job: the Color system page in the Gamut docs, “Pick a role by its job”, or the component map in @skillsoft/gamut-codemods (dist/presets/color-roles/componentMap.js). */ --color-navy-500);
+}

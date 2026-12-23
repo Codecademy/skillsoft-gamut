@@ -1,5 +1,5 @@
 import { setupRtl as setupRtlBase } from 'component-test-setup';
-import overArgs from 'lodash/overArgs';
+import overArgs from 'lodash/overArgs.js';
 import type * as React from 'react';
 
 import { GamutProvider } from './GamutProvider';

@@ -66,7 +66,35 @@ export const LEGACY_TOKENS = [
   'border-disabled',
 ] as const;
 
-export type LegacyToken = (typeof LEGACY_TOKENS)[number];
+/*
+ * The lxStudio theme's own colors, removed with lxStudioTheme. They were
+ * palette entries, not aliases, so they sit apart from LEGACY_TOKENS: the page
+ * diff against the live theme won't see them. Mapped so the codemod can rename
+ * them.
+ */
+export const LX_STUDIO_TOKENS = [
+  'lxStudioSuccess',
+  'lxStudioBgPrimary',
+  'lxStudioPurple',
+  'lxStudioPurpleHover',
+] as const;
+
+/*
+ * Names the old platform app's theme defined, not Gamut's own. Mapped so the
+ * codemod can rename them; the page diff against the live theme won't see them.
+ */
+export const PLATFORM_TOKENS = [
+  'background-default',
+  'background-secondary',
+  'text-primary',
+  'feedback-success-background',
+  'feedback-info-background',
+] as const;
+
+export type LegacyToken =
+  | (typeof LEGACY_TOKENS)[number]
+  | (typeof LX_STUDIO_TOKENS)[number]
+  | (typeof PLATFORM_TOKENS)[number];
 
 /*
  * What kind of move a mapping is, because the kind decides how much work a
@@ -223,6 +251,36 @@ export const TOKEN_MAP: TokenMapping[] = [
     to: ['surface-error'],
     rule: 'The error tint behind an alert or inline validation message.',
   },
+  {
+    legacy: 'background-default',
+    kind: 'rename',
+    to: ['surface-raised'],
+    rule: 'Anything that sits on the page (card, input, menu, popover, dialog) takes `surface-raised`. The page itself, a Page, Layout or Body element, takes `surface-default`.',
+  },
+  {
+    legacy: 'background-secondary',
+    kind: 'rename',
+    to: ['surface-sunken'],
+    rule: 'A recessed fill behind content, such as a metrics card or a table row band.',
+  },
+  {
+    legacy: 'feedback-success-background',
+    kind: 'rename',
+    to: ['surface-success'],
+    rule: 'The success tint behind an alert or inline confirmation.',
+  },
+  {
+    legacy: 'feedback-info-background',
+    kind: 'rename',
+    to: ['surface-brand-subtle'],
+    rule: 'The fill of an Info Alert. Brand fills need their gradient added by hand (see the color-roles warning).',
+  },
+  {
+    legacy: 'text-primary',
+    kind: 'rename',
+    to: ['action-primary'],
+    rule: 'Primary-colored text or an icon, such as a RadialProgress value.',
+  },
 
   // ---------------------------------------------------------------- shadow
   {
@@ -318,6 +376,31 @@ export const TOKEN_MAP: TokenMapping[] = [
     kind: 'split',
     to: ['border-default', 'action-disabled'],
     rule: 'A disabled control with an `action-disabled` fill (button, tag) keeps its outline at `border-default`. A disabled field has no such fill, so its outline is `action-disabled`, the same color as its label and value.',
+  },
+  // ------------------------------------------------------------ lxStudio
+  {
+    legacy: 'lxStudioSuccess',
+    kind: 'rename',
+    to: ['text-success'],
+    rule: 'Success text and icons, the same as `feedback-success`. Always with an icon. Its fill use, the 12% wash behind spark studio’s content-type icons, is `surface-success`.',
+  },
+  {
+    legacy: 'lxStudioBgPrimary',
+    kind: 'rename',
+    to: ['surface-default'],
+    rule: 'The page background, the same as `background-primary` in the lxStudio light theme.',
+  },
+  {
+    legacy: 'lxStudioPurple',
+    kind: 'rename',
+    to: ['action-primary'],
+    rule: 'Primary action fills, strokes and links, the same as `primary`. The generated role is a deep blue, not this violet: the hue change is accepted.',
+  },
+  {
+    legacy: 'lxStudioPurpleHover',
+    kind: 'rename',
+    to: ['action-primary-hover'],
+    rule: 'Hover for the primary action, the same as `primary-hover`.',
   },
 ];
 
@@ -1555,7 +1638,7 @@ const isTarget = (token: string): boolean =>
 
 /* The migration map's checks, for any color system. */
 export const validateMigration = (system: ColorSystem): Check[] => {
-  const legacy: string[] = [...LEGACY_TOKENS];
+  const legacy: string[] = [...LEGACY_TOKENS, ...LX_STUDIO_TOKENS];
   const mapped = TOKEN_MAP.map((m) => m.legacy as string);
   const missing = legacy.filter((t) => !mapped.includes(t));
   const twice = mapped.filter((t, i) => mapped.indexOf(t) !== i);

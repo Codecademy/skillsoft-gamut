@@ -1,7 +1,7 @@
 import invariant from 'invariant';
-import isPlainObject from 'lodash/isPlainObject';
-import omit from 'lodash/omit';
-import without from 'lodash/without';
+import isPlainObject from 'lodash/isPlainObject.js';
+import omit from 'lodash/omit.js';
+import without from 'lodash/without.js';
 
 export type RemoveFrom<TContainer, TRemoved> = {
   [P in keyof TContainer]: P extends keyof TRemoved ? never : TContainer[P];

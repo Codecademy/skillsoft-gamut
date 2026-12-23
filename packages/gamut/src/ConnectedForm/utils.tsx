@@ -1,6 +1,6 @@
-import isNull from 'lodash/isNull';
-import isUndefined from 'lodash/isUndefined';
-import omit from 'lodash/omit';
+import isNull from 'lodash/isNull.js';
+import isUndefined from 'lodash/isUndefined.js';
+import omit from 'lodash/omit.js';
 import type {
   ChangeEvent,
   ChangeEventHandler,

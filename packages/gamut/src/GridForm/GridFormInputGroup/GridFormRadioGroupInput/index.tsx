@@ -1,4 +1,4 @@
-import isString from 'lodash/isString';
+import isString from 'lodash/isString.js';
 import type * as React from 'react';
 import type { UseFormReturn } from 'react-hook-form';
 

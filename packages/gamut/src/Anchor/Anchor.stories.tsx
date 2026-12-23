@@ -1,7 +1,7 @@
 import * as icons from '@skillsoft/gamut-icons';
 import { ColorMode } from '@skillsoft/gamut-styles';
 import type { Meta, StoryObj } from '@storybook/react';
-import startCase from 'lodash/startCase';
+import startCase from 'lodash/startCase.js';
 import { expect } from 'storybook/test';
 
 import { Box, FlexBox } from '../Box';

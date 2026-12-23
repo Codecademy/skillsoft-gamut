@@ -5,7 +5,7 @@
 # which is why the job needs no permissions of its own.
 #
 # Installs resolve as:
-#   yarn add https://pkg.pr.new/@skillsoft/gamut@<pr-number>
+#   yarn add https://pkg.pr.new/Codecademy/skillsoft-gamut/@skillsoft/gamut@<commit-sha>
 #
 # Previews are throwaway. They expire, and they are not a release channel — real
 # prereleases go through Changesets onto an npm dist-tag. Don't put a preview URL

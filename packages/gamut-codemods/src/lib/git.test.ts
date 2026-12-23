@@ -26,4 +26,20 @@ describe('dirtyTreeReason', () => {
     git(dir, '-c', 'user.email=t@t', '-c', 'user.name=t', 'commit', '-qm', 'x');
     expect(dirtyTreeReason(dir)).toBeNull();
   });
+
+  it('checks only the file a file target names', () => {
+    const dir = tmp();
+    git(dir, 'init', '-q');
+    fs.writeFileSync(path.join(dir, 'package.json'), '{}');
+    git(dir, 'add', '-A');
+    git(dir, '-c', 'user.email=t@t', '-c', 'user.name=t', 'commit', '-qm', 'x');
+
+    fs.writeFileSync(path.join(dir, 'notes.md'), 'untracked');
+    expect(dirtyTreeReason(path.join(dir, 'package.json'))).toBeNull();
+
+    fs.writeFileSync(path.join(dir, 'package.json'), '{"a":1}');
+    expect(dirtyTreeReason(path.join(dir, 'package.json'))).toMatch(
+      /uncommitted changes/
+    );
+  });
 });

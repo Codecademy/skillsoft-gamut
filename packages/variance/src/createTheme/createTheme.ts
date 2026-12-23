@@ -1,5 +1,5 @@
-import mapValues from 'lodash/mapValues';
-import merge from 'lodash/merge';
+import mapValues from 'lodash/mapValues.js';
+import merge from 'lodash/merge.js';
 
 import type { CSSObject } from '../types/props';
 import type { AbstractTheme } from '../types/theme';

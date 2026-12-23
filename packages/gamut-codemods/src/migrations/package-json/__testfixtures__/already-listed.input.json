@@ -1,0 +1,9 @@
+{
+  "name": "app",
+  "dependencies": {
+    "@codecademy/gamut-kit": "3.0.24"
+  },
+  "devDependencies": {
+    "@codecademy/gamut-tests": "73.0.0"
+  }
+}
