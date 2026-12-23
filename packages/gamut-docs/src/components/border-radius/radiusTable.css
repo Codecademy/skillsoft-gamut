@@ -1,0 +1,102 @@
+/* The two tables on Border radius > Tokens. As in DesignTokenTable, they span
+   the content width instead of Starlight's shrink-to-fit scrolling block. */
+.radius-table {
+  container: radius-table / inline-size;
+}
+
+.radius-table table {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+
+.radius-table :is(th, td) {
+  padding: 0.75rem 0.5rem;
+  vertical-align: middle;
+}
+
+.radius-table :is(th, td):first-child {
+  padding-inline-start: 0;
+}
+
+.radius-table :is(th, td):last-child {
+  /* The widest example, with the cell's padding. */
+  width: 10.5rem;
+  padding-inline-end: 0;
+}
+
+.radius-table .copy-code {
+  margin-top: 0 !important;
+}
+
+/* As on Color > Tokens: a row a link landed on is marked, and stays clear of the
+   sticky header. */
+.radius-table tr[id] {
+  scroll-margin-top: calc(var(--sl-nav-height) + 1rem);
+}
+
+.radius-table tr:target {
+  background: var(--color-palette-primary-600-a8);
+}
+
+.radius-table-shape {
+  display: block;
+  box-sizing: border-box;
+  max-width: 100%;
+  border: 1px solid var(--color-border-default);
+  background: var(--color-surface-raised);
+  forced-color-adjust: none;
+}
+
+.radius-table-shape--outer {
+  display: grid;
+  width: 8rem;
+  height: 5rem;
+}
+
+.radius-table-shape--outer span {
+  background: var(--color-action-primary);
+}
+
+/* Narrow: each row stacks its text, beside its example. */
+@container radius-table (max-width: 34rem) {
+  .radius-table :is(table, tbody) {
+    display: block;
+  }
+
+  .radius-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .radius-table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 10rem;
+    align-content: center;
+    gap: 0.5rem 0.75rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--sl-color-gray-5);
+  }
+
+  .radius-table td {
+    grid-column: 1;
+    padding: 0 !important;
+    border: 0;
+  }
+
+  .radius-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-xs);
+  }
+
+  .radius-table td.radius-table-example {
+    grid-row: 1 / span 3;
+    grid-column: 2;
+    align-self: center;
+  }
+}

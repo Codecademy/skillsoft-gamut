@@ -1,0 +1,95 @@
+---
+/**
+ * The shapes that use `full`: a badge, a toggle, and a radio button.
+ */
+import SiteModeRoles from '../../SiteModeRoles.astro';
+
+import '../../color/overview/figure.css';
+import '../../exampleComponents.css';
+---
+
+<SiteModeRoles />
+<figure class="color-figure not-content">
+  <ul class="radius-shapes site-mode" data-gamut-theme="gamut">
+    <li>
+      <span class="radius-shape" aria-hidden="true">
+        <span class="radius-shape-badge">New</span>
+      </span>
+      Badge
+    </li>
+    <li>
+      <span class="radius-shape" aria-hidden="true">
+        <span class="radius-shape-toggle"></span>
+      </span>
+      Toggle
+    </li>
+    <li>
+      <span class="radius-shape" aria-hidden="true">
+        <span class="radius-shape-radio"></span>
+      </span>
+      Radio button
+    </li>
+  </ul>
+</figure>
+
+<style>
+  .color-figure .radius-shapes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    padding: 1.5rem 1rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: var(--example-radius-lg);
+    text-align: center;
+  }
+
+  .radius-shape {
+    display: grid;
+    place-items: center;
+    height: 2.5rem;
+    margin-bottom: 0.5rem;
+    forced-color-adjust: none;
+  }
+
+  .radius-shape > span {
+    border-radius: var(--example-radius-full);
+  }
+
+  .radius-shape-badge {
+    padding: 0.125rem 0.75rem;
+    background: var(--color-text-default);
+    color: var(--color-text-inverse);
+  }
+
+  .radius-shape-toggle {
+    display: flex;
+    justify-content: flex-end;
+    box-sizing: border-box;
+    width: 3rem;
+    height: 1.625rem;
+    padding: 0.1875rem;
+    background: var(--color-action-primary);
+  }
+
+  .radius-shape-toggle::before {
+    content: '';
+    aspect-ratio: 1;
+    border-radius: inherit;
+    background: var(--color-surface-raised);
+  }
+
+  .radius-shape-radio {
+    display: grid;
+    box-sizing: border-box;
+    width: 1.5rem;
+    height: 1.5rem;
+    padding: 0.25rem;
+    border: 2px solid var(--color-action-primary);
+  }
+
+  .radius-shape-radio::before {
+    content: '';
+    border-radius: inherit;
+    background: var(--color-action-primary);
+  }
+</style>

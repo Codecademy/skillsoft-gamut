@@ -1,0 +1,52 @@
+---
+/**
+ * The nested pairs on Border radius > Tokens: an outer token, the padding inside
+ * it, and the inner token that fits. They're worked out from the theme.
+ */
+import { nestedPairs, radii, type RadiusToken } from '~/lib/borderRadius';
+
+import SiteModeRoles from '../SiteModeRoles.astro';
+
+import './radiusTable.css';
+
+const radius = (token: string) => radii[token as RadiusToken];
+---
+
+<SiteModeRoles />
+<div class="radius-table site-mode">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Outer token</th>
+        <th scope="col">Padding</th>
+        <th scope="col">Inner token</th>
+        <th scope="col">Example</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        nestedPairs().map(({ outer, padding, inner }) => (
+          <tr>
+            <td data-label="Outer token">
+              <code>{outer}</code>
+            </td>
+            <td data-label="Padding">{padding}px</td>
+            <td data-label="Inner token">
+              <code>{inner}</code>
+            </td>
+            <td class="radius-table-example">
+              {/* The border is inside the padding, so the gap is exact. */}
+              <span
+                class="radius-table-shape radius-table-shape--outer"
+                aria-hidden="true"
+                style={`padding: ${padding - 1}px; border-radius: ${radius(outer)}`}
+              >
+                <span style={`border-radius: ${radius(inner)}`} />
+              </span>
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

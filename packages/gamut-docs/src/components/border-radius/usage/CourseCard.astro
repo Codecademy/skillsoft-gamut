@@ -1,0 +1,41 @@
+---
+/**
+ * A custom card with a button. The button is always `md`, and the card has the
+ * token it's given.
+ */
+interface Props {
+  radius: 'sm' | 'lg';
+}
+
+const { radius } = Astro.props;
+---
+
+<div class="course-card" style={`--radius: var(--example-radius-${radius})`}>
+  <strong>Reading data</strong>
+  <span class="course-card-helper">4 of 6 lessons done</span>
+  <span class="course-card-button">Resume</span>
+</div>
+
+<style>
+  .course-card {
+    display: grid;
+    justify-items: start;
+    padding: 1rem;
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius);
+    background: var(--color-surface-raised);
+  }
+
+  .course-card-helper {
+    color: var(--color-text-subtle);
+  }
+
+  .course-card-button {
+    margin-top: 0.75rem;
+    padding: 0.5rem 1rem;
+    border-radius: var(--example-radius-md);
+    background: var(--color-action-primary);
+    color: var(--color-text-inverse);
+    font-weight: 700;
+  }
+</style>

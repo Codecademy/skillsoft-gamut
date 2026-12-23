@@ -1,0 +1,46 @@
+---
+/**
+ * A screen with a side panel, twice: a panel that pushes the page aside, and one
+ * that overlays it.
+ */
+import SiteModeRoles from '../../SiteModeRoles.astro';
+import PanelScreen from '../PanelScreen.astro';
+
+import '../../color/overview/figure.css';
+import '../../exampleComponents.css';
+
+const panels = [
+  {
+    kind: 'push',
+    label: 'Pushes the page',
+    text: 'Every corner is flush, so every corner is square.',
+  },
+  {
+    kind: 'overlay',
+    label: 'Overlays the page',
+    text: 'The corners facing the page are rounded. The ones at the screen’s edge are square.',
+  },
+] as const;
+---
+
+<SiteModeRoles />
+<figure class="color-figure not-content">
+  <div
+    class="color-compare color-compare-sunken site-mode"
+    data-gamut-theme="gamut"
+  >
+    {
+      panels.map(({ kind, label, text }) => (
+        <div class="color-compare-item">
+          <p class="color-figure-label">
+            <strong>{label}</strong>
+          </p>
+          <div aria-hidden="true">
+            <PanelScreen kind={kind} />
+          </div>
+          <p>{text}</p>
+        </div>
+      ))
+    }
+  </div>
+</figure>

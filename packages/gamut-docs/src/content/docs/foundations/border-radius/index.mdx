@@ -1,0 +1,69 @@
+---
+title: Border radius
+description: How an element's size decides how round its corners are.
+tab: overview
+---
+
+import FlushPanels from '~/components/border-radius/overview/FlushPanels.astro';
+import FullShapes from '~/components/border-radius/overview/FullShapes.astro';
+import NestedCorners from '~/components/border-radius/overview/NestedCorners.astro';
+import NextSteps from '~/components/NextSteps.astro';
+import RadiusScene from '~/components/border-radius/overview/RadiusScene.astro';
+import SizeComparison from '~/components/border-radius/overview/SizeComparison.astro';
+
+In Gamut, border radius follows size: the bigger an element is, the bigger its radius. There are 4 sizes of radius, from `sm` to `xl`, plus `none` for square corners and `full` for pills and circles.
+
+<RadiusScene />
+
+Gamut components already have a radius, so you pick one only for the parts you build yourself. See [Border radius usage](/foundations/border-radius/usage/) for how to pick and apply it.
+
+## Why radius follows size
+
+The same radius looks rounder on a small element than on a large one. When the radius grows with the element, corners look alike at every size.
+
+<SizeComparison />
+
+An element's shortest side decides its token, because two corners have to fit along that side. A button's shortest side is its height, so a wide button and a narrow one have the same radius. See [Border radius tokens](/foundations/border-radius/tokens/) for the sizes each token covers.
+
+## When size doesn't decide
+
+Flush corners don't go by size, and neither do the ones on a pill or a circle.
+
+### Flush corners are square
+
+A corner is flush when it sits in a corner of the screen or against the layout around it. Flush corners are square, because rounding them would leave a gap.
+
+The same panel can have different corners, depending on how it opens:
+
+<FlushPanels />
+
+### Pills and circles are fully rounded
+
+`full` rounds an element's ends completely, whatever its size. An element with equal width and height becomes a circle, and any other becomes a pill.
+
+<FullShapes />
+
+## Nested corners
+
+When a rounded element sits just inside another one, the inner corner needs a smaller radius. Subtract the padding between them from the outer radius:
+
+<NestedCorners />
+
+This works only when the padding is smaller than the outer radius. When it's the same or bigger, nothing is left of the radius, so the inner element goes by its own size, like a button in a card.
+
+## Next steps
+
+<NextSteps
+  items={[
+    {
+      title: 'Pick a token',
+      href: '/foundations/border-radius/usage/',
+      text: 'Which token to use for a custom element, and how to apply it.',
+    },
+    {
+      title: 'Look up a token',
+      href: '/foundations/border-radius/tokens/',
+      text: 'Every token, with its value and the sizes it covers.',
+    },
+  ]}
+/>

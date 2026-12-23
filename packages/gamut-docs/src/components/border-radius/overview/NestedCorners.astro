@@ -1,0 +1,125 @@
+---
+/**
+ * One corner inside another, enlarged: with the inner radius worked out from
+ * the outer one, and with the same radius on both. Drawn from the radii, so the
+ * curves are exact. The units are 4 to a pixel: `xl` outside, with 8px of
+ * padding.
+ */
+import SiteModeRoles from '../../SiteModeRoles.astro';
+
+import '../../color/overview/figure.css';
+import '../../exampleComponents.css';
+
+const SIZE = { width: 240, height: 168 };
+const EDGE = 12;
+const OUTER = 96;
+const PADDING = 32;
+
+/* A shape's top left corner. Its other sides run out of the picture. */
+const corner = (start: number, radius: number) =>
+  `M${start} ${SIZE.height + 10} V${start + radius} A${radius} ${radius} 0 0 1 ${
+    start + radius
+  } ${start} H${SIZE.width + 10} V${SIZE.height + 10} Z`;
+
+/* Where a radius drawn at 45 degrees meets its curve. */
+const onCurve = (center: number, radius: number) =>
+  center - radius * Math.SQRT1_2;
+
+const inset = EDGE + PADDING;
+const examples = [
+  {
+    label: 'Outer radius minus the padding',
+    inner: OUTER - PADDING,
+    text: 'Both curves share a center, so the gap is even.',
+  },
+  {
+    label: 'The same radius on both',
+    inner: OUTER,
+    text: 'The centers don’t line up, so the gap is wider at the corner.',
+  },
+];
+---
+
+<SiteModeRoles />
+<figure class="color-figure not-content">
+  <div
+    class="color-compare color-compare-sunken site-mode"
+    data-gamut-theme="gamut"
+  >
+    {
+      examples.map(({ label, inner, text }) => {
+        const outerCenter = EDGE + OUTER;
+        const innerCenter = inset + inner;
+        return (
+          <div class="color-compare-item">
+            <p class="color-figure-label">
+              <strong>{label}</strong>
+            </p>
+            <svg
+              class="radius-nested"
+              viewBox={`0 0 ${SIZE.width} ${SIZE.height}`}
+              aria-hidden="true"
+            >
+              <path class="radius-nested-outer" d={corner(EDGE, OUTER)} />
+              <path class="radius-nested-inner" d={corner(inset, inner)} />
+              <line
+                x1={outerCenter}
+                y1={outerCenter}
+                x2={onCurve(outerCenter, OUTER)}
+                y2={onCurve(outerCenter, OUTER)}
+              />
+              <circle cx={outerCenter} cy={outerCenter} r="4" />
+              {innerCenter !== outerCenter && (
+                <>
+                  <line
+                    x1={innerCenter}
+                    y1={innerCenter}
+                    x2={onCurve(innerCenter, inner)}
+                    y2={onCurve(innerCenter, inner)}
+                  />
+                  <circle cx={innerCenter} cy={innerCenter} r="4" />
+                </>
+              )}
+            </svg>
+            <p>{text}</p>
+          </div>
+        );
+      })
+    }
+  </div>
+  <figcaption>
+    A corner inside another, enlarged. Each dot is the center of a curve, and each
+    line is its radius.
+  </figcaption>
+</figure>
+
+<style>
+  .radius-nested {
+    display: block;
+    width: 100%;
+    forced-color-adjust: none;
+  }
+
+  .radius-nested path {
+    stroke-width: 1.5;
+  }
+
+  .radius-nested-outer {
+    fill: var(--color-surface-raised);
+    stroke: var(--color-border-default);
+  }
+
+  .radius-nested-inner {
+    fill: var(--color-state-selected);
+    stroke: var(--color-border-default);
+  }
+
+  .radius-nested line {
+    stroke: var(--color-action-primary);
+    stroke-width: 2;
+  }
+
+  .radius-nested circle {
+    fill: var(--color-action-primary);
+  }
+</style>

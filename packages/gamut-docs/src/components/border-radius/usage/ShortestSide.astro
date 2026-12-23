@@ -1,0 +1,119 @@
+---
+/**
+ * One custom element per size of radius, at full size, with its shortest side
+ * marked. The first three are measured by height. The panel is taller than it
+ * is wide, so it's measured by width. The ranges are the ones on Tokens.
+ */
+import { RADIUS_SIZES } from '~/lib/borderRadius';
+
+import SiteModeRoles from '../../SiteModeRoles.astro';
+
+import '../../color/overview/figure.css';
+import '../../exampleComponents.css';
+
+const elements = [
+  { name: 'Topic label', token: 'sm', width: 64, height: 24 },
+  { name: 'Time slot', token: 'md', width: 88, height: 40 },
+  { name: 'Lesson card', token: 'lg', width: 136, height: 88 },
+  { name: 'Course panel', token: 'xl', width: 176, height: 208 },
+] as const;
+---
+
+<SiteModeRoles />
+<figure class="color-figure not-content">
+  <ul class="radius-elements site-mode" data-gamut-theme="gamut">
+    {
+      elements.map(({ name, token, width, height }) => {
+        const side = width < height ? 'width' : 'height';
+        return (
+          <li>
+            <span
+              class="radius-element"
+              data-side={side}
+              aria-hidden="true"
+              style={`width: ${width}px; height: ${height}px; border-radius: var(--example-radius-${token})`}
+            />
+            <span class="radius-element-text">
+              <strong>{name}</strong>
+              <span>
+                {Math.min(width, height)}px {side === 'width' ? 'wide' : 'tall'}
+              </span>
+              <code>{token}</code>
+              <span class="radius-element-range">
+                {RADIUS_SIZES[token].text}
+              </span>
+            </span>
+          </li>
+        );
+      })
+    }
+  </ul>
+  <figcaption>
+    The line marks each element’s shortest side. Under each token is
+    the range it covers.
+  </figcaption>
+</figure>
+
+<style>
+  .color-figure .radius-elements {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 2rem 1rem;
+    padding: 2rem 1.5rem 1.5rem 2rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: var(--example-radius-xl);
+  }
+
+  .radius-elements li {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .radius-element {
+    position: relative;
+    box-sizing: border-box;
+    border: 1px solid var(--color-border-default);
+    background: var(--color-surface-raised);
+    forced-color-adjust: none;
+  }
+
+  /* The shortest side's line, 8px outside the element. */
+  .radius-element::before {
+    content: '';
+    position: absolute;
+    background: var(--color-action-primary);
+  }
+
+  .radius-element[data-side='height']::before {
+    inset-block: -1px;
+    inset-inline-start: calc(-0.5rem - 3px);
+    width: 2px;
+  }
+
+  .radius-element[data-side='width']::before {
+    inset-inline: -1px;
+    top: calc(-0.5rem - 3px);
+    height: 2px;
+  }
+
+  .radius-element-text {
+    display: grid;
+    justify-items: start;
+    gap: 0.125rem;
+  }
+
+  .radius-element-range {
+    color: var(--color-text-subtle);
+    font-size: var(--sl-text-xs);
+  }
+
+  /* Wrapped, so they line up at the start of each row. */
+  @container color-figure (max-width: 34rem) {
+    .color-figure .radius-elements {
+      justify-content: start;
+      column-gap: 2.5rem;
+    }
+  }
+</style>
