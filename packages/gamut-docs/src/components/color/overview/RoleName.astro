@@ -1,25 +1,15 @@
 ---
-/**
- * `action-primary-hover` split into its parts, over a button in the three
- * roles that differ only in the last part.
- */
-import '../../exampleComponents.css';
+/** `action-primary-hover` split into its parts. */
 import './figure.css';
 
 const parts = [
   { text: 'action', name: 'Group', meaning: 'What it colors' },
   { text: 'primary', name: 'Qualifier', meaning: 'Which one' },
-  { text: 'hover', name: 'State', meaning: 'When' },
-];
-
-const buttons = [
-  { label: 'At rest', token: 'action-primary' },
-  { label: 'Hovered', token: 'action-primary-hover' },
-  { label: 'Pressed', token: 'action-primary-pressed' },
+  { text: 'hover', name: 'Interaction', meaning: 'When' },
 ];
 ---
 
-<figure class="color-figure not-content">
+<div class="color-figure not-content">
   <dl class="color-name">
     {
       parts.map(({ text, name, meaning }) => (
@@ -35,34 +25,12 @@ const buttons = [
       ))
     }
   </dl>
-  <ul
-    class="color-canvas color-name-buttons"
-    role="list"
-    data-color-mode="light"
-    data-gamut-theme="gamut"
-  >
-    {
-      buttons.map(({ label, token }) => (
-        <li>
-          <span
-            class="color-name-button"
-            style={`background: var(--color-${token})`}
-            aria-hidden="true"
-          >
-            {label}
-          </span>
-          <code>{token}</code>
-        </li>
-      ))
-    }
-  </ul>
-</figure>
+</div>
 
 <style>
   .color-name {
     display: grid;
     grid-template-columns: repeat(3, max-content);
-    justify-content: center;
     margin: 0;
   }
 
@@ -71,7 +39,7 @@ const buttons = [
     padding: 0 0 0.25rem;
     background: none;
     border-bottom: 2px solid var(--sl-color-text-accent);
-    font-size: clamp(1rem, 5cqi, 1.75rem);
+    font-size: clamp(1rem, 5.5cqi, 1.25rem);
     font-weight: 600;
   }
 
@@ -80,7 +48,7 @@ const buttons = [
     content: '-';
     padding-inline: 0.125em;
     font-family: var(--sl-font-mono);
-    font-size: clamp(1rem, 5cqi, 1.75rem);
+    font-size: clamp(1rem, 5.5cqi, 1.25rem);
     color: var(--sl-color-gray-3);
   }
 
@@ -93,24 +61,8 @@ const buttons = [
     line-height: 1.4;
   }
 
-  .color-name-buttons {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
-    gap: 1rem;
-    margin-top: 1.5rem;
-    padding: 1.25rem;
-  }
-
-  .color-name-buttons li {
-    display: grid;
-    justify-items: center;
-    gap: 0.5rem;
-  }
-
-  .color-name-button {
-    padding: 0.5rem 1rem;
-    border-radius: var(--example-radius-md);
-    color: var(--color-text-inverse);
-    font-weight: 700;
+  /* Nothing follows the last part, so its label can be wider than it. */
+  .color-name div:last-child dd {
+    width: auto;
   }
 </style>

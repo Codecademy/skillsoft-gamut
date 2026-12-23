@@ -30,19 +30,19 @@ Gamut's color system has two parts. The palette holds every color, and roles giv
   caption="Drag the divider, or click the image, to see more of one mode. The labels name some of the screen's roles, which are the same in both modes."
 />
 
-`text-default` is the role for body text, and `action-primary` is the role for the main action. Behind each role is a palette color for each mode, so you don't have to pick one or check its contrast yourself.
+`text-default` is the role for body text, and `action-primary` is the role for the main action. Behind each role is a palette color for each mode, so you don't have to pick one. When you use a role for its job, Gamut has already checked its contrast.
 
-## Style with roles
+## Why use roles
 
-Gamut components already use roles, so you choose roles only for the parts you build yourself. See [Color usage](/foundations/color/usage/) for how to apply them.
-
-A role names a job, so it keeps working when the mode changes. A palette color is the same in both modes, so text that's easy to read in light mode can disappear in dark mode.
+A role names a job, so your code stays the same when the color behind it changes, whether that's for dark mode or in a new version of Gamut. A palette color is the same in both modes, so text that's easy to read in light mode can disappear in dark mode.
 
 <RolesOrPalette />
 
+Gamut components already use roles, so you choose roles only for the parts you build yourself. See [Color usage](/foundations/color/usage/) for how to apply them.
+
 ## Light and dark mode
 
-Switching the mode switches every role at once. The role names in your code stay the same, and the palette colors behind them change. You can set the mode for a page or part of one, or let it follow each person's system setting. See [Set a color mode](/foundations/color/usage/#set-a-color-mode).
+Switching the mode switches every role at once to the palette color for that mode. You can set the mode for a page or part of one, or let it follow each person's system setting. See [Set a color mode](/foundations/color/usage/#set-a-color-mode).
 
 <RoleDiagram />
 
@@ -54,50 +54,42 @@ Roles come in 8 groups, named for what they color. To choose by the part you're 
 
 <RoleGroups />
 
+### How role names work
+
 A role name starts with its group and gets more specific:
 
 <RoleName />
 
-Many names stop at the qualifier, such as `surface-raised` and `text-subtle`. An action role with no state is the color at rest. Chart roles have a number as their qualifier, such as `viz-3`.
-
 ## Contrast is built in
 
-Gamut checks roles against the minimums in the Web Content Accessibility Guidelines (WCAG). It checks them in both modes, on the surfaces each role is meant for:
+Gamut checks roles against the minimums in the Web Content Accessibility Guidelines (WCAG). It checks them in both modes, on every background a role is meant for:
 
 - Text reaches 4.5:1, the WCAG [contrast minimum](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html).
 - Borders that carry meaning, actions, and chart colors reach 3:1, the minimum for [non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html).
 
-The same roles meet these minimums on Gamut's two brand gradients, `surface-brand` and `surface-brand-subtle`.
-
 <ContrastSamples />
 
-Roles for decoration and inactive controls have no minimum: `border-subtle` for dividers and card edges, `action-disabled` for disabled controls, and the shadow roles. For a border people need to see, use `border-default`.
+Surface roles are the backgrounds the others are checked on, so they have no minimum of their own. Neither do these roles:
+
+- `border-subtle`, for decorative lines, such as dividers and card edges.
+- `action-disabled`, for disabled controls.
+- `state-hover`, `state-pressed`, and `state-selected`, for faint tints on items.
+- `shadow-key`, `shadow-ambient`, and `shadow-scrim`, for shadows and the dimmed layer behind a modal.
 
 ## When color isn't enough
 
-Not everyone can tell two colors apart, so these jobs need something besides color.
+Not everyone can tell two colors apart, so some jobs need something besides color:
 
-### Status needs an icon or a label
+- **Status** needs an icon or a label.
+- **Selected items** need a second cue, such as a bar or a checkmark.
+- **Links in text** need an underline.
+- **Charts** need labels. Each chart color stands out from the background, but some people can't tell two of them apart.
 
-With tritanopia, a color-vision deficiency that affects blues and yellows, the warning and error backgrounds (`surface-warning` and `surface-error`) look almost the same. The icon and the text still tell these alerts apart, so pair every status color with one or both. See [Pair a status tint with a status ink](/foundations/color/usage/#pair-a-status-tint-with-a-status-ink).
+With tritanopia, a color-vision deficiency that affects blues and yellows, the warning and error backgrounds (`surface-warning` and `surface-error`) look almost the same. The icon and the text still tell these alerts apart.
 
 <ColorLimit limit="status" />
 
-### Links need an underline
-
-`action-primary` has strong contrast with the surface, but little with the text around it. Keep the underline on links in text.
-
-<ColorLimit limit="link" />
-
-### Charts need labels
-
-Use `viz-1` to `viz-8` for series with no order, such as one line per course. Each comes from a different color family, because shades of one family look like steps from low to high. The palette has 8 families, so there are 8 chart colors.
-
-Gamut guarantees that each chart color stands out from the background, at 3:1 or more on every surface. It doesn't guarantee that everyone can tell two of them apart. With deuteranopia, which affects reds and greens, `viz-2` and `viz-8` both look gray, so label each series.
-
-For values that run from low to high, such as the hours in a heatmap, use `viz-seq-1` to `viz-seq-4`. They're 4 shades of one family, and each stands out from the page more than the last. See [Use `viz-*` for charts](/foundations/color/usage/#use-viz--for-charts).
-
-<ColorLimit limit="chart" />
+To apply the status and chart rules, see [Pair a status tint with a status ink](/foundations/color/usage/#pair-a-status-tint-with-a-status-ink) and [Use `viz-*` for charts](/foundations/color/usage/#use-viz--for-charts).
 
 ## Palette colors and grades
 

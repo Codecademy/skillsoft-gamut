@@ -1,8 +1,8 @@
 ---
 /**
  * A limit of color on its own, drawn in light mode: two alerts with
- * tritanopia, a link without its underline, or the chart colors with
- * deuteranopia.
+ * tritanopia, a selected item with only its tint, a link without its
+ * underline, or the chart colors with deuteranopia.
  */
 import {
   MiniRemoveCircleIcon,
@@ -16,7 +16,7 @@ import '../../exampleComponents.css';
 import './figure.css';
 
 interface Props {
-  limit: 'status' | 'link' | 'chart';
+  limit: 'status' | 'selected' | 'link' | 'chart';
 }
 
 const { limit } = Astro.props;
@@ -43,6 +43,13 @@ const visions = [
   { label: 'Full color vision', see: ({ srgb }: { srgb: string }) => srgb },
   { label: 'Tritanopia', see: (color: { srgb: string }) => withDeficiency('tritanopia', color) },
 ];
+
+const menus = [
+  { label: 'Tint only', bar: false },
+  { label: 'Tint and a bar', bar: true },
+];
+const menuItems = ['Home', 'My courses', 'Assignments'];
+const selectedItem = 'My courses';
 
 const links = [
   { label: 'No underline', underline: 'none' },
@@ -81,6 +88,32 @@ const mode = { 'data-color-mode': 'light', 'data-gamut-theme': 'gamut' };
                   {text}
                 </p>
               ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    )
+  }
+  {
+    limit === 'selected' && (
+      <div class="color-compare">
+        {menus.map(({ label, bar }) => (
+          <div class="color-compare-item">
+            <p class="color-figure-label">{label}</p>
+            <div class="color-canvas" {...mode}>
+              <ul class="color-limit-menu" role="list">
+                {menuItems.map((item) => (
+                  <li
+                    data-selected={item === selectedItem}
+                    data-bar={item === selectedItem && bar}
+                  >
+                    {item}
+                    {item === selectedItem && (
+                      <span class="sr-only"> (selected)</span>
+                    )}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         ))}
@@ -153,6 +186,26 @@ const mode = { 'data-color-mode': 'light', 'data-gamut-theme': 'gamut' };
     height: 1rem;
     background: currentColor;
     mask: var(--icon) center / contain no-repeat;
+  }
+
+  /* The tint and bar of a selected link in Gamut's `Menu`. */
+  .color-limit-menu li {
+    position: relative;
+    padding: 0.5rem 1rem;
+    border-radius: var(--example-radius-md);
+    overflow: hidden;
+  }
+
+  .color-limit-menu [data-selected='true'] {
+    background: var(--color-state-selected);
+  }
+
+  .color-limit-menu [data-bar='true']::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 0.375rem;
+    background: var(--color-action-primary);
   }
 
   .color-limit-link {

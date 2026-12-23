@@ -1,134 +1,207 @@
 ---
 /**
- * The 8 role groups, each drawn in use in light mode and linked to its table
- * on Color > Tokens.
+ * The 8 role groups: a small drawing of each one in use, what it colors, and an
+ * example role. A group links to its table on Color > Tokens. The drawings
+ * follow the site's mode, so each is drawn in both and the CSS hides one.
  */
-import { tokenHref } from '~/lib/colorOverview';
+import { roleNamed, tokenHref } from '~/lib/colorOverview';
 import type { RoleGroup } from '~/lib/colorTokens';
+import { MODES } from '~/lib/colorTokens';
 
 import '../../exampleComponents.css';
 import './figure.css';
 
-const GROUPS: { group: RoleGroup; use: string; parts: number }[] = [
-  { group: 'surface', use: 'Backgrounds', parts: 1 },
-  { group: 'text', use: 'Text and icons', parts: 1 },
-  { group: 'border', use: 'Outlines and dividers', parts: 1 },
-  { group: 'action', use: 'Buttons and links', parts: 1 },
-  { group: 'state', use: 'Hover, press, and selection', parts: 3 },
-  { group: 'viz', use: 'Chart series with no order', parts: 5 },
-  { group: 'viz-seq', use: 'Chart values, low to high', parts: 4 },
-  { group: 'shadow', use: 'Shadows and overlays', parts: 1 },
+/* `parts` is how many shapes the drawing has, such as a chart's bars. */
+const GROUPS: {
+  group: RoleGroup;
+  use: string;
+  example: string;
+  parts: number;
+}[] = [
+  { group: 'surface', use: 'Backgrounds', example: 'raised', parts: 1 },
+  { group: 'text', use: 'Text and icons', example: 'subtle', parts: 1 },
+  { group: 'border', use: 'Outlines and dividers', example: 'default', parts: 1 },
+  { group: 'action', use: 'Buttons and links', example: 'primary', parts: 1 },
+  { group: 'state', use: 'Hover, press, and selection', example: 'selected', parts: 3 },
+  { group: 'viz', use: 'Chart series with no order', example: '3', parts: 4 },
+  { group: 'viz-seq', use: 'Chart values, low to high', example: '2', parts: 4 },
+  { group: 'shadow', use: 'Shadows and overlays', example: 'key', parts: 1 },
 ];
 ---
 
 <div class="color-figure not-content">
-  <ul class="color-groups" role="list">
-    {
-      GROUPS.map(({ group, use, parts }) => (
-        <li>
-          <div
-            class="color-canvas color-group-sample"
-            data-group={group}
-            data-color-mode="light"
-            data-gamut-theme="gamut"
-            aria-hidden="true"
-          >
-            {Array.from({ length: parts }, (_, i) => (
-              <span style={`--part: var(--color-${group}-${i + 1})`}>
-                {group === 'text' && 'Aa'}
-                {group === 'action' && 'Button'}
-              </span>
-            ))}
-          </div>
-          <a href={tokenHref(group)}>
-            <code>{group}</code>
-          </a>
-          <p class="color-figure-label">{use}</p>
-        </li>
-      ))
-    }
-  </ul>
+  <table class="color-groups">
+    <thead>
+      <tr>
+        <th scope="col">Group</th>
+        <th scope="col">What it colors</th>
+        <th scope="col">Example</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        GROUPS.map(({ group, use, example, parts }) => (
+          <tr>
+            <th scope="row">
+              <div class="color-group-name">
+                {MODES.map((mode) => (
+                  <span
+                    class="color-group-drawing"
+                    data-group={group}
+                    data-color-mode={mode}
+                    data-gamut-theme="gamut"
+                    aria-hidden="true"
+                  >
+                    {Array.from({ length: parts }, (_, i) => (
+                      <span style={`--part: var(--color-${group}-${i + 1})`}>
+                        {group === 'text' && 'Aa'}
+                      </span>
+                    ))}
+                  </span>
+                ))}
+                <a href={tokenHref(group)}>
+                  <code>{group}</code>
+                </a>
+              </div>
+            </th>
+            <td>{use}</td>
+            <td>
+              <code>{roleNamed(`${group}-${example}`).token}</code>
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
 </div>
 
 <style>
   .color-groups {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
-    gap: 1.25rem 1rem;
+    display: table;
+    width: 100%;
+    border-collapse: collapse;
   }
 
-  .color-group-sample {
+  .color-groups :is(th, td) {
+    padding: 0.625rem 1rem 0.625rem 0;
+    border-bottom: 1px solid var(--sl-color-gray-5);
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  .color-groups :is(th, td):last-child {
+    padding-right: 0;
+  }
+
+  .color-groups thead th {
+    color: var(--sl-color-gray-2);
+    font-size: var(--sl-text-xs);
+    font-weight: 400;
+  }
+
+  .color-groups code {
+    white-space: nowrap;
+  }
+
+  .color-group-name {
     display: flex;
     align-items: center;
+    gap: 0.75rem;
+  }
+
+  .color-group-drawing {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
     justify-content: center;
-    height: 5.5rem;
-    margin-bottom: 0.5rem;
-    padding: 1rem;
+    width: 3rem;
+    height: 2rem;
+    forced-color-adjust: none;
+  }
+
+  :global([data-theme='light']) .color-group-drawing[data-color-mode='dark'],
+  :global([data-theme='dark']) .color-group-drawing[data-color-mode='light'] {
+    display: none;
+  }
+
+  [data-group='surface'] span,
+  [data-group='border'] span,
+  [data-group='shadow'] span {
+    width: 100%;
+    height: 100%;
+    border-radius: var(--example-radius-md);
   }
 
   [data-group='surface'] span {
-    width: 80%;
-    height: 100%;
     border: 1px solid var(--color-border-subtle);
-    border-radius: var(--example-radius-md);
     background: var(--color-surface-raised);
   }
 
-  [data-group='text'] {
-    font-size: var(--sl-text-2xl);
+  [data-group='text'] span {
+    color: var(--color-text-default);
+    font-size: var(--sl-text-xl);
     font-weight: 700;
+    line-height: 1;
   }
 
   [data-group='border'] span {
-    width: 80%;
-    height: 80%;
     border: 1px solid var(--color-border-default);
-    border-radius: var(--example-radius-md);
   }
 
+  /* A button, with a line for its label. */
   [data-group='action'] span {
-    padding: 0.375rem 0.75rem;
-    border-radius: var(--example-radius-md);
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 1.5rem;
+    border-radius: var(--example-radius-sm);
     background: var(--color-action-primary);
-    color: var(--color-text-inverse);
-    font-weight: 700;
   }
 
-  /* Three rows of a list, with the middle one hovered. */
+  [data-group='action'] span::before {
+    content: '';
+    width: 50%;
+    height: 2px;
+    background: var(--color-text-inverse);
+  }
+
+  /* Three rows of a list. The middle one is selected, with a bar as its second
+     cue. */
   [data-group='state'] {
     flex-direction: column;
-    gap: 0.125rem;
   }
 
   [data-group='state'] span {
     display: flex;
+    flex: 1;
     align-items: center;
-    width: 90%;
-    height: 1.25rem;
-    padding-inline: 0.5rem;
-    border-radius: var(--example-radius-sm);
+    width: 100%;
+    padding-inline: 0.625rem 0.375rem;
   }
 
   [data-group='state'] span::before {
     content: '';
-    width: 60%;
+    width: 65%;
     height: 2px;
     background: var(--color-text-subtle);
   }
 
   [data-group='state'] span:nth-child(2) {
-    background: var(--color-state-hover);
+    flex: 1.75;
+    border-left: 3px solid var(--color-action-primary);
+    border-radius: 0 var(--example-radius-sm) var(--example-radius-sm) 0;
+    background: var(--color-state-selected);
+    padding-left: calc(0.625rem - 3px);
   }
 
-  [data-group='viz'],
-  [data-group='viz-seq'] {
+  [data-group^='viz'] {
     align-items: end;
-    gap: 0.25rem;
+    gap: 0.1875rem;
   }
 
   [data-group^='viz'] span {
-    width: 0.875rem;
-    border-radius: var(--example-radius-sm) var(--example-radius-sm) 0 0;
+    width: 0.5rem;
+    border-radius: 2px 2px 0 0;
     background: var(--part);
   }
 
@@ -146,10 +219,6 @@ const GROUPS: { group: RoleGroup; use: string; parts: number }[] = [
 
   [data-group='viz'] span:nth-child(4) {
     height: 100%;
-  }
-
-  [data-group='viz'] span:nth-child(5) {
-    height: 70%;
   }
 
   [data-group='viz-seq'] span:nth-child(1) {
@@ -170,11 +239,49 @@ const GROUPS: { group: RoleGroup; use: string; parts: number }[] = [
 
   /* A popover, which floats over the page. */
   [data-group='shadow'] span {
-    width: 70%;
+    width: 80%;
     height: 80%;
-    border-radius: var(--example-radius-md);
     background: var(--color-surface-raised);
-    border: 1px solid var(--color-border-subtle);
     box-shadow: var(--example-shadow-medium);
+  }
+
+  @container color-figure (max-width: 28rem) {
+    .color-groups :is(th, td) {
+      padding-right: 0.5rem;
+    }
+
+    .color-group-name {
+      gap: 0.375rem;
+    }
+
+    /* Room for the longest example. A name breaks at a hyphen only when
+       someone's text settings leave less than that. */
+    .color-groups td:last-child {
+      width: 7.5rem;
+    }
+
+    .color-groups code {
+      white-space: normal;
+    }
+
+    .color-group-drawing {
+      width: 2.25rem;
+      height: 1.5rem;
+    }
+  }
+
+  /* Too narrow for the drawings, and the names matter more. */
+  @container color-figure (max-width: 20rem) {
+    .color-group-drawing {
+      display: none;
+    }
+  }
+
+  /* The drawings keep their own colors, which could vanish into the reader's
+     background. */
+  @media (forced-colors: active) {
+    .color-group-drawing {
+      display: none;
+    }
   }
 </style>
