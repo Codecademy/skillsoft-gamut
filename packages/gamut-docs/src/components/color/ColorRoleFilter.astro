@@ -2,8 +2,9 @@
 /**
  * A filter for the role tables on Color > Tokens. It matches each row's token
  * name, usage line and the palette colors it's drawn with, so `primary-800` finds
- * every role that uses that palette color. Words match in any order, and pasted
- * code such as `var(--color-text-default)` matches its token. A group with no
+ * every role that uses that palette color. Words match in any order, from the
+ * start of a word, so `red` doesn't match "hovered". Pasted code such as
+ * `var(--color-text-default)` matches its token. A group with no
  * matching roles hides, heading and all. The count of matches is announced as
  * it changes. Following a link to something the filter hides clears it.
  */
@@ -57,15 +58,21 @@
       .replace(/(theme\.)?colors\s*[.[]|var\(|--(color|gradient)-/g, ' ')
       .replace(/[[\](){}'"`;,]/g, ' ')
       .split(/\s+/)
+      .map((word) => word.replace(/^-+/, ''))
       .filter(Boolean);
 
+  /* Finds a word where another one starts. A hyphen starts a new word, so
+     `hover` matches `action-primary-hover`. */
+  const startOf = (word: string) =>
+    new RegExp(`(^|[^a-z0-9])${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`);
+
   const applyFilter = () => {
-    const words = wordsIn(input?.value ?? '');
+    const words = wordsIn(input?.value ?? '').map(startOf);
     let matches = 0;
     for (const { rows, parts } of groups) {
       let shown = 0;
       for (const row of rows) {
-        const match = words.every((word) => row.dataset.filter?.includes(word));
+        const match = words.every((word) => word.test(row.dataset.filter ?? ''));
         row.hidden = !match;
         if (match) shown += 1;
       }
@@ -77,7 +84,7 @@
         words.length === 0
           ? ''
           : matches === 0
-            ? 'No roles match.'
+            ? 'No roles match. Try a job, such as error or delete.'
             : `${matches} ${matches === 1 ? 'role matches' : 'roles match'}.`;
     }
   };
