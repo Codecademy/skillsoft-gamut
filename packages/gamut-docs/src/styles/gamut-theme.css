@@ -322,11 +322,20 @@
 }
 
 .topic-tabs nav {
+  /* Wraps when larger text or wider spacing leaves no room for one row. */
+  flex-wrap: wrap;
   margin-bottom: 0;
 }
 
 .topic-tabs a {
   text-decoration: none;
+}
+
+/* Three tabs are wider than the narrowest phones at Gamut's usual padding. */
+@media (max-width: 22rem) {
+  .topic-tabs a {
+    padding-inline: 0.75rem;
+  }
 }
 
 /*
