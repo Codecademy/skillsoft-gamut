@@ -27,7 +27,7 @@ An element's shortest side decides its token, because two corners have to fit al
 
 ## When size doesn't decide
 
-Flush corners don't go by size, and neither do the ones on a pill or a circle.
+Two kinds of corners ignore size: ones that sit flush against something, and the ones on pills and circles.
 
 ### Flush corners are square
 
@@ -41,15 +41,17 @@ The same panel can have different corners, depending on how it opens:
 
 `full` rounds an element's ends completely, whatever its size. An element with equal width and height becomes a circle, and any other becomes a pill.
 
+It's for elements people already know as round, such as a toggle, a radio button, or a progress bar. A badge uses it too, so it doesn't look like a tag.
+
 <FullShapes />
 
 ## Nested corners
 
-When a rounded element sits just inside another one, the inner corner needs a smaller radius. Subtract the padding between them from the outer radius:
+When something rounded sits in the corner of a rounded element, too little padding makes the gap between them narrower at the corner. The rounder the outer element is, the more padding it needs:
 
 <NestedCorners />
 
-This works only when the padding is smaller than the outer radius. When it's the same or bigger, nothing is left of the radius, so the inner element goes by its own size, like a button in a card.
+Nesting changes only the padding. Both elements still get their token from their size. See [Leave room at nested corners](/foundations/border-radius/usage/#leave-room-at-nested-corners) for how much padding to use.
 
 ## Next steps
 

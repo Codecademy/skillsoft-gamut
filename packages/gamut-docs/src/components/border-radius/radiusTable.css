@@ -1,4 +1,4 @@
-/* The two tables on Border radius > Tokens. As in DesignTokenTable, they span
+/* The token table on Border radius > Tokens. As in DesignTokenTable, it spans
    the content width instead of Starlight's shrink-to-fit scrolling block. */
 .radius-table {
   container: radius-table / inline-size;
@@ -46,16 +46,6 @@
   border: 1px solid var(--color-border-default);
   background: var(--color-surface-raised);
   forced-color-adjust: none;
-}
-
-.radius-table-shape--outer {
-  display: grid;
-  width: 8rem;
-  height: 5rem;
-}
-
-.radius-table-shape--outer span {
-  background: var(--color-action-primary);
 }
 
 /* Narrow: each row stacks its text, beside its example. */

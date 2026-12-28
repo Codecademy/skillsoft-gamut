@@ -1,31 +1,31 @@
 ---
 /**
- * The opening picture on Border radius > Overview: a course panel drawn with
- * Gamut's roles, with a label for each part's radius token. It follows the
- * site's color mode. Each label sits clear of its corner, so the corner shows.
+ * The opening picture on Border radius > Overview: a panel with a course card in
+ * it, drawn with Gamut's roles, with a label for each part's radius token. It
+ * follows the site's color mode. Each label sits clear of its corner, so the
+ * corner shows.
  *
- * Its corners nest, so keep the spacing if you change it. The cover (`lg`) is
- * 8px inside the panel (`xl`), the Preview button (`md`) is 8px inside the
- * cover, and the buttons (`md`) are 16px inside the panel. It isn't called a
- * dialog, because Gamut's has 24px of padding, too much to nest.
+ * It has to follow the page's own rules, so keep these if you change it:
  *
- * The drawing is hidden from screen readers, which get the parts as a list.
+ * - Each part's size picks its token. The card is under 160px tall, so it's `lg`.
+ * - The padding is at least what Tokens lists: 16px from the panel to the card,
+ *   which needs 8px, and from the card to the button, which also needs 8px.
+ * - The panel and card are flat. A shadow would make the panel look like a card,
+ *   and the card look clickable as a whole.
+ *
+ * It leaves out `none` and `full`, which have their own drawings on the page. The
+ * drawing is hidden from screen readers, which get the parts as a list.
  */
-import { CheckIcon, DataAnalyticsIcon } from '@skillsoft/gamut-icons';
-
-import { iconMaskImage } from '~/lib/gamutIcons';
-
 import SiteModeRoles from '../../SiteModeRoles.astro';
 
 import '../../color/overview/figure.css';
 import '../../exampleComponents.css';
 
 const parts = [
-  { name: 'Course panel', token: 'xl' },
-  { name: 'Cover image', token: 'lg' },
-  { name: 'Buttons', token: 'md' },
-  { name: 'Checkbox', token: 'sm' },
-  { name: 'Badge', token: 'full' },
+  { name: 'Panel', token: 'xl' },
+  { name: 'Course card', token: 'lg' },
+  { name: 'Button', token: 'md' },
+  { name: 'Topic tags', token: 'sm' },
 ];
 ---
 
@@ -35,37 +35,22 @@ const parts = [
     class="radius-scene site-mode"
     data-gamut-theme="gamut"
     aria-hidden="true"
-    style={`--check: ${iconMaskImage(CheckIcon)}; --cover-icon: ${iconMaskImage(DataAnalyticsIcon)}`}
   >
-    <div class="radius-scene-gradient">
-      <div class="radius-course">
-        <span class="radius-label" data-part="course">xl</span>
-        <div class="radius-cover">
-          <span class="radius-label" data-part="cover">lg</span>
-          <span class="radius-row radius-preview">
-            <span class="radius-label">md</span>
-            <span class="radius-button radius-button--quiet">Preview</span>
-          </span>
+    <div class="radius-panel">
+      <span class="radius-label" data-part="panel">xl</span>
+      <span class="radius-heading">Up next</span>
+      <div class="radius-card">
+        <span class="radius-label" data-part="card">lg</span>
+        <span class="radius-title">Reading data</span>
+        <div class="radius-row">
+          <span class="radius-tag">Data</span>
+          <span class="radius-tag">Beginner</span>
+          <span class="radius-label">sm</span>
         </div>
-        <div class="radius-body">
-          <div>
-            <div class="radius-row">
-              <span class="radius-title">Reading data</span>
-              <span class="radius-badge">New</span>
-              <span class="radius-label">full</span>
-            </div>
-            <span class="radius-subtle">Course, 6 lessons</span>
-          </div>
-          <div class="radius-row">
-            <span class="radius-checkbox"></span>
-            <span>Email me reminders</span>
-            <span class="radius-label">sm</span>
-          </div>
-          <div class="radius-row radius-buttons">
-            <span class="radius-label">md</span>
-            <span class="radius-button radius-button--outline">Not now</span>
-            <span class="radius-button">Start</span>
-          </div>
+        <div class="radius-row radius-footer">
+          <span class="radius-subtle">6 lessons</span>
+          <span class="radius-label">md</span>
+          <span class="radius-button">Start</span>
         </div>
       </div>
     </div>
@@ -74,72 +59,64 @@ const parts = [
     {parts.map(({ name, token }) => <li>{name}: {token}</li>)}
   </ul>
   <figcaption>
-    Each label names a part’s radius token. The course panel is the largest part,
-    so it has the largest radius. The cover and the buttons sit near a corner, so
-    their smaller radius lines up with the curve outside it.
+    Each label names a part’s radius token. The panel is the largest part, so it
+    has the largest radius, and the tags are the smallest. The card and the button
+    sit in corners, with enough padding to keep them clear of the curve outside.
   </figcaption>
 </figure>
 
 <style>
-  /* The brand gradient is sized in `cqw`, to the scene. */
+  /* On `surface-sunken`, like the page's other drawings, so the corners stand
+     out. The brand gradient is for Color's opening picture. */
   .radius-scene {
-    container-type: inline-size;
-    border: 1px solid var(--sl-color-gray-5);
+    display: grid;
+    justify-items: center;
+    /* 24px or more, because the panel has the same radius as this. */
+    padding: 2.5rem 1.5rem;
+    /* Shows only in forced colors, which drop the background. */
+    border: 1px solid transparent;
     border-radius: var(--example-radius-xl);
-    background: var(--color-surface-brand);
+    background: var(--color-surface-sunken);
     color: var(--color-text-default);
-    overflow: hidden;
     forced-color-adjust: none;
   }
 
-  .radius-scene-gradient {
-    display: grid;
-    justify-items: center;
-    padding: 2.5rem 1rem;
-    background-image: var(--gradient-surface-brand);
-  }
-
-  .radius-course {
+  .radius-panel {
     position: relative;
     display: grid;
+    gap: 0.75rem;
+    box-sizing: border-box;
     width: 100%;
-    max-width: 23rem;
-    /* 8px to the cover, with the border. */
-    padding: calc(0.5rem - 1px);
+    max-width: 25rem;
+    /* 16px to the card, with the border. */
+    padding: calc(1rem - 1px);
     border: 1px solid var(--color-border-subtle);
     border-radius: var(--example-radius-xl);
-    background: var(--color-surface-raised);
-    box-shadow: var(--example-shadow-medium);
+    background: var(--color-surface-default);
   }
 
-  .radius-cover {
+  .radius-heading {
+    padding-inline-start: 0.5rem;
+    font-size: var(--sl-text-xl);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .radius-card {
     position: relative;
     display: grid;
-    place-items: center;
-    height: 9rem;
+    gap: 0.5rem;
+    /* 16px to the button, with the border. */
+    padding: calc(1rem - 1px);
+    border: 1px solid var(--color-border-default);
     border-radius: var(--example-radius-lg);
-    background: var(--color-surface-sunken);
+    background: var(--color-surface-raised);
   }
 
-  .radius-cover::before {
-    content: '';
-    width: 3.5rem;
-    height: 3.5rem;
-    background: var(--color-action-primary);
-    mask: var(--cover-icon) center / contain no-repeat;
-  }
-
-  .radius-preview {
-    position: absolute;
-    inset-block-end: 0.5rem;
-    inset-inline-end: 0.5rem;
-  }
-
-  /* With the panel's padding, 16px to its buttons. */
-  .radius-body {
-    display: grid;
-    gap: 1.5rem;
-    padding: 1rem 0.5rem 0.5rem;
+  .radius-title {
+    font-size: var(--sl-text-lg);
+    font-weight: 700;
+    line-height: 1.2;
   }
 
   .radius-row {
@@ -148,64 +125,34 @@ const parts = [
     gap: 0.5rem;
   }
 
-  .radius-title {
-    font-size: var(--sl-text-xl);
-    font-weight: 700;
-    line-height: 1.2;
+  .radius-tag {
+    padding: 0.125rem 0.5rem;
+    border-radius: var(--example-radius-sm);
+    background: var(--color-surface-sunken);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
   }
 
-  .radius-badge {
-    margin-inline-start: 0.25rem;
-    padding: 0.125rem 0.625rem;
-    border-radius: var(--example-radius-full);
-    /* Not the default dark badge, which would look like a label. */
-    background: var(--color-text-subtle);
-    color: var(--color-text-inverse);
-    font-size: var(--sl-text-xs);
+  .radius-footer {
+    /* Small enough for the row to fit at 320px. */
+    gap: 0.25rem;
+    margin-top: 0.5rem;
+  }
+
+  .radius-footer .radius-subtle {
+    flex: 1;
   }
 
   .radius-subtle {
     color: var(--color-text-subtle);
   }
 
-  .radius-checkbox {
-    display: grid;
-    width: 1.25rem;
-    height: 1.25rem;
-    border-radius: var(--example-radius-sm);
-    background: var(--color-action-primary);
-  }
-
-  .radius-checkbox::before {
-    content: '';
-    margin: 0.1875rem;
-    background: var(--color-text-inverse);
-    mask: var(--check) center / contain no-repeat;
-  }
-
-  .radius-buttons {
-    justify-content: flex-end;
-  }
-
   .radius-button {
     padding: 0.5rem 1rem;
-    border: 1px solid var(--color-action-primary);
     border-radius: var(--example-radius-md);
     background: var(--color-action-primary);
     color: var(--color-text-inverse);
     font-weight: 700;
-  }
-
-  .radius-button--outline {
-    background: none;
-    color: var(--color-action-primary);
-  }
-
-  .radius-button--quiet {
-    padding-block: 0.375rem;
-    border-color: var(--color-border-subtle);
-    background: var(--color-surface-raised);
-    color: var(--color-text-default);
   }
 
   /* As on Color's opening picture. */
@@ -220,18 +167,20 @@ const parts = [
     line-height: 1.5;
   }
 
+  /* These sit on their part's edge. */
   .radius-label[data-part] {
     position: absolute;
   }
 
-  .radius-label[data-part='course'] {
+  .radius-label[data-part='panel'] {
     bottom: 0;
     inset-inline-start: 2.5rem;
     transform: translateY(50%);
   }
 
-  .radius-label[data-part='cover'] {
-    top: 1rem;
-    inset-inline-start: 1rem;
+  .radius-label[data-part='card'] {
+    top: 0;
+    inset-inline-end: 2rem;
+    transform: translateY(-50%);
   }
 </style>

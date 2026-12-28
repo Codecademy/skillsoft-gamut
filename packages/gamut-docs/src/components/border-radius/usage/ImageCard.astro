@@ -1,0 +1,62 @@
+---
+/**
+ * A custom card (`lg`) with an image along its top edge. Clipped, the image
+ * follows the card's corners. Unclipped, its square corners stick out past them.
+ */
+import { DataAnalyticsIcon } from '@skillsoft/gamut-icons';
+
+import { iconMaskImage } from '~/lib/gamutIcons';
+
+interface Props {
+  clipped: boolean;
+}
+
+const { clipped } = Astro.props;
+---
+
+<div
+  class:list={['image-card', { 'image-card--clipped': clipped }]}
+  style={`--image-icon: ${iconMaskImage(DataAnalyticsIcon)}`}
+>
+  <span class="image-card-image"></span>
+  <span class="image-card-text">
+    <strong>Reading data</strong>
+    <span>6 lessons</span>
+  </span>
+</div>
+
+<style>
+  .image-card {
+    display: grid;
+    border-radius: var(--example-radius-lg);
+    background: var(--color-surface-raised);
+  }
+
+  .image-card--clipped {
+    overflow: hidden;
+  }
+
+  .image-card-image {
+    display: grid;
+    place-items: center;
+    height: 5rem;
+    background: var(--color-action-primary);
+  }
+
+  .image-card-image::before {
+    content: '';
+    width: 2.5rem;
+    height: 2.5rem;
+    background: var(--color-text-inverse);
+    mask: var(--image-icon) center / contain no-repeat;
+  }
+
+  .image-card-text {
+    display: grid;
+    padding: 0.75rem 1rem 1rem;
+  }
+
+  .image-card-text span {
+    color: var(--color-text-subtle);
+  }
+</style>

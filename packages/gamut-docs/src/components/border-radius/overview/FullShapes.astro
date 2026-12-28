@@ -38,8 +38,11 @@ import '../../exampleComponents.css';
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1rem;
     padding: 1.5rem 1rem;
-    border: 1px solid var(--sl-color-gray-5);
-    border-radius: var(--example-radius-lg);
+    /* Shows only in forced colors, which drop the background. */
+    border: 1px solid transparent;
+    border-radius: var(--example-radius-xl);
+    background: var(--color-surface-sunken);
+    color: var(--color-text-default);
     text-align: center;
   }
 

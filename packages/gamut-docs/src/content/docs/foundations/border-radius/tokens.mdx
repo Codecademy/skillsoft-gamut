@@ -5,7 +5,7 @@ tab: tokens
 ---
 
 import ColorIcons from '~/components/color/ColorIcons.astro';
-import NestedPairsTable from '~/components/border-radius/NestedPairsTable.astro';
+import NestedPaddingTable from '~/components/border-radius/NestedPaddingTable.astro';
 import RadiusTokenTable from '~/components/border-radius/RadiusTokenTable.astro';
 
 ## Radius tokens
@@ -21,15 +21,15 @@ To pick a token, find the element's shortest side in the table. Click a token na
 
 <RadiusTokenTable />
 
-If an element comes in several sizes or grows with its content, see [Pick a token](/foundations/border-radius/usage/#pick-a-token).
+If an element comes in several sizes or grows with its content, see [Pick a token](/foundations/border-radius/usage/#pick-a-token). For when to use `none`, see [Square flush corners](/foundations/border-radius/usage/#square-flush-corners).
 
 ## Nested corners
 
-When one rounded element sits just inside another, the outer token and the padding between them pick the inner token. These are all the pairs that work with Gamut's [spacing tokens](/foundations/space/tokens/):
+When one rounded element sits in the corner of another, their tokens decide the least padding to use between them. Each row is the outer element's token, and each column is the inner element's:
 
-<NestedPairsTable />
+<NestedPaddingTable />
 
-For any other padding, see [Nest corners](/foundations/border-radius/usage/#nest-corners).
+The amounts are rounded up to Gamut's [spacing tokens](/foundations/space/tokens/). Two elements with the same token need more padding, because the gap between them can't be even. See [Leave room at nested corners](/foundations/border-radius/usage/#leave-room-at-nested-corners) for how they're worked out.
 
 {/* Styles only. It's last because an element before the first heading adds a gap under the tabs. */}
 

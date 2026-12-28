@@ -1,7 +1,7 @@
 /*
- * What Border radius > Tokens lists. The values and the nested pairs come from
- * the theme, so they change when the tokens do. The sizes each token is for are
- * a design rule that isn't in the theme, so they're here.
+ * What Border radius > Tokens lists. The values and the padding for nested
+ * corners come from the theme, so they change when the tokens do. The sizes each
+ * token is for are a design rule that isn't in the theme, so they're here.
  */
 import { theme } from '@skillsoft/gamut-styles';
 
@@ -60,32 +60,36 @@ type Scale = Record<string, number | string>;
 const toPixels = (value: number | string) =>
   parseFloat(String(value)) * (String(value).endsWith('rem') ? 16 : 1);
 
-export interface NestedPair {
+export interface NestedPadding {
   outer: string;
-  padding: number;
-  inner: string;
+  /* `padding` is in pixels, and missing where the inner token is the bigger one. */
+  inner: { token: string; padding?: number }[];
 }
 
-/* Every outer token and spacing token whose difference is another radius token.
-   `full` isn't a size, and an inner radius of 0 means the padding is too big. */
-export const nestedPairs = (
+/* The least padding between an outer and an inner element, for each pair of
+   tokens. It's the difference between their radii, which keeps the gap even
+   around the corner. Two equal radii can't have an even gap, so they get as much
+   padding as the radius, which is enough for them to look like separate shapes.
+   Either is rounded up to a spacing token. The smallest token isn't an outer
+   one, because an element that small has nothing rounded in it. */
+export const nestedPaddings = (
   scale: Scale = radii,
   spacing: Scale = theme.spacing
-): NestedPair[] => {
+): NestedPadding[] => {
   const sizes = Object.entries(scale)
     .filter(([token]) => token !== 'none' && token !== 'full')
     .map(([token, value]) => ({ token, radius: toPixels(value) }))
-    .sort((a, b) => b.radius - a.radius);
-  const paddings = Object.values(spacing)
+    .sort((a, b) => a.radius - b.radius);
+  const steps = Object.values(spacing)
     .map(toPixels)
-    .filter((padding) => padding > 0)
     .sort((a, b) => a - b);
 
-  return sizes.flatMap((outer) =>
-    paddings.flatMap((padding) =>
-      sizes
-        .filter(({ radius }) => radius === outer.radius - padding)
-        .map((inner) => ({ outer: outer.token, padding, inner: inner.token }))
-    )
-  );
+  return sizes.slice(1).map((outer) => ({
+    outer: outer.token,
+    inner: sizes.map(({ token, radius }) => {
+      if (radius > outer.radius) return { token };
+      const least = outer.radius - radius || radius;
+      return { token, padding: steps.find((step) => step >= least) };
+    }),
+  }));
 };
