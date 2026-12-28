@@ -129,7 +129,9 @@ const FeaturedCourses = () => (
       color="text-default"
       p={32}
     >
-      <Text as="h2">Learn to work with AI</Text>
+      <Text as="h2" variant="title-sm">
+        Learn to work with AI
+      </Text>
       <Text as="p" color="text-subtle">
         4 courses, about 6 hours
       </Text>
@@ -160,7 +162,9 @@ import { Background } from '@skillsoft/gamut-styles';
 
 const FinishedThisWeek = ({ columns, lessons }) => (
   <Background bg="surface-default" p={24}>
-    <Text as="h2">You finished 3 lessons this week</Text>
+    <Text as="h2" variant="title-sm">
+      You finished 3 lessons this week
+    </Text>
     <DataTable
       columns={columns}
       id="finished-this-week"
