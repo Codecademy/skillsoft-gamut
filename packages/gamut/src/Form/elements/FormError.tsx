@@ -10,7 +10,9 @@ const errorSpanVariants = variant({
     top: `calc(100% - ${theme.spacing[8]})`,
     color: 'text-error',
     display: 'inline-block',
-    fontSize: 'small',
+    fontSize: 14,
+    fontWeight: 'base',
+    lineHeight: 'base',
   },
   defaultVariant: 'initial',
   variants: {

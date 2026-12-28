@@ -66,7 +66,7 @@ export const ScaleChartHeader: React.FC<ScaleAxisLayoutProps> = ({
           key={`label-${value}-${positionPercent}`}
           positionPercent={positionPercent}
           textAlign="center"
-          variant="p-small"
+          variant="p-xsmall"
         >
           {formatNumberUnitCompact({
             num: value,

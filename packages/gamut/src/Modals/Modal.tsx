@@ -128,10 +128,10 @@ export const Modal: React.FC<ModalProps> = ({
         {titleText && (
           <Text
             as={headingLevel}
-            fontSize={20}
             gridArea="title"
             id={titleId}
-            lineHeight="base"
+            pt={4}
+            variant="title-xs"
           >
             {titleText}
           </Text>

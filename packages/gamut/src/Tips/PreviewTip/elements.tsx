@@ -91,20 +91,20 @@ export const PreviewTipContents: React.FC<PreviewTipContentsProps> = ({
     ) : (
       <>
         {overline && (
-          <Text fontFamily="accent" fontSize={14} textColor="text-subtle">
+          <Text fontFamily="accent" textColor="text-subtle" variant="p-small">
             {overline}
           </Text>
         )}
         {username && (
-          <Text fontSize={16} fontWeight="bold">
+          <Text fontWeight="title" variant="p-base">
             {username}
           </Text>
         )}
         <Text
           as="p"
-          fontSize={16}
           truncate="ellipsis"
           truncateLines={truncateLines ?? 4}
+          variant="p-base"
         >
           {info}
         </Text>

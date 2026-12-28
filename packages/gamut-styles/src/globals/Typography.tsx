@@ -81,6 +81,12 @@ export const Typography: React.FC<{ theme: Theme }> = ({ theme }) => {
           font-size: ${theme.fontSize[46]};
         }
       }
+      h3,
+      h4,
+      h5,
+      h6 {
+        line-height: ${theme.lineHeight.spacedTitle};
+      }
       h3 {
         font-size: ${theme.fontSize[34]};
       }

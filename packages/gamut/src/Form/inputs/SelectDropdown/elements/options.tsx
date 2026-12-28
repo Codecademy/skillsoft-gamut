@@ -3,6 +3,7 @@ import type { SingleValueProps } from 'react-select';
 import { components as SelectDropdownElements } from 'react-select';
 
 import { Box, FlexBox } from '../../../../Box';
+import { Text } from '../../../../Typography';
 import type {
   CustomSelectComponentProps,
   ExtendedOption,
@@ -113,9 +114,9 @@ export const formatOptionLabel = ({
       <FlexBox flexDirection="column">
         <IconOptionLabel icon={Icon} label={label} size={size} />
         {subtitle && (
-          <Box as="span" color="text-subtle" fontSize={14}>
+          <Text color="text-subtle" variant="p-small">
             {subtitle}
-          </Box>
+          </Text>
         )}
       </FlexBox>
       {rightLabel && (

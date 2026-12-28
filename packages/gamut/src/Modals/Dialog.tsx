@@ -81,10 +81,10 @@ export const Dialog: React.FC<DialogProps> = ({
       >
         <Text
           as="h2"
-          fontSize={20}
           gridArea="title"
           id={!isNullish(title) ? titleId : undefined}
-          lineHeight="base"
+          pt={4}
+          variant="title-xs"
         >
           {title}
         </Text>
