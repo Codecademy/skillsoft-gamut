@@ -1,0 +1,103 @@
+---
+/**
+ * Two pages with the same headings in different text styles: a landing page and
+ * an ordinary page. The pages are drawings of a wider screen, and their text
+ * scales with them.
+ */
+import { textStyleCss } from '~/lib/textStyles';
+
+import SiteModeRoles from '../../SiteModeRoles.astro';
+
+import '../../color/overview/figure.css';
+import '../../exampleComponents.css';
+import '../typography.css';
+
+const SCREEN = 440;
+
+const pages = [
+  {
+    label: 'A landing page',
+    headings: [
+      { tag: 'h1', style: 'title-xxl', text: 'Data skills' },
+      { tag: 'h2', style: 'title-lg', text: 'Courses' },
+    ],
+  },
+  {
+    label: 'A course page',
+    headings: [
+      { tag: 'h1', style: 'title-lg', text: 'Data skills' },
+      { tag: 'h2', style: 'title-sm', text: 'Lessons' },
+    ],
+  },
+] as const;
+---
+
+<SiteModeRoles />
+<figure class="color-figure not-content">
+  <div
+    class="color-compare color-compare-sunken site-mode"
+    data-gamut-theme="gamut"
+  >
+    {
+      pages.map(({ label, headings }) => (
+        <div class="color-compare-item type-outline-item">
+          <p class="color-figure-label">
+            <strong>{label}</strong>
+          </p>
+          <div class="type-outline">
+            {headings.map(({ tag, style, text }) => (
+              <div class="type-outline-part">
+                <span
+                  style={textStyleCss(style, { screen: SCREEN })}
+                  aria-hidden="true"
+                >
+                  {text}
+                </span>
+                <span class="type-outline-names">
+                  <code>{tag}</code> in <code>{style}</code>
+                </span>
+                <span class="type-bar" />
+                <span class="type-bar" style="width: 70%" />
+              </div>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+  <figcaption>
+    Both pages have an <code>h1</code> and then an <code>h2</code>, so they have
+    the same structure. Only the text styles are different.
+  </figcaption>
+</figure>
+
+<style>
+  /* Both pages are as tall as the taller one. */
+  .type-outline-item {
+    grid-template-rows: auto 1fr;
+    align-content: stretch;
+  }
+
+  .type-outline {
+    align-content: start;
+    container-type: inline-size;
+    display: grid;
+    gap: 1.5rem;
+    box-sizing: border-box;
+    padding: 1.25rem;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--example-radius-xl);
+    background: var(--color-surface-default);
+    --code-background: var(--color-surface-sunken);
+  }
+
+  .type-outline-part {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .type-outline-names {
+    color: var(--color-text-subtle);
+    font-size: var(--sl-text-xs);
+  }
+</style>

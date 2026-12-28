@@ -1,31 +1,74 @@
 ---
 title: Typography
-description: Type scale, line length, and readability guidelines for text.
+description: How Gamut's text styles, sizes, and fonts work together.
 tab: overview
 ---
 
-import StoryLink from '~/components/StoryLink.astro';
+import FontJobs from '~/components/typography/overview/FontJobs.astro';
+import LineHeights from '~/components/typography/overview/LineHeights.astro';
+import NextSteps from '~/components/NextSteps.astro';
+import SameOutline from '~/components/typography/overview/SameOutline.astro';
+import SmallScreens from '~/components/typography/overview/SmallScreens.astro';
+import TypeScale from '~/components/typography/overview/TypeScale.astro';
+import TypeScene from '~/components/typography/overview/TypeScene.astro';
 
-See [Typography tokens](/foundations/typography/tokens/) for how to reach `fontFamily`, `fontSize`, `fontWeight`, and `lineHeight` in code. This page covers the design guidance around using them. Gamut uses "Title" to distinguish its visual sizing from semantic heading levels — a `title-md` value doesn't necessarily mean `h2`; see [Text](/components/typography/text/) for how the two compose.
+Type in Gamut comes in 10 text styles: 6 for titles, from `title-xxl` to `title-xs`, and 4 for paragraphs, from `p-lg` to `p-xs`. Each style sets a size, a weight, and a line height together.
 
-For a live-rendered scale, see <StoryLink file="Text.stories.tsx" story="Variants">Text's `Variants` story</StoryLink> in Storybook, which renders each `variant` with its font size, rather than a static copy here.
+<TypeScene />
 
-## Line length
+Gamut components already set their own type, so you choose a style only for the text you add. See [Pick a text style](/foundations/typography/usage/#pick-a-text-style) for how to choose one.
 
-Line length — the number of characters per line — is a major factor in readability.
+## Why styles come as a set
 
-- Aim for 45–85 characters per line; 66 is the ideal for web text.
-- For most multi-line text areas, keep lines to an average of 66 characters, including spaces.
-- For multi-column layouts, don't exceed 50 characters per line, including spaces.
-- Adjust line length by changing the text size (to keep the same layout width) or the width of the text container (to keep the same type size) — whichever fits the design better.
+The right line height depends on the size of the text. Paragraphs are small and run for many lines, so they need space between lines to be easy to follow. Titles are large and short, so the same line height would pull them apart.
 
-## Alignment
+<LineHeights />
 
-- Left-align paragraphs by default — it's the easiest to read, and keeps layouts aligned to the grid.
-- If you must center-align a paragraph, keep the lines especially short and avoid high word counts.
-- Don't right-align text, except for numbers or equations.
-- Don't adjust letter spacing.
+Line height goes from 1.5 for paragraphs to 1.3 for most titles and 1.2 for the two largest. Titles are also heavier than paragraphs, so they stand out even when they're close in size. A text style keeps all three in step, so you don't have to work them out.
 
-## Line height
+## How the sizes relate
 
-Place type boxes on the 8px placement grid, the same as any other element.
+Each size is the one before it multiplied by a ratio, then rounded to an even number. The ratio grows with the text. Small sizes are close together, because an interface has many kinds of small text that differ only a little. The largest titles are far apart, so they stand out from everything else on the page.
+
+<TypeScale />
+
+The small sizes are already so close that another one between them would look like a mistake.
+
+### Large titles shrink on small screens
+
+`title-xxl` and `title-xl` have a second, smaller size for small screens. At its full size, only about 11 characters of a `title-xxl` title fit on a line on a phone, so even a short title runs to several lines.
+
+<SmallScreens />
+
+The other styles stay the same size on every screen, because they already fit.
+
+## Titles aren't heading levels
+
+A title style is how text looks. A heading level, such as `h2`, is the text's place in the page's structure, which people using a screen reader rely on to find their way around. You [choose the two separately](/foundations/typography/usage/#set-a-headings-level-and-look), so the same structure can look different from page to page.
+
+<SameOutline />
+
+## Three fonts
+
+Gamut has a font for each of three kinds of text:
+
+<FontJobs />
+
+Text styles don't include a font. They use Skillsoft Text unless you choose another one.
+
+## Next steps
+
+<NextSteps
+  items={[
+    {
+      title: 'Pick a text style',
+      href: '/foundations/typography/usage/',
+      text: 'Which style to use for each kind of text, and how to apply it.',
+    },
+    {
+      title: 'Look up a token',
+      href: '/foundations/typography/tokens/',
+      text: 'Every text style, size, weight, line height, and font.',
+    },
+  ]}
+/>

@@ -9,16 +9,13 @@
  * tokens themselves.
  *
  * Example shapes use the page's text color so they stay visible in both of
- * the site's color schemes. Color and border radius tokens have their own
- * tables, in `components/color/` and `components/border-radius/`.
+ * the site's color schemes. Color, border radius, and typography tokens have
+ * their own tables, in `components/color/`, `components/border-radius/`, and
+ * `components/typography/`.
  */
 import { theme, timing } from '@skillsoft/gamut-styles';
 
 type Token =
-  | 'fontFamily'
-  | 'fontSize'
-  | 'fontWeight'
-  | 'lineHeight'
   | 'spacing'
   | 'breakpoints'
   | 'elevation'
@@ -26,7 +23,6 @@ type Token =
 
 type Cell =
   | { kind: 'code'; values: string[] }
-  | { kind: 'text'; style: string; text: string }
   | { kind: 'shape'; style: string };
 
 interface Table {
@@ -44,61 +40,14 @@ const { token } = Astro.props;
 const code = (...values: string[]): Cell => ({ kind: 'code', values });
 
 // A valid accessor for a theme key: dot access for identifiers, brackets for
-// numeric keys like `fontSize[14]`, and quoted brackets for dash-case keys.
+// numeric keys like `spacing[16]`, and quoted brackets for dash-case keys.
 const path = (scale: string, id: string) => {
   if (/^\d+$/.test(id)) return `theme.${scale}[${id}]`;
   if (/^[A-Za-z_$][\w$]*$/.test(id)) return `theme.${scale}.${id}`;
   return `theme.${scale}['${id}']`;
 };
 
-const SAMPLE_TEXT = 'Example Text';
-const LONG_TEXT = `Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.`;
-
 const tables: Record<Token, () => Table> = {
-  fontFamily: () => ({
-    columns: ['Token', 'Path', 'Value', 'Example'],
-    rows: Object.entries(theme.fontFamily).map(([id, value]) => ({
-      id,
-      cells: [
-        code(path('fontFamily', id)),
-        code(value.split(',')[0]),
-        { kind: 'text', style: `font-family: ${value}`, text: SAMPLE_TEXT },
-      ],
-    })),
-  }),
-  fontSize: () => ({
-    columns: ['Token', 'Path', 'Value', 'Example'],
-    rows: Object.entries(theme.fontSize).map(([id, value]) => ({
-      id,
-      cells: [
-        code(path('fontSize', id)),
-        code(value),
-        { kind: 'text', style: `font-size: ${value}`, text: SAMPLE_TEXT },
-      ],
-    })),
-  }),
-  fontWeight: () => ({
-    columns: ['Token', 'Path', 'Value', 'Example'],
-    rows: Object.entries(theme.fontWeight).map(([id, value]) => ({
-      id,
-      cells: [
-        code(path('fontWeight', id)),
-        code(String(value)),
-        { kind: 'text', style: `font-weight: ${value}`, text: SAMPLE_TEXT },
-      ],
-    })),
-  }),
-  lineHeight: () => ({
-    columns: ['Token', 'Path', 'Value', 'Example'],
-    rows: Object.entries(theme.lineHeight).map(([id, value]) => ({
-      id,
-      cells: [
-        code(path('lineHeight', id)),
-        code(String(value)),
-        { kind: 'text', style: `line-height: ${value}`, text: LONG_TEXT },
-      ],
-    })),
-  }),
   spacing: () => ({
     columns: ['Token', 'Path', 'Value', 'Example'],
     rows: Object.entries(theme.spacing).map(([id, value]) => ({
@@ -184,11 +133,6 @@ const { columns, rows } = tables[token]();
                       </code>
                     </div>
                   ))}
-                {cell.kind === 'text' && (
-                  <div class="example-text" style={cell.style}>
-                    {cell.text}
-                  </div>
-                )}
                 {cell.kind === 'shape' && (
                   <div class="example-shape" style={cell.style} />
                 )}
@@ -268,10 +212,6 @@ const { columns, rows } = tables[token]();
      stacked paths and values. */
   .design-token-table td > * + * {
     margin-top: 0.25rem;
-  }
-
-  .example-text {
-    font-size: 1.25rem;
   }
 
   .example-shape {

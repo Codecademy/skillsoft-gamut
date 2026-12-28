@@ -1,0 +1,53 @@
+---
+/**
+ * Which style each level of titles has, for the page titles people start from.
+ * The levels come from the title rule: two styles smaller, then one at a time.
+ */
+import { titleLevels } from '~/lib/textStyles';
+
+import StyleName from '../StyleName.astro';
+
+import '../typeTable.css';
+
+const rows = [
+  { page: 'title-xxl', use: 'A landing page with a short title' },
+  { page: 'title-xl', use: 'A landing page with a longer title' },
+  { page: 'title-lg', use: 'Most product pages' },
+  { page: 'title-md', use: 'A product page where space is tight' },
+] as const;
+---
+
+<div class="type-table type-table-stacked">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Page title</th>
+        <th scope="col">Use it for</th>
+        <th scope="col">Titles under it</th>
+        <th scope="col">Titles under those</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map(({ page, use }) => (
+          <tr>
+            <td data-label="Page title">
+              <StyleName name={page} />
+            </td>
+            <td data-label="Use it for">{use}</td>
+            {titleLevels(page, 2).map((level, i) => (
+              <td data-label={i ? 'Titles under those' : 'Titles under it'}>
+                <StyleName name={level} />
+                {level === 'p-md' && (
+                  <span class="type-table-detail">
+                    with the <code>title</code> weight
+                  </span>
+                )}
+              </td>
+            ))}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

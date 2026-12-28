@@ -1,0 +1,28 @@
+---
+/**
+ * A paragraph in a card, aligned to the start or centered.
+ */
+import { textStyleCss } from '~/lib/textStyles';
+
+import '../typography.css';
+
+interface Props {
+  align: 'start' | 'center';
+}
+
+const { align } = Astro.props;
+---
+
+<div
+  class="type-surface type-aligned"
+  style={`${textStyleCss('p-md')}; text-align: ${align}`}
+>
+  Practice with real sales data. You’ll clean up a table, choose a chart that
+  fits it, and explain what the numbers say to someone who hasn’t seen them.
+</div>
+
+<style>
+  .type-aligned {
+    padding: 1.25rem;
+  }
+</style>

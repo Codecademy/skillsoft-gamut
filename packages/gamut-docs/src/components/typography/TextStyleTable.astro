@@ -1,0 +1,78 @@
+---
+/**
+ * The text styles on Typography > Tokens. Each row is an anchor named for its
+ * style (`#title-md`), so other pages can link to it. The name copies itself
+ * when clicked. The page includes `ColorIcons` once, for the copy icon.
+ */
+import { theme } from '@skillsoft/gamut-styles';
+
+import {
+  TEXT_STYLES,
+  type TextStyle,
+  textStyleCss,
+  textStyleNames,
+} from '~/lib/textStyles';
+
+import CopyCode from '../color/CopyCode.astro';
+
+import './typeTable.css';
+
+const rows = textStyleNames.map((name) => ({
+  name,
+  style: TEXT_STYLES[name] as TextStyle,
+}));
+---
+
+<div class="type-table type-table-stacked">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Style</th>
+        <th scope="col">Size</th>
+        <th scope="col">Weight</th>
+        <th scope="col">Line height</th>
+        <th scope="col">Default for</th>
+        <th scope="col">Example</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map(({ name, style }) => (
+          <tr id={name}>
+            <td>
+              <CopyCode value={name} />
+            </td>
+            <td data-label="Size">
+              {style.size}px
+              {style.smallSize && (
+                <span class="type-table-detail">
+                  {style.smallSize}px below <code>sm</code>
+                </span>
+              )}
+            </td>
+            <td data-label="Weight">
+              <code>{style.weight}</code>
+              <span class="type-table-detail">
+                {theme.fontWeight[style.weight]}
+              </span>
+            </td>
+            <td data-label="Line height">
+              <code>{style.lineHeight}</code>
+              <span class="type-table-detail">
+                {theme.lineHeight[style.lineHeight]}
+              </span>
+            </td>
+            <td data-label="Default for">
+              {style.tag ? <code>{style.tag}</code> : 'No tag'}
+            </td>
+            <td class="type-table-example">
+              <span aria-hidden="true" style={textStyleCss(name)}>
+                Aa
+              </span>
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

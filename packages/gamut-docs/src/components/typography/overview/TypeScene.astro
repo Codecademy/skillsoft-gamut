@@ -1,0 +1,128 @@
+---
+/**
+ * The opening picture on Typography > Overview: a course page, with a label for
+ * each part's text style. Its text is at full size.
+ *
+ * It has to follow the page's own rules, so keep these if you change it:
+ *
+ * - The section title is two styles under the page title, and the card titles are
+ *   one under that.
+ * - A paragraph right under the page title would be `p-lg`, so there isn't one.
+ *
+ * The drawing is hidden from screen readers, which get the parts as a list.
+ */
+import { textStyleCss } from '~/lib/textStyles';
+
+import SiteModeRoles from '../../SiteModeRoles.astro';
+
+import '../../color/overview/figure.css';
+import '../../exampleComponents.css';
+import '../typography.css';
+
+const parts = [
+  { name: 'Page title', style: 'title-lg' },
+  { name: 'Section title', style: 'title-sm' },
+  { name: 'Body text', style: 'p-md' },
+  { name: 'Card titles', style: 'title-xs' },
+  { name: 'Card metadata', style: 'p-sm' },
+] as const;
+
+const lessons = [
+  { title: 'Read a chart', text: '12 minutes' },
+  { title: 'Clean up data', text: '20 minutes' },
+];
+---
+
+<SiteModeRoles />
+<figure class="color-figure not-content">
+  <div class="type-canvas site-mode" data-gamut-theme="gamut" aria-hidden="true">
+    <div class="type-surface type-scene">
+      <div class="type-scene-part">
+        <span style={textStyleCss('title-lg')}>Working with data</span>
+        <span class="type-label">title-lg</span>
+      </div>
+      <div class="type-scene-section">
+        <div class="type-scene-part">
+          <span style={textStyleCss('title-sm')}>Lessons</span>
+          <span class="type-label">title-sm</span>
+        </div>
+        <div class="type-scene-part">
+          <span style={textStyleCss('p-md')}>
+            Take them in any order. Each one ends with a short quiz.
+          </span>
+          <span class="type-label">p-md</span>
+        </div>
+      </div>
+      <div class="type-scene-cards">
+        {
+          lessons.map(({ title, text }) => (
+            <div class="type-scene-card">
+              <div class="type-scene-part">
+                <span style={textStyleCss('title-xs')}>{title}</span>
+                <span class="type-label">title-xs</span>
+              </div>
+              <div class="type-scene-part">
+                <span class="type-subtle" style={textStyleCss('p-sm')}>
+                  {text}
+                </span>
+                <span class="type-label">p-sm</span>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+  <ul class="sr-only">
+    {parts.map(({ name, style }) => <li>{name}: {style}</li>)}
+  </ul>
+  <figcaption>
+    Each label names a text style. The page title is the largest, and the titles
+    get smaller for the section and for the cards inside it.
+  </figcaption>
+</figure>
+
+<style>
+  .type-scene {
+    display: grid;
+    gap: 1.5rem;
+    background: var(--color-surface-default);
+  }
+
+  .type-scene-part {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .type-scene-section {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .type-scene-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+    gap: 1rem;
+  }
+
+  .type-scene-card {
+    display: grid;
+    gap: 0.25rem;
+    padding: 1rem;
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--example-radius-lg);
+    background: var(--color-surface-raised);
+  }
+
+  @container color-figure (max-width: 30rem) {
+    .type-canvas {
+      padding: 1rem;
+    }
+
+    .type-scene {
+      padding: 1rem;
+    }
+  }
+</style>

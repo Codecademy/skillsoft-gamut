@@ -1,0 +1,58 @@
+---
+/**
+ * A quiz question that wraps to two lines, in `title-xs` or with only its size
+ * set, so it keeps the weight and line height of body text.
+ */
+import { TEXT_STYLES, textStyleCss } from '~/lib/textStyles';
+
+import '../typography.css';
+
+interface Props {
+  sizeOnly?: boolean;
+}
+
+const { sizeOnly = false } = Astro.props;
+
+const question = sizeOnly
+  ? `font-size: ${TEXT_STYLES['title-xs'].size / 16}rem; line-height: 1.5`
+  : textStyleCss('title-xs');
+
+const answers = ['A line chart', 'A pie chart'];
+---
+
+<div class="type-surface type-quiz">
+  <span style={question}>Which chart shows change over time?</span>
+  <span class="type-quiz-answers" style={textStyleCss('p-md')}>
+    {answers.map((answer) => <span>{answer}</span>)}
+  </span>
+</div>
+
+<style>
+  .type-quiz {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+    height: 100%;
+    padding: 1.25rem;
+  }
+
+  .type-quiz-answers {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .type-quiz-answers span {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .type-quiz-answers span::before {
+    content: '';
+    box-sizing: border-box;
+    width: 1rem;
+    height: 1rem;
+    border: 1px solid var(--color-border-default);
+    border-radius: 50%;
+  }
+</style>

@@ -1,0 +1,19 @@
+---
+/**
+ * The name of a text style, for a table in page content. Starlight breaks inline
+ * code at a hyphen in a narrow column, and this keeps the name whole.
+ */
+import type { TextStyleName } from '~/lib/textStyles';
+
+interface Props {
+  name: TextStyleName;
+}
+---
+
+<code class="type-style-name">{Astro.props.name}</code>
+
+<style>
+  .type-style-name {
+    white-space: nowrap;
+  }
+</style>

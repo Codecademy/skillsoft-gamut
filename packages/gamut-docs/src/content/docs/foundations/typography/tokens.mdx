@@ -1,33 +1,65 @@
 ---
 title: 'Typography: Tokens'
-description: The font family, font size, font weight, and line height tokens.
+description: Every text style, font size, weight, line height, and font in the Gamut theme, with its value.
 tab: tokens
 ---
 
-import DesignTokenTable from '~/components/DesignTokenTable.astro';
+import ColorIcons from '~/components/color/ColorIcons.astro';
+import TextStyleTable from '~/components/typography/TextStyleTable.astro';
+import TypeTokenTable from '~/components/typography/TypeTokenTable.astro';
 
-For guidance on using these tokens in designs, see the [Typography overview](/foundations/typography/).
+## Text styles
 
-## Font family
+A text style is a `variant` of [Text](/components/typography/text/), such as `<Text variant="title-md">`. It sets a size, a weight, and a line height. To choose one, see [Pick a text style](/foundations/typography/usage/#pick-a-text-style).
 
-**Key**: `fontFamily`
+Click a style's name to copy it. The size's token is its number of pixels, such as `28`.
 
-<DesignTokenTable token="fontFamily" />
+<TextStyleTable />
 
-## Font size
+**Default for** is the tag that uses the style when `Text` has no `variant`. The small-screen sizes apply below the `sm` [breakpoint](/foundations/layout/tokens/), which is 768px.
 
-**Key**: `fontSize`
+## Single tokens
 
-<DesignTokenTable token="fontSize" />
+A text style already sets a size, a weight, and a line height, so you need these only for text that can't use one, or to change the weight or the font. See [Apply a text style in code](/foundations/typography/usage/#apply-a-text-style-in-code).
 
-## Font weight
+A typography token is written differently depending on where you use it:
 
-**Key**: `fontWeight`
+- [System props](/foundations/system-props/prop-groups/typography/): `fontSize={16}`, `fontWeight="title"`, `lineHeight="base"`, or `fontFamily="accent"`
+- `css()`, with the same names and values: `css({ fontSize: 16, fontWeight: 'title' })`
+- Emotion templates, from the theme's `fontSize`, `fontWeight`, `lineHeight`, and `fontFamily` keys: `theme.fontSize[16]` or `theme.fontWeight.title`
 
-<DesignTokenTable token="fontWeight" />
+Typography tokens don't have CSS variables.
 
-## Line height
+### Font size
 
-**Key**: `lineHeight`
+A size token is named for its size in pixels. Its value is in `rem`, so text also grows with the browser's font size setting.
 
-<DesignTokenTable token="lineHeight" />
+<TypeTokenTable kind="size" />
+
+#### Small-screen sizes
+
+Two text styles change to these sizes below the `sm` breakpoint. They aren't steps in the scale, so use them only for that.
+
+<TypeTokenTable kind="small-size" />
+
+### Font weight
+
+Text styles use only `base` and `title`. The rest are other names for the same weights, plus `700`, which no text style uses.
+
+<TypeTokenTable kind="weight" />
+
+### Line height
+
+A line height is a multiple of the font size.
+
+<TypeTokenTable kind="line-height" />
+
+### Font family
+
+Text styles don't set a font. Text is in `base` unless you set another one.
+
+<TypeTokenTable kind="family" />
+
+{/* Styles only. It's last because an element before the first heading adds a gap under the tabs. */}
+
+<ColorIcons />

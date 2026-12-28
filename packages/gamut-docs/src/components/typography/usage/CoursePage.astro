@@ -1,0 +1,60 @@
+---
+/**
+ * A course page with a title and two sections, for the title pairs. The section
+ * titles are in the style they're given. With `tags`, each title shows its tag.
+ */
+import { textStyleCss, type TextStyleName } from '~/lib/textStyles';
+
+import '../typography.css';
+
+interface Props {
+  section?: TextStyleName;
+  tags?: [title: string, section: string];
+}
+
+const { section = 'title-sm', tags } = Astro.props;
+
+const titles = [
+  { text: 'Data skills', style: 'title-lg', tag: tags?.[0] },
+  { text: 'Lessons', style: section, tag: tags?.[1] },
+  { text: 'Your notes', style: section, tag: tags?.[1] },
+] as const;
+---
+
+<div class="type-surface type-course">
+  {
+    titles.map(({ text, style, tag }) => (
+      <div class="type-course-part">
+        <span class="type-course-title">
+          <span style={textStyleCss(style)}>{text}</span>
+          {tag && <span class="type-label">{tag}</span>}
+        </span>
+        <span class="type-bar" />
+        <span class="type-bar" style="width: 70%" />
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .type-course {
+    display: grid;
+    align-content: start;
+    gap: 1.25rem;
+    height: 100%;
+    padding: 1.25rem;
+    background: var(--color-surface-default);
+  }
+
+  .type-course-part {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .type-course-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+</style>

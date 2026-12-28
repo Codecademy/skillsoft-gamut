@@ -1,0 +1,85 @@
+---
+/**
+ * A large title with a paragraph's line height, and with its own. Each line has a
+ * band as tall as the line, so the difference shows.
+ */
+import { theme } from '@skillsoft/gamut-styles';
+
+import { TEXT_STYLES } from '~/lib/textStyles';
+
+import SiteModeRoles from '../../SiteModeRoles.astro';
+
+import '../../color/overview/figure.css';
+import '../../exampleComponents.css';
+import '../typography.css';
+
+const { size, weight, lineHeight } = TEXT_STYLES['title-xl'];
+const { fontWeight } = theme;
+
+const titles = [
+  { label: 'A paragraph’s line height', value: theme.lineHeight.base },
+  { label: 'A large title’s line height', value: theme.lineHeight[lineHeight] },
+];
+
+const lines = ['Read any', 'chart'];
+---
+
+<SiteModeRoles />
+<figure class="color-figure not-content">
+  <div
+    class="color-compare color-compare-sunken site-mode"
+    data-gamut-theme="gamut"
+  >
+    {
+      titles.map(({ label, value }) => (
+        <div class="color-compare-item">
+          <p class="color-figure-label">
+            <strong>
+              {label}, {value}
+            </strong>
+          </p>
+          <div class="type-surface type-lines" aria-hidden="true">
+            {lines.map((line) => (
+              <span
+                style={`font-size: ${
+                  size / 16
+                }rem; font-weight: ${fontWeight[weight]}; line-height: ${value}`}
+              >
+                {line}
+              </span>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+  <figcaption>
+    The same title at the same size. Each band is as tall as its line. The taller
+    lines leave a gap that splits the title in two, and the shorter ones hold it
+    together.
+  </figcaption>
+</figure>
+
+<style>
+  .type-lines {
+    display: grid;
+    align-content: center;
+    gap: 2px;
+    height: 12rem;
+    padding: 1rem;
+  }
+
+  .type-lines span {
+    display: block;
+    padding-inline: 0.5rem;
+    background: var(--color-surface-sunken);
+    white-space: nowrap;
+    forced-color-adjust: none;
+  }
+
+  @container color-figure (max-width: 20rem) {
+    .type-lines {
+      padding: 0.5rem;
+    }
+  }
+</style>
