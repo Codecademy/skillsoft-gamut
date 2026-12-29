@@ -450,3 +450,16 @@
   /* title-xs */
   font-size: 1.25rem;
 }
+
+/*
+ * Line length. Running text stops at 60ch, which averages under 80 characters
+ * a line in Skillsoft Text. Everything else, such as tables, code blocks and
+ * story embeds, keeps the full column. A list that holds one of those keeps it
+ * too, and only the paragraphs inside it are limited.
+ */
+.sl-markdown-content
+  :is(p, dl, :is(ul, ol):not(:has(pre, table, figure, iframe, img, video))):not(
+    :where(.not-content, .not-content *, table *)
+  ) {
+  max-width: 60ch;
+}
