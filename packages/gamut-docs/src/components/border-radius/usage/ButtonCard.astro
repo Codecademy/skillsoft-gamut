@@ -10,14 +10,14 @@ interface Props {
 const { radius } = Astro.props;
 ---
 
-<div class="course-card" style={`--radius: var(--example-radius-${radius})`}>
+<div class="button-card" style={`--radius: var(--example-radius-${radius})`}>
   <strong>Reading data</strong>
-  <span class="course-card-helper">4 of 6 lessons done</span>
-  <span class="course-card-button">Resume</span>
+  <span class="button-card-helper">4 of 6 lessons done</span>
+  <span class="button-card-button">Resume</span>
 </div>
 
 <style>
-  .course-card {
+  .button-card {
     display: grid;
     justify-items: start;
     padding: 1rem;
@@ -26,11 +26,11 @@ const { radius } = Astro.props;
     background: var(--color-surface-raised);
   }
 
-  .course-card-helper {
+  .button-card-helper {
     color: var(--color-text-subtle);
   }
 
-  .course-card-button {
+  .button-card-button {
     margin-top: 0.75rem;
     padding: 0.5rem 1rem;
     border-radius: var(--example-radius-md);

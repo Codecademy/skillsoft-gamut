@@ -4,10 +4,11 @@ description: Pick a border radius token for a custom element, apply it in code, 
 tab: usage
 ---
 
+import ButtonCard from '~/components/border-radius/usage/ButtonCard.astro';
 import ButtonCorner from '~/components/border-radius/ButtonCorner.astro';
-import CourseCard from '~/components/border-radius/usage/CourseCard.astro';
 import DoDont from '~/components/DoDont.astro';
 import ImageCard from '~/components/border-radius/usage/ImageCard.astro';
+import NestedPaddingTable from '~/components/border-radius/usage/NestedPaddingTable.astro';
 import PanelScreen from '~/components/border-radius/PanelScreen.astro';
 import ShortestSide from '~/components/border-radius/usage/ShortestSide.astro';
 
@@ -25,8 +26,8 @@ Measure the element's shortest side, then use the token whose range it's in.
   doText="The card is about 125px tall, so it's `lg`. The button is under 64px, so it's `md`."
   dontText="The card is `sm`, which is for elements up to 24px, so the button looks rounder than the card."
 >
-  <CourseCard slot="do" radius="lg" />
-  <CourseCard slot="dont" radius="sm" />
+  <ButtonCard slot="do" radius="lg" />
+  <ButtonCard slot="dont" radius="sm" />
 </DoDont>
 
 Two kinds of corners don't go by size: [flush corners](#square-flush-corners) are square, and [pills and circles](#make-a-pill-or-a-circle) use `full`.
@@ -47,7 +48,7 @@ On a Gamut layout component, such as [Box](/components/containers/boxes/box/), u
 ```tsx
 import { Box } from '@skillsoft/gamut';
 
-const CoursePanel = ({ children }) => (
+const Panel = ({ children }) => (
   <Box bg="surface-raised" borderRadius="xl" p={16}>
     {children}
   </Box>
@@ -59,7 +60,7 @@ In an Emotion style, read the token from the theme:
 ```tsx
 import styled from '@emotion/styled';
 
-const CoursePanel = styled.div`
+const Panel = styled.div`
   border-radius: ${({ theme }) => theme.borderRadii.xl};
 `;
 ```
@@ -73,7 +74,7 @@ A corner is flush when it sits in a corner of the screen or against the layout a
 ```tsx
 import { Box } from '@skillsoft/gamut';
 
-const NotesPanel = ({ children }) => (
+const SidePanel = ({ children }) => (
   <Box
     bg="surface-raised"
     borderRadiusLeft="xl"
@@ -108,7 +109,7 @@ An image along the top of a card is flush with the card's edges. Its square corn
 ```tsx
 import { Box } from '@skillsoft/gamut';
 
-const CourseCard = ({ children, image }) => (
+const ImageCard = ({ children, image }) => (
   <Box bg="surface-raised" borderRadius="lg" overflow="hidden">
     <img alt="" src={image} width="100%" />
     <Box p={16}>{children}</Box>
@@ -135,17 +136,6 @@ When something rounded sits in the corner of a rounded element, such as a button
 - **The inner token is smaller:** the outer radius minus the inner radius. An `md` button (8px) in an `xl` panel (24px) needs 16px.
 - **Both tokens are the same:** the radius itself. An `lg` card (16px) in an `lg` section needs 16px. The gap can't be even here, so this leaves enough space for them to look like separate shapes.
 
-```tsx
-import { Box, FillButton } from '@skillsoft/gamut';
-
-const CoursePanel = ({ children }) => (
-  <Box bg="surface-raised" borderRadius="xl" p={16}>
-    {children}
-    <FillButton>Start</FillButton>
-  </Box>
-);
-```
-
 <DoDont
   doText="The `xl` panel has 16px of padding, so the gap is the same width around the corner."
   dontText="The `xl` panel has 8px of padding, so the gap gets narrower at the corner."
@@ -154,9 +144,11 @@ const CoursePanel = ({ children }) => (
   <ButtonCorner slot="dont" radius="xl" padding={8} />
 </DoDont>
 
-More padding is fine. If the result isn't a spacing token, use the next one up. See [Nested corners](/foundations/border-radius/tokens/#nested-corners) for the padding each pair of tokens needs.
+For other pairs of tokens, find the outer element's row, then the inner element's column. The number is the least padding to use, rounded up to a spacing token. For `16px`, set `p={16}`.
 
-This is only for elements near a corner. If an element touches the edge, with no padding at all, [clip its corners](#clip-flush-corners-in-a-rounded-element) instead.
+<NestedPaddingTable />
+
+More padding is fine. These amounts are only for elements near a corner. If an element touches the edge, with no padding at all, [clip its corners](#clip-flush-corners-in-a-rounded-element) instead.
 
 ## Make a pill or a circle
 
