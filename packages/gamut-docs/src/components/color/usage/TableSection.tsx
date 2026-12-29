@@ -23,13 +23,13 @@ const Scope = styled.div(
   }
 );
 
-const lessons = [
+const rows = [
   { name: 'Read a table', finished: 'Monday' },
   { name: 'Filter rows', finished: 'Tuesday' },
   { name: 'Join tables', finished: 'Friday' },
 ];
 
-export const FinishedLessons = ({
+export const TableSection = ({
   section: Section = Background,
 }: {
   section?: typeof Background | typeof Box;
@@ -48,11 +48,11 @@ export const FinishedLessons = ({
                 { header: 'Finished', key: 'finished', size: 'sm' },
               ]}
               disableContainerQuery
-              id={`finished-${
+              id={`table-section-${
                 Section === Background ? 'background' : 'box'
               }-${mode}`}
               idKey="name"
-              rows={lessons}
+              rows={rows}
               scrollable={false}
             />
           </Section>
@@ -63,4 +63,4 @@ export const FinishedLessons = ({
 );
 
 /* MDX can't pass a component from one framework to another as a prop. */
-export const FinishedLessonsInBox = () => <FinishedLessons section={Box} />;
+export const TableSectionInBox = () => <TableSection section={Box} />;
