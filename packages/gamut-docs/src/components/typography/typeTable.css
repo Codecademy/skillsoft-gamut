@@ -85,7 +85,7 @@
     border: 0;
   }
 
-  .type-table-stacked td:first-child {
+  .type-table-stacked tr:has(.type-table-example) td:first-child {
     align-self: center;
   }
 

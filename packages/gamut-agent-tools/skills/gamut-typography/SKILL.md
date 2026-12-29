@@ -48,7 +48,7 @@ Tokens: `base` (1.5), `spacedTitle` (1.3), `title` (1.2). Prefer tokens over raw
 
 ## Line length
 
-Aim for about 66 characters per line in paragraphs, and stay between 45 and 75. The range is the same in columns. `maxWidth="50ch"` fits about 66 characters in Skillsoft Text.
+Keep paragraph lines between 45 and 80 characters on average. `maxWidth="60ch"` averages about 80 characters a line in Skillsoft Text.
 
 ## Accessing typography tokens
 
@@ -88,5 +88,6 @@ Do not blindly apply to Percipio without brand guidance.
 
 - `<Text as="h1">` … `<Text as="h6">` gets default heading styles: each tag maps to the same scale as `variant="title-xxl"` … `variant="title-xs"` (`h1` largest through `h6` smallest). Plain `<Text>` defaults to `as="span"` (inherits font size).
 - Set `variant` on every heading, so it looks right whatever its level is — e.g. `<Text as="h2" variant="title-sm">`. Don't set `fontSize` instead, because it leaves the weight and line height as they were.
-- Start with the page title (`title-lg` on most product pages). Make the titles under it two styles smaller, then go down one style for each level. Below `title-xs`, use the 16px paragraph variant with `fontWeight="title"`.
+- Start with the page title (`title-lg` on most product pages). Make the titles under it two styles smaller, then go down one style for each level. Below `title-xs`, keep going down to the 18px and then the 16px paragraph variant, with `fontWeight="title"`.
+- Pick a paragraph variant by the text's job: 18px for a short introduction under a page title, 16px for body text, 14px for supporting text of up to a few lines (captions, metadata), and 12px for supporting text in a compact space, usually one line (form errors, chart axis labels). Use 12px sparingly. If you aren't sure, use 14px.
 - Still pick `h1`–`h6` for document structure and assistive tech; overrides are for intentional divergence between semantics and appearance.

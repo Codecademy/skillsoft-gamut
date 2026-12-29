@@ -11,6 +11,7 @@ import {
   type TextStyle,
   textStyleCss,
   textStyleNames,
+  toRem,
 } from '~/lib/textStyles';
 
 import CopyCode from '../color/CopyCode.astro';
@@ -43,10 +44,14 @@ const rows = textStyleNames.map((name) => ({
               <CopyCode value={name} />
             </td>
             <td data-label="Size">
-              {style.size}px
+              <code>{style.size}</code>
+              <span class="type-table-detail">{toRem(style.size)}</span>
               {style.smallSize && (
-                <span class="type-table-detail">
-                  {style.smallSize}px below <code>sm</code>
+                <span class="type-table-small">
+                  <code>{style.smallSize}</code>
+                  <span class="type-table-detail">
+                    {toRem(style.smallSize)} below <code>sm</code>
+                  </span>
                 </span>
               )}
             </td>
@@ -63,7 +68,7 @@ const rows = textStyleNames.map((name) => ({
               </span>
             </td>
             <td data-label="Default for">
-              {style.tag ? <code>{style.tag}</code> : 'No tag'}
+              {style.tag ? <code>{style.tag}</code> : 'None'}
             </td>
             <td class="type-table-example">
               <span aria-hidden="true" style={textStyleCss(name)}>
@@ -76,3 +81,10 @@ const rows = textStyleNames.map((name) => ({
     </tbody>
   </table>
 </div>
+
+<style>
+  .type-table-small {
+    display: block;
+    margin-top: 0.5rem !important;
+  }
+</style>

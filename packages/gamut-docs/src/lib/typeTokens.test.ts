@@ -7,11 +7,10 @@ import {
   fontSizes,
   fontWeights,
   lineHeights,
-  smallFontSizes,
 } from './typeTokens';
 
-const tokens = (rows: { token: string }[]) =>
-  rows.map(({ token }) => token).sort();
+const tokens = (rows: { tokens: string[] }[]) =>
+  rows.flatMap((row) => row.tokens).sort();
 
 describe('type tokens', () => {
   it('lists every weight, line height, and font in the theme', () => {
@@ -20,57 +19,42 @@ describe('type tokens', () => {
     expect(tokens(fontFamilies)).toEqual(Object.keys(theme.fontFamily).sort());
   });
 
-  /* The theme gets the sizes in PR 117. */
-  it.runIf('62' in theme.fontSize)('lists every size in the theme', () => {
-    expect(
-      Object.fromEntries(
-        [...fontSizes, ...smallFontSizes].map(({ token, value }) => [
-          token,
-          value,
-        ])
-      )
-    ).toEqual(theme.fontSize);
-  });
-
   it('gives each row its own anchor', () => {
     const ids = [
       ...Object.keys(TEXT_STYLES),
-      ...[
-        fontSizes,
-        smallFontSizes,
-        fontWeights,
-        lineHeights,
-        fontFamilies,
-      ].flatMap((rows) => rows.map(({ id }) => id)),
+      ...[...fontSizes, ...fontWeights, ...lineHeights, ...fontFamilies].map(
+        ({ id }) => id
+      ),
     ];
     expect(new Set(ids).size).toBe(ids.length);
   });
 });
 
 describe('fontSizes', () => {
-  it('has a size for each text style, in rem', () => {
-    expect(fontSizes).toHaveLength(Object.keys(TEXT_STYLES).length);
-    expect(fontSizes.at(-1)).toEqual({
-      token: '12',
-      id: 'font-size-12',
-      value: '0.75rem',
-      text: 'p-xs',
-    });
+  it('goes from largest to smallest, with the small-screen sizes', () => {
+    expect(fontSizes.map(({ tokens: [token] }) => token)).toEqual(
+      '62 50 46 42 34 28 24 20 18 16 14 12'.split(' ')
+    );
   });
 
-  it('lists the small-screen sizes apart', () => {
-    expect(smallFontSizes.map(({ token, text }) => [token, text])).toEqual([
-      ['50', 'title-xxl'],
-      ['42', 'title-xl'],
-    ]);
+  it('has the value in rem and the text style that uses it', () => {
+    expect(fontSizes[1]).toEqual({
+      tokens: ['50'],
+      id: 'font-size-50',
+      value: '3.125rem',
+      styles: 'title-xxl on small screens',
+    });
   });
 });
 
 describe('fontWeights', () => {
-  it('starts with the two that text styles use', () => {
-    expect(fontWeights.slice(0, 2).map(({ token }) => token)).toEqual([
-      'base',
-      'title',
+  it('has a row for each weight, with every name for it', () => {
+    expect(
+      fontWeights.map(({ tokens, value, styles }) => [value, tokens, styles])
+    ).toEqual([
+      ['400', ['base', '400'], 'p-lg to p-xs'],
+      ['500', ['title', 'bold', '500'], 'title-xxl to title-xs'],
+      ['700', ['700'], 'None'],
     ]);
   });
 });
@@ -78,7 +62,7 @@ describe('fontWeights', () => {
 describe('lineHeights', () => {
   it('names the text styles that use each one', () => {
     const uses = Object.fromEntries(
-      lineHeights.map(({ token, text }) => [token, text])
+      lineHeights.map(({ tokens: [token], styles }) => [token, styles])
     );
     expect(uses).toEqual({
       base: 'p-lg to p-xs',
@@ -91,7 +75,7 @@ describe('lineHeights', () => {
 describe('fontFamilies', () => {
   it('shows the first font in the stack', () => {
     expect(fontFamilies[0]).toMatchObject({
-      token: 'base',
+      tokens: ['base'],
       value: 'Skillsoft Text',
     });
   });

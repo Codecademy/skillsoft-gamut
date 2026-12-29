@@ -62,6 +62,9 @@ export const SCALE_RANGES: ScaleRange[] = [
   { from: 'title-lg', to: 'title-xxl', ratio: 4 / 3, label: '1.333' },
 ];
 
+/* A size token's value. */
+export const toRem = (size: number) => `${size / 16}rem`;
+
 interface CssOptions {
   /* The size for small screens, for the styles that have one. */
   small?: boolean;
@@ -77,21 +80,19 @@ export const textStyleCss = (
 ) => {
   const style: TextStyle = TEXT_STYLES[name];
   const size = (small && style.smallSize) || style.size;
-  const fontSize = screen
-    ? `calc(${size} / ${screen} * 100cqi)`
-    : `${size / 16}rem`;
+  const fontSize = screen ? `calc(${size} / ${screen} * 100cqi)` : toRem(size);
   const weight = theme.fontWeight[style.weight];
   const lineHeight = theme.lineHeight[style.lineHeight];
   return `font-size: ${fontSize}; font-weight: ${weight}; line-height: ${lineHeight}`;
 };
 
-/* The styles for the levels of titles under a page title. The first level is two
-   styles smaller, and each one after it is one smaller. Below `title-xs`, every
-   level is `p-md`, which gets the `title` weight. */
+/* The styles for the titles under a page title. Section titles are two styles
+   smaller, and the titles inside them are one smaller each time. Under
+   `title-xs` they're `p-lg` and then `p-md`, which get the `title` weight. */
 export const titleLevels = (page: TextStyleName, count: number) => {
   const start = textStyleNames.indexOf(page) + 2;
   return Array.from({ length: count }, (_, i): TextStyleName => {
-    const name = textStyleNames[start + i];
-    return name?.startsWith('title-') ? name : 'p-md';
+    const smallest = textStyleNames.indexOf('p-md');
+    return textStyleNames[Math.min(start + i, smallest)];
   });
 };

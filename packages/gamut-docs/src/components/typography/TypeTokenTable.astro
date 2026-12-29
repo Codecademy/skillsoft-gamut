@@ -1,7 +1,7 @@
 ---
 /**
  * One kind of token on Typography > Tokens. Each row is an anchor named for its
- * kind and token (`#font-size-16`), so other pages can link to it. The name
+ * kind and token (`#line-height-base`), so other pages can link to it. The name
  * copies itself when clicked. The page includes `ColorIcons` once, for the copy
  * icon.
  */
@@ -10,7 +10,6 @@ import {
   fontSizes,
   fontWeights,
   lineHeights,
-  smallFontSizes,
   type TypeToken,
 } from '~/lib/typeTokens';
 
@@ -19,15 +18,13 @@ import CopyCode from '../color/CopyCode.astro';
 import './typeTable.css';
 
 interface Props {
-  kind: 'size' | 'small-size' | 'weight' | 'line-height' | 'family';
+  kind: 'size' | 'weight' | 'line-height' | 'family';
 }
 
 interface Table {
   rows: TypeToken[];
   /* The heading over the token's value. */
   value: string;
-  /* The heading over `text`. */
-  text?: string;
   /* The CSS for the row's example. */
   example?: (row: TypeToken) => string;
   /* Two lines, to show the space between them. */
@@ -35,8 +32,7 @@ interface Table {
 }
 
 const TABLES: Record<Props['kind'], Table> = {
-  size: { rows: fontSizes, value: 'Value', text: 'Text style' },
-  'small-size': { rows: smallFontSizes, value: 'Value', text: 'Text style' },
+  size: { rows: fontSizes, value: 'Value' },
   weight: {
     rows: fontWeights,
     value: 'Value',
@@ -45,22 +41,23 @@ const TABLES: Record<Props['kind'], Table> = {
   'line-height': {
     rows: lineHeights,
     value: 'Value',
-    text: 'Text styles',
     example: ({ value }) => `line-height: ${value}`,
     tall: true,
   },
   family: {
     rows: fontFamilies,
     value: 'Font',
-    example: ({ token }) =>
-      `font-family: ${fontFamilies.find((row) => row.token === token)?.stack}`,
+    example: ({ id }) =>
+      `font-family: ${fontFamilies.find((row) => row.id === id)?.stack}`,
   },
 };
 
-const { rows, value, text, example, tall } = TABLES[Astro.props.kind];
+const { rows, value, example, tall } = TABLES[Astro.props.kind];
+
+const hasStyles = rows.some(({ styles }) => styles);
 
 /* With both, a row is too wide for a phone. */
-const stacked = Boolean(text && example);
+const stacked = Boolean(hasStyles && example);
 
 /* The names in a range such as `p-lg to p-xs` are code. Splitting on a capture
    group puts them at the odd indexes. */
@@ -73,7 +70,7 @@ const parts = (range = '') => range.split(/([a-z]+-[a-z]+)/);
       <tr>
         <th scope="col">Token</th>
         <th scope="col">{value}</th>
-        {text && <th scope="col">{text}</th>}
+        {hasStyles && <th scope="col">Text styles</th>}
         {example && <th scope="col">Example</th>}
       </tr>
     </thead>
@@ -82,12 +79,16 @@ const parts = (range = '') => range.split(/([a-z]+-[a-z]+)/);
         rows.map((row) => (
           <tr id={row.id}>
             <td>
-              <CopyCode value={row.token} />
+              <span class="type-table-tokens">
+                {row.tokens.map((token) => (
+                  <CopyCode value={token} />
+                ))}
+              </span>
             </td>
             <td data-label={value}>{row.value}</td>
-            {text && (
-              <td data-label={text}>
-                {parts(row.text).map((part, i) =>
+            {hasStyles && (
+              <td data-label="Text styles">
+                {parts(row.styles).map((part, i) =>
                   i % 2 ? <code class="type-table-name">{part}</code> : part
                 )}
               </td>
@@ -96,15 +97,10 @@ const parts = (range = '') => range.split(/([a-z]+-[a-z]+)/);
               <td class="type-table-example">
                 <span
                   aria-hidden="true"
+                  class:list={{ 'type-table-tall': tall }}
                   style={`display: inline-block; ${example(row)}`}
                 >
-                  Read a chart
-                  {tall && (
-                    <>
-                      <br />
-                      and explain it
-                    </>
-                  )}
+                  The quick brown fox{tall && ' jumps over the lazy dog'}
                 </span>
               </td>
             )}
@@ -114,3 +110,15 @@ const parts = (range = '') => range.split(/([a-z]+-[a-z]+)/);
     </tbody>
   </table>
 </div>
+
+<style>
+  .type-table-tokens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+
+  .type-table-tall {
+    max-width: 12rem;
+  }
+</style>

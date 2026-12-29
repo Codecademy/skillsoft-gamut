@@ -1,87 +1,91 @@
 /*
- * What Typography > Tokens lists under the text styles. Weights, line heights,
- * and fonts come from the theme, so they change when the tokens do.
+ * The single tokens on Typography > Tokens. Weights, line heights, and fonts come
+ * from the theme, so they change when the tokens do.
  *
  * TODO (GMT-1893): the sizes come from `TEXT_STYLES`, because the theme doesn't
  * have them until PR 117 merges. Once it has, read them from `theme.fontSize`.
  */
 import { theme } from '@skillsoft/gamut-styles';
 
-import { TEXT_STYLES, type TextStyle, textStyleNames } from './textStyles';
+import {
+  TEXT_STYLES,
+  type TextStyle,
+  textStyleNames,
+  toRem,
+} from './textStyles';
 
 export interface TypeToken {
-  token: string;
-  /* The row's anchor, such as `font-size-16`. */
+  /* More than one when they have the same value. */
+  tokens: string[];
+  /* The row's anchor, such as `font-weight-500`. */
   id: string;
   value: string;
-  /* What else the row says, such as the text styles that use the token. */
-  text?: string;
+  /* The text styles that use the token, if the table lists them. */
+  styles?: string;
 }
 
-const px = (size: number) => ({
-  token: String(size),
-  id: `font-size-${size}`,
-  value: `${size / 16}rem`,
-});
-
-const styles = textStyleNames.map((name): TextStyle & { name: string } => ({
-  name,
-  ...TEXT_STYLES[name],
-}));
-
-export const fontSizes: TypeToken[] = styles.map(({ name, size }) => ({
-  ...px(size),
-  text: name,
-}));
-
-/* The sizes that two of the styles change to below the `sm` breakpoint. */
-export const smallFontSizes: TypeToken[] = styles.flatMap(
-  ({ name, smallSize }) => (smallSize ? [{ ...px(smallSize), text: name }] : [])
-);
-
-/* A theme scale's entries with the given tokens first, then the rest. */
-const inOrder = <T>(scale: Record<string, T>, first: string[]) => {
-  const rank = (token: string) =>
-    first.includes(token) ? first.indexOf(token) : first.length;
-  return Object.entries(scale).sort(([a], [b]) => rank(a) - rank(b));
-};
-
-/* Text styles use only the first two weights. */
-export const fontWeights: TypeToken[] = inOrder<number>(theme.fontWeight, [
-  'base',
-  'title',
-  'bold',
-]).map(([token, value]) => ({
-  token,
-  id: `font-weight-${token}`,
-  value: String(value),
-}));
-
-/* The text styles that use a line height. They're next to each other in the scale. */
-const styleRange = (key: keyof typeof theme.lineHeight) => {
-  const names = styles
-    .filter(({ lineHeight }) => lineHeight === key)
-    .map(({ name }) => name);
+/* The text styles that use a token. They're next to each other in the scale. */
+const stylesWith = (test: (style: TextStyle) => boolean) => {
+  const names = textStyleNames.filter((name) => test(TEXT_STYLES[name]));
   if (names.length < 2) return names[0];
   const joiner = names.length > 2 ? 'to' : 'and';
   return `${names[0]} ${joiner} ${names.at(-1)}`;
 };
 
+const fontSize = (size: number, styles: string): TypeToken => ({
+  tokens: [String(size)],
+  id: `font-size-${size}`,
+  value: toRem(size),
+  styles,
+});
+
+/* From largest to smallest, with the small-screen sizes in their place. */
+export const fontSizes: TypeToken[] = textStyleNames
+  .flatMap((name) => {
+    const { size, smallSize }: TextStyle = TEXT_STYLES[name];
+    return smallSize
+      ? [fontSize(size, name), fontSize(smallSize, `${name} on small screens`)]
+      : [fontSize(size, name)];
+  })
+  .sort((a, b) => Number(b.tokens[0]) - Number(a.tokens[0]));
+
+/* One row for each weight. The names that say what a weight is for come first. */
+export const fontWeights: TypeToken[] = [
+  ...new Set(Object.values<number>(theme.fontWeight)),
+]
+  .sort((a, b) => a - b)
+  .map((weight) => {
+    const tokens = Object.entries<number>(theme.fontWeight)
+      .filter(([, value]) => value === weight)
+      .map(([token]) => token);
+    const isNumber = (token: string) => token === String(weight);
+    return {
+      tokens: [
+        ...tokens.filter((token) => !isNumber(token)),
+        ...tokens.filter(isNumber),
+      ],
+      id: `font-weight-${weight}`,
+      value: String(weight),
+      styles: stylesWith((style) => tokens.includes(style.weight)) ?? 'None',
+    };
+  });
+
 export const lineHeights: TypeToken[] = Object.entries(theme.lineHeight).map(
   ([token, value]) => ({
-    token,
+    tokens: [token],
     id: `line-height-${token}`,
     value: String(value),
-    text: styleRange(token as keyof typeof theme.lineHeight),
+    styles: stylesWith(({ lineHeight }) => lineHeight === token),
   })
 );
 
-export const fontFamilies: (TypeToken & { stack: string })[] = inOrder<string>(
-  theme.fontFamily,
-  ['base']
-).map(([token, stack]) => ({
-  token,
-  id: `font-family-${token}`,
-  value: stack.split(',')[0].replaceAll('"', ''),
-  stack,
-}));
+/* The default font is first. */
+export const fontFamilies: (TypeToken & { stack: string })[] =
+  Object.entries<string>(theme.fontFamily)
+    .sort(([a], [b]) => Number(b === 'base') - Number(a === 'base'))
+    .map(([token, stack]) => ({
+      tokens: [token],
+      id: `font-family-${token}`,
+      value: stack.split(',')[0].replaceAll('"', ''),
+      stack,
+    }));

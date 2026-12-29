@@ -1,11 +1,11 @@
 ---
 /**
- * A large title with a paragraph's line height, and with its own. Each line has a
- * band as tall as the line, so the difference shows.
+ * A page title and its introduction with their line heights swapped, and with their own. They
+ * sit right on the canvas, because a title this large wouldn't be in a card.
  */
 import { theme } from '@skillsoft/gamut-styles';
 
-import { TEXT_STYLES } from '~/lib/textStyles';
+import { TEXT_STYLES, textStyleCss, toRem } from '~/lib/textStyles';
 
 import SiteModeRoles from '../../SiteModeRoles.astro';
 
@@ -13,15 +13,21 @@ import '../../color/overview/figure.css';
 import '../../exampleComponents.css';
 import '../typography.css';
 
-const { size, weight, lineHeight } = TEXT_STYLES['title-xl'];
-const { fontWeight } = theme;
+const { size, smallSize, weight, lineHeight } = TEXT_STYLES['title-xl'];
 
-const titles = [
-  { label: 'A paragraph’s line height', value: theme.lineHeight.base },
-  { label: 'A large title’s line height', value: theme.lineHeight[lineHeight] },
+const own = {
+  title: theme.lineHeight[lineHeight],
+  paragraph: theme.lineHeight[TEXT_STYLES['p-lg'].lineHeight],
+};
+
+const examples = [
+  {
+    label: 'Line heights swapped',
+    title: own.paragraph,
+    paragraph: own.title,
+  },
+  { label: 'Each with its own line height', ...own },
 ];
-
-const lines = ['Read any', 'chart'];
 ---
 
 <SiteModeRoles />
@@ -31,31 +37,36 @@ const lines = ['Read any', 'chart'];
     data-gamut-theme="gamut"
   >
     {
-      titles.map(({ label, value }) => (
+      examples.map(({ label, title, paragraph }) => (
         <div class="color-compare-item">
           <p class="color-figure-label">
-            <strong>
-              {label}, {value}
-            </strong>
+            <strong>{label}</strong>
           </p>
-          <div class="type-surface type-lines" aria-hidden="true">
-            {lines.map((line) => (
-              <span
-                style={`font-size: ${
-                  size / 16
-                }rem; font-weight: ${fontWeight[weight]}; line-height: ${value}`}
-              >
-                {line}
-              </span>
-            ))}
+          <div class="type-lines" aria-hidden="true">
+            <span
+              class="type-lines-title"
+              style={`--size: ${toRem(size)}; --small-size: ${toRem(
+                smallSize
+              )}; font-weight: ${
+                theme.fontWeight[weight]
+              }; line-height: ${title}`}
+            >
+              Learn from your data
+            </span>
+            <span
+              style={`${textStyleCss('p-lg')}; line-height: ${paragraph}`}
+            >
+              Learn to read a chart, spot what changed, and explain it to
+              someone who hasn’t seen the numbers.
+            </span>
           </div>
         </div>
       ))
     }
   </div>
   <figcaption>
-    The same title at the same size. Each band is as tall as its line. The taller
-    lines leave a gap that splits the title in two, and the shorter ones hold it
+    The same title and paragraph at the same sizes. When their line heights are
+    swapped, the title’s lines drift apart and the paragraph’s lines crowd
     together.
   </figcaption>
 </figure>
@@ -63,23 +74,18 @@ const lines = ['Read any', 'chart'];
 <style>
   .type-lines {
     display: grid;
-    align-content: center;
-    gap: 2px;
-    height: 12rem;
-    padding: 1rem;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
   }
 
-  .type-lines span {
-    display: block;
-    padding-inline: 0.5rem;
-    background: var(--color-surface-sunken);
-    white-space: nowrap;
-    forced-color-adjust: none;
+  /* The size changes at the `sm` breakpoint, as it does in `Text`. */
+  .type-lines-title {
+    font-size: var(--small-size);
   }
 
-  @container color-figure (max-width: 20rem) {
-    .type-lines {
-      padding: 0.5rem;
+  @media (min-width: 768px) {
+    .type-lines-title {
+      font-size: var(--size);
     }
   }
 </style>

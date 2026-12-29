@@ -1,3 +1,4 @@
+import { theme } from '@skillsoft/gamut-styles';
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -11,6 +12,7 @@ import {
   textStyleCss,
   textStyleNames,
   titleLevels,
+  toRem,
 } from './textStyles';
 
 const ascending = [...textStyleNames].reverse();
@@ -19,6 +21,18 @@ describe('TEXT_STYLES', () => {
   it('goes from largest to smallest', () => {
     const sizes = textStyleNames.map((name) => TEXT_STYLES[name].size);
     expect(sizes).toEqual([...sizes].sort((a, b) => b - a));
+  });
+
+  /* The table on Tokens is the only list of sizes, so it has to have them all. The
+     theme gets the sizes in PR 117. */
+  it.runIf('62' in theme.fontSize)('has every size in the theme', () => {
+    const styles: TextStyle[] = Object.values(TEXT_STYLES);
+    const sizes = styles.flatMap(({ size, smallSize }) =>
+      smallSize ? [size, smallSize] : [size]
+    );
+    expect(
+      Object.fromEntries(sizes.map((size) => [size, toRem(size)]))
+    ).toEqual(theme.fontSize);
   });
 
   /* Only the titles, because the paragraph styles have other names until PR 117
@@ -44,8 +58,13 @@ describe('titleLevels', () => {
     ]);
   });
 
-  it('is `p-md` below the smallest title', () => {
-    expect(titleLevels('title-md', 3)).toEqual(['title-xs', 'p-md', 'p-md']);
+  it('goes on to `p-lg` and stops at `p-md`', () => {
+    expect(titleLevels('title-md', 4)).toEqual([
+      'title-xs',
+      'p-lg',
+      'p-md',
+      'p-md',
+    ]);
   });
 });
 

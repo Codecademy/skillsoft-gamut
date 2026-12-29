@@ -7,8 +7,8 @@ tab: usage
 import AlignedText from '~/components/typography/usage/AlignedText.astro';
 import CoursePage from '~/components/typography/usage/CoursePage.astro';
 import DoDont from '~/components/DoDont.astro';
+import LessonTitle from '~/components/typography/usage/LessonTitle.astro';
 import LineLength from '~/components/typography/usage/LineLength.astro';
-import QuizQuestion from '~/components/typography/usage/QuizQuestion.astro';
 import StyleName from '~/components/typography/StyleName.astro';
 import TitleTable from '~/components/typography/usage/TitleTable.astro';
 
@@ -16,15 +16,15 @@ Gamut components already set their own type, so this page is for the text you ad
 
 ## Pick a text style
 
-Pick a title's style by its level on the page, and any other text's style by its job.
+Pick a title's style by where it sits under the page title, and any other text's style by its job.
 
 ### Titles
 
-Start with the page title. Make the titles under it two styles smaller, then go down one style for each level after that.
+Start with the page title. Make section titles two styles smaller, then go down one style for the titles inside them, and so on. Use `title-xxl` and `title-xl` only for the page title.
 
 <TitleTable />
 
-The first step is bigger so that the page title clearly stands out:
+The step down from the page title is bigger than the others, so the page title clearly stands out:
 
 <DoDont
   doText="The page title is `title-lg` and the sections are `title-sm`, so the page title clearly comes first."
@@ -34,60 +34,44 @@ The first step is bigger so that the page title clearly stands out:
   <CoursePage slot="dont" section="title-md" />
 </DoDont>
 
-Use `title-xxl` and `title-xl` only for the page title. Below `title-xs`, every level is `p-md` with the [`title` weight](#change-only-the-weight).
+### Body and supporting text
 
-### Other text
+Use a `p` style for everything that isn't a title:
 
-| Style                     | Use it for                                                                           |
-| ------------------------- | ------------------------------------------------------------------------------------ |
-| <StyleName name="p-lg" /> | A short introduction under a page title                                              |
-| <StyleName name="p-md" /> | Body text                                                                            |
-| <StyleName name="p-sm" /> | Supporting text, such as captions and metadata                                       |
-| <StyleName name="p-xs" /> | Very short text that people only glance at, such as timestamps and chart axis labels |
+| Style                     | Use it for                                                                                      |
+| ------------------------- | ----------------------------------------------------------------------------------------------- |
+| <StyleName name="p-lg" /> | A short introduction under a page title                                                         |
+| <StyleName name="p-md" /> | Body text                                                                                       |
+| <StyleName name="p-sm" /> | Supporting text of up to a few lines, such as captions and metadata                             |
+| <StyleName name="p-xs" /> | Supporting text in a compact space, usually one line, such as form errors and chart axis labels |
 
-### Style a short label
-
-For a short label, such as the line above a title that says where it belongs, use `p-sm` in the accent font, Skillsoft Sans:
-
-```tsx
-import { Text } from '@skillsoft/gamut';
-
-const LessonLabel = () => (
-  <Text fontFamily="accent" variant="p-sm">
-    Lesson 3 of 6
-  </Text>
-);
-```
-
-Keep titles and paragraphs in the default font.
-
-### Set code in the monospace font
-
-Use `<Text as="code">`, which is in Roboto Mono. A plain `<code>` is in the browser's own monospace font instead.
+Use `p-xs` sparingly, because small text is harder to read. If you aren't sure between `p-sm` and `p-xs`, choose `p-sm`.
 
 ## Apply a text style in code
 
 A text style sets a size, a weight, and a line height, so apply all three together.
 
-With [Text](/components/typography/text/), set a `variant`. Don't set `fontSize` instead, because it leaves the weight and line height as they were.
+### With Text
+
+Set a `variant` on [Text](/components/typography/text/). Don't set `fontSize` instead, because it leaves the weight and line height as they were. For a paragraph, add `as="p"`. Without `as`, `Text` is an inline block, so it can sit on the same line as the text around it.
 
 <DoDont
-  doText="The question is `title-xs`, so it's heavier than the answers and its two lines sit close together."
-  dontText="The question has only `fontSize={20}`. It has the weight and line height of body text, so it looks like a large paragraph."
+  doText="The title is `title-xs`, so it's heavier than the text under it and its two lines sit close together."
+  dontText="The title has only `fontSize={20}`. It has the weight and line height of body text, so it looks like a large paragraph."
 >
-  <QuizQuestion slot="do" />
-  <QuizQuestion slot="dont" sizeOnly />
+  <LessonTitle slot="do" />
+  <LessonTitle slot="dont" sizeOnly />
 </DoDont>
 
-Add `as="p"` for a paragraph. Without `as`, `Text` is an inline block, so it can sit on the same line as the text around it.
+### In an Emotion style
 
-In an Emotion style, set all three tokens. Copy them from the style's row in [Text styles](/foundations/typography/tokens/#text-styles). This is `title-xs`:
+Set all three tokens. You can find them in the style's row in [Text styles](/foundations/typography/tokens/#text-styles). This is `title-xs`:
 
 ```tsx
 import styled from '@emotion/styled';
 import { css } from '@skillsoft/gamut-styles';
 
-const Question = styled.legend(
+const LessonTitle = styled.h3(
   css({ fontSize: 20, fontWeight: 'title', lineHeight: 'spacedTitle' })
 );
 ```
@@ -107,27 +91,7 @@ const LandingTitle = styled.h1(
 );
 ```
 
-TypeScript reports a size that isn't a token in a prop or in `css()`, but not in a template such as `` styled.p`font-size: 15px` ``. To find those, search your code for `font-size`, and use a token from the theme instead, such as `theme.fontSize[16]`.
-
-### Change only the weight
-
-A text style's weight is right for most text. Use the `title` weight on a paragraph style for three things:
-
-- **A key phrase in a paragraph.** Use a plain `<strong>`, which has the `title` weight. `<Text as="strong">` is an inline block, so a long phrase wouldn't wrap with the text around it.
-- **A title below `title-xs`.** Set `fontWeight="title"` with `variant="p-md"`.
-- **The current item in a list.** Set `fontWeight="title"` on it. Weight can't be the only sign, so see [Show what's selected](/foundations/color/usage/#show-whats-selected) for what else it needs.
-
-```tsx
-import { Text } from '@skillsoft/gamut';
-
-const LessonName = ({ children, isCurrent }) => (
-  <Text fontWeight={isCurrent ? 'title' : 'base'} variant="p-md">
-    {children}
-  </Text>
-);
-```
-
-Leave letter spacing alone. Text styles don't change it, and there are no tokens for it.
+TypeScript reports a size that isn't a token in a prop or in `css()`, but not in a template such as `` styled.p`font-size: 15px` ``. To find those, search your code for `font-size`, and replace each one with a text style's three tokens.
 
 ## Set a heading's level and look
 
@@ -160,24 +124,63 @@ Don't choose a tag for its size. Heading levels go in order without skipping one
   <CoursePage slot="dont" tags={['h1', 'h5']} />
 </DoDont>
 
+## Adjust a text style
+
+A text style is right for most text. Change its weight or its font only in the following cases. Leave letter spacing as it is, because there are no tokens for it.
+
+### Change only the weight
+
+Use the `title` weight on a `p` style for three things:
+
+- **A key phrase in a paragraph.** Use a plain `<strong>`, which has the `title` weight. `<Text as="strong">` is an inline block, so a long phrase wouldn't wrap with the text around it.
+- **A title smaller than `title-xs`.** Set `fontWeight="title"` with `variant="p-lg"` or `variant="p-md"`.
+- **The current item in a list.** Set `fontWeight="title"` on it. Weight can't be the only sign, so see [Show what's selected](/foundations/color/usage/#show-whats-selected) for what else it needs.
+
+```tsx
+import { Text } from '@skillsoft/gamut';
+
+const LessonName = ({ children, isCurrent }) => (
+  <Text fontWeight={isCurrent ? 'title' : 'base'} variant="p-md">
+    {children}
+  </Text>
+);
+```
+
+### Change only the font
+
+Text is in Skillsoft Text unless you set another font. Keep titles and paragraphs in it, and change the font for two things:
+
+- **A short label.** An example is a line above a title, such as "Lesson 3 of 6". Set `fontFamily="accent"`, which is Skillsoft Sans, with `variant="p-sm"`.
+- **Code.** Use `<Text as="code">`, which is in Roboto Mono. A plain `<code>` is in the browser's own monospace font instead.
+
+```tsx
+import { Text } from '@skillsoft/gamut';
+
+const LessonLabel = () => (
+  <Text fontFamily="accent" variant="p-sm">
+    Lesson 3 of 6
+  </Text>
+);
+```
+
 ## Limit line length
 
-Aim for about 66 characters on each line of a paragraph, and stay between 45 and 75. The range is the same for text in columns. On a phone, lines are often shorter because the screen is narrow, and that's fine.
+Keep a paragraph's lines between 45 and 80 characters on average. On a phone, lines are often shorter because the screen is narrow, and that's fine.
 
-Set `maxWidth="50ch"`, which fits about 66 characters in Skillsoft Text. A `ch` is the width of a zero, which is wider than most letters. The limit grows with the text, so it works for every paragraph style.
+Set `maxWidth="60ch"`, which averages about 80 characters a line in Skillsoft Text. A `ch` is the width of a zero, which is wider than most letters. The limit grows with the text, so it works for every `p` style.
 
 ```tsx
 import { Text } from '@skillsoft/gamut';
 
 const LessonText = ({ children }) => (
-  <Text as="p" maxWidth="50ch">
+  <Text as="p" maxWidth="60ch">
     {children}
   </Text>
 );
 ```
 
 <DoDont
-  doText="The text stops at `50ch`, so it's easy to go from the end of one line to the start of the next."
+  doText="The text stops at `60ch`, so it's easy to go from the end of one line to the start of the next."
   dontText="The text is as wide as the page. The lines are long, so it's easy to lose your place."
 >
   <LineLength slot="do" limited />
@@ -186,7 +189,7 @@ const LessonText = ({ children }) => (
 
 ## Align text
 
-Text is aligned to the start by default, which is the left in English. Leave it that way for paragraphs, so every line starts in the same place.
+Keep paragraphs aligned to the start, which is the left in English. Every line then begins in the same place, so it's easy to find the next one. This is the default, so you don't have to set anything.
 
 <DoDont
   doText="The paragraph is aligned to the start, so every line begins at the same edge."

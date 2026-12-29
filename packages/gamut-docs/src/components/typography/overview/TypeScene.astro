@@ -1,7 +1,8 @@
 ---
 /**
  * The opening picture on Typography > Overview: a course page, with a label for
- * each part's text style. Its text is at full size.
+ * each part's text style. Its text is at full size. The canvas is the page, so
+ * only the cards have a surface of their own.
  *
  * It has to follow the page's own rules, so keep these if you change it:
  *
@@ -35,42 +36,46 @@ const lessons = [
 
 <SiteModeRoles />
 <figure class="color-figure not-content">
-  <div class="type-canvas site-mode" data-gamut-theme="gamut" aria-hidden="true">
-    <div class="type-surface type-scene">
+  <div
+    class="type-canvas type-scene site-mode"
+    data-gamut-theme="gamut"
+    aria-hidden="true"
+  >
+    <div class="type-scene-part">
+      <span style={textStyleCss('title-lg')}>
+        Working with data <span class="type-label">title-lg</span>
+      </span>
+    </div>
+    <div class="type-scene-section">
       <div class="type-scene-part">
-        <span style={textStyleCss('title-lg')}>Working with data</span>
-        <span class="type-label">title-lg</span>
+        <span style={textStyleCss('title-sm')}>
+          Lessons <span class="type-label">title-sm</span>
+        </span>
       </div>
-      <div class="type-scene-section">
-        <div class="type-scene-part">
-          <span style={textStyleCss('title-sm')}>Lessons</span>
-          <span class="type-label">title-sm</span>
-        </div>
-        <div class="type-scene-part">
-          <span style={textStyleCss('p-md')}>
-            Take them in any order. Each one ends with a short quiz.
-          </span>
+      <div class="type-scene-part">
+        <span style={textStyleCss('p-md')}>
+          Take them in any order. Each one ends with a short quiz.{' '}
           <span class="type-label">p-md</span>
-        </div>
+        </span>
       </div>
-      <div class="type-scene-cards">
-        {
-          lessons.map(({ title, text }) => (
-            <div class="type-scene-card">
-              <div class="type-scene-part">
-                <span style={textStyleCss('title-xs')}>{title}</span>
-                <span class="type-label">title-xs</span>
-              </div>
-              <div class="type-scene-part">
-                <span class="type-subtle" style={textStyleCss('p-sm')}>
-                  {text}
-                </span>
-                <span class="type-label">p-sm</span>
-              </div>
+    </div>
+    <div class="type-scene-cards">
+      {
+        lessons.map(({ title, text }) => (
+          <div class="type-scene-card">
+            <div class="type-scene-part">
+              <span style={textStyleCss('title-xs')}>
+                {title} <span class="type-label">title-xs</span>
+              </span>
             </div>
-          ))
-        }
-      </div>
+            <div class="type-scene-part">
+              <span class="type-subtle" style={textStyleCss('p-sm')}>
+                {text} <span class="type-label">p-sm</span>
+              </span>
+            </div>
+          </div>
+        ))
+      }
     </div>
   </div>
   <ul class="sr-only">
@@ -86,14 +91,14 @@ const lessons = [
   .type-scene {
     display: grid;
     gap: 1.5rem;
-    background: var(--color-surface-default);
+    padding: 2rem;
   }
 
-  .type-scene-part {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
+  /* Inline, so a label stays next to its text even when the text wraps. */
+  .type-scene .type-label {
+    display: inline-block;
+    margin-inline-start: 0.25rem;
+    vertical-align: middle;
   }
 
   .type-scene-section {
@@ -111,18 +116,14 @@ const lessons = [
     display: grid;
     gap: 0.25rem;
     padding: 1rem;
-    border: 1px solid var(--color-border-default);
+    border: 1px solid var(--color-border-subtle);
     border-radius: var(--example-radius-lg);
     background: var(--color-surface-raised);
   }
 
   @container color-figure (max-width: 30rem) {
-    .type-canvas {
-      padding: 1rem;
-    }
-
     .type-scene {
-      padding: 1rem;
+      padding: 1.5rem 1rem 1rem;
     }
   }
 </style>

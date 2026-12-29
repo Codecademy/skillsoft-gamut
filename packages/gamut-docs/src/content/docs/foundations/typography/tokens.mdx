@@ -10,17 +10,17 @@ import TypeTokenTable from '~/components/typography/TypeTokenTable.astro';
 
 ## Text styles
 
-A text style is a `variant` of [Text](/components/typography/text/), such as `<Text variant="title-md">`. It sets a size, a weight, and a line height. To choose one, see [Pick a text style](/foundations/typography/usage/#pick-a-text-style).
+A text style is a `variant` of [Text](/components/typography/text/), such as `<Text variant="title-md">`. To choose one, see [Pick a text style](/foundations/typography/usage/#pick-a-text-style).
 
-Click a style's name to copy it. The size's token is its number of pixels, such as `28`.
+Each size, weight, and line height is a token, with its value under it. A size token is named for its size in pixels, so `28` is 28px.
 
 <TextStyleTable />
 
-**Default for** is the tag that uses the style when `Text` has no `variant`. The small-screen sizes apply below the `sm` [breakpoint](/foundations/layout/tokens/), which is 768px.
+**Default for** is the tag that uses the style when `Text` has no `variant`. The sizes marked `sm` are for screens narrower than the `sm` [breakpoint](/foundations/layout/tokens/), which is 768px.
 
 ## Single tokens
 
-A text style already sets a size, a weight, and a line height, so you need these only for text that can't use one, or to change the weight or the font. See [Apply a text style in code](/foundations/typography/usage/#apply-a-text-style-in-code).
+Use a single token only for text that can't use a text style, or to change the weight or the font. See [In an Emotion style](/foundations/typography/usage/#in-an-emotion-style) and [Adjust a text style](/foundations/typography/usage/#adjust-a-text-style).
 
 A typography token is written differently depending on where you use it:
 
@@ -32,19 +32,13 @@ Typography tokens don't have CSS variables.
 
 ### Font size
 
-A size token is named for its size in pixels. Its value is in `rem`, so text also grows with the browser's font size setting.
+Sizes are in `rem`, so text also grows with the browser's font size setting. Use `50` and `42` only on small screens, because they aren't steps in the scale.
 
 <TypeTokenTable kind="size" />
 
-#### Small-screen sizes
-
-Two text styles change to these sizes below the `sm` breakpoint. They aren't steps in the scale, so use them only for that.
-
-<TypeTokenTable kind="small-size" />
-
 ### Font weight
 
-Text styles use only `base` and `title`. The rest are other names for the same weights, plus `700`, which no text style uses.
+Tokens in the same row are the same weight. Use `base` and `title`, as the text styles do.
 
 <TypeTokenTable kind="weight" />
 
@@ -56,7 +50,7 @@ A line height is a multiple of the font size.
 
 ### Font family
 
-Text styles don't set a font. Text is in `base` unless you set another one.
+Text is in `base` unless you set another font.
 
 <TypeTokenTable kind="family" />
 

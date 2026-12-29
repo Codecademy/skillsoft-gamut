@@ -5,6 +5,8 @@
  */
 import { textStyleCss, type TextStyleName } from '~/lib/textStyles';
 
+import PageDrawing from '../PageDrawing.astro';
+
 import '../typography.css';
 
 interface Props {
@@ -21,29 +23,28 @@ const titles = [
 ] as const;
 ---
 
-<div class="type-surface type-course">
-  {
-    titles.map(({ text, style, tag }) => (
-      <div class="type-course-part">
-        <span class="type-course-title">
-          <span style={textStyleCss(style)}>{text}</span>
-          {tag && <span class="type-label">{tag}</span>}
-        </span>
-        <span class="type-bar" />
-        <span class="type-bar" style="width: 70%" />
-      </div>
-    ))
-  }
-</div>
+<PageDrawing>
+  <div class="type-course">
+    {
+      titles.map(({ text, style, tag }) => (
+        <div class="type-course-part">
+          <span style={textStyleCss(style)}>
+            {text} {tag && <span class="type-label">{tag}</span>}
+          </span>
+          <span class="type-bar" />
+          <span class="type-bar" style="width: 70%" />
+        </div>
+      ))
+    }
+  </div>
+</PageDrawing>
 
 <style>
   .type-course {
     display: grid;
     align-content: start;
     gap: 1.25rem;
-    height: 100%;
     padding: 1.25rem;
-    background: var(--color-surface-default);
   }
 
   .type-course-part {
@@ -51,10 +52,10 @@ const titles = [
     gap: 0.5rem;
   }
 
-  .type-course-title {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
+  /* Inline, so a tag stays next to its title even when the title wraps. */
+  .type-course .type-label {
+    display: inline-block;
+    margin-inline-start: 0.25rem;
+    vertical-align: middle;
   }
 </style>

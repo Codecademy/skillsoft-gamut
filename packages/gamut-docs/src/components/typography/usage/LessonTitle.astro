@@ -1,0 +1,36 @@
+---
+/**
+ * A lesson's title and description. The title wraps to two lines, in `title-xs`
+ * or with only its size set, so it keeps the weight and line height of body text.
+ */
+import { TEXT_STYLES, textStyleCss, toRem } from '~/lib/textStyles';
+
+import '../typography.css';
+
+interface Props {
+  sizeOnly?: boolean;
+}
+
+const { sizeOnly = false } = Astro.props;
+
+const title = sizeOnly
+  ? `font-size: ${toRem(TEXT_STYLES['title-xs'].size)}; line-height: 1.5`
+  : textStyleCss('title-xs');
+---
+
+<div class="type-surface type-lesson">
+  <span style={title}>Choose the right chart for your data</span>
+  <span style={textStyleCss('p-md')}>
+    Learn which charts show change over time, and which compare amounts.
+  </span>
+</div>
+
+<style>
+  .type-lesson {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    height: 100%;
+    padding: 1.25rem;
+  }
+</style>

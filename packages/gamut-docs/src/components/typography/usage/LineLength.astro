@@ -1,10 +1,12 @@
 ---
 /**
- * A lesson page on a wide screen, scaled down, with its text limited to `50ch`
+ * A lesson page on a wide screen, scaled down, with its text limited to `60ch`
  * or as wide as the page. A `ch` scales with the text, so the lines break where
  * they would at full size.
  */
 import { textStyleCss } from '~/lib/textStyles';
+
+import PageDrawing from '../PageDrawing.astro';
 
 import '../typography.css';
 
@@ -17,7 +19,7 @@ const { limited = false } = Astro.props;
 const SCREEN = 900;
 
 const style = `${textStyleCss('p-md', { screen: SCREEN })}; max-width: ${
-  limited ? '50ch' : 'none'
+  limited ? '60ch' : 'none'
 }`;
 
 const paragraphs = [
@@ -27,24 +29,21 @@ const paragraphs = [
 ];
 ---
 
-<div class="type-screen">
-  <div class="type-screen-page">
-    <span style={textStyleCss('title-lg', { screen: SCREEN })}>
-      Reading a line chart
-    </span>
-    {paragraphs.map((text) => <p style={style}>{text}</p>)}
+<PageDrawing>
+  <div class="type-screen">
+    <div class="type-screen-page">
+      <span style={textStyleCss('title-lg', { screen: SCREEN })}>
+        Reading a line chart
+      </span>
+      {paragraphs.map((text) => <p style={style}>{text}</p>)}
+    </div>
   </div>
-</div>
+</PageDrawing>
 
 <style>
   .type-screen {
     container-type: inline-size;
-    height: 100%;
-    min-height: 11rem;
-    border: 1px solid var(--color-border-default);
-    border-radius: var(--example-radius-lg);
-    background: var(--color-surface-default);
-    overflow: hidden;
+    min-height: 10rem;
   }
 
   .type-screen-page {

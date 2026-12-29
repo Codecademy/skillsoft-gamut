@@ -1,6 +1,6 @@
 ---
 /**
- * Which style each level of titles has, for the page titles people start from.
+ * Which style each title has, for the page titles people start from.
  * The levels come from the title rule: two styles smaller, then one at a time.
  */
 import { titleLevels } from '~/lib/textStyles';
@@ -23,8 +23,8 @@ const rows = [
       <tr>
         <th scope="col">Page title</th>
         <th scope="col">Use it for</th>
-        <th scope="col">Titles under it</th>
-        <th scope="col">Titles under those</th>
+        <th scope="col">Section titles</th>
+        <th scope="col">Titles inside sections</th>
       </tr>
     </thead>
     <tbody>
@@ -36,11 +36,11 @@ const rows = [
             </td>
             <td data-label="Use it for">{use}</td>
             {titleLevels(page, 2).map((level, i) => (
-              <td data-label={i ? 'Titles under those' : 'Titles under it'}>
+              <td data-label={i ? 'Titles inside sections' : 'Section titles'}>
                 <StyleName name={level} />
-                {level === 'p-md' && (
+                {level.startsWith('p-') && (
                   <span class="type-table-detail">
-                    with the <code>title</code> weight
+                    with the <a href="#change-only-the-weight">title weight</a>
                   </span>
                 )}
               </td>

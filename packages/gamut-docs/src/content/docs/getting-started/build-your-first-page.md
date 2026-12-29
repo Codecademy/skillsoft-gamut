@@ -38,7 +38,7 @@ export const WelcomePage = () => (
     <Text as="h1" variant="title-lg" mb={8}>
       Welcome to Gamut
     </Text>
-    <Text as="p" variant="p-lg" maxWidth="50ch">
+    <Text as="p" variant="p-lg" maxWidth="60ch">
       Gamut components read theme values for color, spacing, and typography, so
       this page already matches the rest of a Gamut app.
     </Text>
@@ -62,7 +62,7 @@ export const WelcomePage = () => (
     <Text as="h1" variant="title-lg" mb={8}>
       Welcome to Gamut
     </Text>
-    <Text as="p" variant="p-lg" maxWidth="50ch">
+    <Text as="p" variant="p-lg" maxWidth="60ch">
       Gamut components read theme values for color, spacing, and typography, so
       this page already matches the rest of a Gamut app.
     </Text>
@@ -94,7 +94,7 @@ export const WelcomePage = () => (
     <Text as="h1" variant="title-lg" mb={8}>
       Welcome to Gamut
     </Text>
-    <Text as="p" variant="p-lg" maxWidth="50ch">
+    <Text as="p" variant="p-lg" maxWidth="60ch">
       Gamut components read theme values for color, spacing, and typography, so
       this page already matches the rest of a Gamut app.
     </Text>
