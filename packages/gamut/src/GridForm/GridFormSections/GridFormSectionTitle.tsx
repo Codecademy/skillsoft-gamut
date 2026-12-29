@@ -25,7 +25,7 @@ export const GridFormSectionTitle: React.FC<GridFormSectionTitleProps> = ({
   requiredTextProps,
   title,
   titleWrapperProps,
-  variant,
+  variant = 'title-sm',
 }) => {
   const size = layout === 'center' ? 12 : 3;
   const rowspan = layout === 'center' ? 1 : numberOfFields;

@@ -5,6 +5,7 @@ import type { StyleProps } from '@skillsoft/variance';
 import { Box, FlexBox } from '../../Box';
 import { Selectors } from '../../ButtonBase/ButtonBase';
 import { Popover } from '../../Popover';
+import { typographyStyleVariants } from '../../Typography/variants';
 import { raisedShadow } from '../../utils/elevation';
 import {
   inlineToolTipBodyAlignments,
@@ -20,8 +21,12 @@ const tipWrapperStyles = {
   overflowWrap: 'break-word',
 } as const;
 
+/* ToolTip holds a short phrase, so its text is smaller than the shared tip body. */
+const toolTipTextStyles = typographyStyleVariants['p-xsmall'];
+
 const floatingTipTextStates = states({
   isHoverType: { alignItems: 'flexStart' },
+  isToolType: toolTipTextStyles,
   /*
    * Subtract 2x padding to account for the padding within
    * the tooltip since this is the inner text wrapper
@@ -92,6 +97,7 @@ export const TargetContainer = styled(Box)(
 );
 
 const inlineTipBodyStates = states({
+  isToolType: toolTipTextStyles,
   horizNarrow: { maxWidth: narrowWidth },
 });
 

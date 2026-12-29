@@ -24,3 +24,13 @@ export const Default: Story = {
     htmlFor: 'label-default',
   },
 };
+
+export const LargeWithInfoTip: Story = {
+  args: {
+    children:
+      'Which of these topics do you want to practice before your next assessment, and which ones do you already know well enough to skip for now?',
+    htmlFor: 'label-large-infotip',
+    infotip: { info: 'You can change this later.' },
+    size: 'lg',
+  },
+};

@@ -90,7 +90,7 @@ export const Flyout: React.FC<FlyoutProps> = ({
             ml={16}
             mt={24}
           >
-            <Text as="h1" fontSize={24}>
+            <Text as="h1" variant="title-sm">
               {title}
             </Text>
             <IconButton

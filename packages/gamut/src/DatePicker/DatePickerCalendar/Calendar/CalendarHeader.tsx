@@ -37,10 +37,10 @@ export const CalendarHeader: React.FC<CalendarHeaderProps> = ({
       <FlexBox justifyContent="center" width="100%">
         <Text
           aria-live="polite"
-          fontSize={16}
           fontWeight="title"
           id={headingId}
           textAlign="center"
+          variant="p-base"
         >
           {formatMonthYear({ date: displayDate, locale: resolvedLocale })}
         </Text>

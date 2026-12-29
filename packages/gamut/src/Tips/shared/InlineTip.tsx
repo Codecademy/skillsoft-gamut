@@ -90,6 +90,7 @@ export const InlineTip: React.FC<TipWrapperProps> = ({
         color="currentColor"
         horizNarrow={narrow && isHorizontalCenter}
         id={id}
+        isToolType={type === 'tool'}
         ref={contentRef as React.Ref<HTMLDivElement>}
         role={type === 'tool' ? 'tooltip' : undefined}
         tabIndex={type === 'info' ? -1 : undefined}

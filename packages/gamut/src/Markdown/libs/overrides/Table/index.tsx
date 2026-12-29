@@ -22,7 +22,7 @@ const TableWrapper = styled.div`
 
     tr {
       height: ${pxRem(30)};
-      font-size: ${pxRem(13)};
+      font-size: ${({ theme }) => theme.fontSize[14]};
     }
 
     tr:nth-of-type(odd) {

@@ -4,13 +4,15 @@ import type { StyleProps } from '@skillsoft/variance';
 import type { HTMLAttributes } from 'react';
 import type * as React from 'react';
 
+import { typographyStyleVariants } from '../../Typography/variants';
+
 const errorSpanVariants = variant({
   base: {
     left: 0,
     top: `calc(100% - ${theme.spacing[8]})`,
     color: 'text-error',
     display: 'inline-block',
-    fontSize: 'small',
+    ...typographyStyleVariants['p-xsmall'],
   },
   defaultVariant: 'initial',
   variants: {
