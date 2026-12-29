@@ -27,6 +27,8 @@ import StoryEmbed from '~/components/StoryEmbed.astro';
 - **More in the header.** `Flyout`'s header holds only a title and a close button. With `Drawer` you build your own, so it can have several buttons.
 - **A page people can still use.** `Flyout` covers the page with a backdrop and keeps focus inside the panel. `Drawer` does neither, so people can take notes, for example, while they scroll through a lesson.
 
+`Drawer` has no layer or depth of its own, because by default it's part of the page. Over the page, add the `flyout` layer, the `medium` depth, and a border on the edge that faces the page. See [Build a floating surface](/foundations/elevation/usage/#build-a-floating-surface).
+
 Set `position="fixed"` and the edges the drawer sits against. Round the corners that face the page and leave the [flush corners](/foundations/border-radius/usage/#square-flush-corners) square:
 
 ```tsx
@@ -36,19 +38,23 @@ const SideDrawer = ({ children, expanded }) => (
   <Drawer
     alignContentContainer="start"
     bg="surface-raised"
+    borderColorLeft="border-subtle"
+    borderLeft={1}
     borderRadiusLeft="xl"
     bottom={0}
+    boxShadow="medium"
     expanded={expanded}
     position="fixed"
     right={0}
     top={0}
+    zIndex="flyout"
   >
     {children}
   </Drawer>
 );
 ```
 
-For a drawer on the left, use `left={0}`, `borderRadiusRight="xl"`, and `alignContentContainer="end"`.
+For a drawer on the left, use `left={0}`, `borderRight={1}`, `borderColorRight="border-subtle"`, `borderRadiusRight="xl"`, and `alignContentContainer="end"`.
 
 `Drawer` moves focus to itself when it opens, but Escape doesn't close it. Include a close button in its content, and return focus to the trigger when it closes.
 

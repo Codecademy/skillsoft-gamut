@@ -80,7 +80,7 @@ The `gridTemplateColumns` object is a responsive prop: one column on small scree
 
 ## 4. Add two cards with links
 
-`Card` gives you a contained surface with optional shadow and hover behavior. Put two in the grid, each with a title, some text, and a `FillButton`. The card titles are `h3`, because they're inside the section:
+`Card` gives you a contained surface with a border, and hover behavior for when the whole card is a link. Put two in the grid, each with a title, some text, and a `FillButton`. The card titles are `h3`, because they're inside the section:
 
 ```tsx
 import { Background } from '@skillsoft/gamut-styles';
@@ -102,7 +102,7 @@ export const WelcomePage = () => (
       Keep going
     </Text>
     <GridBox gridTemplateColumns={{ _: '1fr', sm: '1fr 1fr' }} gap={24}>
-      <Card shadow="patternLeft" p={24}>
+      <Card p={24}>
         <Text as="h3" variant="title-xs" mb={8}>
           Find a component
         </Text>
@@ -113,7 +113,7 @@ export const WelcomePage = () => (
           Browse components
         </FillButton>
       </Card>
-      <Card shadow="patternLeft" p={24}>
+      <Card p={24}>
         <Text as="h3" variant="title-xs" mb={8}>
           Learn about type
         </Text>
@@ -138,7 +138,7 @@ You should now have a page with:
 - A section with its own heading, and a responsive two-column grid that collapses to one column on narrow screens.
 - Two cards, each with a title, text, and a primary button that links to another page.
 
-Every prop you used above — `bg`, `p`, `gap`, `mt`, `shadow`, `variant` — comes from Gamut's shared [system props](/foundations/system-props/) or a component's own variant list, which is why they work the same way across components. The [Components](/components/) reference documents each one, and each component page's **Playground** lets you try every value a prop like `shadow` or `variant` can take.
+Every prop you used above — `bg`, `p`, `gap`, `mt`, `variant` — comes from Gamut's shared [system props](/foundations/system-props/) or a component's own variant list, which is why they work the same way across components. The [Components](/components/) reference documents each one, and each component page's **Playground** lets you try every value a prop like `variant` can take.
 
 ## Next steps
 

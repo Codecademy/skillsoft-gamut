@@ -1,0 +1,40 @@
+---
+/**
+ * A menu over a panel of the same color in dark mode, without its border and with
+ * it. It's always in dark mode, where the border matters most.
+ */
+import MenuOnPanel from '../MenuOnPanel.astro';
+
+import '../../color/overview/figure.css';
+import '../../exampleComponents.css';
+
+const menus = [
+  { label: 'Shadow only', border: false },
+  { label: 'Shadow and border', border: true },
+];
+---
+
+<figure class="color-figure not-content">
+  <div
+    class="color-compare color-compare-sunken"
+    data-color-mode="dark"
+    data-gamut-theme="gamut"
+  >
+    {
+      menus.map(({ label, border }) => (
+        <div class="color-compare-item">
+          <p class="color-figure-label">
+            <strong>{label}</strong>
+          </p>
+          <div aria-hidden="true">
+            <MenuOnPanel border={border} />
+          </div>
+        </div>
+      ))
+    }
+  </div>
+  <figcaption>
+    The menu and the panel under it are both <code>surface-raised</code>. Without a
+    border, it’s hard to see where the menu ends.
+  </figcaption>
+</figure>

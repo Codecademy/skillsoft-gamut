@@ -1,0 +1,32 @@
+---
+/**
+ * A card that's a link, which has `low`, over one people can only read. The shadow
+ * on the second is the rule's subject.
+ */
+import type { Depth } from '~/lib/elevation';
+
+import LabeledCards from './LabeledCards.astro';
+
+interface Props {
+  summary?: Depth;
+}
+
+const { summary } = Astro.props;
+---
+
+<LabeledCards
+  cards={[
+    {
+      label: 'To click',
+      title: 'Reading data',
+      text: '6 lessons',
+      shadow: 'low',
+    },
+    {
+      label: 'To read',
+      title: 'Your week',
+      text: '3 lessons done',
+      shadow: summary,
+    },
+  ]}
+/>

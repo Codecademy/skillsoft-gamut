@@ -1,0 +1,24 @@
+---
+/**
+ * A clickable card at rest and on hover, with the shadow it has in each.
+ */
+import type { Depth } from '~/lib/elevation';
+
+import LabeledCards from './LabeledCards.astro';
+
+interface Props {
+  rest?: Depth;
+  hover: Depth;
+}
+
+const { rest, hover } = Astro.props;
+
+const card = { title: 'Reading data', text: '6 lessons' };
+---
+
+<LabeledCards
+  cards={[
+    { ...card, label: 'At rest', shadow: rest },
+    { ...card, label: 'On hover', shadow: hover, hovered: true },
+  ]}
+/>

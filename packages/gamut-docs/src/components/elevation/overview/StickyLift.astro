@@ -1,0 +1,50 @@
+---
+/**
+ * The same page at the top and scrolled. The app bar has a shadow only once
+ * there's content under it.
+ * It's always in light mode, where the shadows are easiest to see.
+ */
+import StickyScreen from '../StickyScreen.astro';
+
+import '../../color/overview/figure.css';
+import '../../exampleComponents.css';
+
+const screens = [
+  {
+    label: 'At the top',
+    scrolled: false,
+    text: 'Nothing is under the bar, so it has no shadow.',
+  },
+  {
+    label: 'Scrolled',
+    scrolled: true,
+    text: 'The cards pass under the bar, so it has a `low` shadow.',
+  },
+];
+---
+
+<figure class="color-figure not-content">
+  <div
+    class="color-compare color-compare-sunken"
+    data-color-mode="light"
+    data-gamut-theme="gamut"
+  >
+    {
+      screens.map(({ label, scrolled, text }) => (
+        <div class="color-compare-item">
+          <p class="color-figure-label">
+            <strong>{label}</strong>
+          </p>
+          <div aria-hidden="true">
+            <StickyScreen scrolled={scrolled} />
+          </div>
+          <p>
+            {text
+              .split('`')
+              .map((part, i) => (i % 2 ? <code>{part}</code> : part))}
+          </p>
+        </div>
+      ))
+    }
+  </div>
+</figure>

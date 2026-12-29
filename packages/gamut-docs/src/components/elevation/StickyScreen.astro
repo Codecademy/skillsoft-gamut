@@ -1,0 +1,72 @@
+---
+/**
+ * A page with a sticky app bar, for Elevation > Overview and Usage. It's at the
+ * top, or scrolled so its cards are partly under the bar.
+ */
+import './elevation.css';
+
+interface Props {
+  scrolled?: boolean;
+  shadow?: boolean;
+}
+
+const { scrolled = false, shadow = scrolled } = Astro.props;
+---
+
+<div class="elevation-screen sticky-screen" data-scrolled={scrolled}>
+  <div class="sticky-screen-page">
+    <strong>Your courses</strong>
+    <div class="sticky-screen-cards">
+      {
+        ['60%', '80%', '50%'].map((line) => (
+          <div class="sticky-screen-card elevation-lines">
+            <span style={`--line: ${line}`} />
+            <span />
+            <span style="--line: 70%" />
+          </div>
+        ))
+      }
+    </div>
+    <div class="elevation-lines">
+      <span></span>
+      <span style="--line: 85%"></span>
+      <span style="--line: 92%"></span>
+      <span style="--line: 60%"></span>
+      <span style="--line: 80%"></span>
+    </div>
+  </div>
+  <div class="elevation-bar" data-shadow={shadow}>
+    <span>Learn</span>
+  </div>
+</div>
+
+<style>
+  .sticky-screen-page {
+    display: grid;
+    gap: 0.75rem;
+    padding: 4rem 1rem 0;
+  }
+
+  .sticky-screen[data-scrolled='true'] .sticky-screen-page {
+    transform: translateY(-4.5rem);
+  }
+
+  .sticky-screen-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .sticky-screen-card {
+    height: 5rem;
+    box-sizing: border-box;
+    padding: 0.875rem 0.75rem;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--example-radius-lg);
+    background: var(--color-surface-raised);
+  }
+
+  .elevation-bar[data-shadow='true'] {
+    box-shadow: var(--example-shadow-low);
+  }
+</style>

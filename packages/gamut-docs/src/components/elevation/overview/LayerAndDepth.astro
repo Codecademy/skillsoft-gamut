@@ -1,0 +1,122 @@
+---
+/**
+ * The opening picture on Elevation > Overview: two things at the same depth on
+ * different layers, and two on the same layer at different depths.
+ * It's always in light mode, where the shadows are easiest to see.
+ */
+import CourseCard from '../CourseCard.astro';
+
+import '../../color/overview/figure.css';
+import '../../exampleComponents.css';
+import '../elevation.css';
+---
+
+<figure class="color-figure not-content">
+  <div
+    class="color-compare color-compare-sunken"
+    data-color-mode="light"
+    data-gamut-theme="gamut"
+  >
+    <div class="color-compare-item">
+      <p class="color-figure-label"><strong>Same depth, different layers</strong></p>
+      <div class="elevation-screen layer-depth-screen" aria-hidden="true">
+        <div class="elevation-bar">
+          <span>Learn</span>
+          <span class="layer-depth-button">Account</span>
+        </div>
+        <div class="elevation-lines">
+          <span></span>
+          <span style="--line: 80%"></span>
+          <span style="--line: 90%"></span>
+        </div>
+        <div class="elevation-floating elevation-menu">
+          <span>Profile</span>
+          <span>Settings</span>
+          <span>Help</span>
+          <span>Sign out</span>
+        </div>
+        <div class="elevation-floating layer-depth-tip">Get help online</div>
+      </div>
+      <ul class="elevation-parts">
+        <li>
+          <strong>Tooltip:</strong> <code>topmost</code> layer, <code>medium</code>{' '}
+          depth
+        </li>
+        <li>
+          <strong>Menu:</strong> <code>popover</code> layer, <code>medium</code>{' '}
+          depth
+        </li>
+      </ul>
+      <p>
+        They look equally high. The tooltip’s layer is higher, so it covers the
+        menu.
+      </p>
+    </div>
+    <div class="color-compare-item">
+      <p class="color-figure-label"><strong>Same layer, different depths</strong></p>
+      <div
+        class="elevation-screen layer-depth-screen layer-depth-cards"
+        aria-hidden="true"
+      >
+        <CourseCard title="Your week" text="3 lessons done" />
+        <CourseCard title="Reading data" text="6 lessons" shadow="low" />
+      </div>
+      <ul class="elevation-parts">
+        <li>
+          <strong>Your week:</strong> <code>base</code> layer, no depth
+        </li>
+        <li>
+          <strong>Reading data:</strong> <code>base</code> layer, <code>low</code>{' '}
+          depth
+        </li>
+      </ul>
+      <p>
+        Both are part of the page. Only the course is a link, so only it has a
+        shadow.
+      </p>
+    </div>
+  </div>
+</figure>
+
+<style>
+  .layer-depth-screen {
+    height: 14rem;
+    margin-bottom: 0.375rem;
+  }
+
+  .layer-depth-screen > .elevation-lines {
+    width: 45%;
+    padding: 4.25rem 1rem;
+  }
+
+  .layer-depth-button {
+    padding: 0.125rem 0.75rem;
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--example-radius-md);
+  }
+
+  .elevation-menu {
+    position: absolute;
+    top: 2.875rem;
+    inset-inline-end: 1rem;
+    box-sizing: border-box;
+    width: 9rem;
+  }
+
+  /* Over the menu's edge, by the item it's for. */
+  .layer-depth-tip {
+    position: absolute;
+    top: 6.875rem;
+    inset-inline-end: 9.375rem;
+    padding: 0.25rem 0.75rem;
+    white-space: nowrap;
+  }
+
+  .layer-depth-cards {
+    display: grid;
+    align-content: center;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    box-sizing: border-box;
+  }
+</style>

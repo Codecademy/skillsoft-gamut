@@ -1,0 +1,46 @@
+---
+/**
+ * A card people can only read beside one they can click. Only the second has a
+ * shadow.
+ * It's always in light mode, where the shadows are easiest to see.
+ */
+import CourseCard from '../CourseCard.astro';
+
+import '../../color/overview/figure.css';
+import '../../exampleComponents.css';
+
+const cards = [
+  { label: 'To read', title: 'Your week', text: '3 lessons done' },
+  {
+    label: 'To click',
+    title: 'Reading data',
+    text: '6 lessons',
+    shadow: 'low',
+  },
+] as const;
+---
+
+<figure class="color-figure not-content">
+  <div
+    class="color-compare color-compare-sunken"
+    data-color-mode="light"
+    data-gamut-theme="gamut"
+  >
+    {
+      cards.map(({ label, ...card }) => (
+        <div class="color-compare-item">
+          <p class="color-figure-label">
+            <strong>{label}</strong>
+          </p>
+          <div aria-hidden="true">
+            <CourseCard {...card} page />
+          </div>
+        </div>
+      ))
+    }
+  </div>
+  <figcaption>
+    Both cards have the same surface and border. The shadow is what says the
+    second one is a link.
+  </figcaption>
+</figure>

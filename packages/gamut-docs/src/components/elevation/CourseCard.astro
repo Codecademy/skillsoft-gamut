@@ -1,0 +1,47 @@
+---
+/**
+ * A card with the shadow it's given, for Elevation > Overview and Usage. Text only,
+ * so its shadow is what shows whether people can click it.
+ */
+import type { Depth } from '~/lib/elevation';
+
+import './elevation.css';
+
+interface Props {
+  title: string;
+  text: string;
+  shadow?: Depth;
+  /* The veil that goes over the card on hover. */
+  hovered?: boolean;
+  /* Puts the card on a page of its own. A shadow can't show on the drawings'
+     `surface-sunken`, which is black in dark mode. */
+  page?: boolean;
+}
+
+const { title, text, shadow, hovered = false, page = false } = Astro.props;
+---
+
+<div class:list={{ 'elevation-screen': page, 'course-card-page': page }}>
+  <div
+    class="elevation-card"
+    data-hovered={hovered}
+    style={shadow && `box-shadow: var(--example-shadow-${shadow})`}
+  >
+    <strong>{title}</strong>
+    <span class="elevation-subtle">{text}</span>
+  </div>
+</div>
+
+<style>
+  .course-card-page {
+    height: auto;
+    padding: 1.5rem;
+  }
+
+  .elevation-card[data-hovered='true'] {
+    background-image: linear-gradient(
+      var(--color-state-hover),
+      var(--color-state-hover)
+    );
+  }
+</style>

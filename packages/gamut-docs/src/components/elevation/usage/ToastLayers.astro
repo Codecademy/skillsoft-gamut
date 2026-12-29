@@ -1,0 +1,61 @@
+---
+/**
+ * A toast that shows over an open side panel, or is partly covered by it.
+ */
+import '../elevation.css';
+
+interface Props {
+  covered?: boolean;
+}
+
+const { covered = false } = Astro.props;
+---
+
+<div class="elevation-screen toast-layers" data-covered={covered}>
+  <div class="toast-layers-panel">
+    <strong>Notes</strong>
+    <div class="elevation-lines">
+      <span></span>
+      <span style="--line: 80%"></span>
+      <span style="--line: 90%"></span>
+    </div>
+  </div>
+  <div class="elevation-floating toast-layers-toast">Your note was saved</div>
+</div>
+
+<style>
+  .toast-layers {
+    height: 11rem;
+  }
+
+  .toast-layers-panel {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    z-index: 1;
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+    box-sizing: border-box;
+    width: 50%;
+    padding: 1rem;
+    border-inline-start: 1px solid var(--color-border-subtle);
+    border-start-start-radius: var(--example-radius-xl);
+    border-end-start-radius: var(--example-radius-xl);
+    background: var(--color-surface-raised);
+    box-shadow: var(--example-shadow-medium);
+  }
+
+  .toast-layers-toast {
+    position: absolute;
+    bottom: 1rem;
+    inset-inline-end: 25%;
+    z-index: 2;
+    padding: 0.5rem 1rem;
+    font-weight: 700;
+  }
+
+  .toast-layers[data-covered='true'] .toast-layers-toast {
+    z-index: 0;
+  }
+</style>

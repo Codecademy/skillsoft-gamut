@@ -1,0 +1,376 @@
+---
+title: 'Elevation: Usage'
+description: Pick a depth and a layer for a custom element, and apply them in code.
+tab: usage
+---
+
+import CardStates from '~/components/elevation/usage/CardStates.astro';
+import DoDont from '~/components/DoDont.astro';
+import LinkAndSummary from '~/components/elevation/usage/LinkAndSummary.astro';
+import MenuOnPanel from '~/components/elevation/MenuOnPanel.astro';
+import StickyScreen from '~/components/elevation/StickyScreen.astro';
+import ToastLayers from '~/components/elevation/usage/ToastLayers.astro';
+
+Gamut components already have the right layer and depth, so this page is for the parts you build yourself. See [Elevation](/foundations/elevation/) for how the two work, and [Elevation tokens](/foundations/elevation/tokens/) for every value. Examples about a small shadow are in light mode, where it's easiest to see.
+
+## Pick a depth
+
+Ask these questions in order, and stop at the first yes:
+
+1. Does it block the page, as a dialog does? Use `high`.
+2. Does it float over the page, as a menu does? Use `medium`.
+3. Is it a card or tile that people click, or a sticky bar with content under it? Use `low`.
+
+A side panel can be either of the first two. Use `high` if it blocks the page, as [Flyout](/components/overlays/flyout/) does, and `medium` if people can still use the page beside it.
+
+If every answer is no, it doesn't need a depth. Group static content with a [surface color or a border](/foundations/color/usage/#color-the-ui).
+
+A card can go either way, so [Card](/components/containers/card/) picks for you. It's flat until you add `isInteractive`, which gives it `low`.
+
+<DoDont
+  mode="light"
+  doText="The course is a link, so it has `low`. The weekly summary is only to read, so it's flat."
+  dontText="Both cards have `low`, so the summary looks like a link too, but clicking it does nothing."
+>
+  <LinkAndSummary slot="do" />
+  <LinkAndSummary slot="dont" summary="low" />
+</DoDont>
+
+## Pick a layer
+
+Most custom UI doesn't need a layer. When something has to cover something else, use the lowest layer that does it:
+
+| What you're building                                  | Layer        |
+| ----------------------------------------------------- | ------------ |
+| Decoration behind content                             | `underlay`   |
+| A sticky header inside content                        | `foreground` |
+| A chat button, or another widget that stays on screen | `floating`   |
+| The app header                                        | `appBar`     |
+| A side panel                                          | `flyout`     |
+| Something that blocks the page                        | `modal`      |
+| A menu or popover that may open over a modal          | `popover`    |
+| A tooltip or toast                                    | `topmost`    |
+
+Set `position` on the element too, such as `position="sticky"`. Without it, a layer usually does nothing.
+
+<DoDont
+  doText="The side panel is on `flyout` and the toast is on `topmost`, so the whole toast shows."
+  dontText="The side panel is in a `BodyPortal` with `zIndex={9999}`, so it covers part of the toast."
+>
+  <ToastLayers slot="do" />
+  <ToastLayers slot="dont" covered />
+</DoDont>
+
+If a higher layer doesn't help, a parent has its own stacking context, so the element can't cover anything that covers the parent. Move it out with [`BodyPortal`](#keep-something-on-screen), which renders it at the end of the page's body.
+
+## Apply a layer and a depth in code
+
+Use the token names as props on a Gamut layout component, such as [Box](/components/containers/boxes/box/):
+
+```tsx
+import { Box } from '@skillsoft/gamut';
+
+const HelpPanel = ({ children }) => (
+  <Box
+    bg="surface-raised"
+    border={1}
+    borderColor="border-subtle"
+    borderRadius="lg"
+    bottom={16}
+    boxShadow="medium"
+    p={16}
+    position="fixed"
+    right={16}
+    zIndex="floating"
+  >
+    {children}
+  </Box>
+);
+```
+
+The same names work in `css()`, [`variant()`, and `states()`](/foundations/system-props/compose-and-variants/):
+
+```tsx
+import styled from '@emotion/styled';
+import { css } from '@skillsoft/gamut-styles';
+
+const HelpPanel = styled.div(
+  css({ boxShadow: 'medium', position: 'fixed', zIndex: 'floating' })
+);
+```
+
+Names don't work in a styled template. There, read the depth from the theme and import `zIndexes` for the layer:
+
+```tsx
+import styled from '@emotion/styled';
+import { zIndexes } from '@skillsoft/gamut-styles';
+
+const HelpPanel = styled.div`
+  box-shadow: ${({ theme }) => theme.depth.medium};
+  position: fixed;
+  z-index: ${zIndexes.floating};
+`;
+```
+
+Use `zIndexes` for code outside Gamut too, such as a chart library that takes a number.
+
+Two lint rules catch raw values. `gamut/no-raw-z-index` reports a number, such as `zIndex={5}`, and `gamut/no-raw-box-shadow` reports a shadow written as CSS. They check props and style objects, but not styled templates, so search your code for `z-index` and `box-shadow` to find the rest. See [ESLint rules](/foundations/eslint-rules/) to set them up.
+
+## Show that something is clickable
+
+When a whole card is a link, wrap [Card](/components/containers/card/) in an [Anchor](/components/navigation/anchor/) and add `isInteractive`. The card gets its shadow, and its hover style, from Gamut:
+
+```tsx
+import { Anchor, Card, Text } from '@skillsoft/gamut';
+
+const CourseLink = ({ href, lessons, title }) => (
+  <Anchor href={href} variant="interface" width="100%">
+    <Card isInteractive>
+      <Text as="h3" variant="title-xs">
+        {title}
+      </Text>
+      <Text variant="p-sm">{lessons} lessons</Text>
+    </Card>
+  </Anchor>
+);
+```
+
+For something `Card` can't do, such as a tile people select, build on `Box`. Render it as a real button, link, or label, so it works with a keyboard and a screen reader. Put it on `surface-raised` with a `border-subtle` border, and give each state its own depth:
+
+| State   | Depth         | Tint            |
+| ------- | ------------- | --------------- |
+| At rest | `low`         | None            |
+| Hovered | `low-hover`   | `state-hover`   |
+| Pressed | `low-pressed` | `state-pressed` |
+
+<DoDont
+  mode="light"
+  doText="The shadow goes from `low` to `low-hover`, so the card lifts a little."
+  dontText="The card has no shadow at rest, so nothing says it's clickable. Then it jumps to `high`, as if it blocked the page."
+>
+  <CardStates slot="do" rest="low" hover="low-hover" />
+  <CardStates slot="dont" hover="high" />
+</DoDont>
+
+<details>
+<summary>Code for a tile people select</summary>
+
+```tsx
+import styled from '@emotion/styled';
+import { Box } from '@skillsoft/gamut';
+import { css, theme } from '@skillsoft/gamut-styles';
+
+// The tints are see-through, so they go over the surface as an image.
+const tint = (role) =>
+  `linear-gradient(${theme.colors[role]}, ${theme.colors[role]})`;
+
+const Tile = styled(Box)(
+  css({
+    bg: 'surface-raised',
+    border: 1,
+    borderColor: 'border-subtle',
+    borderRadius: 'lg',
+    boxShadow: 'low',
+    color: 'text-default',
+    p: 16,
+    '&[aria-pressed="true"]': {
+      backgroundImage: tint('state-selected'),
+      borderColor: 'action-primary',
+    },
+    '&:hover': {
+      backgroundImage: tint('state-hover'),
+      boxShadow: 'low-hover',
+    },
+    '&:active': {
+      backgroundImage: tint('state-pressed'),
+      boxShadow: 'low-pressed',
+    },
+    // A selected tile keeps its tint, with the hover or pressed tint over it.
+    '&[aria-pressed="true"]:hover': {
+      backgroundImage: `${tint('state-hover')}, ${tint('state-selected')}`,
+    },
+    '&[aria-pressed="true"]:active': {
+      backgroundImage: `${tint('state-pressed')}, ${tint('state-selected')}`,
+    },
+    '&:focus-visible': {
+      outline: `2px solid ${theme.colors['action-primary']}`,
+      outlineOffset: '2px',
+    },
+  })
+);
+
+const GoalTile = ({ children, isSelected, onSelect }) => (
+  <Tile aria-pressed={isSelected} as="button" onClick={onSelect}>
+    {children}
+  </Tile>
+);
+```
+
+`aria-pressed` tells screen readers which tile is selected, and the styles follow it. See [Show what's selected](/foundations/color/usage/#show-whats-selected) for what else a selected item needs.
+
+</details>
+
+## Build a floating surface
+
+Use [Popover](/components/overlays/popover/) first. It already has the right surface, border, depth, and layer. If something should block the page, use [Modal](/components/overlays/modal/) or [Dialog](/components/overlays/dialog/), which also dim the page and keep focus inside.
+
+For a surface of your own, use `surface-raised`, a 1px `border-subtle` border, and `medium`.
+
+<DoDont
+  mode="dark"
+  doText="The menu has a border and a shadow, so its edge shows over a panel of the same color."
+  dontText="The menu has only a shadow, which is hard to see in dark mode, so the menu blends into the panel."
+>
+  <MenuOnPanel slot="do" />
+  <MenuOnPanel slot="dont" border={false} />
+</DoDont>
+
+### Open something from a button
+
+Position it with [PopoverContainer](/components/overlays/popover-container/), which puts it on the `popover` layer for you:
+
+```tsx
+import { Box, PopoverContainer, StrokeButton } from '@skillsoft/gamut';
+import { useRef, useState } from 'react';
+
+const Filters = ({ children }) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const targetRef = useRef(null);
+
+  return (
+    <>
+      <Box display="inline-block" ref={targetRef}>
+        <StrokeButton aria-expanded={isOpen} onClick={() => setIsOpen(!isOpen)}>
+          Filters
+        </StrokeButton>
+      </Box>
+      <PopoverContainer
+        isOpen={isOpen}
+        offset={8}
+        targetRef={targetRef}
+        onRequestClose={() => setIsOpen(false)}
+      >
+        <Box
+          bg="surface-raised"
+          border={1}
+          borderColor="border-subtle"
+          borderRadius="lg"
+          boxShadow="medium"
+          p={16}
+        >
+          {children}
+        </Box>
+      </PopoverContainer>
+    </>
+  );
+};
+```
+
+### Keep something on screen
+
+A fixed element that only has to cover the page's content, such as the help panel in [Apply a layer and a depth in code](#apply-a-layer-and-a-depth-in-code), can stay where it is. If it also has to cover the app header, or a parent's stacking context holds it back, use `BodyPortal`. It renders its content at the end of the page's body, so set the layer on `BodyPortal` and not on what's inside it:
+
+```tsx
+import { BodyPortal, Box } from '@skillsoft/gamut';
+
+const SelectionBar = ({ children }) => (
+  <BodyPortal zIndex="floating">
+    <Box
+      bg="surface-raised"
+      border={1}
+      borderColor="border-subtle"
+      borderRadius="lg"
+      bottom={16}
+      boxShadow="medium"
+      left={16}
+      p={16}
+      position="fixed"
+      right={16}
+    >
+      {children}
+    </Box>
+  </BodyPortal>
+);
+```
+
+This works when your app is inside Gamut's `AppWrapper`. Everything in a `BodyPortal` then covers everything in the app, so a bar on `floating` covers an app header on `appBar`. Without `AppWrapper`, the two layers are compared, and the header covers the bar.
+
+## Lift a sticky bar
+
+Put the bar on `surface-default` with a `border-subtle` bottom border. Add `low` only while content is under it, which is when `useScrolledUnder` returns `true`:
+
+```tsx
+import { Box, useScrolledUnder } from '@skillsoft/gamut';
+
+const AppBar = ({ children }) => {
+  const scrolledUnder = useScrolledUnder();
+
+  return (
+    <Box
+      as="header"
+      bg="surface-default"
+      borderBottom={1}
+      borderColorBottom="border-subtle"
+      boxShadow={scrolledUnder ? 'low' : 'none'}
+      p={16}
+      position="sticky"
+      top={0}
+      zIndex="appBar"
+    >
+      {children}
+    </Box>
+  );
+};
+```
+
+<DoDont
+  mode="light"
+  doText="At the top of the page, nothing is under the bar, so it has only its border."
+  dontText="The bar always has a shadow, so it looks like something is under it when nothing is."
+>
+  <StickyScreen slot="do" />
+  <StickyScreen slot="dont" shadow />
+</DoDont>
+
+The hook follows the window. For a bar inside its own scrolling area, pass that area's ref, as in `useScrolledUnder(scrollRef)`, and use `foreground` for the layer. Gamut's [TableHeader](/components/data-display/list/table-header/) already does this.
+
+## Keep a component's layers to itself
+
+When parts of a component overlap, set `isolation="isolate"` on its wrapper. The parts then stack only against each other, and can't cover the rest of the page:
+
+```tsx
+import { Badge, Box } from '@skillsoft/gamut';
+
+const CourseImage = ({ image }) => (
+  <Box isolation="isolate" position="relative">
+    <img alt="" src={image} width="100%" />
+    <Box left={8} position="absolute" top={8} zIndex="foreground">
+      <Badge>New</Badge>
+    </Box>
+  </Box>
+);
+```
+
+Without it, the badge competes with everything else on the page, so it could show over a sticky header that's also on `foreground`.
+
+## Sit just above a layer
+
+When two elements share a layer, the one that comes later in the page covers the other. If the earlier one has to win, add 1 to its layer:
+
+```tsx
+import { Box } from '@skillsoft/gamut';
+import { zIndexes } from '@skillsoft/gamut-styles';
+
+const StickyHead = ({ children }) => (
+  <Box
+    bg="surface-raised"
+    position="sticky"
+    top={0}
+    zIndex={zIndexes.foreground + 1}
+  >
+    {children}
+  </Box>
+);
+```
+
+Gamut's sticky table header does this to stay above the sticky first column.

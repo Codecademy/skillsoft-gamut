@@ -1,13 +1,38 @@
 ---
 title: 'Elevation: Tokens'
-description: The shadow and transform tokens on the elevation key.
+description: Every layer and depth token, with its value and what it's for.
 tab: tokens
 ---
 
-import DesignTokenTable from '~/components/DesignTokenTable.astro';
+import ColorIcons from '~/components/color/ColorIcons.astro';
+import DepthTokenTable from '~/components/elevation/DepthTokenTable.astro';
+import LayerTokenTable from '~/components/elevation/LayerTokenTable.astro';
 
-**Key**: `elevation`
+## Ways to write a token
 
-Each state has a `shadow` and a `transform` token, accessed with a dash-case key, `elevation['<state>-<property>']`.
+An elevation token is written differently depending on where you use it:
 
-<DesignTokenTable token="elevation" />
+- System props, for [layers](/foundations/system-props/prop-groups/positioning/) and [depths](/foundations/system-props/prop-groups/shadow/): `zIndex="modal"` or `boxShadow="medium"`
+- `css()`, with the same names: `css({ boxShadow: 'medium', zIndex: 'modal' })`
+- Emotion templates, for a depth: `theme.depth.medium`, or `theme.depth['low-hover']` for a name with a hyphen
+- Emotion templates and other code, for a layer: `zIndexes.modal`, imported from `@skillsoft/gamut-styles`
+
+Layer and depth tokens don't have CSS variables. A layer is a number, and a depth is a full `box-shadow` value.
+
+To choose a token, see [Pick a depth](/foundations/elevation/usage/#pick-a-depth) and [Pick a layer](/foundations/elevation/usage/#pick-a-layer). In the tables, click a name or its code to copy it.
+
+## Layers
+
+A higher number covers a lower one in the same stacking context.
+
+<LayerTokenTable />
+
+## Depths
+
+Each depth is two shadows. One is tight, in [`shadow-key`](/foundations/color/tokens/#shadow-key), and the other is wide and soft, in [`shadow-ambient`](/foundations/color/tokens/#shadow-ambient). Both colors change with the color mode, so a depth does too. The `high` examples are over [`shadow-scrim`](/foundations/color/tokens/#shadow-scrim), as a modal is.
+
+<DepthTokenTable />
+
+{/* Styles only. It's last because an element before the first heading adds a gap under the tabs. */}
+
+<ColorIcons />

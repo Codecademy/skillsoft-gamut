@@ -1,0 +1,65 @@
+---
+/**
+ * The depths table on Elevation > Tokens. Each row is an anchor named for its
+ * token (`#medium`), and has an example in light and in dark mode, whatever mode
+ * the site is in. The name and the code copy themselves when clicked. The page
+ * includes `ColorIcons` once, for the copy icon.
+ *
+ * `high` is over the scrim, because it's only for something that blocks the page.
+ */
+import { MODE_LABELS, MODES } from '~/lib/colorTokens';
+import { depthTokens } from '~/lib/elevation';
+
+import CopyCode from '../color/CopyCode.astro';
+import InlineCode from '../color/InlineCode.astro';
+
+import './elevationTable.css';
+---
+
+<div class="elevation-table" data-table="depths">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Token and use</th>
+        <th scope="col">Value</th>
+        {MODES.map((mode) => <th scope="col">{MODE_LABELS[mode]}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {
+        depthTokens.map(({ token, path, value, parts, use }) => (
+          <tr id={token}>
+            <td>
+              <span class="elevation-table-token">
+                <CopyCode value={token} />
+                <span>
+                  <InlineCode text={use} />
+                </span>
+                <CopyCode value={path} />
+              </span>
+            </td>
+            <td data-label="Value">
+              {parts.map(({ geometry, role }) => (
+                <span class="elevation-table-value">
+                  {geometry} <code>{role}</code>
+                </span>
+              ))}
+            </td>
+            {MODES.map((mode) => (
+              <td class="elevation-table-example" data-label={MODE_LABELS[mode]}>
+                <span
+                  class="elevation-specimen"
+                  aria-hidden="true"
+                  data-color-mode={mode}
+                  data-token={token}
+                >
+                  <span style={`box-shadow: ${value}`} />
+                </span>
+              </td>
+            ))}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

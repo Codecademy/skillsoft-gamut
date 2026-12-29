@@ -1,0 +1,128 @@
+---
+/**
+ * The three depths, each on the kind of thing it's for: a card on the page, a menu
+ * over it, and a dialog that blocks it.
+ * It's always in light mode, where the shadows are easiest to see.
+ */
+import CourseCard from '../CourseCard.astro';
+
+import '../../color/overview/figure.css';
+import '../../exampleComponents.css';
+import '../elevation.css';
+
+const depths = [
+  { depth: 'low', text: 'On the page' },
+  { depth: 'medium', text: 'Over the page' },
+  { depth: 'high', text: 'Blocks the page' },
+] as const;
+---
+
+<figure class="color-figure not-content">
+  <div
+    class="color-compare color-compare-sunken depth-heights"
+    data-color-mode="light"
+    data-gamut-theme="gamut"
+  >
+    {
+      depths.map(({ depth, text }) => (
+        <div class="color-compare-item">
+          <p class="color-figure-label">
+            <strong>{text}</strong>
+          </p>
+          <div
+            class="elevation-screen depth-heights-screen"
+            data-depth={depth}
+            aria-hidden="true"
+          >
+            {depth === 'low' ? (
+              <CourseCard title="Reading data" text="6 lessons" shadow="low" />
+            ) : (
+              <>
+                <div class="elevation-lines">
+                  <span />
+                  <span style="--line: 80%" />
+                  <span style="--line: 95%" />
+                  <span style="--line: 60%" />
+                  <span style="--line: 85%" />
+                  <span style="--line: 70%" />
+                </div>
+                {depth === 'medium' ? (
+                  <div class="elevation-floating elevation-menu">
+                    <span>Rename</span>
+                    <span>Duplicate</span>
+                    <span>Delete</span>
+                  </div>
+                ) : (
+                  <div class="depth-heights-scrim">
+                    <div class="depth-heights-dialog">
+                      <strong>Delete lesson?</strong>
+                      <span class="depth-heights-button">Delete</span>
+                    </div>
+                  </div>
+                )}
+              </>
+            )}
+          </div>
+          <p>
+            <code>{depth}</code>
+          </p>
+        </div>
+      ))
+    }
+  </div>
+</figure>
+
+<style>
+  .depth-heights {
+    grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+  }
+
+  .depth-heights-screen {
+    height: 11rem;
+  }
+
+  .depth-heights-screen[data-depth='low'] {
+    display: grid;
+    align-content: center;
+    padding-inline: 1rem;
+  }
+
+  .depth-heights-screen > .elevation-lines {
+    padding: 1.25rem 1rem;
+  }
+
+  .depth-heights-screen > .elevation-menu {
+    position: absolute;
+    top: 2.5rem;
+    inset-inline-start: 50%;
+    transform: translateX(-50%);
+  }
+
+  .depth-heights-scrim {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    align-content: center;
+    padding-inline: 1rem;
+    background: var(--color-shadow-scrim);
+  }
+
+  .depth-heights-dialog {
+    display: grid;
+    justify-items: start;
+    gap: 0.75rem;
+    padding: 1rem;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--example-radius-lg);
+    background: var(--color-surface-raised);
+    box-shadow: var(--example-shadow-high);
+  }
+
+  .depth-heights-button {
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--example-radius-md);
+    background: var(--color-action-danger);
+    color: var(--color-text-inverse);
+    font-weight: 700;
+  }
+</style>

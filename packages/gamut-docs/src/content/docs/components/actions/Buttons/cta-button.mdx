@@ -1,6 +1,6 @@
 ---
 title: CTAButton
-description: A marketing-style button with an offset shadow treatment, used to prompt users to take a specific action.
+description: A marketing-style button with a shadow, used to prompt users to take a specific action.
 status: Current
 source: https://github.com/Codecademy/skillsoft-gamut/blob/main/packages/gamut/src/Button/CTAButton.tsx
 ---
@@ -17,10 +17,11 @@ import StoryEmbed from '~/components/StoryEmbed.astro';
 
 ## Usage
 
-Use this for a single, high-visibility marketing action — the offset shadow and accent typography are meant to stand out, not to be one of several buttons on a page.
+Use this for a single, high-visibility marketing action — the shadow and accent typography are meant to stand out, not to be one of several buttons on a page.
 
 **Best practices:**
 
+- Leave its shadow as it is. The button has the `low` depth at rest, as a clickable card does, and changes it on hover and press. See [Show that something is clickable](/foundations/elevation/usage/#show-that-something-is-clickable).
 - Use at most one `CTAButton` per view; its whole purpose is to draw attention to one action.
 - Unlike the other buttons in this group, `CTAButton` has no `variant` choice (it's always the same treatment) and no `size` prop — it doesn't scale down for secondary contexts. Needing a smaller or less prominent button is a sign [FillButton](/components/actions/buttons/fill-button/) fits better.
 
