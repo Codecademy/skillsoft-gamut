@@ -21,7 +21,7 @@ const labelSizeVariants = variant({
     sm: {
       lineHeight: 'base',
     },
-    lg: typographyStyleVariants['title-sm'],
+    lg: typographyStyleVariants['title-xs'],
   },
 });
 
