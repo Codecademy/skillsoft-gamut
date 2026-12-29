@@ -1,0 +1,57 @@
+---
+/**
+ * A section with a button in it, each in a mode of its own. They match unless
+ * the button is given a different one.
+ */
+import type { Mode } from '~/lib/colorTokens';
+
+interface Props {
+  section: Mode;
+  button?: Mode;
+}
+
+const { section, button = section } = Astro.props;
+---
+
+<div
+  class="mode-section"
+  data-color-mode={section}
+  data-gamut-theme="gamut"
+>
+  <p>New this week</p>
+  <p>3 courses on working with data.</p>
+  <span data-color-mode={button} data-gamut-theme="gamut">See courses</span>
+</div>
+
+<style>
+  .mode-section {
+    padding: 1.25rem;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--example-radius-lg);
+    background: var(--color-surface-default);
+    color: var(--color-text-default);
+  }
+
+  .mode-section p {
+    margin: 0;
+  }
+
+  .mode-section p:first-child {
+    font-size: var(--sl-text-lg);
+    font-weight: 700;
+  }
+
+  .mode-section p + p {
+    margin-bottom: 1rem;
+    color: var(--color-text-subtle);
+  }
+
+  .mode-section span {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--color-action-primary);
+    border-radius: var(--example-radius-md);
+    color: var(--color-action-primary);
+    font-weight: 700;
+  }
+</style>

@@ -1,0 +1,24 @@
+---
+/**
+ * Lets a drawing made with Gamut's roles follow the site's color mode. Put it
+ * in the drawing's component, and `class="site-mode"` on the drawing instead of
+ * `data-color-mode`. Something meant for one mode goes in an element with
+ * `data-site-mode="light"` or `data-site-mode="dark"`.
+ *
+ * The site switches with `data-theme`, so only the light values on `:root`
+ * would apply. This adds the dark ones, once a page however many drawings ask.
+ */
+import { DARK_GRADIENT_CSS, DARK_ROLE_CSS } from '~/lib/colorTokens';
+
+const locals = Astro.locals as { hasSiteModeRoles?: boolean };
+const isFirst = !locals.hasSiteModeRoles;
+locals.hasSiteModeRoles = true;
+
+const css = `
+:root[data-theme='dark'] .site-mode { ${DARK_ROLE_CSS} ${DARK_GRADIENT_CSS} }
+:root[data-theme='light'] [data-site-mode='dark'],
+:root[data-theme='dark'] [data-site-mode='light'] { display: none; }
+`;
+---
+
+{isFirst && <style is:inline set:html={css} />}

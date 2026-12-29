@@ -1,0 +1,21 @@
+---
+/**
+ * The Gamut icons the color components draw, as CSS variables on `:root`.
+ * Include it once on a page that uses `CopyCode` or `ColorDetails`.
+ */
+import {
+  CheckIcon,
+  MiniCopyIcon,
+  MiniDeleteIcon,
+} from '@skillsoft/gamut-icons';
+
+import { iconMaskImage } from '~/lib/gamutIcons';
+
+const css = `:root {
+  --gamut-icon-copy: ${iconMaskImage(MiniCopyIcon)};
+  --gamut-icon-check: ${iconMaskImage(CheckIcon)};
+  --gamut-icon-close: ${iconMaskImage(MiniDeleteIcon)};
+}`;
+---
+
+<style is:inline set:html={css} />

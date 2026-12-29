@@ -1,0 +1,12 @@
+---
+/**
+ * Gamut's dark role values for the color details popovers, which are styled
+ * with Gamut's roles. `:root` holds the light values. Include it once on a
+ * page that uses `ColorDetails`.
+ */
+import { DARK_ROLE_CSS } from '~/lib/colorTokens';
+
+const css = `:root[data-theme='dark'] .color-details { ${DARK_ROLE_CSS} }`;
+---
+
+<style is:inline set:html={css} />

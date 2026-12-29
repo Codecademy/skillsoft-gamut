@@ -9,7 +9,7 @@ For best practices specific to one component — like alerts, errors, or confirm
 
 ## Prefer semantic tokens over raw values
 
-Access colors through Gamut's color roles (`text-default`, `surface-raised`, `action-primary` and the rest) rather than raw values or palette colors; see [Light and dark mode](/foundations/color/#light-and-dark-mode) for why. Roles give you the right color for the theme and color mode, with the right types and states. [Pick a role by its job](/foundations/color/usage/#pick-a-role-by-its-job) lists which role fits which job.
+Access colors through Gamut's color roles (`text-default`, `surface-raised`, `action-primary` and the rest) rather than raw values or palette colors; see [Light and dark mode](/foundations/color/#light-and-dark-mode) for why. Roles give you the right color for the theme and color mode, with the right types and states. [Pick a role by its job](/foundations/color/usage/#pick-a-role-by-its-job) shows how to choose one.
 
 ```tsx
 import { css } from '@skillsoft/gamut-styles';

@@ -1,0 +1,28 @@
+---
+/**
+ * A line of text with its code set as code: anything in backticks, plus the
+ * role tokens and `Button` variants that the generator's usage lines name in
+ * plain text.
+ */
+import { ROLES } from '~/lib/colorTokens';
+
+interface Props {
+  text: string;
+}
+
+const tokens = ROLES.map(({ token }) => token)
+  .sort((a, b) => b.length - a.length)
+  .join('|');
+const CODE = new RegExp(
+  `(\`[^\`]+\`|Button variant="\\w+"|(?<![\\w-])(?:${tokens})(?![\\w-]))`
+);
+
+/* Splitting on a capture group puts the code at the odd indexes. */
+const parts = Astro.props.text.split(CODE);
+---
+
+{
+  parts.map((part, i) =>
+    i % 2 ? <code>{part.replaceAll('`', '')}</code> : part
+  )
+}

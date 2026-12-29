@@ -1,0 +1,249 @@
+---
+/**
+ * A role group's name beside a small drawing of the group in use, for tables
+ * of groups. The name links to the group's table on Color > Tokens, and can have
+ * the group's purpose under it. The drawing follows the site's mode, so it's
+ * drawn in both and the CSS hides one. Everything is a `span`, so it can go in
+ * a Markdown table's cell.
+ */
+import { tokenHref } from '~/lib/colorOverview';
+import type { RoleGroup } from '~/lib/colorTokens';
+import { MODES } from '~/lib/colorTokens';
+
+import '../exampleComponents.css';
+
+interface Props {
+  group: RoleGroup;
+  purpose?: string;
+}
+
+const { group, purpose } = Astro.props;
+
+/* How many shapes the drawing has, such as a chart's bars. */
+const PARTS: Partial<Record<RoleGroup, number>> = {
+  state: 3,
+  viz: 4,
+  'viz-seq': 4,
+};
+---
+
+<span class="color-group-name">
+  {
+    MODES.map((mode) => (
+      <span
+        class="color-group-drawing"
+        data-group={group}
+        data-color-mode={mode}
+        data-gamut-theme="gamut"
+        aria-hidden="true"
+      >
+        {Array.from({ length: PARTS[group] ?? 1 }, (_, i) => (
+          <span style={`--part: var(--color-${group}-${i + 1})`}>
+            {group === 'text' && 'Aa'}
+          </span>
+        ))}
+      </span>
+    ))
+  }
+  <span>
+    <a href={tokenHref(group)}><code>{group}</code></a>
+    {purpose && <span class="color-group-purpose">{purpose}</span>}
+  </span>
+</span>
+
+<style>
+  /* A Markdown table lines its cells up on the first line of text, which the
+     drawing would push down. */
+  :global(tr:has(.color-group-name) > td) {
+    vertical-align: middle;
+  }
+
+  .color-group-name {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .color-group-name code {
+    white-space: nowrap;
+  }
+
+  .color-group-purpose {
+    display: block;
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-sm);
+  }
+
+  /* One line each while there's room, so the rows match. */
+  @media (min-width: 50rem) {
+    .color-group-purpose {
+      white-space: nowrap;
+    }
+  }
+
+  .color-group-drawing {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 2rem;
+    forced-color-adjust: none;
+  }
+
+  :global([data-theme='light']) .color-group-drawing[data-color-mode='dark'],
+  :global([data-theme='dark']) .color-group-drawing[data-color-mode='light'] {
+    display: none;
+  }
+
+  [data-group='surface'] span,
+  [data-group='border'] span,
+  [data-group='shadow'] span {
+    width: 100%;
+    height: 100%;
+    border-radius: var(--example-radius-md);
+  }
+
+  [data-group='surface'] span {
+    border: 1px solid var(--color-border-subtle);
+    background: var(--color-surface-raised);
+  }
+
+  [data-group='text'] span {
+    color: var(--color-text-default);
+    font-size: var(--sl-text-xl);
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  [data-group='border'] span {
+    border: 1px solid var(--color-border-default);
+  }
+
+  /* A button, with a line for its label. */
+  [data-group='action'] span {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 1.5rem;
+    border-radius: var(--example-radius-sm);
+    background: var(--color-action-primary);
+  }
+
+  [data-group='action'] span::before {
+    content: '';
+    width: 50%;
+    height: 2px;
+    background: var(--color-text-inverse);
+  }
+
+  /* Three rows of a list. The middle one is selected, with a bar as its second
+     cue. */
+  [data-group='state'] {
+    flex-direction: column;
+  }
+
+  [data-group='state'] span {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    width: 100%;
+    padding-inline: 0.625rem 0.375rem;
+  }
+
+  [data-group='state'] span::before {
+    content: '';
+    width: 65%;
+    height: 2px;
+    background: var(--color-text-subtle);
+  }
+
+  [data-group='state'] span:nth-child(2) {
+    flex: 1.75;
+    border-left: 3px solid var(--color-action-primary);
+    border-radius: 0 var(--example-radius-sm) var(--example-radius-sm) 0;
+    background: var(--color-state-selected);
+    padding-left: calc(0.625rem - 3px);
+  }
+
+  [data-group^='viz'] {
+    align-items: end;
+    gap: 0.1875rem;
+  }
+
+  [data-group^='viz'] span {
+    width: 0.5rem;
+    border-radius: 2px 2px 0 0;
+    background: var(--part);
+  }
+
+  [data-group='viz'] span:nth-child(1) {
+    height: 60%;
+  }
+
+  [data-group='viz'] span:nth-child(2) {
+    height: 90%;
+  }
+
+  [data-group='viz'] span:nth-child(3) {
+    height: 45%;
+  }
+
+  [data-group='viz'] span:nth-child(4) {
+    height: 100%;
+  }
+
+  [data-group='viz-seq'] span:nth-child(1) {
+    height: 40%;
+  }
+
+  [data-group='viz-seq'] span:nth-child(2) {
+    height: 60%;
+  }
+
+  [data-group='viz-seq'] span:nth-child(3) {
+    height: 80%;
+  }
+
+  [data-group='viz-seq'] span:nth-child(4) {
+    height: 100%;
+  }
+
+  /* A popover, which floats over the page. */
+  [data-group='shadow'] span {
+    width: 80%;
+    height: 80%;
+    background: var(--color-surface-raised);
+    box-shadow: var(--example-shadow-medium);
+  }
+
+  @media (max-width: 30rem) {
+    .color-group-name {
+      gap: 0.375rem;
+    }
+
+    .color-group-name code {
+      white-space: normal;
+    }
+
+    .color-group-drawing {
+      width: 2.25rem;
+      height: 1.5rem;
+    }
+  }
+
+  /* Too narrow for the drawings, and the names matter more. */
+  @media (max-width: 22rem) {
+    .color-group-drawing {
+      display: none;
+    }
+  }
+
+  /* The drawings keep their own colors, which could vanish into the reader's
+     background. */
+  @media (forced-colors: active) {
+    .color-group-drawing {
+      display: none;
+    }
+  }
+</style>

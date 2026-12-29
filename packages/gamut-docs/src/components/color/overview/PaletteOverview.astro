@@ -1,0 +1,70 @@
+---
+/**
+ * Every palette family and grade at a glance, over the lightness each grade
+ * has in every family. It has no other values and nothing to click: the full
+ * grid on Color > Tokens has both.
+ */
+import { lightnessAt } from '~/lib/colorOverview';
+import { GRADES, PALETTE_GRID } from '~/lib/colorTokens';
+
+import './figure.css';
+---
+
+<figure class="color-figure not-content">
+  <div class="color-ramps">
+    <div class="color-ramp" aria-hidden="true">
+      {GRADES.map((grade) => <span class="color-ramp-grade">{grade}</span>)}
+    </div>
+    {
+      PALETTE_GRID.map(({ family, colors }) => (
+        <>
+          <code>{family}</code>
+          <div class="color-ramp" aria-hidden="true">
+            {colors.map(({ oklch }) => (
+              <span class="color-chip" style={`--fill: ${oklch}`} />
+            ))}
+          </div>
+        </>
+      ))
+    }
+    <span class="color-figure-label color-lightness-row" aria-hidden="true">
+      Lightness
+    </span>
+    <div class="color-ramp color-lightness-row" aria-hidden="true">
+      {
+        GRADES.map(lightnessAt).map(({ gray, percent }) => (
+          <span class="color-lightness-step">
+            <span class="color-chip" style={`--fill: ${gray}`} />
+            <span class="color-ramp-grade">{percent}</span>
+          </span>
+        ))
+      }
+    </div>
+  </div>
+</figure>
+
+<style>
+  .color-ramps .color-lightness-row {
+    margin-top: 0.75rem;
+  }
+
+  /* Level with the swatches, not with the values under them. */
+  .color-ramps span.color-lightness-row {
+    align-self: start;
+    line-height: 2.25rem;
+  }
+
+  .color-lightness-step {
+    display: grid;
+  }
+
+  @container color-figure (max-width: 34rem) {
+    .color-ramps div.color-lightness-row {
+      margin-top: 0;
+    }
+
+    .color-ramps span.color-lightness-row {
+      line-height: inherit;
+    }
+  }
+</style>

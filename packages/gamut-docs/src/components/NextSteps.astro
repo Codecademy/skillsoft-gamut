@@ -1,0 +1,72 @@
+---
+/**
+ * Where to go after a page, as linked cards. Links are written from the site
+ * root, as in page content.
+ */
+interface Props {
+  items: { title: string; href: string; text: string }[];
+}
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<ul class="next-steps not-content" role="list">
+  {
+    Astro.props.items.map(({ title, href, text }) => (
+      <li>
+        <a href={`${base}${href}`}>{title}</a>
+        <p>{text}</p>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .next-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .next-steps li {
+    position: relative;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.5rem;
+  }
+
+  .next-steps li:hover {
+    border-color: var(--sl-color-gray-3);
+  }
+
+  .next-steps a {
+    color: var(--sl-color-text-accent);
+    font-weight: 700;
+    text-underline-offset: 0.2em;
+  }
+
+  /* The whole card is the link. */
+  .next-steps a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .next-steps a:focus-visible {
+    outline: none;
+  }
+
+  .next-steps li:has(a:focus-visible) {
+    outline: 2px solid var(--sl-color-text-accent);
+    outline-offset: 2px;
+  }
+
+  .next-steps p {
+    margin: 0.25rem 0 0;
+    color: var(--sl-color-gray-2);
+    font-size: var(--sl-text-sm);
+  }
+</style>

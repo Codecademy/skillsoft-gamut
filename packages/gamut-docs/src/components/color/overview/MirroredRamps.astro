@@ -1,0 +1,81 @@
+---
+/**
+ * The dark mode pair rule: a light mode ramp over the dark mode pair of each
+ * of its colors, for a family that pairs with itself and one that trades
+ * places.
+ */
+import { mirroredRamp } from '~/lib/colorOverview';
+import { MODES, MODE_LABELS } from '~/lib/colorTokens';
+
+import './figure.css';
+
+const ramps = ['primary', 'neutral-dark'].map(mirroredRamp);
+---
+
+<figure class="color-figure not-content">
+  <div class="color-mirrors">
+    {
+      ramps.map((ramp) => (
+        <div>
+          {MODES.map((mode) => (
+            <div class="color-mirror-row">
+              <p>
+                <span class="color-figure-label">{MODE_LABELS[mode]} mode</span>{' '}
+                <code>{ramp[mode][0].family}</code>
+              </p>
+              <div class="color-ramp" aria-hidden="true">
+                {ramp[mode].map(({ grade, oklch }) => (
+                  <span class="color-mirror-step">
+                    <span class="color-chip" style={`--fill: ${oklch}`} />
+                    <span class="color-ramp-grade">{grade}</span>
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+  <figcaption>
+    Each column is a pair, and its two grades add up to 1200. All the families
+    but the neutrals pair the way <code>primary</code> does.
+  </figcaption>
+</figure>
+
+<style>
+  .color-mirrors {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .color-mirror-row {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    align-items: start;
+    gap: 0.25rem 0.75rem;
+  }
+
+  .color-mirror-row p {
+    display: grid;
+    line-height: 1.4;
+  }
+
+  .color-mirror-row + .color-mirror-row {
+    margin-top: 0.375rem;
+  }
+
+  .color-mirror-step {
+    display: grid;
+  }
+
+  @container color-figure (max-width: 34rem) {
+    .color-mirror-row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .color-mirror-row p {
+      display: block;
+    }
+  }
+</style>

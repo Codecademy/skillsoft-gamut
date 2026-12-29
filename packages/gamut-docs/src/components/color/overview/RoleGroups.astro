@@ -1,0 +1,98 @@
+---
+/**
+ * The 8 role groups: a small drawing of each one in use, what it colors, and an
+ * example role. A group links to its table on Color > Tokens.
+ */
+import { roleNamed } from '~/lib/colorOverview';
+import type { RoleGroup } from '~/lib/colorTokens';
+
+import RoleGroupName from '../RoleGroupName.astro';
+import './figure.css';
+
+const GROUPS: {
+  group: RoleGroup;
+  use: string;
+  example: string;
+}[] = [
+  { group: 'surface', use: 'Backgrounds', example: 'raised' },
+  { group: 'text', use: 'Text and icons', example: 'subtle' },
+  { group: 'border', use: 'Outlines and dividers', example: 'default' },
+  { group: 'action', use: 'Buttons and links', example: 'primary' },
+  { group: 'state', use: 'Hover, press, and selection', example: 'selected' },
+  { group: 'viz', use: 'Chart series with no order', example: '3' },
+  { group: 'viz-seq', use: 'Chart values, low to high', example: '2' },
+  { group: 'shadow', use: 'Shadows and overlays', example: 'key' },
+];
+---
+
+<div class="color-figure not-content">
+  <table class="color-groups">
+    <thead>
+      <tr>
+        <th scope="col">Group</th>
+        <th scope="col">What it colors</th>
+        <th scope="col">Example</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        GROUPS.map(({ group, use, example }) => (
+          <tr>
+            <th scope="row">
+              <RoleGroupName group={group} />
+            </th>
+            <td>{use}</td>
+            <td>
+              <code>{roleNamed(`${group}-${example}`).token}</code>
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .color-groups {
+    display: table;
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .color-groups :is(th, td) {
+    padding: 0.625rem 1rem 0.625rem 0;
+    border-bottom: 1px solid var(--sl-color-gray-5);
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  .color-groups :is(th, td):last-child {
+    padding-right: 0;
+  }
+
+  /* As in the page's other tables. */
+  .color-groups thead th {
+    color: var(--sl-color-white);
+    font-weight: 600;
+  }
+
+  .color-groups code {
+    white-space: nowrap;
+  }
+
+  @container color-figure (max-width: 28rem) {
+    .color-groups :is(th, td) {
+      padding-right: 0.5rem;
+    }
+
+    /* Room for the longest example. A name breaks at a hyphen only when
+       someone's text settings leave less than that. */
+    .color-groups td:last-child {
+      width: 7.5rem;
+    }
+
+    .color-groups code {
+      white-space: normal;
+    }
+  }
+</style>

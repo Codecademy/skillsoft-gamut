@@ -1,0 +1,152 @@
+/* Shared by the visuals on Color > Overview. The parts that show a mode carry
+   `data-color-mode`, so Gamut's roles have that mode's colors inside them
+   whatever mode the site is in. */
+.color-figure {
+  container: color-figure / inline-size;
+  margin: 1.5rem 0 !important;
+  font-size: var(--sl-text-sm);
+  line-height: 1.5;
+}
+
+.color-figure figcaption {
+  margin-top: 0.75rem;
+  color: var(--sl-color-gray-3);
+  font-size: var(--sl-text-sm);
+}
+
+/* `:where` leaves a visual free to set its own spacing. */
+:where(.color-figure) :where(p, ul, table) {
+  margin: 0;
+  padding: 0;
+}
+
+.color-figure ul {
+  list-style: none;
+}
+
+/* A token name has the same background as in the page's text. */
+.color-figure code {
+  padding: 0.125rem 0.375rem;
+  background: var(--code-background, var(--sl-color-bg-inline-code));
+  font-family: var(--sl-font-mono);
+  font-size: 0.75rem;
+}
+
+.color-figure a {
+  color: var(--sl-color-text-accent);
+  text-underline-offset: 0.2em;
+}
+
+.color-figure a:hover {
+  color: var(--sl-color-white);
+}
+
+.color-figure-label {
+  color: var(--sl-color-gray-2);
+  font-size: var(--sl-text-xs);
+}
+
+/* A mode's page background, with that mode's roles inside. */
+.color-canvas {
+  padding: 1.25rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 1.5rem;
+  background: var(--color-surface-default);
+  color: var(--color-text-default);
+  /* The same gray, in the canvas's mode and not the site's. */
+  --code-background: var(--color-surface-sunken);
+  forced-color-adjust: none;
+}
+
+/* Two or more things to compare, side by side while they fit. */
+.color-compare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  gap: 1rem;
+}
+
+.color-compare-item {
+  display: grid;
+  align-content: start;
+  gap: 0.375rem;
+}
+
+/* A comparison in one mode, on one recessed surface like a do and don't pair
+   (DoDont.astro), with its labels. Each side needs a surface of its own, such
+   as a card. */
+.color-compare-sunken {
+  gap: 1.5rem;
+  padding: 1.5rem;
+  /* Shows only in forced colors, which drop the background. */
+  border: 1px solid transparent;
+  border-radius: 1.5rem;
+  background: var(--color-surface-sunken);
+  color: var(--color-text-default);
+  --code-background: var(--color-surface-raised);
+}
+
+.color-compare-sunken .color-figure-label {
+  color: inherit;
+}
+
+/* A palette color. The faint edge keeps the lightest and darkest grades from
+   vanishing into the page. */
+.color-chip {
+  display: block;
+  border-radius: 0.25rem;
+  background: var(--fill);
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, var(--sl-color-gray-3) 35%, transparent);
+  forced-color-adjust: none;
+}
+
+/* One family's 11 grades. */
+.color-ramp {
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.color-ramp .color-chip {
+  height: 2.25rem;
+}
+
+.color-ramp-grade {
+  color: var(--sl-color-gray-3);
+  font-size: 0.6875rem;
+  text-align: center;
+}
+
+/* Families as rows and grades as columns, under one row of grade numbers. */
+.color-ramps {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 2px 0.75rem;
+}
+
+.color-ramps > :first-child {
+  grid-column: 2;
+}
+
+/* The families are row headings, so they're plain. */
+.color-ramps > code,
+.color-mirror-row code {
+  padding: 0;
+  background: none;
+}
+
+/* Narrow: each row's name sits over its ramp. */
+@container color-figure (max-width: 34rem) {
+  .color-ramps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .color-ramps > :first-child {
+    grid-column: 1;
+  }
+
+  .color-ramps > :not(.color-ramp) {
+    margin-top: 0.375rem;
+  }
+}

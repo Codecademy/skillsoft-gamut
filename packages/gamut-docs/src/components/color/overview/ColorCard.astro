@@ -1,0 +1,75 @@
+---
+/**
+ * The example card on Color > Overview, drawn with Gamut's roles in one mode.
+ * It's a picture of a card, so its button isn't a real one. The card is
+ * static, so it's flat, with a border.
+ *
+ * `RoleDiagram` draws lines to its parts. If you change a height here, change
+ * it in `CARD_PARTS` too.
+ *
+ * With `inks="palette"`, the text and button use the palette colors those
+ * roles point to in light mode, which is what a card built on palette colors
+ * does: they don't change with the mode.
+ */
+import { FIXED_CARD_STYLE } from '~/lib/colorOverview';
+import type { Mode } from '~/lib/colorTokens';
+
+import '../../exampleComponents.css';
+
+interface Props {
+  mode: Mode;
+  inks?: 'roles' | 'palette';
+}
+
+const { mode, inks = 'roles' } = Astro.props;
+const style = inks === 'palette' ? FIXED_CARD_STYLE : undefined;
+---
+
+<div
+  class="color-card"
+  data-color-mode={mode}
+  data-gamut-theme="gamut"
+  style={style}
+>
+  <span class="color-card-title">Reading data</span>
+  <span class="color-card-helper">
+    You finished 4 of 6 lessons. The next one takes 12 minutes.
+  </span>
+  <span class="color-card-button">Resume course</span>
+</div>
+
+<style is:global>
+  .color-card {
+    position: relative;
+    display: grid;
+    justify-items: start;
+    padding: 1.25rem;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--example-radius-lg);
+    background: var(--color-surface-raised);
+    forced-color-adjust: none;
+  }
+
+  .color-card-title {
+    color: var(--card-title, var(--color-text-default));
+    font-size: var(--sl-text-lg);
+    font-weight: 700;
+    line-height: 1.75rem;
+  }
+
+  .color-card-helper {
+    margin-top: 0.25rem;
+    color: var(--card-helper, var(--color-text-subtle));
+    line-height: 1.25rem;
+  }
+
+  .color-card-button {
+    margin-top: 1.25rem;
+    padding-inline: 1rem;
+    border-radius: var(--example-radius-md);
+    background: var(--card-button, var(--color-action-primary));
+    color: var(--card-label, var(--color-text-inverse));
+    font-weight: 700;
+    line-height: 2.5rem;
+  }
+</style>
