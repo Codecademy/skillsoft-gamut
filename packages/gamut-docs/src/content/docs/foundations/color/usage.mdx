@@ -9,18 +9,18 @@ import CodeField from '~/components/color/usage/CodeField.astro';
 import ColorLimit from '~/components/color/overview/ColorLimit.astro';
 import ControlStates from '~/components/color/usage/ControlStates.astro';
 import DoDont from '~/components/DoDont.astro';
-import {
-  FinishedLessons,
-  FinishedLessonsInBox,
-} from '~/components/color/usage/FinishedLessons';
-import LessonCard from '~/components/color/usage/LessonCard.astro';
-import LessonPicker from '~/components/color/usage/LessonPicker.astro';
 import LinkInText from '~/components/color/usage/LinkInText.astro';
 import ModeSection from '~/components/color/usage/ModeSection.astro';
+import OptionPicker from '~/components/color/usage/OptionPicker.astro';
 import RoleGroupName from '~/components/color/RoleGroupName.astro';
+import SelectableList from '~/components/color/usage/SelectableList.astro';
 import SeriesChart from '~/components/color/usage/SeriesChart.astro';
 import StatusList from '~/components/color/usage/StatusList.astro';
-import TimeSlots from '~/components/color/usage/TimeSlots.astro';
+import {
+  TableSection,
+  TableSectionInBox,
+} from '~/components/color/usage/TableSection';
+import TextCard from '~/components/color/usage/TextCard.astro';
 import { ratioOn } from '~/lib/colorUsage';
 
 Gamut components already use color roles, so this page is for the parts you build yourself. See [Color](/foundations/color/) for how roles and modes work, and [Color tokens](/foundations/color/tokens/) for every role's values.
@@ -54,8 +54,8 @@ Style with roles, and never use `palette-*` colors in components. A palette colo
   doText="The card is `surface-raised`, which is dark in dark mode."
   dontText="The card is `palette-neutral-light-100`, which stays light in dark mode and hides the text."
 >
-  <LessonCard slot="do" />
-  <LessonCard slot="dont" surface="palette-neutral-light-100" />
+  <TextCard slot="do" />
+  <TextCard slot="dont" surface="palette-neutral-light-100" />
 </DoDont>
 
 On a Gamut layout component, such as [Box](/components/containers/boxes/box/), use a [color prop](/foundations/system-props/prop-groups/color/):
@@ -106,8 +106,8 @@ For text and icons, use [`text-default`](/foundations/color/tokens/#text-default
     ", it's too faint to read."
   }
 >
-  <LessonCard slot="do" />
-  <LessonCard slot="dont" helper="border-subtle" />
+  <TextCard slot="do" />
+  <TextCard slot="dont" helper="border-subtle" />
 </DoDont>
 
 ### Add a brand gradient
@@ -121,7 +121,7 @@ The role on its own is a flat color, the same as the page's, so add the gradient
 ```tsx
 import { Box, Text } from '@skillsoft/gamut';
 
-const FeaturedCourses = () => (
+const BrandSection = () => (
   <Box containerType="inline-size">
     <Box
       backgroundImage="var(--gradient-surface-brand)"
@@ -150,8 +150,8 @@ Use `Background` for a section that's a different color from the page when somet
   doText="The section is a `Background`, so the table's header matches it."
   dontText="The section is a `Box`, so the table's header stays `surface-sunken`, the color behind the section."
 >
-  <FinishedLessons slot="do" />
-  <FinishedLessonsInBox slot="dont" />
+  <TableSection slot="do" />
+  <TableSectionInBox slot="dont" />
 </DoDont>
 
 The table needs no color props of its own:
@@ -160,7 +160,7 @@ The table needs no color props of its own:
 import { DataTable, Text } from '@skillsoft/gamut';
 import { Background } from '@skillsoft/gamut-styles';
 
-const FinishedThisWeek = ({ columns, lessons }) => (
+const TableSection = ({ columns, rows }) => (
   <Background bg="surface-default" p={24}>
     <Text as="h2" variant="title-sm">
       You finished 3 lessons this week
@@ -169,7 +169,7 @@ const FinishedThisWeek = ({ columns, lessons }) => (
       columns={columns}
       id="finished-this-week"
       idKey="name"
-      rows={lessons}
+      rows={rows}
     />
   </Background>
 );
@@ -239,38 +239,38 @@ Always set the color with the width. On its own, `border={1}` draws `border-stro
 
 Fill a custom control with an `action-*` role, and label it with `text-inverse`. Choose the fill by what the control does: [`action-primary`](/foundations/color/tokens/#action-primary) for the main action, [`action-neutral`](/foundations/color/tokens/#action-neutral) for a secondary one, or [`action-danger`](/foundations/color/tokens/#action-danger) for a destructive one.
 
-For a control that's on or off, such as a toggle or a time slot, use `action-primary` when it's on. When it's off, use `border-default` for its track or outline.
+For a control that's on or off, such as a toggle or an option in a picker, use `action-primary` when it's on. When it's off, use `border-default` for its track or outline.
 
 <DoDont
   doText={(mode) =>
-    "The selected slot's label is `text-inverse`, at " +
+    "The selected option's label is `text-inverse`, at " +
     ratioOn(mode, 'text-inverse', 'action-primary') +
     ' on `action-primary`.'
   }
   dontText={(mode) =>
-    "The selected slot's label is `text-default`, at " +
+    "The selected option's label is `text-default`, at " +
     ratioOn(mode, 'text-default', 'action-primary') +
     ' on `action-primary`.'
   }
 >
-  <TimeSlots slot="do" />
-  <TimeSlots slot="dont" label="text-default" />
+  <OptionPicker slot="do" />
+  <OptionPicker slot="dont" label="text-default" />
 </DoDont>
 
 Each fill has one role for hover and one for press. A control with no fill, such as a row, uses `state-hover` and `state-pressed` instead, which tint the surface behind it.
 
 <ControlStates />
 
-Gamut's [buttons](/components/actions/buttons/) already do this. For a control Gamut doesn't have, such as a time slot picker, style each state yourself:
+Gamut's [buttons](/components/actions/buttons/) already do this. For a control Gamut doesn't have, such as an option picker, style each state yourself:
 
 <details>
-<summary>Code for the time slot picker</summary>
+<summary>Code for the option picker</summary>
 
 ```tsx
 import styled from '@emotion/styled';
 import { css, theme } from '@skillsoft/gamut-styles';
 
-const TimeSlot = styled.button(
+const Option = styled.button(
   css({
     bg: 'surface-raised',
     border: 1,
@@ -294,19 +294,19 @@ const TimeSlot = styled.button(
   })
 );
 
-const TimeSlots = ({ slots, selected, onSelect }) =>
-  slots.map((slot) => (
-    <TimeSlot
-      aria-pressed={slot === selected}
-      key={slot}
-      onClick={() => onSelect(slot)}
+const OptionPicker = ({ options, selected, onSelect }) =>
+  options.map((option) => (
+    <Option
+      aria-pressed={option === selected}
+      key={option}
+      onClick={() => onSelect(option)}
     >
-      {slot}
-    </TimeSlot>
+      {option}
+    </Option>
   ));
 ```
 
-`aria-pressed` tells screen readers which slot is selected, and the styles follow it.
+`aria-pressed` tells screen readers which option is selected, and the styles follow it.
 
 </details>
 
@@ -317,11 +317,11 @@ The focus ring is `action-primary` on every control, whatever its fill. A disabl
 Pair `state-selected` with a second cue, such as a bar, a border, or a checkmark. On its own, it's a faint tint that some people won't notice.
 
 <DoDont
-  doText="The selected lesson has the `state-selected` tint and a bar in `action-primary`."
-  dontText="The selected lesson has only the `state-selected` tint."
+  doText="The selected item has the `state-selected` tint and a bar in `action-primary`."
+  dontText="The selected item has only the `state-selected` tint."
 >
-  <LessonPicker slot="do" />
-  <LessonPicker slot="dont" bar={false} />
+  <SelectableList slot="do" />
+  <SelectableList slot="dont" bar={false} />
 </DoDont>
 
 For navigation, use Gamut's [Menu](/components/actions/menu/), which marks the current page with a tint and a bar. In anything you build, mark the selected item for screen readers too, such as with `aria-current="page"` on the link to the current page.
@@ -384,7 +384,7 @@ Label every series in a chart, and use 8 series at most, because Gamut has 8 col
 
 Choose the roles by whether the values have an order:
 
-- **No order**, such as one line per course: [`viz-1`](/foundations/color/tokens/#viz-1) to [`viz-8`](/foundations/color/tokens/#viz-8). Each comes from a different color family, because shades of one family look like steps from low to high.
+- **No order**, such as one line per topic: [`viz-1`](/foundations/color/tokens/#viz-1) to [`viz-8`](/foundations/color/tokens/#viz-8). Each comes from a different color family, because shades of one family look like steps from low to high.
 - **Low to high**, such as the hours in a heatmap: [`viz-seq-1`](/foundations/color/tokens/#viz-seq-1) to [`viz-seq-4`](/foundations/color/tokens/#viz-seq-4). They're 4 shades of one family, and each stands out from the page more than the last.
 
 With deuteranopia, a color-vision deficiency that affects reds and greens, `viz-2` and `viz-8` both look gray:
@@ -431,7 +431,7 @@ Use `ColorMode`, which paints a background only if you give it `bg`:
 ```tsx
 import { ColorMode } from '@skillsoft/gamut-styles';
 
-const NewCourses = ({ children }) => (
+const DarkSection = ({ children }) => (
   <ColorMode bg="surface-default" mode="dark" p={24}>
     {children}
   </ColorMode>

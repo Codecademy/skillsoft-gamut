@@ -1,7 +1,8 @@
 /*
- * What Border radius > Tokens lists. The values and the padding for nested
- * corners come from the theme, so they change when the tokens do. The sizes each
- * token is for are a design rule that isn't in the theme, so they're here.
+ * What the tables on Border radius > Usage and Tokens list. The values and the
+ * padding for nested corners come from the theme, so they change when the tokens
+ * do. The sizes each token is for are a design rule that isn't in the theme, so
+ * they're here.
  */
 import { theme } from '@skillsoft/gamut-styles';
 

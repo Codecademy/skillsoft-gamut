@@ -13,7 +13,7 @@ interface Props {
 const { surface = 'surface-raised', helper = 'text-subtle' } = Astro.props;
 ---
 
-<div class="lesson-card" style={`background: ${cssVariable(surface)}`}>
+<div class="text-card" style={`background: ${cssVariable(surface)}`}>
   <p>Reading data</p>
   <p style={`color: ${cssVariable(helper)}`}>
     You finished 4 of 6 lessons. The next one takes 12 minutes.
@@ -21,17 +21,17 @@ const { surface = 'surface-raised', helper = 'text-subtle' } = Astro.props;
 </div>
 
 <style>
-  .lesson-card {
+  .text-card {
     padding: 1.25rem;
     border: 1px solid var(--color-border-subtle);
     border-radius: var(--example-radius-lg);
   }
 
-  .lesson-card p {
+  .text-card p {
     margin: 0;
   }
 
-  .lesson-card p:first-child {
+  .text-card p:first-child {
     margin-bottom: 0.25rem;
     font-size: var(--sl-text-lg);
     font-weight: 700;

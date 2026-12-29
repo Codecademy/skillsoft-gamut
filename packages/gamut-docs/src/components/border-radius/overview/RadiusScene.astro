@@ -1,14 +1,14 @@
 ---
 /**
- * The opening picture on Border radius > Overview: a panel with a course card in
- * it, drawn with Gamut's roles, with a label for each part's radius token. It
+ * The opening picture on Border radius > Overview: a panel with a card in it,
+ * drawn with Gamut's roles, with a label for each part's radius token. It
  * follows the site's color mode. Each label sits clear of its corner, so the
  * corner shows.
  *
  * It has to follow the page's own rules, so keep these if you change it:
  *
  * - Each part's size picks its token. The card is under 160px tall, so it's `lg`.
- * - The padding is at least what Tokens lists: 16px from the panel to the card,
+ * - The padding is at least what Usage lists: 16px from the panel to the card,
  *   which needs 8px, and from the card to the button, which also needs 8px.
  * - The panel and card are flat. A shadow would make the panel look like a card,
  *   and the card look clickable as a whole.
@@ -23,9 +23,9 @@ import '../../exampleComponents.css';
 
 const parts = [
   { name: 'Panel', token: 'xl' },
-  { name: 'Course card', token: 'lg' },
+  { name: 'Card', token: 'lg' },
   { name: 'Button', token: 'md' },
-  { name: 'Topic tags', token: 'sm' },
+  { name: 'Tags', token: 'sm' },
 ];
 ---
 

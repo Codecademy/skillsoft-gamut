@@ -25,6 +25,15 @@
   padding-inline-end: 0;
 }
 
+/* Token and Value are short, so Shortest side gets the rest and stays on a line. */
+.radius-table th:first-child {
+  width: 7rem;
+}
+
+.radius-table th:nth-child(2) {
+  width: 6rem;
+}
+
 .radius-table .copy-code {
   margin-top: 0 !important;
 }
