@@ -53,8 +53,8 @@ export const LAYER_USES: Record<Layer, string> = {
 /* Backticks set code. */
 export const DEPTH_USES: Record<Depth, string> = {
   low: 'Clickable cards, sticky bars with content under them',
-  'low-hover': 'A `low` element you can click, on hover',
-  'low-pressed': 'A `low` element you can click, while pressed',
+  'low-hover': 'A clickable card or tile, on hover',
+  'low-pressed': 'A clickable card or tile, while pressed',
   medium: 'Menus, popovers, toasts',
   high: 'Modals, dialogs, flyouts',
 };

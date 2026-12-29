@@ -32,7 +32,7 @@ Layers only compare inside the same stacking context, which is a group of elemen
 
 Each depth is for one kind of element. The higher the depth, the larger and softer its shadow:
 
-- `low` is for cards and tiles that people can click, and for sticky bars while content is under them.
+- `low` is for parts of the page that lift a little, such as a clickable card or a sticky bar with content under it.
 - `medium` is for things that float over the page, such as a menu.
 - `high` is for things that block the page, such as a dialog.
 
@@ -50,7 +50,7 @@ A menu and a toast are on different layers, but they look equally far away. The 
 
 ## Most things are flat
 
-Most of a page has no depth. A shadow at rest says "you can click me", so a shadow on something static invites clicks that do nothing. Group static content with a surface color or a border instead.
+Most of a page has no depth, including cards that are only to read. A card's shadow shows that people can click it, so a shadow on a static card invites clicks that do nothing. Group static content with a surface color or a border instead.
 
 <StaticOrClickable />
 

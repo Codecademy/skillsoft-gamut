@@ -11,7 +11,7 @@ import MenuOnPanel from '~/components/elevation/MenuOnPanel.astro';
 import StickyScreen from '~/components/elevation/StickyScreen.astro';
 import ToastLayers from '~/components/elevation/usage/ToastLayers.astro';
 
-Gamut components already have the right layer and depth, so this page is for the parts you build yourself. See [Elevation](/foundations/elevation/) for how the two work, and [Elevation tokens](/foundations/elevation/tokens/) for every value. Examples about a small shadow are in light mode, where it's easiest to see.
+Gamut components already have the right layer and depth, so this page is for the parts you build yourself. See [Elevation](/foundations/elevation/) for how the two work, and [Elevation tokens](/foundations/elevation/tokens/) for every value.
 
 ## Pick a depth
 
@@ -21,7 +21,7 @@ Ask these questions in order, and stop at the first yes:
 2. Does it float over the page, as a menu does? Use `medium`.
 3. Is it a card or tile that people click, or a sticky bar with content under it? Use `low`.
 
-A side panel can be either of the first two. Use `high` if it blocks the page, as [Flyout](/components/overlays/flyout/) does, and `medium` if people can still use the page beside it.
+A side panel uses `high` if it blocks the page, and `medium` if people can still use the page beside it. See [Add a side panel](#add-a-side-panel).
 
 If every answer is no, it doesn't need a depth. Group static content with a [surface color or a border](/foundations/color/usage/#color-the-ui).
 
@@ -61,7 +61,7 @@ Set `position` on the element too, such as `position="sticky"`. Without it, a la
   <ToastLayers slot="dont" covered />
 </DoDont>
 
-If a higher layer doesn't help, a parent has its own stacking context, so the element can't cover anything that covers the parent. Move it out with [`BodyPortal`](#keep-something-on-screen), which renders it at the end of the page's body.
+If the right layer doesn't work, see [Fix a layering problem](#fix-a-layering-problem).
 
 ## Apply a layer and a depth in code
 
@@ -116,7 +116,7 @@ Use `zIndexes` for code outside Gamut too, such as a chart library that takes a 
 
 Two lint rules catch raw values. `gamut/no-raw-z-index` reports a number, such as `zIndex={5}`, and `gamut/no-raw-box-shadow` reports a shadow written as CSS. They check props and style objects, but not styled templates, so search your code for `z-index` and `box-shadow` to find the rest. See [ESLint rules](/foundations/eslint-rules/) to set them up.
 
-## Show that something is clickable
+## Make a card or tile clickable
 
 When a whole card is a link, wrap [Card](/components/containers/card/) in an [Anchor](/components/navigation/anchor/) and add `isInteractive`. The card gets its shadow, and its hover style, from Gamut:
 
@@ -266,34 +266,11 @@ const Filters = ({ children }) => {
 };
 ```
 
-### Keep something on screen
+### Add a side panel
 
-A fixed element that only has to cover the page's content, such as the help panel in [Apply a layer and a depth in code](#apply-a-layer-and-a-depth-in-code), can stay where it is. If it also has to cover the app header, or a parent's stacking context holds it back, use `BodyPortal`. It renders its content at the end of the page's body, so set the layer on `BodyPortal` and not on what's inside it:
+If the panel blocks the page, use [Flyout](/components/overlays/flyout/). It already has the right layer and depth.
 
-```tsx
-import { BodyPortal, Box } from '@skillsoft/gamut';
-
-const SelectionBar = ({ children }) => (
-  <BodyPortal zIndex="floating">
-    <Box
-      bg="surface-raised"
-      border={1}
-      borderColor="border-subtle"
-      borderRadius="lg"
-      bottom={16}
-      boxShadow="medium"
-      left={16}
-      p={16}
-      position="fixed"
-      right={16}
-    >
-      {children}
-    </Box>
-  </BodyPortal>
-);
-```
-
-This works when your app is inside Gamut's `AppWrapper`. Everything in a `BodyPortal` then covers everything in the app, so a bar on `floating` covers an app header on `appBar`. Without `AppWrapper`, the two layers are compared, and the header covers the bar.
+If people can still use the page beside it, use [Drawer](/components/containers/drawer/). It has no layer or depth of its own, so add the `flyout` layer, the `medium` depth, and a border. See [Position over the page](/components/containers/drawer/#position-over-the-page) for the code.
 
 ## Lift a sticky bar
 
@@ -334,7 +311,40 @@ const AppBar = ({ children }) => {
 
 The hook follows the window. For a bar inside its own scrolling area, pass that area's ref, as in `useScrolledUnder(scrollRef)`, and use `foreground` for the layer. Gamut's [TableHeader](/components/data-display/list/table-header/) already does this.
 
-## Keep a component's layers to itself
+## Fix a layering problem
+
+### Cover something outside the parent
+
+If a higher layer doesn't help, a parent has its own stacking context, so the element can't cover anything that covers the parent. Move it out with `BodyPortal`, which renders its content at the end of the page's body. Set the layer on `BodyPortal`, not on what's inside it:
+
+```tsx
+import { BodyPortal, Box } from '@skillsoft/gamut';
+
+const SelectionBar = ({ children }) => (
+  <BodyPortal zIndex="floating">
+    <Box
+      bg="surface-raised"
+      border={1}
+      borderColor="border-subtle"
+      borderRadius="lg"
+      bottom={16}
+      boxShadow="medium"
+      left={16}
+      p={16}
+      position="fixed"
+      right={16}
+    >
+      {children}
+    </Box>
+  </BodyPortal>
+);
+```
+
+This works when your app is inside Gamut's `AppWrapper`. Everything in a `BodyPortal` then covers everything in the app, so a bar on `floating` covers an app header on `appBar`. Without `AppWrapper`, the two layers are compared, and the header covers the bar.
+
+An element that only has to cover the page's content can stay where it is, such as the help panel in [Apply a layer and a depth in code](#apply-a-layer-and-a-depth-in-code).
+
+### Keep a component's layers to itself
 
 When parts of a component overlap, set `isolation="isolate"` on its wrapper. The parts then stack only against each other, and can't cover the rest of the page:
 
@@ -353,7 +363,7 @@ const CourseImage = ({ image }) => (
 
 Without it, the badge competes with everything else on the page, so it could show over a sticky header that's also on `foreground`.
 
-## Sit just above a layer
+### Sit just above a layer
 
 When two elements share a layer, the one that comes later in the page covers the other. If the earlier one has to win, add 1 to its layer:
 
