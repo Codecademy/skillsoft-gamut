@@ -191,6 +191,7 @@ export const FloatingTip: React.FC<TipWrapperProps> = ({
         <FloatingTipTextWrapper
           horizNarrow={narrow && isHorizontalCenter}
           isHoverType={isHoverType}
+          isToolType={type === 'tool'}
           narrow={narrow && !isHorizontalCenter}
           ref={childRef}
         >

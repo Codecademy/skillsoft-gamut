@@ -9,6 +9,7 @@ import { InfoTip } from '../../Tips/InfoTip';
 import type { InfoTipSubComponentProps } from '../../Tips/InfoTip/type-utils';
 import { useInfotipProps } from '../../Tips/InfoTip/type-utils';
 import { Text } from '../../Typography/Text';
+import { typographyStyleVariants } from '../../Typography/variants';
 import { formBaseStyles, formFieldTextDisabledStyles } from '../styles';
 import type { BaseInputProps } from '../types';
 
@@ -20,11 +21,7 @@ const labelSizeVariants = variant({
     sm: {
       lineHeight: 'base',
     },
-    lg: {
-      fontSize: 24,
-      lineHeight: 'spacedTitle',
-      fontWeight: 'title',
-    },
+    lg: typographyStyleVariants['title-sm'],
   },
 });
 

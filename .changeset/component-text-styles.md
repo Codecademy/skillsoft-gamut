@@ -12,6 +12,7 @@ The other changes are smaller:
 
 - `Modal` and `Dialog` titles use `title-xs`, and the `Flyout` title uses `title-sm`. Their line height is now 1.3.
 - `FormGroupLabel` at size `lg` has a line height of 1.3 instead of 1.5.
-- `FormError` text is 14px. It was the browser's `small` size, usually 13px.
+- `FormError` text is 12px. It was the browser's `small` size, usually 13px.
+- `ToolTip` text is 12px instead of 14px, including the tips on `IconButton`. `InfoTip` and `PreviewTip` keep their sizes.
 - `BarChart` axis labels are 12px instead of 14px.
 - `Markdown` table text is 14px instead of 13px.
