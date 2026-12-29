@@ -1,11 +1,27 @@
 ---
 title: 'Border radius: Tokens'
-description: The border radius scale on the borderRadii key.
+description: Every border radius token in the Gamut theme, with its value and the sizes it's for.
 tab: tokens
 ---
 
-import DesignTokenTable from '~/components/DesignTokenTable.astro';
+import ColorIcons from '~/components/color/ColorIcons.astro';
+import RadiusTokenTable from '~/components/border-radius/RadiusTokenTable.astro';
 
-**Key**: `borderRadii`
+## Radius tokens
 
-<DesignTokenTable token="borderRadii" />
+A radius token is written differently depending on where you use it:
+
+- [System props](/foundations/system-props/prop-groups/border/): `borderRadius="md"`, or a prop for one side or corner, such as `borderRadiusTop="md"`
+- Emotion styles, from the theme's `borderRadii` key: `theme.borderRadii.md`
+
+Radius tokens don't have CSS variables.
+
+To pick a token, find the element's shortest side in the table. Click a token name to copy it.
+
+<RadiusTokenTable />
+
+If an element comes in several sizes or grows with its content, see [Pick a token](/foundations/border-radius/usage/#pick-a-token). For when to use `none`, see [Square flush corners](/foundations/border-radius/usage/#square-flush-corners).
+
+{/* Styles only. It's last because an element before the first heading adds a gap under the tabs. */}
+
+<ColorIcons />

@@ -9,8 +9,8 @@
  * tokens themselves.
  *
  * Example shapes use the page's text color so they stay visible in both of
- * the site's color schemes. Color tokens have their own tables, in
- * `components/color/`.
+ * the site's color schemes. Color and border radius tokens have their own
+ * tables, in `components/color/` and `components/border-radius/`.
  */
 import { theme, timing } from '@skillsoft/gamut-styles';
 
@@ -21,7 +21,6 @@ type Token =
   | 'lineHeight'
   | 'spacing'
   | 'breakpoints'
-  | 'borderRadii'
   | 'elevation'
   | 'timing';
 
@@ -116,20 +115,6 @@ const tables: Record<Token, () => Table> = {
     rows: Object.entries(theme.breakpoints).map(([id, value]) => ({
       id,
       cells: [code(path('breakpoints', id)), code(value)],
-    })),
-  }),
-  borderRadii: () => ({
-    columns: ['Token', 'Path', 'Value', 'Example'],
-    rows: Object.entries(theme.borderRadii).map(([id, value]) => ({
-      id,
-      cells: [
-        code(path('borderRadii', id)),
-        code(value),
-        {
-          kind: 'shape',
-          style: `width: 6rem; height: 4rem; border-radius: ${value}`,
-        },
-      ],
     })),
   }),
   // Timing isn't on the theme: it's a separate export from gamut-styles.

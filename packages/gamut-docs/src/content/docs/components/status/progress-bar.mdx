@@ -41,7 +41,9 @@ Pass a component from `@skillsoft/gamut-patterns` to `pattern` for a textured ba
 
 ### Sitting flush against a Card
 
-Pass `flat="flat-top"` or `"flat-bottom"` to square off the matching edge, so the bar sits flush against a Card's corner instead of showing its own rounded one.
+Pass `flat="flat-top"` for a bar along the top edge of a [Card](/components/containers/card/), or `flat="flat-bottom"` for one along the bottom. It squares the corners on that edge.
+
+On the card, set `p={0}` so the bar reaches the edge, and `overflow="hidden"` so the bar follows the card's curve. See [Clip flush corners in a rounded element](/foundations/border-radius/usage/#clip-flush-corners-in-a-rounded-element) for why.
 
 ## Playground
 

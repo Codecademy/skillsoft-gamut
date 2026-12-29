@@ -1,0 +1,97 @@
+---
+/**
+ * A screen with a side panel, for Border radius > Overview and Usage. The panel
+ * pushes the page aside with square corners, or overlays it with the two
+ * corners facing the page rounded (`overlay`) or, as a don't, all four
+ * (`rounded`). An accent outline shows the panel's corners.
+ */
+interface Props {
+  kind: 'push' | 'overlay' | 'rounded';
+}
+
+const { kind } = Astro.props;
+---
+
+<div class="radius-screen" data-kind={kind}>
+  <div class="radius-page">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+  <div class="radius-panel">
+    <strong>Notes</strong>
+    <span></span>
+    <span></span>
+  </div>
+</div>
+
+<style>
+  .radius-screen {
+    position: relative;
+    display: flex;
+    height: 11rem;
+    border: 1px solid var(--color-border-default);
+    background: var(--color-surface-default);
+    overflow: hidden;
+    forced-color-adjust: none;
+  }
+
+  .radius-page {
+    display: grid;
+    flex: 1;
+    align-content: start;
+    gap: 0.625rem;
+    padding: 1rem;
+  }
+
+  .radius-page span,
+  .radius-panel span {
+    height: 0.5rem;
+    border-radius: var(--example-radius-sm);
+    background: var(--color-border-subtle);
+  }
+
+  .radius-page span:first-child {
+    width: 50%;
+    height: 0.75rem;
+    background: var(--color-text-subtle);
+  }
+
+  .radius-page span:last-child,
+  .radius-panel span:last-child {
+    width: 70%;
+  }
+
+  .radius-panel {
+    display: grid;
+    align-content: start;
+    gap: 0.625rem;
+    box-sizing: border-box;
+    width: 45%;
+    padding: 1rem;
+    border: 2px solid var(--color-action-primary);
+    background: var(--color-surface-raised);
+  }
+
+  .radius-screen:not([data-kind='push']) .radius-panel {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    border-start-start-radius: var(--example-radius-xl);
+    border-end-start-radius: var(--example-radius-xl);
+    box-shadow: var(--example-shadow-medium);
+  }
+
+  .radius-screen[data-kind='rounded'] .radius-panel {
+    border-radius: var(--example-radius-xl);
+  }
+
+  /* The dimmed page behind it. */
+  .radius-screen:not([data-kind='push']) .radius-page::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--color-shadow-scrim);
+  }
+</style>

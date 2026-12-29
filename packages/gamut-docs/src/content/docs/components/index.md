@@ -28,5 +28,5 @@ A few components could reasonably live in two categories. These are the calls th
 | Menu      | Actions    | The action-list role is the richer half of its API; the nav role is cross-linked from Navigation.                        |
 | Tag       | Actions    | Docs emphasize interactive selection/removal; the read-only overlap with Badge is called out on Tag's "When NOT to use." |
 | Tips      | Feedback   | Readers think "the system explaining something"; Overlays is reserved for things you open and dismiss.                   |
-| Drawer    | Containers | Collapses within page flow, unlike Flyout, which floats above it (Overlays).                                             |
+| Drawer    | Containers | Pushes the page aside by default, unlike Flyout, which always floats above it (Overlays).                                |
 | Anchor    | Navigation | Functionally navigation despite its typography implementation.                                                           |

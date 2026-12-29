@@ -1,0 +1,186 @@
+---
+/**
+ * The opening picture on Border radius > Overview: a panel with a card in it,
+ * drawn with Gamut's roles, with a label for each part's radius token. It
+ * follows the site's color mode. Each label sits clear of its corner, so the
+ * corner shows.
+ *
+ * It has to follow the page's own rules, so keep these if you change it:
+ *
+ * - Each part's size picks its token. The card is under 160px tall, so it's `lg`.
+ * - The padding is at least what Usage lists: 16px from the panel to the card,
+ *   which needs 8px, and from the card to the button, which also needs 8px.
+ * - The panel and card are flat. A shadow would make the panel look like a card,
+ *   and the card look clickable as a whole.
+ *
+ * It leaves out `none` and `full`, which have their own drawings on the page. The
+ * drawing is hidden from screen readers, which get the parts as a list.
+ */
+import SiteModeRoles from '../../SiteModeRoles.astro';
+
+import '../../color/overview/figure.css';
+import '../../exampleComponents.css';
+
+const parts = [
+  { name: 'Panel', token: 'xl' },
+  { name: 'Card', token: 'lg' },
+  { name: 'Button', token: 'md' },
+  { name: 'Tags', token: 'sm' },
+];
+---
+
+<SiteModeRoles />
+<figure class="color-figure not-content">
+  <div
+    class="radius-scene site-mode"
+    data-gamut-theme="gamut"
+    aria-hidden="true"
+  >
+    <div class="radius-panel">
+      <span class="radius-label" data-part="panel">xl</span>
+      <span class="radius-heading">Up next</span>
+      <div class="radius-card">
+        <span class="radius-label" data-part="card">lg</span>
+        <span class="radius-title">Reading data</span>
+        <div class="radius-row">
+          <span class="radius-tag">Data</span>
+          <span class="radius-tag">Beginner</span>
+          <span class="radius-label">sm</span>
+        </div>
+        <div class="radius-row radius-footer">
+          <span class="radius-subtle">6 lessons</span>
+          <span class="radius-label">md</span>
+          <span class="radius-button">Start</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <ul class="sr-only">
+    {parts.map(({ name, token }) => <li>{name}: {token}</li>)}
+  </ul>
+  <figcaption>
+    Each label names a part’s radius token. The panel is the largest part, so it
+    has the largest radius, and the tags are the smallest. The card and the button
+    sit in corners, with enough padding to keep them clear of the curve outside.
+  </figcaption>
+</figure>
+
+<style>
+  /* On `surface-sunken`, like the page's other drawings, so the corners stand
+     out. The brand gradient is for Color's opening picture. */
+  .radius-scene {
+    display: grid;
+    justify-items: center;
+    /* 24px or more, because the panel has the same radius as this. */
+    padding: 2.5rem 1.5rem;
+    /* Shows only in forced colors, which drop the background. */
+    border: 1px solid transparent;
+    border-radius: var(--example-radius-xl);
+    background: var(--color-surface-sunken);
+    color: var(--color-text-default);
+    forced-color-adjust: none;
+  }
+
+  .radius-panel {
+    position: relative;
+    display: grid;
+    gap: 0.75rem;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 25rem;
+    /* 16px to the card, with the border. */
+    padding: calc(1rem - 1px);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--example-radius-xl);
+    background: var(--color-surface-default);
+  }
+
+  .radius-heading {
+    padding-inline-start: 0.5rem;
+    font-size: var(--sl-text-xl);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .radius-card {
+    position: relative;
+    display: grid;
+    gap: 0.5rem;
+    /* 16px to the button, with the border. */
+    padding: calc(1rem - 1px);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--example-radius-lg);
+    background: var(--color-surface-raised);
+  }
+
+  .radius-title {
+    font-size: var(--sl-text-lg);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .radius-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .radius-tag {
+    padding: 0.125rem 0.5rem;
+    border-radius: var(--example-radius-sm);
+    background: var(--color-surface-sunken);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  .radius-footer {
+    /* Small enough for the row to fit at 320px. */
+    gap: 0.25rem;
+    margin-top: 0.5rem;
+  }
+
+  .radius-footer .radius-subtle {
+    flex: 1;
+  }
+
+  .radius-subtle {
+    color: var(--color-text-subtle);
+  }
+
+  .radius-button {
+    padding: 0.5rem 1rem;
+    border-radius: var(--example-radius-md);
+    background: var(--color-action-primary);
+    color: var(--color-text-inverse);
+    font-weight: 700;
+  }
+
+  /* As on Color's opening picture. */
+  .radius-label {
+    padding: 0.0625rem 0.5rem;
+    border: 1px solid var(--color-white);
+    border-radius: 1rem;
+    background: var(--color-palette-neutral-dark-1100);
+    color: var(--color-white);
+    font-family: var(--sl-font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.5;
+  }
+
+  /* These sit on their part's edge. */
+  .radius-label[data-part] {
+    position: absolute;
+  }
+
+  .radius-label[data-part='panel'] {
+    bottom: 0;
+    inset-inline-start: 2.5rem;
+    transform: translateY(50%);
+  }
+
+  .radius-label[data-part='card'] {
+    top: 0;
+    inset-inline-end: 2rem;
+    transform: translateY(-50%);
+  }
+</style>

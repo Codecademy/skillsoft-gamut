@@ -1,0 +1,106 @@
+---
+/**
+ * A tag, a button, and a card, drawn twice: with one radius for all three, and
+ * with the token for each one's size. They're drawn at full size, because the
+ * comparison is about how a radius looks at a size.
+ */
+import SiteModeRoles from '../../SiteModeRoles.astro';
+
+import '../../color/overview/figure.css';
+import '../../exampleComponents.css';
+
+const sets = [
+  {
+    label: 'One radius for every size',
+    tokens: { tag: 'lg', button: 'lg', card: 'lg' },
+  },
+  {
+    label: 'A radius for each size',
+    tokens: { tag: 'sm', button: 'md', card: 'lg' },
+  },
+];
+---
+
+<SiteModeRoles />
+<figure class="color-figure not-content">
+  <div
+    class="color-compare color-compare-sunken site-mode"
+    data-gamut-theme="gamut"
+  >
+    {
+      sets.map(({ label, tokens }) => (
+        <div class="color-compare-item">
+          <p class="color-figure-label">
+            <strong>{label}</strong>
+          </p>
+          <ul class="radius-sizes">
+            {Object.entries(tokens).map(([part, token]) => (
+              <li>
+                <span
+                  class="radius-size"
+                  data-part={part}
+                  style={`border-radius: var(--example-radius-${token})`}
+                >
+                  {part === 'tag' && 'Tag'}
+                  {part === 'button' && 'Button'}
+                  {part === 'card' && 'Card'}
+                </span>
+                <code>{token}</code>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+  <figcaption>
+    With one radius, the tag is a pill and the button is nearly one, so both look
+    rounder than the card. With a radius for each size, all three look like a set.
+  </figcaption>
+</figure>
+
+<style>
+  .radius-sizes {
+    display: grid;
+    gap: 1rem;
+    margin-top: 0.5rem;
+  }
+
+  .radius-sizes li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .radius-size {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    border: 1px solid var(--color-border-default);
+    background: var(--color-surface-raised);
+    forced-color-adjust: none;
+  }
+
+  .radius-size[data-part='tag'] {
+    height: 1.5rem;
+    padding-inline: 0.75rem;
+    border: 0;
+    background: var(--color-text-subtle);
+    color: var(--color-text-inverse);
+    font-size: var(--sl-text-xs);
+  }
+
+  .radius-size[data-part='button'] {
+    height: 2.5rem;
+    padding-inline: 1.25rem;
+    border: 0;
+    background: var(--color-action-primary);
+    color: var(--color-text-inverse);
+    font-weight: 700;
+  }
+
+  .radius-size[data-part='card'] {
+    flex: 0 1 11rem;
+    height: 6.5rem;
+  }
+</style>

@@ -1,6 +1,6 @@
 ---
 title: Drawer
-description: A panel that animates open to a responsive width within the page layout, rather than floating above it.
+description: A panel that animates open to a responsive width, either pushing the page aside or sitting over it.
 status: Current
 source: https://github.com/Codecademy/skillsoft-gamut/blob/main/packages/gamut/src/Drawer
 ---
@@ -9,7 +9,7 @@ import StoryEmbed from '~/components/StoryEmbed.astro';
 
 ## Usage
 
-`Drawer` animates between `0` width and a responsive width — `75vw` below the `sm` breakpoint, `30rem` at `sm` and up — to reveal its content within the page's layout flow, rather than floating above it.
+`Drawer` animates between `0` width and a responsive width — `75vw` below the `sm` breakpoint, `30rem` at `sm` and up — to reveal its content. By default it sits in the page's layout and pushes the content beside it.
 
 **Best practices:**
 
@@ -18,11 +18,45 @@ import StoryEmbed from '~/components/StoryEmbed.astro';
 
 **When NOT to use:**
 
-- **Floating above the page instead of expanding within layout flow** — use [Flyout](/components/overlays/flyout/) instead.
+- **A panel over the page that needs only a title and a close button in its header, and blocks the page while it's open** — use [Flyout](/components/overlays/flyout/) instead.
+
+### Position over the page
+
+[Flyout](/components/overlays/flyout/) is the usual choice for a panel over the page. Position a `Drawer` there instead when you need:
+
+- **More in the header.** `Flyout`'s header holds only a title and a close button. With `Drawer` you build your own, so it can have several buttons.
+- **A page people can still use.** `Flyout` covers the page with a backdrop and keeps focus inside the panel. `Drawer` does neither, so people can take notes, for example, while they scroll through a lesson.
+
+Set `position="fixed"` and the edges the drawer sits against. Round the corners that face the page and leave the [flush corners](/foundations/border-radius/usage/#square-flush-corners) square:
+
+```tsx
+import { Drawer } from '@skillsoft/gamut';
+
+const SideDrawer = ({ children, expanded }) => (
+  <Drawer
+    alignContentContainer="start"
+    bg="surface-raised"
+    borderRadiusLeft="xl"
+    bottom={0}
+    expanded={expanded}
+    position="fixed"
+    right={0}
+    top={0}
+  >
+    {children}
+  </Drawer>
+);
+```
+
+For a drawer on the left, use `left={0}`, `borderRadiusRight="xl"`, and `alignContentContainer="end"`.
+
+`Drawer` moves focus to itself when it opens, but Escape doesn't close it. Include a close button in its content, and return focus to the trigger when it closes.
+
+If you need your own header but the panel should still block the page, put the drawer in an [Overlay](/components/overlays/overlay/) with `shroud` set. `Overlay` adds the backdrop, keeps focus inside, and calls `onRequestClose` for Escape or a click outside.
 
 ### Anatomy
 
-`Drawer` is two nested pieces: an outer container that animates its own width, and an inner content box pinned to whichever edge `alignContentContainer` names (`'start'` or `'end'`, default `'end'`) — the content keeps its full target width throughout the animation, revealed as the outer container's width grows:
+`Drawer` is two nested pieces: an outer container that animates its own width, and an inner content box pinned to whichever edge `alignContentContainer` names (`'start'` or `'end'`, default `'end'`) — the content keeps its full target width throughout the animation, revealed as the outer container's width grows.
 
 ## Playground
 

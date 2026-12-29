@@ -1,0 +1,43 @@
+---
+/**
+ * The same button in the corners of two elements. The rounder one has more
+ * padding, so the gap is even in both.
+ */
+import SiteModeRoles from '../../SiteModeRoles.astro';
+import ButtonCorner from '../ButtonCorner.astro';
+
+import '../../color/overview/figure.css';
+import '../../exampleComponents.css';
+
+const corners = [
+  { radius: 'lg', padding: 8 },
+  { radius: 'xl', padding: 16 },
+] as const;
+---
+
+<SiteModeRoles />
+<figure class="color-figure not-content">
+  <div
+    class="color-compare color-compare-sunken site-mode"
+    data-gamut-theme="gamut"
+  >
+    {
+      corners.map(({ radius, padding }) => (
+        <div class="color-compare-item">
+          <p class="color-figure-label">
+            <strong>
+              <code>{radius}</code> element, {padding}px of padding
+            </strong>
+          </p>
+          <div aria-hidden="true">
+            <ButtonCorner radius={radius} padding={padding} />
+          </div>
+        </div>
+      ))
+    }
+  </div>
+  <figcaption>
+    The same <code>md</code> button in two corners, at twice its size. The gap is
+    the same width all the way around both.
+  </figcaption>
+</figure>
