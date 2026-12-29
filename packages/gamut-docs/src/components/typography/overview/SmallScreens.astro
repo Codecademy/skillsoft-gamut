@@ -1,0 +1,83 @@
+---
+/**
+ * The largest title on a phone, at its two sizes. The phones are drawings of a
+ * 375px screen, and their text scales with them.
+ */
+import { textStyleCss } from '~/lib/textStyles';
+
+import SiteModeRoles from '../../SiteModeRoles.astro';
+
+import '../../color/overview/figure.css';
+import '../../exampleComponents.css';
+import '../typography.css';
+
+const SCREEN = 375;
+
+const phones = [
+  { label: 'At its large-screen size', small: false },
+  { label: 'At its small-screen size', small: true },
+];
+---
+
+<SiteModeRoles />
+<figure class="color-figure not-content">
+  <div
+    class="color-compare color-compare-sunken site-mode"
+    data-gamut-theme="gamut"
+  >
+    {
+      phones.map(({ label, small }) => (
+        <div class="color-compare-item type-phone-item">
+          <p class="color-figure-label">
+            <strong>{label}</strong>
+          </p>
+          <div class="type-phone" aria-hidden="true">
+            <div class="type-phone-screen">
+              <span style={textStyleCss('title-xxl', { small, screen: SCREEN })}>
+                Skills for your next role
+              </span>
+              <span class="type-bar" />
+              <span class="type-bar" />
+              <span class="type-bar" />
+              <span class="type-bar" style="width: 60%" />
+            </div>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+  <figcaption>
+    The same <code>title-xxl</code> title on two phones. At its
+    small-screen size, more words fit on a line, so the title takes up 2 lines
+    instead of 3.
+  </figcaption>
+</figure>
+
+<style>
+  .type-phone-item {
+    justify-items: center;
+  }
+
+  .type-phone {
+    container-type: inline-size;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 14rem;
+    height: 20rem;
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--example-radius-xl);
+    background: var(--color-surface-default);
+    overflow: hidden;
+  }
+
+  .type-phone-screen {
+    display: grid;
+    gap: 0.625rem;
+    /* 24px on the screen it stands for. */
+    padding: 2.5rem 6.4cqi;
+  }
+
+  .type-phone-screen > :first-child {
+    margin-bottom: 0.5rem;
+  }
+</style>

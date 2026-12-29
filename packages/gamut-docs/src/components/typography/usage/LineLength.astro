@@ -1,0 +1,59 @@
+---
+/**
+ * A lesson page on a wide screen, scaled down, with its text limited to `60ch`
+ * or as wide as the page. A `ch` scales with the text, so the lines break where
+ * they would at full size.
+ */
+import { textStyleCss } from '~/lib/textStyles';
+
+import PageDrawing from '../PageDrawing.astro';
+
+import '../typography.css';
+
+interface Props {
+  limited?: boolean;
+}
+
+const { limited = false } = Astro.props;
+
+const SCREEN = 900;
+
+const style = `${textStyleCss('p-md', { screen: SCREEN })}; max-width: ${
+  limited ? '60ch' : 'none'
+}`;
+
+const paragraphs = [
+  'A line chart shows how a value changes over time. The horizontal axis is time, and the vertical axis is the value you’re measuring. Start by reading the labels on both axes, so you know what one step along each of them means.',
+  'Then follow the line from left to right. Where it climbs, the value is going up, and where it’s steep, the value is changing quickly. Look for the highest and lowest points, and ask what happened at each of those times.',
+  'A chart can have more than one line. Compare where each one starts and ends, and look for the places where they cross. A line that starts low and ends high can matter more than one that stays high the whole time.',
+];
+---
+
+<PageDrawing>
+  <div class="type-screen">
+    <div class="type-screen-page">
+      <span style={textStyleCss('title-lg', { screen: SCREEN })}>
+        Reading a line chart
+      </span>
+      {paragraphs.map((text) => <p style={style}>{text}</p>)}
+    </div>
+  </div>
+</PageDrawing>
+
+<style>
+  .type-screen {
+    container-type: inline-size;
+    min-height: 10rem;
+  }
+
+  .type-screen-page {
+    display: grid;
+    align-content: start;
+    gap: 2.5cqi;
+    padding: 6cqi;
+  }
+
+  .type-screen p {
+    margin: 0;
+  }
+</style>

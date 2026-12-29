@@ -1,0 +1,102 @@
+---
+/**
+ * Two pages with the same heading levels in different text styles: a landing page
+ * and a dense product page. The pages are drawings of a wider screen, and their text
+ * scales with them.
+ */
+import { textStyleCss } from '~/lib/textStyles';
+
+import SiteModeRoles from '../../SiteModeRoles.astro';
+import PageDrawing from '../PageDrawing.astro';
+
+import '../../color/overview/figure.css';
+import '../../exampleComponents.css';
+import '../typography.css';
+
+const SCREEN = 360;
+
+const pages = [
+  {
+    label: 'A landing page',
+    headings: [
+      { tag: 'h1', style: 'title-xxl', text: 'Data skills' },
+      { tag: 'h2', style: 'title-lg', text: 'How it works' },
+    ],
+  },
+  {
+    label: 'A dense product page',
+    headings: [
+      { tag: 'h1', style: 'title-md', text: 'Team reports' },
+      { tag: 'h2', style: 'title-xs', text: 'This month' },
+    ],
+  },
+] as const;
+---
+
+<SiteModeRoles />
+<figure class="color-figure not-content">
+  <div
+    class="color-compare color-compare-sunken site-mode"
+    data-gamut-theme="gamut"
+  >
+    {
+      pages.map(({ label, headings }) => (
+        <div class="color-compare-item type-outline-item">
+          <p class="color-figure-label">
+            <strong>{label}</strong>
+          </p>
+          <PageDrawing>
+            <div class="type-outline">
+              {headings.map(({ tag, style, text }) => (
+                <div class="type-outline-part">
+                  <span
+                    style={textStyleCss(style, { screen: SCREEN })}
+                    aria-hidden="true"
+                  >
+                    {text}
+                  </span>
+                  <span class="type-outline-names">
+                    <code>{tag}</code> in <code>{style}</code>
+                  </span>
+                  <span class="type-bar" />
+                  <span class="type-bar" style="width: 70%" />
+                </div>
+              ))}
+            </div>
+          </PageDrawing>
+        </div>
+      ))
+    }
+  </div>
+  <figcaption>
+    Both pages have an <code>h1</code> and then an <code>h2</code>, so they have
+    the same structure. Only the text styles are different.
+  </figcaption>
+</figure>
+
+<style>
+  /* Both pages are as tall as the taller one. */
+  .type-outline-item {
+    grid-template-rows: auto 1fr;
+    align-content: stretch;
+  }
+
+  .type-outline {
+    align-content: start;
+    container-type: inline-size;
+    display: grid;
+    gap: 1.5rem;
+    padding: 1.25rem;
+    --code-background: var(--color-surface-sunken);
+  }
+
+  .type-outline-part {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .type-outline-names {
+    color: var(--color-text-subtle);
+    font-size: var(--sl-text-xs);
+  }
+</style>

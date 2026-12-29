@@ -1,0 +1,104 @@
+/* The tables on Typography > Usage and Tokens. As in DesignTokenTable, they span the
+   content width instead of Starlight's shrink-to-fit scrolling block. */
+.type-table {
+  container: type-table / inline-size;
+}
+
+.type-table table {
+  display: table;
+  width: 100%;
+}
+
+.type-table :is(th, td) {
+  padding: 0.75rem 0.5rem;
+  vertical-align: middle;
+}
+
+.type-table :is(th, td):first-child {
+  padding-inline-start: 0;
+}
+
+.type-table :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+.type-table .copy-code {
+  margin-top: 0 !important;
+}
+
+.type-table-name {
+  white-space: nowrap;
+}
+
+/* A second line in a cell, such as a token's value under its name. */
+.type-table-detail {
+  display: block;
+  margin-top: 0.125rem !important;
+  color: var(--sl-color-gray-3);
+  font-size: var(--sl-text-xs);
+}
+
+.type-table-example {
+  color: var(--sl-color-white);
+}
+
+/* As on Color > Tokens: a row a link landed on is marked, and stays clear of the
+   sticky header. */
+.type-table tr[id] {
+  scroll-margin-top: calc(var(--sl-nav-height) + 1rem);
+}
+
+.type-table tr:target {
+  background: var(--color-palette-primary-600-a8);
+}
+
+/* Narrow: in a table with too many columns, each row stacks its text, beside its
+   example if it has one. */
+@container type-table (max-width: 34rem) {
+  .type-table-stacked :is(table, tbody) {
+    display: block;
+  }
+
+  .type-table-stacked thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .type-table-stacked tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--sl-color-gray-5);
+  }
+
+  .type-table-stacked :is(tr, td) {
+    margin: 0 !important;
+  }
+
+  .type-table-stacked td {
+    align-self: start;
+    padding: 0 !important;
+    border: 0;
+  }
+
+  .type-table-stacked tr:has(.type-table-example) td:first-child {
+    align-self: center;
+  }
+
+  .type-table-stacked td.type-table-example {
+    grid-row: 1;
+    grid-column: 2;
+    align-self: center;
+  }
+
+  .type-table-stacked td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-xs);
+  }
+}

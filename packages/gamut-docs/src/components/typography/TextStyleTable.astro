@@ -1,0 +1,90 @@
+---
+/**
+ * The text styles on Typography > Tokens. Each row is an anchor named for its
+ * style (`#title-md`), so other pages can link to it. The name copies itself
+ * when clicked. The page includes `ColorIcons` once, for the copy icon.
+ */
+import { theme } from '@skillsoft/gamut-styles';
+
+import {
+  TEXT_STYLES,
+  type TextStyle,
+  textStyleCss,
+  textStyleNames,
+  toRem,
+} from '~/lib/textStyles';
+
+import CopyCode from '../color/CopyCode.astro';
+
+import './typeTable.css';
+
+const rows = textStyleNames.map((name) => ({
+  name,
+  style: TEXT_STYLES[name] as TextStyle,
+}));
+---
+
+<div class="type-table type-table-stacked">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Style</th>
+        <th scope="col">Size</th>
+        <th scope="col">Weight</th>
+        <th scope="col">Line height</th>
+        <th scope="col">Default for</th>
+        <th scope="col">Example</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map(({ name, style }) => (
+          <tr id={name}>
+            <td>
+              <CopyCode value={name} />
+            </td>
+            <td data-label="Size">
+              <code>{style.size}</code>
+              <span class="type-table-detail">{toRem(style.size)}</span>
+              {style.smallSize && (
+                <span class="type-table-small">
+                  <code>{style.smallSize}</code>
+                  <span class="type-table-detail">
+                    {toRem(style.smallSize)} below <code>sm</code>
+                  </span>
+                </span>
+              )}
+            </td>
+            <td data-label="Weight">
+              <code>{style.weight}</code>
+              <span class="type-table-detail">
+                {theme.fontWeight[style.weight]}
+              </span>
+            </td>
+            <td data-label="Line height">
+              <code>{style.lineHeight}</code>
+              <span class="type-table-detail">
+                {theme.lineHeight[style.lineHeight]}
+              </span>
+            </td>
+            <td data-label="Default for">
+              {style.tag ? <code>{style.tag}</code> : 'None'}
+            </td>
+            <td class="type-table-example">
+              <span aria-hidden="true" style={textStyleCss(name)}>
+                Aa
+              </span>
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .type-table-small {
+    display: block;
+    margin-top: 0.5rem !important;
+  }
+</style>

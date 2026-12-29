@@ -1,0 +1,124 @@
+---
+/**
+ * One kind of token on Typography > Tokens. Each row is an anchor named for its
+ * kind and token (`#line-height-base`), so other pages can link to it. The name
+ * copies itself when clicked. The page includes `ColorIcons` once, for the copy
+ * icon.
+ */
+import {
+  fontFamilies,
+  fontSizes,
+  fontWeights,
+  lineHeights,
+  type TypeToken,
+} from '~/lib/typeTokens';
+
+import CopyCode from '../color/CopyCode.astro';
+
+import './typeTable.css';
+
+interface Props {
+  kind: 'size' | 'weight' | 'line-height' | 'family';
+}
+
+interface Table {
+  rows: TypeToken[];
+  /* The heading over the token's value. */
+  value: string;
+  /* The CSS for the row's example. */
+  example?: (row: TypeToken) => string;
+  /* Two lines, to show the space between them. */
+  tall?: boolean;
+}
+
+const TABLES: Record<Props['kind'], Table> = {
+  size: { rows: fontSizes, value: 'Value' },
+  weight: {
+    rows: fontWeights,
+    value: 'Value',
+    example: ({ value }) => `font-weight: ${value}`,
+  },
+  'line-height': {
+    rows: lineHeights,
+    value: 'Value',
+    example: ({ value }) => `line-height: ${value}`,
+    tall: true,
+  },
+  family: {
+    rows: fontFamilies,
+    value: 'Font',
+    example: ({ id }) =>
+      `font-family: ${fontFamilies.find((row) => row.id === id)?.stack}`,
+  },
+};
+
+const { rows, value, example, tall } = TABLES[Astro.props.kind];
+
+const hasStyles = rows.some(({ styles }) => styles);
+
+/* With both, a row is too wide for a phone. */
+const stacked = Boolean(hasStyles && example);
+
+/* The names in a range such as `p-lg to p-xs` are code. Splitting on a capture
+   group puts them at the odd indexes. */
+const parts = (range = '') => range.split(/([a-z]+-[a-z]+)/);
+---
+
+<div class:list={['type-table', { 'type-table-stacked': stacked }]}>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Token</th>
+        <th scope="col">{value}</th>
+        {hasStyles && <th scope="col">Text styles</th>}
+        {example && <th scope="col">Example</th>}
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((row) => (
+          <tr id={row.id}>
+            <td>
+              <span class="type-table-tokens">
+                {row.tokens.map((token) => (
+                  <CopyCode value={token} />
+                ))}
+              </span>
+            </td>
+            <td data-label={value}>{row.value}</td>
+            {hasStyles && (
+              <td data-label="Text styles">
+                {parts(row.styles).map((part, i) =>
+                  i % 2 ? <code class="type-table-name">{part}</code> : part
+                )}
+              </td>
+            )}
+            {example && (
+              <td class="type-table-example">
+                <span
+                  aria-hidden="true"
+                  class:list={{ 'type-table-tall': tall }}
+                  style={`display: inline-block; ${example(row)}`}
+                >
+                  The quick brown fox{tall && ' jumps over the lazy dog'}
+                </span>
+              </td>
+            )}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .type-table-tokens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+
+  .type-table-tall {
+    max-width: 12rem;
+  }
+</style>

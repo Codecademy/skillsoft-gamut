@@ -1,0 +1,61 @@
+---
+/**
+ * A course page with a title and two sections, for the title pairs. The section
+ * titles are in the style they're given. With `tags`, each title shows its tag.
+ */
+import { textStyleCss, type TextStyleName } from '~/lib/textStyles';
+
+import PageDrawing from '../PageDrawing.astro';
+
+import '../typography.css';
+
+interface Props {
+  section?: TextStyleName;
+  tags?: [title: string, section: string];
+}
+
+const { section = 'title-sm', tags } = Astro.props;
+
+const titles = [
+  { text: 'Data skills', style: 'title-lg', tag: tags?.[0] },
+  { text: 'Lessons', style: section, tag: tags?.[1] },
+  { text: 'Your notes', style: section, tag: tags?.[1] },
+] as const;
+---
+
+<PageDrawing>
+  <div class="type-course">
+    {
+      titles.map(({ text, style, tag }) => (
+        <div class="type-course-part">
+          <span style={textStyleCss(style)}>
+            {text} {tag && <span class="type-label">{tag}</span>}
+          </span>
+          <span class="type-bar" />
+          <span class="type-bar" style="width: 70%" />
+        </div>
+      ))
+    }
+  </div>
+</PageDrawing>
+
+<style>
+  .type-course {
+    display: grid;
+    align-content: start;
+    gap: 1.25rem;
+    padding: 1.25rem;
+  }
+
+  .type-course-part {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  /* Inline, so a tag stays next to its title even when the title wraps. */
+  .type-course .type-label {
+    display: inline-block;
+    margin-inline-start: 0.25rem;
+    vertical-align: middle;
+  }
+</style>

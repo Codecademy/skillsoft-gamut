@@ -12,14 +12,14 @@ import StoryEmbed from '~/components/StoryEmbed.astro';
 `Text` is the preferred component for customizing typography, with three levels of precedence:
 
 1. `as` — a semantic HTML tag (`h1`–`h6`, `p`, `strong`, and more), with a sensible default style matching that tag.
-2. `variant` — overrides the tag's default style with one of Gamut's semantic type scales, for when the semantically-correct tag and the required look don't match (for example, an `h1` that needs to read like an `h4`).
-3. System props (`fontSize`, `lineHeight`, and the rest) — for anything the first two don't cover.
+2. `variant` — overrides the tag's default style with one of Gamut's [text styles](/foundations/typography/tokens/#text-styles). Headings usually need one: an `h1` is `title-xxl` by default, and most page titles are `title-lg`.
+3. System props (`fontWeight`, `fontFamily`, and the rest) — for exceptions, such as [changing only the weight](/foundations/typography/usage/#change-only-the-weight). Don't use them to set a size, because `variant` sets the weight and line height that go with it.
 
 **Best practices:**
 
-- Use `Text` for any HTML text element.
-- Choose `as` for real semantic meaning first, respecting heading order — reach for `variant` only when the semantically-correct tag needs to look like a different one.
-- See [Typography](/foundations/typography/) for line-length and readability guidance beyond an individual component's styling.
+- Use `Text` for any HTML text element, except to emphasize a phrase inside a paragraph. For that, use a plain `<strong>`, because `Text` makes the phrase an inline block that can't wrap with the text around it.
+- Choose `as` for the text's meaning first, and keep heading levels in order. Then [set a `variant` on every heading](/foundations/typography/usage/#set-a-headings-level-and-look), so its level doesn't decide its size.
+- See [Pick a text style](/foundations/typography/usage/#pick-a-text-style) to choose a `variant`, and [Limit line length](/foundations/typography/usage/#limit-line-length) for how wide a paragraph should be.
 
 **When NOT to use:**
 

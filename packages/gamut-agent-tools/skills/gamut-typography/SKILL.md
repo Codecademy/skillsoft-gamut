@@ -44,15 +44,11 @@ const Styled = styled.div(css({ fontSize: 14, fontFamily: 'base' }));
 
 ## Line height (`lineHeight`)
 
-Tokens: `base` (1.5), `spacedTitle` (1.3), `title` (1.2). Prefer tokens over raw decimals. Only specify `lineHeight` when specified by design.
+Tokens: `base` (1.5), `spacedTitle` (1.3), `title` (1.2). Prefer tokens over raw decimals. When text can't use a `Text` `variant`, set `fontSize`, `fontWeight`, and `lineHeight` together: `base` for paragraphs, `spacedTitle` for `title-lg` to `title-xs`, and `title` for `title-xxl` and `title-xl`.
 
 ## Line length
 
-| Context            | Target                   |
-| ------------------ | ------------------------ |
-| Single-column body | ~66 characters (max ~85) |
-| Multi-column       | ≤50 characters per line  |
-| Minimum            | ~45 characters           |
+Keep paragraph lines between 45 and 80 characters on average. `maxWidth="60ch"` averages about 80 characters a line in Skillsoft Text.
 
 ## Accessing typography tokens
 
@@ -66,14 +62,14 @@ const Heading = styled.h2(variance.compose(system.typography, system.space));
   fontSize={26}
   fontFamily="base"
   fontWeight="title"
-  lineHeight="title"
+  lineHeight="spacedTitle"
   mb={8}
 />;
 
 import { css } from '@skillsoft/gamut-styles';
 
 const Caption = styled.span(
-  css({ fontFamily: 'accent', fontSize: 14, color: 'text-secondary' })
+  css({ fontFamily: 'accent', fontSize: 14, color: 'text-subtle' })
 );
 ```
 
@@ -91,5 +87,7 @@ Do not blindly apply to Percipio without brand guidance.
 ## Semantic vs visual headings
 
 - `<Text as="h1">` … `<Text as="h6">` gets default heading styles: each tag maps to the same scale as `variant="title-xxl"` … `variant="title-xs"` (`h1` largest through `h6` smallest). Plain `<Text>` defaults to `as="span"` (inherits font size).
-- Use `variant` plus `fontSize` / `fontWeight` / `lineHeight` (and other system props) to override element defaults when the outline needs one heading level but the UI needs another visual weight — e.g. `<Text as="h2" variant="title-sm">`.
+- Set `variant` on every heading, so it looks right whatever its level is — e.g. `<Text as="h2" variant="title-sm">`. Don't set `fontSize` instead, because it leaves the weight and line height as they were.
+- Start with the page title (`title-lg` on most product pages). Make the titles under it two styles smaller, then go down one style for each level. Below `title-xs`, keep going down to the 18px and then the 16px paragraph variant, with `fontWeight="title"`.
+- Pick a paragraph variant by the text's job: 18px for a short introduction under a page title, 16px for body text, 14px for supporting text of up to a few lines (captions, metadata), and 12px for supporting text in a compact space, usually one line (form errors, chart axis labels). Use 12px sparingly. If you aren't sure, use 14px.
 - Still pick `h1`–`h6` for document structure and assistive tech; overrides are for intentional divergence between semantics and appearance.
