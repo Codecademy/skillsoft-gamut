@@ -8,9 +8,9 @@
  *   </Disclosure>
  *
  * It's a real button that opens the region. Without an `id` it's only a drawing,
- * for a figure that has its own button.
+ * for a figure that has its own button. `spacing` is the component's own prop.
  */
-import { ArrowChevronDownIcon } from '@skillsoft/gamut-icons';
+import { ArrowChevronDownIcon, MiniChevronDownIcon } from '@skillsoft/gamut-icons';
 
 import { iconMaskImage } from '~/lib/gamutIcons';
 
@@ -23,14 +23,23 @@ interface Props {
   heading: string;
   id?: string;
   expanded?: boolean;
+  spacing?: 'normal' | 'compact';
 }
 
-const { heading, id, expanded = false } = Astro.props;
+const { heading, id, expanded = false, spacing = 'normal' } = Astro.props;
+const icon =
+  spacing === 'normal'
+    ? { image: iconMaskImage(ArrowChevronDownIcon), size: '1.5rem' }
+    : { image: iconMaskImage(MiniChevronDownIcon), size: '1rem' };
 const Button = id ? 'button' : 'div';
 ---
 
 <MotionVariables />
-<div class="disclosure" data-motion={expanded ? 'open' : 'closed'}>
+<div
+  class="disclosure"
+  data-motion={expanded ? 'open' : 'closed'}
+  data-spacing={spacing}
+>
   <Button
     class="disclosure-button"
     {...id && {
@@ -43,7 +52,7 @@ const Button = id ? 'button' : 'div';
     <span class="disclosure-heading">{heading}</span>
     <span
       class="gamut-icon"
-      style={`--icon: ${iconMaskImage(ArrowChevronDownIcon)}; --icon-size: 1.5rem`}
+      style={`--icon: ${icon.image}; --icon-size: ${icon.size}`}
     ></span>
   </Button>
   {
@@ -133,6 +142,21 @@ const Button = id ? 'button' : 'div';
 
   .disclosure-body {
     margin: 0.25rem 1rem 1rem;
+  }
+
+  [data-spacing='compact'] .disclosure-button {
+    padding: 0.25rem 0.5rem;
+  }
+
+  /* `p-base`. */
+  [data-spacing='compact'] .disclosure-heading {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  [data-spacing='compact'] .disclosure-body {
+    margin: 0.25rem 0.5rem;
+    line-height: 1.3;
   }
 
   @media (prefers-reduced-motion: no-preference) {
