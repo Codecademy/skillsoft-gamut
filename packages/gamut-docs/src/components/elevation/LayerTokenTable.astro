@@ -1,9 +1,8 @@
 ---
 /**
  * The layers table on Elevation > Tokens. Each row is an anchor named for its
- * token (`#modal`), so other pages can link to it. The name and the code copy
- * themselves when clicked. The page includes `ColorIcons` once, for the copy
- * icon.
+ * token (`#modal`), so other pages can link to it. The name copies itself
+ * when clicked. The page includes `ColorIcons` once, for the copy icon.
  */
 import { formatLayer, layerTokens } from '~/lib/elevation';
 
@@ -17,20 +16,16 @@ import './elevationTable.css';
     <thead>
       <tr>
         <th scope="col">Token</th>
-        <th scope="col">Code</th>
         <th scope="col">Value</th>
         <th scope="col">Use it for</th>
       </tr>
     </thead>
     <tbody>
       {
-        layerTokens.map(({ token, path, value, use }) => (
+        layerTokens.map(({ token, value, use }) => (
           <tr id={token}>
             <td>
               <CopyCode value={token} />
-            </td>
-            <td data-label="Code">
-              <CopyCode value={path} />
             </td>
             <td data-label="Value">{formatLayer(value)}</td>
             <td data-label="Use it for">{use}</td>

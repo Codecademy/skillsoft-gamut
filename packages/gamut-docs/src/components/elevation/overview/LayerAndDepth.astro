@@ -5,6 +5,8 @@
  * It's always in light mode, where the shadows are easiest to see.
  */
 import CourseCard from '../CourseCard.astro';
+import ExampleMenu from '../ExampleMenu.astro';
+import ProgressCard from '../ProgressCard.astro';
 
 import '../../color/overview/figure.css';
 import '../../exampleComponents.css';
@@ -19,23 +21,14 @@ import '../elevation.css';
   >
     <div class="color-compare-item">
       <p class="color-figure-label"><strong>Same depth, different layers</strong></p>
-      <div class="elevation-screen layer-depth-screen" aria-hidden="true">
-        <div class="elevation-bar">
-          <span>Learn</span>
-          <span class="layer-depth-button">Account</span>
+      <div
+        class="elevation-screen layer-depth-screen layer-depth-menu"
+        aria-hidden="true"
+      >
+        <ExampleMenu deleteDisabled />
+        <div class="elevation-floating layer-depth-tip">
+          Only the owner can delete this
         </div>
-        <div class="elevation-lines">
-          <span></span>
-          <span style="--line: 80%"></span>
-          <span style="--line: 90%"></span>
-        </div>
-        <div class="elevation-floating elevation-menu">
-          <span>Profile</span>
-          <span>Settings</span>
-          <span>Help</span>
-          <span>Sign out</span>
-        </div>
-        <div class="elevation-floating layer-depth-tip">Get help online</div>
       </div>
       <ul class="elevation-parts">
         <li>
@@ -48,8 +41,8 @@ import '../elevation.css';
         </li>
       </ul>
       <p>
-        They look equally high. The tooltip’s layer is higher, so it covers the
-        menu.
+        They look equally high. Where they overlap, the tooltip covers the menu,
+        because its layer is higher.
       </p>
     </div>
     <div class="color-compare-item">
@@ -58,16 +51,15 @@ import '../elevation.css';
         class="elevation-screen layer-depth-screen layer-depth-cards"
         aria-hidden="true"
       >
-        <CourseCard title="Your week" text="3 lessons done" />
-        <CourseCard title="Reading data" text="6 lessons" shadow="low" />
+        <ProgressCard />
+        <CourseCard shadow="low" />
       </div>
       <ul class="elevation-parts">
         <li>
-          <strong>Your week:</strong> <code>base</code> layer, no depth
+          <strong>Progress:</strong> <code>base</code> layer, no depth
         </li>
         <li>
-          <strong>Reading data:</strong> <code>base</code> layer, <code>low</code>{' '}
-          depth
+          <strong>Course:</strong> <code>base</code> layer, <code>low</code> depth
         </li>
       </ul>
       <p>
@@ -80,43 +72,53 @@ import '../elevation.css';
 
 <style>
   .layer-depth-screen {
-    height: 14rem;
+    display: grid;
+    align-content: center;
+    box-sizing: border-box;
+    height: 13rem;
     margin-bottom: 0.375rem;
   }
 
-  .layer-depth-screen > .elevation-lines {
-    width: 45%;
-    padding: 4.25rem 1rem;
+  .layer-depth-menu {
+    grid-template-columns: auto minmax(0, 7rem);
+    justify-content: center;
+    align-items: end;
+    gap: 0.1875rem;
+    padding-inline: 0.5rem;
   }
 
-  .layer-depth-button {
-    padding: 0.125rem 0.75rem;
-    border: 1px solid var(--color-border-default);
-    border-radius: var(--example-radius-md);
-  }
-
-  .elevation-menu {
-    position: absolute;
-    top: 2.875rem;
-    inset-inline-end: 1rem;
-    box-sizing: border-box;
-    width: 9rem;
-  }
-
-  /* Over the menu's edge, by the item it's for. */
+  /* As Gamut's ToolTip with `right-center`, beside the menu's last item, in text a
+     size smaller than the menu's. It's a little closer than Gamut puts it, so its
+     beak covers the menu's edge. */
   .layer-depth-tip {
+    position: relative;
+    margin-bottom: 1.1875rem;
+    padding: 0.25rem;
+    font-size: 0.75rem;
+    text-align: center;
+    transform: translateY(50%);
+  }
+
+  .layer-depth-tip::before {
+    content: '';
     position: absolute;
-    top: 6.875rem;
-    inset-inline-end: 9.375rem;
-    padding: 0.25rem 0.75rem;
-    white-space: nowrap;
+    top: calc(50% - 0.5rem);
+    left: calc(-0.5rem - 1px);
+    box-sizing: border-box;
+    width: 1rem;
+    height: 1rem;
+    border: solid var(--color-border-subtle);
+    border-width: 0 0 1px 1px;
+    background: linear-gradient(
+      to top right,
+      var(--color-surface-raised) 55%,
+      transparent 55%
+    );
+    transform: rotate(45deg);
   }
 
   .layer-depth-cards {
-    display: grid;
-    align-content: center;
     gap: 1rem;
-    padding: 1rem 1.5rem;
-    box-sizing: border-box;
+    padding-inline: 1.5rem;
   }
 </style>

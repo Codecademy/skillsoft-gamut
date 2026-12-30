@@ -29,14 +29,16 @@ A card can go either way, so [Card](/components/containers/card/) picks for you.
 
 <DoDont
   mode="light"
-  doText="The course is a link, so it has `low`. The weekly summary is only to read, so it's flat."
-  dontText="Both cards have `low`, so the summary looks like a link too, but clicking it does nothing."
+  doText="The course is a link, so it has `low`. The progress is only to read, so it's flat."
+  dontText="Both cards have `low`, so the progress looks like a link too, but clicking it does nothing."
 >
   <LinkAndSummary slot="do" />
   <LinkAndSummary slot="dont" summary="low" />
 </DoDont>
 
 ## Pick a layer
+
+Gamut components that open over the page, such as `Modal`, `Popover`, and `ToolTip`, set their own layer, so you don't need to pass them a `zIndex`. `Drawer` is the exception. It's part of the page by default, so it has no layer until you [position it over the page](/components/containers/drawer/#position-over-the-page).
 
 Most custom UI doesn't need a layer. When something has to cover something else, use the lowest layer that does it:
 
@@ -116,26 +118,11 @@ Use `zIndexes` for code outside Gamut too, such as a chart library that takes a 
 
 Two lint rules catch raw values. `gamut/no-raw-z-index` reports a number, such as `zIndex={5}`, and `gamut/no-raw-box-shadow` reports a shadow written as CSS. They check props and style objects, but not styled templates, so search your code for `z-index` and `box-shadow` to find the rest. See [ESLint rules](/foundations/eslint-rules/) to set them up.
 
-## Make a card or tile clickable
+## Show hover and press
 
-When a whole card is a link, wrap [Card](/components/containers/card/) in an [Anchor](/components/navigation/anchor/) and add `isInteractive`. The card gets its shadow, and its hover style, from Gamut:
+When people click a whole card, use [Card](/components/containers/card/#using-card-as-a-link) with `isInteractive`. It changes its own depth, so there's nothing to set.
 
-```tsx
-import { Anchor, Card, Text } from '@skillsoft/gamut';
-
-const CourseLink = ({ href, lessons, title }) => (
-  <Anchor href={href} variant="interface" width="100%">
-    <Card isInteractive>
-      <Text as="h3" variant="title-xs">
-        {title}
-      </Text>
-      <Text variant="p-sm">{lessons} lessons</Text>
-    </Card>
-  </Anchor>
-);
-```
-
-For something `Card` can't do, such as a tile people select, build on `Box`. Render it as a real button, link, or label, so it works with a keyboard and a screen reader. Put it on `surface-raised` with a `border-subtle` border, and give each state its own depth:
+For something `Card` can't do, such as a tile people select, give each state its own depth and tint:
 
 | State   | Depth         | Tint            |
 | ------- | ------------- | --------------- |
@@ -146,14 +133,13 @@ For something `Card` can't do, such as a tile people select, build on `Box`. Ren
 <DoDont
   mode="light"
   doText="The shadow goes from `low` to `low-hover`, so the card lifts a little."
-  dontText="The card has no shadow at rest, so nothing says it's clickable. Then it jumps to `high`, as if it blocked the page."
+  dontText="The card has no shadow at rest, so it looks static. Then it jumps to `high`, as if it blocked the page."
 >
   <CardStates slot="do" rest="low" hover="low-hover" />
   <CardStates slot="dont" hover="high" />
 </DoDont>
 
-<details>
-<summary>Code for a tile people select</summary>
+Build the tile on `Box`, and render it as a real button, link, or label, so it works with a keyboard and a screen reader:
 
 ```tsx
 import styled from '@emotion/styled';
@@ -173,10 +159,6 @@ const Tile = styled(Box)(
     boxShadow: 'low',
     color: 'text-default',
     p: 16,
-    '&[aria-pressed="true"]': {
-      backgroundImage: tint('state-selected'),
-      borderColor: 'action-primary',
-    },
     '&:hover': {
       backgroundImage: tint('state-hover'),
       boxShadow: 'low-hover',
@@ -185,13 +167,6 @@ const Tile = styled(Box)(
       backgroundImage: tint('state-pressed'),
       boxShadow: 'low-pressed',
     },
-    // A selected tile keeps its tint, with the hover or pressed tint over it.
-    '&[aria-pressed="true"]:hover': {
-      backgroundImage: `${tint('state-hover')}, ${tint('state-selected')}`,
-    },
-    '&[aria-pressed="true"]:active': {
-      backgroundImage: `${tint('state-pressed')}, ${tint('state-selected')}`,
-    },
     '&:focus-visible': {
       outline: `2px solid ${theme.colors['action-primary']}`,
       outlineOffset: '2px',
@@ -199,16 +174,14 @@ const Tile = styled(Box)(
   })
 );
 
-const GoalTile = ({ children, isSelected, onSelect }) => (
-  <Tile aria-pressed={isSelected} as="button" onClick={onSelect}>
+const GoalTile = ({ children, onSelect }) => (
+  <Tile as="button" onClick={onSelect}>
     {children}
   </Tile>
 );
 ```
 
-`aria-pressed` tells screen readers which tile is selected, and the styles follow it. See [Show what's selected](/foundations/color/usage/#show-whats-selected) for what else a selected item needs.
-
-</details>
+A selected tile keeps the same depth. See [Show what's selected](/foundations/color/usage/#show-whats-selected) for how to mark it.
 
 ## Build a floating surface
 

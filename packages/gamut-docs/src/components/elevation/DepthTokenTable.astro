@@ -2,8 +2,8 @@
 /**
  * The depths table on Elevation > Tokens. Each row is an anchor named for its
  * token (`#medium`), and has an example in light and in dark mode, whatever mode
- * the site is in. The name and the code copy themselves when clicked. The page
- * includes `ColorIcons` once, for the copy icon.
+ * the site is in. The name copies itself when clicked. The page includes
+ * `ColorIcons` once, for the copy icon.
  *
  * `high` is over the scrim, because it's only for something that blocks the page.
  */
@@ -20,30 +20,26 @@ import './elevationTable.css';
   <table>
     <thead>
       <tr>
-        <th scope="col">Token and use</th>
+        <th scope="col">Token</th>
         <th scope="col">Value</th>
+        <th scope="col">Use it for</th>
         {MODES.map((mode) => <th scope="col">{MODE_LABELS[mode]}</th>)}
       </tr>
     </thead>
     <tbody>
       {
-        depthTokens.map(({ token, path, value, parts, use }) => (
+        depthTokens.map(({ token, value, shadows, use }) => (
           <tr id={token}>
             <td>
-              <span class="elevation-table-token">
-                <CopyCode value={token} />
-                <span>
-                  <InlineCode text={use} />
-                </span>
-                <CopyCode value={path} />
-              </span>
+              <CopyCode value={token} />
             </td>
             <td data-label="Value">
-              {parts.map(({ geometry, role }) => (
-                <span class="elevation-table-value">
-                  {geometry} <code>{role}</code>
-                </span>
+              {shadows.map((shadow) => (
+                <span class="elevation-table-value">{shadow}</span>
               ))}
+            </td>
+            <td data-label="Use it for">
+              <InlineCode text={use} />
             </td>
             {MODES.map((mode) => (
               <td class="elevation-table-example" data-label={MODE_LABELS[mode]}>

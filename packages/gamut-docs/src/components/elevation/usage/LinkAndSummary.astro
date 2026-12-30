@@ -5,7 +5,8 @@
  */
 import type { Depth } from '~/lib/elevation';
 
-import LabeledCards from './LabeledCards.astro';
+import CourseCard from '../CourseCard.astro';
+import ProgressCard from '../ProgressCard.astro';
 
 interface Props {
   summary?: Depth;
@@ -14,19 +15,14 @@ interface Props {
 const { summary } = Astro.props;
 ---
 
-<LabeledCards
-  cards={[
-    {
-      label: 'To click',
-      title: 'Reading data',
-      text: '6 lessons',
-      shadow: 'low',
-    },
-    {
-      label: 'To read',
-      title: 'Your week',
-      text: '3 lessons done',
-      shadow: summary,
-    },
-  ]}
-/>
+<div class="link-and-summary">
+  <CourseCard shadow="low" />
+  <ProgressCard shadow={summary} />
+</div>
+
+<style>
+  .link-and-summary {
+    display: grid;
+    gap: 1rem;
+  }
+</style>

@@ -55,10 +55,9 @@ describe('DEPTHS', () => {
 });
 
 describe('layerTokens', () => {
-  it('has a path and a use for every layer', () => {
+  it('has a value and a use for every layer', () => {
     expect(layerTokens.map(({ token }) => token)).toEqual(Object.keys(LAYERS));
     expect(layerTokens.find(({ token }) => token === 'modal')).toMatchObject({
-      path: 'zIndexes.modal',
       value: 500,
     });
     layerTokens.forEach(({ use }) => expect(use).toBeTruthy());
@@ -69,16 +68,8 @@ describe('depthTokens', () => {
   const find = (name: string) =>
     depthTokens.find(({ token }) => token === name);
 
-  it('uses brackets for a name with a hyphen', () => {
-    expect(find('medium')?.path).toBe('theme.depth.medium');
-    expect(find('low-hover')?.path).toBe("theme.depth['low-hover']");
-  });
-
-  it('splits a shadow into its two layers', () => {
-    expect(find('medium')?.parts).toEqual([
-      { geometry: '0 4px 8px 0', role: 'shadow-key' },
-      { geometry: '0 8px 24px 0', role: 'shadow-ambient' },
-    ]);
+  it('gives the size of each of its two shadows', () => {
+    expect(find('medium')?.shadows).toEqual(['0 4px 8px 0', '0 8px 24px 0']);
   });
 });
 

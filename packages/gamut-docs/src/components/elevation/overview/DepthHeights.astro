@@ -5,6 +5,7 @@
  * It's always in light mode, where the shadows are easiest to see.
  */
 import CourseCard from '../CourseCard.astro';
+import ExampleMenu from '../ExampleMenu.astro';
 
 import '../../color/overview/figure.css';
 import '../../exampleComponents.css';
@@ -35,7 +36,7 @@ const depths = [
             aria-hidden="true"
           >
             {depth === 'low' ? (
-              <CourseCard title="Reading data" text="6 lessons" shadow="low" />
+              <CourseCard shadow="low" />
             ) : (
               <>
                 <div class="elevation-lines">
@@ -47,11 +48,7 @@ const depths = [
                   <span style="--line: 70%" />
                 </div>
                 {depth === 'medium' ? (
-                  <div class="elevation-floating elevation-menu">
-                    <span>Rename</span>
-                    <span>Duplicate</span>
-                    <span>Delete</span>
-                  </div>
+                  <ExampleMenu class="depth-heights-menu" />
                 ) : (
                   <div class="depth-heights-scrim">
                     <div class="depth-heights-dialog">
@@ -91,9 +88,9 @@ const depths = [
     padding: 1.25rem 1rem;
   }
 
-  .depth-heights-screen > .elevation-menu {
+  .depth-heights-menu {
     position: absolute;
-    top: 2.5rem;
+    top: 2rem;
     inset-inline-start: 50%;
     transform: translateX(-50%);
   }

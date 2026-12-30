@@ -1,0 +1,39 @@
+---
+/**
+ * A card people can only read, for Elevation > Overview and Usage. It's flat unless
+ * it's given a shadow, which is a mistake to show.
+ */
+import type { Depth } from '~/lib/elevation';
+
+import './elevation.css';
+
+interface Props {
+  shadow?: Depth;
+}
+
+const { shadow } = Astro.props;
+---
+
+<div
+  class="elevation-card progress-card"
+  style={shadow && `box-shadow: var(--example-shadow-${shadow})`}
+>
+  <span>4 of 6 lessons done</span>
+  <span class="progress-card-bar"></span>
+</div>
+
+<style>
+  .progress-card {
+    gap: 0.5rem;
+  }
+
+  .progress-card-bar {
+    height: 0.5rem;
+    border-radius: var(--example-radius-full);
+    background: linear-gradient(
+      to right,
+      var(--color-action-primary) 66%,
+      var(--color-border-subtle) 66%
+    );
+  }
+</style>

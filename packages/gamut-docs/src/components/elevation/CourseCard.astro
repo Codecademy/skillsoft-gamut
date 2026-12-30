@@ -1,44 +1,56 @@
 ---
 /**
- * A card with the shadow it's given, for Elevation > Overview and Usage. Text only,
- * so its shadow is what shows whether people can click it.
+ * A card that links to a course, for Elevation > Overview and Usage. The arrow says
+ * it goes somewhere, so its shadow isn't the only sign that people can click it.
  */
+import { MiniChevronRightIcon } from '@skillsoft/gamut-icons';
+
 import type { Depth } from '~/lib/elevation';
+import { iconMaskImage } from '~/lib/gamutIcons';
 
 import './elevation.css';
 
 interface Props {
-  title: string;
-  text: string;
   shadow?: Depth;
   /* The veil that goes over the card on hover. */
   hovered?: boolean;
-  /* Puts the card on a page of its own. A shadow can't show on the drawings'
-     `surface-sunken`, which is black in dark mode. */
-  page?: boolean;
 }
 
-const { title, text, shadow, hovered = false, page = false } = Astro.props;
+const { shadow, hovered = false } = Astro.props;
 ---
 
-<div class:list={{ 'elevation-screen': page, 'course-card-page': page }}>
-  <div
-    class="elevation-card"
-    data-hovered={hovered}
-    style={shadow && `box-shadow: var(--example-shadow-${shadow})`}
-  >
-    <strong>{title}</strong>
-    <span class="elevation-subtle">{text}</span>
-  </div>
+<div
+  class="elevation-card course-card"
+  data-hovered={hovered}
+  style={shadow && `box-shadow: var(--example-shadow-${shadow})`}
+>
+  <strong>Intro to statistics</strong>
+  <span class="elevation-subtle">6 lessons</span>
+  <span
+    class="course-card-arrow"
+    style={`--arrow: ${iconMaskImage(MiniChevronRightIcon)}`}></span>
 </div>
 
 <style>
-  .course-card-page {
-    height: auto;
-    padding: 1.5rem;
+  .course-card {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 0.75rem;
   }
 
-  .elevation-card[data-hovered='true'] {
+  .course-card > :not(.course-card-arrow) {
+    grid-column: 1;
+  }
+
+  .course-card-arrow {
+    grid-area: 1 / 2 / span 2;
+    align-self: center;
+    width: 0.75rem;
+    height: 0.75rem;
+    background: var(--color-text-default);
+    mask: var(--arrow) center / contain no-repeat;
+  }
+
+  .course-card[data-hovered='true'] {
     background-image: linear-gradient(
       var(--color-state-hover),
       var(--color-state-hover)

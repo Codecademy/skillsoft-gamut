@@ -61,27 +61,19 @@ export const DEPTH_USES: Record<Depth, string> = {
 
 export const layerTokens = Object.entries(LAYERS).map(([token, value]) => ({
   token: token as Layer,
-  path: `zIndexes.${token}`,
   value,
   use: LAYER_USES[token as Layer],
 }));
 
-/* A theme key with a hyphen needs brackets. */
-const depthPath = (token: string) =>
-  token.includes('-') ? `theme.depth['${token}']` : `theme.depth.${token}`;
-
-/* The two parts of a depth: the offset, blur, and spread, then the color role. */
-const shadowParts = (value: string) =>
-  value.split(', ').map((part) => {
-    const [, geometry, role] = part.match(/^(.*) var\(--color-(.*)\)$/) ?? [];
-    return { geometry, role };
-  });
+/* A depth's two shadows without their colors: the offset, blur, and spread of the
+   `shadow-key` one, then of the `shadow-ambient` one. */
+const shadowSizes = (value: string) =>
+  value.split(', ').map((part) => part.replace(/ var\(.*\)$/, ''));
 
 export const depthTokens = Object.entries(DEPTHS).map(([token, value]) => ({
   token: token as Depth,
-  path: depthPath(token),
   value,
-  parts: shadowParts(value),
+  shadows: shadowSizes(value),
   use: DEPTH_USES[token as Depth],
 }));
 
