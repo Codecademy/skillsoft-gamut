@@ -11,6 +11,8 @@ import StoryEmbed from '~/components/StoryEmbed.astro';
 
 Use an alert to display an important, succinct message with actions for users to address (or dismiss) the alert. It requires a user action to be dismissed.
 
+When an alert appears after the page loads, its `placement` decides how it moves. A floating one arrives [over the page](/foundations/motion/usage/#over-the-page), so it fades in and rises a little. An inline one opens [in the page flow](/foundations/motion/usage/#in-the-page-flow), and moves what's under it down. An alert that's already there when the page loads doesn't move.
+
 **Best practices:**
 
 - Choose the alert type that applies most to your case.

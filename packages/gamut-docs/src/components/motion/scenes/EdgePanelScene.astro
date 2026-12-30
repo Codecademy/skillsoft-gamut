@@ -1,0 +1,93 @@
+---
+/**
+ * A flyout: a panel that slides in from the edge while a scrim fades in behind
+ * it. With `reduced`, it's how the panel opens with Reduce motion on: it's in
+ * place at once, and only the scrim fades.
+ */
+import '../../elevation/elevation.css';
+import '../motion.css';
+
+interface Props {
+  reduced?: boolean;
+}
+
+const { reduced = false } = Astro.props;
+---
+
+<div
+  class="elevation-screen edge-panel-scene"
+  data-motion="open"
+  data-reduced={reduced}
+>
+  <div class="elevation-lines motion-page">
+    <span></span>
+    <span style="--line: 80%"></span>
+    <span style="--line: 95%"></span>
+    <span style="--line: 60%"></span>
+    <span style="--line: 85%"></span>
+    <span style="--line: 70%"></span>
+  </div>
+  <div class="motion-scrim"></div>
+  <div class="edge-panel">
+    <strong>Notes</strong>
+    <div class="elevation-lines">
+      <span></span>
+      <span style="--line: 75%"></span>
+      <span style="--line: 90%"></span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .edge-panel-scene {
+    height: 11rem;
+  }
+
+  .motion-scrim {
+    opacity: 0;
+    transition: opacity var(--motion-duration-fast) var(--motion-easing-exit);
+  }
+
+  [data-motion='open'] .motion-scrim {
+    opacity: 1;
+    transition: opacity var(--motion-duration-medium) var(--motion-easing-enter);
+  }
+
+  .edge-panel {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+    box-sizing: border-box;
+    width: 55%;
+    padding: 1rem;
+    border-inline-start: 1px solid var(--color-border-subtle);
+    border-start-start-radius: var(--example-radius-xl);
+    border-end-start-radius: var(--example-radius-xl);
+    background: var(--color-surface-raised);
+    box-shadow: var(--example-shadow-high);
+    visibility: hidden;
+  }
+
+  [data-motion='open'] .edge-panel {
+    visibility: visible;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* A little past the edge, so its shadow is off the screen too. */
+    [data-reduced='false'] .edge-panel {
+      transform: translateX(130%);
+      transition-property: transform, visibility;
+      transition-duration: var(--motion-duration-medium);
+      transition-timing-function: var(--motion-easing-exit);
+    }
+
+    [data-reduced='false'][data-motion='open'] .edge-panel {
+      transform: none;
+      transition-duration: var(--motion-duration-slow);
+      transition-timing-function: var(--motion-easing-enter);
+    }
+  }
+</style>

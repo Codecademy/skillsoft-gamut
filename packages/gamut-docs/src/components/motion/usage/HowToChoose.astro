@@ -1,0 +1,143 @@
+---
+/**
+ * The three questions that pick an easing and a duration, with the answer to each.
+ */
+import SiteModeRoles from '../../SiteModeRoles.astro';
+import InlineCode from '../../color/InlineCode.astro';
+import EasingCurve from '../EasingCurve.astro';
+
+import '../../color/overview/figure.css';
+import '../../exampleComponents.css';
+
+const directions = [
+  { text: 'Arriving', easing: 'enter' },
+  { text: 'Leaving', easing: 'exit' },
+  { text: 'Changing in place', easing: 'standard' },
+] as const;
+
+const sizes = [
+  { text: 'Only its color changes', duration: 'faster' },
+  { text: 'It’s a small part, or a small thing that appears', duration: 'fast' },
+  {
+    text: 'It expands, toggles, or opens in place. A modal is large but barely moves, so it’s here too.',
+    duration: 'medium',
+  },
+  { text: 'It’s large and travels far', duration: 'slow' },
+  { text: 'It’s data that’s drawn once', duration: 'slower' },
+];
+---
+
+<SiteModeRoles />
+<figure class="color-figure not-content">
+  <ol
+    class="color-compare-sunken site-mode how-to-choose"
+    role="list"
+    data-gamut-theme="gamut"
+  >
+    <li>
+      <p><strong>Is it arriving, leaving, or changing in place?</strong></p>
+      <ul class="how-to-choose-directions" role="list">
+        {
+          directions.map(({ text, easing }) => (
+            <li>
+              <EasingCurve easing={easing} />
+              <span>
+                {text}
+                <code>{easing}</code>
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </li>
+    <li>
+      <p><strong>How big is it, and how far does it go?</strong></p>
+      <ul class="how-to-choose-sizes" role="list">
+        {
+          sizes.map(({ text, duration }) => (
+            <li>
+              <span>{text}</span>
+              <code>{duration}</code>
+            </li>
+          ))
+        }
+      </ul>
+    </li>
+    <li>
+      <p><strong>Is it leaving? Go one duration shorter.</strong></p>
+      <p>
+        <InlineCode
+          text="Something that arrives at `slow` leaves at `medium`, and something that arrives at `medium` leaves at `fast`."
+        />
+      </p>
+    </li>
+  </ol>
+</figure>
+
+<style>
+  .how-to-choose {
+    display: grid;
+    gap: 1.75rem;
+    counter-reset: question;
+    list-style: none;
+  }
+
+  .how-to-choose > li {
+    position: relative;
+    display: grid;
+    gap: 0.75rem;
+    padding-inline-start: 2.25rem;
+    counter-increment: question;
+  }
+
+  .how-to-choose > li::before {
+    content: counter(question);
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: var(--color-action-primary);
+    color: var(--color-text-inverse);
+    font-weight: 700;
+    line-height: 1.5rem;
+    text-align: center;
+    forced-color-adjust: none;
+  }
+
+  .how-to-choose-directions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+    gap: 1rem;
+  }
+
+  .how-to-choose-directions li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .how-to-choose-directions li > span:last-child {
+    display: grid;
+    justify-items: start;
+    gap: 0.25rem;
+  }
+
+  .how-to-choose-directions :global(.easing-curve) {
+    flex-shrink: 0;
+    width: 3rem;
+  }
+
+  .how-to-choose-sizes li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.5rem;
+  }
+
+  .how-to-choose-sizes li + li {
+    border-top: 1px solid var(--color-border-subtle);
+  }
+</style>

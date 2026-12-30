@@ -1,0 +1,98 @@
+---
+/**
+ * A dialog that fades in and rises over the page while its scrim fades in. With
+ * `slowExit`, it's the mistake: it takes a second to leave.
+ */
+import '../../elevation/elevation.css';
+import '../motion.css';
+
+interface Props {
+  slowExit?: boolean;
+}
+
+const { slowExit = false } = Astro.props;
+---
+
+<div
+  class="elevation-screen dialog-scene"
+  data-motion="open"
+  style={slowExit && '--exit: 1s'}
+>
+  <div class="elevation-lines motion-page">
+    <span></span>
+    <span style="--line: 80%"></span>
+    <span style="--line: 95%"></span>
+    <span style="--line: 60%"></span>
+    <span style="--line: 85%"></span>
+    <span style="--line: 70%"></span>
+  </div>
+  <div class="motion-scrim"></div>
+  <div class="dialog-scene-dialog">
+    <strong>Delete lesson?</strong>
+    <span class="dialog-scene-buttons">
+      <span>Cancel</span>
+      <span data-danger>Delete</span>
+    </span>
+  </div>
+</div>
+
+<style>
+  .dialog-scene {
+    --exit: var(--motion-duration-fast);
+    display: grid;
+    height: 11rem;
+  }
+
+  .dialog-scene > * {
+    grid-area: 1 / 1;
+  }
+
+  .dialog-scene-dialog {
+    position: relative;
+    place-self: center;
+    display: grid;
+    gap: 1rem;
+    padding: 1rem;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--example-radius-lg);
+    background: var(--color-surface-raised);
+    box-shadow: var(--example-shadow-high);
+  }
+
+  .dialog-scene-buttons {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .dialog-scene-buttons span {
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--example-radius-md);
+    color: var(--color-action-primary);
+    font-weight: 700;
+  }
+
+  .dialog-scene-buttons [data-danger] {
+    background: var(--color-action-danger);
+    color: var(--color-text-inverse);
+  }
+
+  .motion-scrim,
+  .dialog-scene-dialog {
+    opacity: 0;
+    transition-property: opacity, transform;
+    transition-duration: var(--exit);
+    transition-timing-function: var(--motion-easing-exit);
+  }
+
+  [data-motion='open'] :is(.motion-scrim, .dialog-scene-dialog) {
+    opacity: 1;
+    transition-duration: var(--motion-duration-medium);
+    transition-timing-function: var(--motion-easing-enter);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :not([data-motion='open']) > .dialog-scene-dialog {
+      transform: translateY(8px);
+    }
+  }
+</style>

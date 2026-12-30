@@ -1,0 +1,59 @@
+---
+/**
+ * A toggle that flips in place: its color changes and its thumb moves across.
+ */
+import '../../elevation/elevation.css';
+import '../motion.css';
+---
+
+<div class="elevation-screen toggle-scene" data-motion="open">
+  <span class="toggle-scene-track"></span>
+  Email reminders
+</div>
+
+<style>
+  .toggle-scene {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    height: 11rem;
+  }
+
+  /* Gamut's Toggle at its default size. */
+  .toggle-scene-track {
+    flex-shrink: 0;
+    box-sizing: border-box;
+    width: 60px;
+    height: 30px;
+    padding: 3px;
+    border-radius: var(--example-radius-full);
+    background: var(--color-border-default);
+    transition: background-color var(--motion-duration-medium)
+      var(--motion-easing-standard);
+  }
+
+  .toggle-scene-track::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--color-surface-raised);
+  }
+
+  [data-motion='open'] .toggle-scene-track {
+    background: var(--color-action-primary);
+  }
+
+  [data-motion='open'] .toggle-scene-track::before {
+    transform: translateX(30px);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .toggle-scene-track::before {
+      transition: transform var(--motion-duration-medium)
+        var(--motion-easing-standard);
+    }
+  }
+</style>

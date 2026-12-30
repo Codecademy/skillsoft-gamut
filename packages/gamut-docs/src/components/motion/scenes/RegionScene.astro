@@ -1,0 +1,100 @@
+---
+/**
+ * A region that opens in the page and moves what's under it down. The chevron
+ * turns as it does.
+ */
+import { MiniChevronDownIcon } from '@skillsoft/gamut-icons';
+
+import { iconMaskImage } from '~/lib/gamutIcons';
+
+import '../../elevation/elevation.css';
+import '../motion.css';
+---
+
+<div class="elevation-screen region-scene" data-motion="open">
+  <strong style={`--chevron: ${iconMaskImage(MiniChevronDownIcon)}`}>
+    Lesson details
+  </strong>
+  <div class="region-scene-region">
+    <div>
+      <span>12 minutes</span>
+      <span>Beginner</span>
+    </div>
+  </div>
+  <div class="elevation-lines region-scene-next">
+    <span></span>
+    <span style="--line: 80%"></span>
+    <span style="--line: 90%"></span>
+  </div>
+</div>
+
+<style>
+  .region-scene {
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    box-sizing: border-box;
+    height: 11rem;
+    padding: 1rem;
+  }
+
+  .region-scene strong {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .region-scene strong::after {
+    content: '';
+    width: 0.75rem;
+    height: 0.75rem;
+    background: currentColor;
+    mask: var(--chevron) center / contain no-repeat;
+  }
+
+  .region-scene[data-motion='open'] strong::after {
+    transform: rotate(180deg);
+  }
+
+  .region-scene-region {
+    display: grid;
+    grid-template-rows: 0fr;
+  }
+
+  [data-motion='open'] .region-scene-region {
+    grid-template-rows: 1fr;
+  }
+
+  .region-scene-region > div {
+    display: grid;
+    min-height: 0;
+    overflow: hidden;
+    color: var(--color-text-subtle);
+  }
+
+  .region-scene-region span:first-child {
+    padding-top: 0.5rem;
+  }
+
+  .region-scene-next {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-border-subtle);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .region-scene strong::after {
+      transition: transform var(--motion-duration-medium)
+        var(--motion-easing-standard);
+    }
+
+    .region-scene-region {
+      transition: grid-template-rows var(--motion-duration-fast)
+        var(--motion-easing-exit);
+    }
+
+    [data-motion='open'] .region-scene-region {
+      transition: grid-template-rows var(--motion-duration-medium)
+        var(--motion-easing-enter);
+    }
+  }
+</style>

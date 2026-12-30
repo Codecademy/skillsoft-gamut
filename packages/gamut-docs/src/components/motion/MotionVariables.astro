@@ -1,0 +1,14 @@
+---
+/**
+ * Sets the `--motion-*` CSS variables the examples run on, once a page however
+ * many examples ask. Delete it when `@skillsoft/gamut-styles` sets them: see the
+ * TODO in `lib/motion.ts`.
+ */
+import { MOTION_VARIABLES_CSS } from '~/lib/motion';
+
+const locals = Astro.locals as { hasMotionVariables?: boolean };
+const isFirst = !locals.hasMotionVariables;
+locals.hasMotionVariables = true;
+---
+
+{isFirst && <style is:inline set:html={MOTION_VARIABLES_CSS} />}

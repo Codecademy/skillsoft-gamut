@@ -1,0 +1,91 @@
+---
+/**
+ * A toast that fades in and rises over the page, then fades out in place, as
+ * `FadeInOut` does. `motion` leaves out the rise, as
+ * with Reduce motion on, or leaves out both, which is a mistake.
+ */
+import { MiniDeleteIcon } from '@skillsoft/gamut-icons';
+
+import { iconMaskImage } from '~/lib/gamutIcons';
+
+import '../../elevation/elevation.css';
+import '../motion.css';
+
+interface Props {
+  motion?: 'rise' | 'fade' | 'none';
+}
+
+const { motion = 'rise' } = Astro.props;
+---
+
+<div
+  class="elevation-screen toast-scene"
+  data-motion="open"
+  data-moves={motion}
+>
+  <div class="elevation-lines motion-page">
+    <span></span>
+    <span style="--line: 80%"></span>
+    <span style="--line: 95%"></span>
+    <span style="--line: 60%"></span>
+    <span style="--line: 85%"></span>
+  </div>
+  <div
+    class="elevation-floating toast-scene-toast"
+    style={`--close: ${iconMaskImage(MiniDeleteIcon)}`}
+  >
+    Note saved
+  </div>
+</div>
+
+<style>
+  .toast-scene {
+    height: 11rem;
+  }
+
+  .toast-scene-toast {
+    position: absolute;
+    bottom: 1rem;
+    inset-inline-end: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--example-radius-md);
+    font-weight: 700;
+    opacity: 0;
+  }
+
+  .toast-scene-toast::after {
+    content: '';
+    width: 0.75rem;
+    height: 0.75rem;
+    background: currentColor;
+    mask: var(--close) center / contain no-repeat;
+  }
+
+  [data-motion='open'] .toast-scene-toast {
+    opacity: 1;
+  }
+
+  :is([data-moves='rise'], [data-moves='fade']) .toast-scene-toast {
+    transition-property: opacity, transform;
+    transition-duration: var(--motion-duration-fast);
+    transition-timing-function: var(--motion-easing-exit);
+  }
+
+  :is([data-moves='rise'], [data-moves='fade'])[data-motion='open']
+    .toast-scene-toast {
+    transition-duration: var(--motion-duration-medium);
+    transition-timing-function: var(--motion-easing-enter);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-moves='rise']:not([data-motion='open']) .toast-scene-toast {
+      transform: translateY(8px);
+      /* It drops back once it can't be seen. */
+      transition-duration: var(--motion-duration-fast), 0s;
+      transition-delay: 0s, var(--motion-duration-fast);
+    }
+  }
+</style>

@@ -1,0 +1,87 @@
+---
+/**
+ * The button that plays an example. It plays every `data-motion` element in the
+ * closest `data-motion-group`, so nothing moves until someone clicks:
+ *
+ *   <div data-motion-group>
+ *     <DialogScene />
+ *     <MotionButton open="Open" close="Close" name="the dialog" />
+ *   </div>
+ *
+ * With `open` and `close`, it switches between the two and its text says what the
+ * next click does. An example starts open, so there's something to see before
+ * anyone clicks. Without them, it replays the way in.
+ *
+ * An example's styles follow `data-motion`: `open`, `closed`, or `reset`, which
+ * is closed with no transitions, just before a replay.
+ *
+ * It's hidden without JavaScript, when the examples stay as they are.
+ */
+import { PlayIcon } from '@skillsoft/gamut-icons';
+
+import { iconMaskImage } from '~/lib/gamutIcons';
+
+import MotionVariables from './MotionVariables.astro';
+
+import './motion.css';
+
+interface Props {
+  /* What it says when the example is closed, and when it's open. */
+  open?: string;
+  close?: string;
+  /* What it plays, for a screen reader, when its own text doesn't say. */
+  name?: string;
+  /* Shows only the play icon, for a table. Give it a `name` too. */
+  iconOnly?: boolean;
+}
+
+const { open = 'Replay', close = open, name, iconOnly } = Astro.props;
+const isReplay = open === close;
+---
+
+<MotionVariables />
+<button
+  class:list={['motion-button', { 'motion-button--icon': iconOnly }]}
+  type="button"
+  data-motion-button={isReplay ? 'replay' : 'switch'}
+  data-open-text={open}
+  data-close-text={close}
+  style={isReplay && `--play-icon: ${iconMaskImage(PlayIcon)}`}
+  hidden
+>
+  <span class:list={{ 'sr-only': iconOnly }} data-motion-text>{close}</span>{name && <span class="sr-only">{` ${name}`}</span>}
+</button>
+
+<script>
+  document
+    .querySelectorAll<HTMLButtonElement>('[data-motion-button]')
+    .forEach((button) => {
+      const group = button.closest<HTMLElement>('[data-motion-group]');
+      const text = button.querySelector<HTMLElement>('[data-motion-text]');
+      if (!group || !text) return;
+
+      const examples = [
+        ...group.querySelectorAll<HTMLElement>('[data-motion]'),
+      ];
+      const set = (state: 'open' | 'closed' | 'reset') =>
+        examples.forEach((example) => {
+          example.dataset.motion = state;
+        });
+
+      button.addEventListener('click', () => {
+        if (button.dataset.motionButton === 'replay') {
+          set('reset');
+          /* Reading a size applies the reset before the way in starts. */
+          void group.offsetHeight;
+          set('open');
+          return;
+        }
+        const isOpen = examples[0]?.dataset.motion === 'open';
+        set(isOpen ? 'closed' : 'open');
+        text.textContent =
+          (isOpen ? button.dataset.openText : button.dataset.closeText) ?? '';
+      });
+
+      button.hidden = false;
+    });
+</script>

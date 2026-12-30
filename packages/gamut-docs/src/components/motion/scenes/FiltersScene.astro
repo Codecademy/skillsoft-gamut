@@ -1,0 +1,76 @@
+---
+/**
+ * A form whose extra filters open in the page and move its button down, as
+ * `ExpandInCollapseOut` opens them.
+ */
+import '../../elevation/elevation.css';
+import '../motion.css';
+---
+
+<div class="elevation-card filters-scene" data-motion="open">
+  <span>Topic<span></span></span>
+  <div class="filters-scene-region">
+    <div>
+      <span>Level<span></span></span>
+      <span>Length<span></span></span>
+    </div>
+  </div>
+  <strong>Search</strong>
+</div>
+
+<style>
+  .filters-scene {
+    align-content: start;
+    gap: 0;
+    height: 17rem;
+  }
+
+  .filters-scene > span,
+  .filters-scene-region > div > span {
+    display: grid;
+    gap: 0.25rem;
+    padding-bottom: 0.75rem;
+  }
+
+  /* The fields, as Gamut's Input. */
+  .filters-scene > span > span,
+  .filters-scene-region > div > span > span {
+    height: 2rem;
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--example-radius-md);
+  }
+
+  .filters-scene strong {
+    justify-self: start;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--example-radius-md);
+    background: var(--color-action-primary);
+    color: var(--color-text-inverse);
+  }
+
+  .filters-scene-region {
+    display: grid;
+    grid-template-rows: 0fr;
+  }
+
+  [data-motion='open'] .filters-scene-region {
+    grid-template-rows: 1fr;
+  }
+
+  .filters-scene-region > div {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .filters-scene-region {
+      transition: grid-template-rows var(--motion-duration-fast)
+        var(--motion-easing-exit);
+    }
+
+    [data-motion='open'] .filters-scene-region {
+      transition: grid-template-rows var(--motion-duration-medium)
+        var(--motion-easing-enter);
+    }
+  }
+</style>

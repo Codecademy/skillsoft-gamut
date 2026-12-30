@@ -1,0 +1,47 @@
+---
+/**
+ * The same side panel with Reduce motion off and on. One button opens both. For
+ * someone who has it on, neither panel slides.
+ * It's always in light mode, where the page behind the panel visibly darkens.
+ */
+import MotionButton from '../MotionButton.astro';
+import EdgePanelScene from '../scenes/EdgePanelScene.astro';
+
+import '../../color/overview/figure.css';
+import '../../exampleComponents.css';
+
+const settings = [
+  { label: 'Reduce motion off', reduced: false, text: 'The panel slides in.' },
+  {
+    label: 'Reduce motion on',
+    reduced: true,
+    text: 'The panel is in place at once. The page behind it still fades to dark.',
+  },
+];
+---
+
+<figure class="color-figure not-content">
+  <div
+    class="color-compare color-compare-sunken"
+    data-color-mode="light"
+    data-gamut-theme="gamut"
+    data-motion-group
+  >
+    <div class="motion-control">
+      <MotionButton open="Open both panels" close="Close both panels" />
+    </div>
+    {
+      settings.map(({ label, reduced, text }) => (
+        <div class="color-compare-item">
+          <p class="color-figure-label">
+            <strong>{label}</strong>
+          </p>
+          <div aria-hidden="true">
+            <EdgePanelScene reduced={reduced} />
+          </div>
+          <p>{text}</p>
+        </div>
+      ))
+    }
+  </div>
+</figure>

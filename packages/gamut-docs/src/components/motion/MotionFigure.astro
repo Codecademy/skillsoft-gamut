@@ -1,0 +1,51 @@
+---
+/**
+ * One example on Motion > Usage: a drawing and the button that plays it.
+ *
+ *   <MotionFigure alt="…" open="Show toast" close="Hide toast">
+ *     <ToastScene />
+ *   </MotionFigure>
+ *
+ * A screen reader gets `alt` in place of the drawing.
+ */
+import SiteModeRoles from '../SiteModeRoles.astro';
+import MotionButton from './MotionButton.astro';
+
+import '../color/overview/figure.css';
+import '../exampleComponents.css';
+
+interface Props {
+  alt: string;
+  open?: string;
+  close?: string;
+}
+
+const { alt, open, close } = Astro.props;
+---
+
+<SiteModeRoles />
+<figure class="color-figure not-content">
+  <div
+    class="color-compare-sunken site-mode motion-figure"
+    data-gamut-theme="gamut"
+    data-motion-group
+  >
+    <MotionButton open={open} close={close} />
+    <div role="img" aria-label={alt}>
+      <slot />
+    </div>
+  </div>
+</figure>
+
+<style>
+  .motion-figure {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .motion-figure > [role='img'] {
+    width: 100%;
+    max-width: 26rem;
+    margin-inline: auto;
+  }
+</style>

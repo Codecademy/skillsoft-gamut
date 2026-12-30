@@ -9,13 +9,13 @@ import StoryEmbed from '~/components/StoryEmbed.astro';
 
 ## Usage
 
-Use `Flyout` for a general-purpose panel that slides in from the edge of the screen and floats above the rest of the page — for example, supplementary content triggered from a button.
+Use `Flyout` for a general-purpose panel that slides in from the edge of the screen and floats above the rest of the page — for example, supplementary content triggered from a button. It moves as an [edge panel](/foundations/motion/usage/#edge-panel), and the backdrop fades in behind it.
 
 **Best practices:**
 
 - `Flyout` is a controlled component — drive `expanded` from your own state and close it in `onClose`.
 - Give whatever toggles the flyout an `aria-expanded` attribute matching `expanded`, so its state is announced correctly.
-- `Flyout` is built from [Overlay](/components/overlays/overlay/) (backdrop, focus trap, outside-click/Escape dismissal) and [Drawer](/components/containers/drawer/) (the slide animation and responsive width) — those are always on for `Flyout` and aren't individually configurable through its own props.
+- `Flyout` is built from [Overlay](/components/overlays/overlay/) (backdrop, focus trap, outside-click/Escape dismissal) and [Drawer](/components/containers/drawer/) (the responsive width) — those are always on for `Flyout` and aren't individually configurable through its own props.
 
 **When NOT to use:**
 

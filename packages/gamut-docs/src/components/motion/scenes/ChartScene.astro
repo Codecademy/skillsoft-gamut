@@ -1,0 +1,70 @@
+---
+/**
+ * A bar chart whose bars grow once, when it first shows.
+ */
+import '../../elevation/elevation.css';
+import '../motion.css';
+
+const bars = [
+  { name: 'Data', hours: 9 },
+  { name: 'Design', hours: 12 },
+  { name: 'Cloud', hours: 5 },
+];
+const longest = Math.max(...bars.map(({ hours }) => hours));
+---
+
+<div class="elevation-screen chart-scene" data-motion="open">
+  <strong>Hours by topic</strong>
+  {
+    bars.map(({ name, hours }) => (
+      <div class="chart-scene-row">
+        <span>{name}</span>
+        <span class="chart-scene-track">
+          <span style={`--width: ${(hours / longest) * 100}%`} />
+        </span>
+        <span>{hours}</span>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .chart-scene {
+    display: grid;
+    align-content: center;
+    gap: 0.75rem;
+    box-sizing: border-box;
+    height: 11rem;
+    padding: 1rem;
+  }
+
+  .chart-scene-row {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr) 1.25rem;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .chart-scene-row > span:last-child {
+    text-align: end;
+  }
+
+  .chart-scene-track span {
+    display: block;
+    height: 0.875rem;
+    border-radius: var(--example-radius-sm);
+    width: 0;
+    background: var(--color-action-primary);
+  }
+
+  [data-motion='open'] .chart-scene-track span {
+    width: var(--width);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .chart-scene-track span {
+      transition: width var(--motion-duration-slower)
+        var(--motion-easing-standard);
+    }
+  }
+</style>

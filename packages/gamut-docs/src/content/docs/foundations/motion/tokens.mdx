@@ -1,13 +1,49 @@
 ---
 title: 'Motion: Tokens'
-description: The durations on the timing scale.
+description: Every duration and easing token, with its value and what it's for.
 tab: tokens
 ---
 
-import DesignTokenTable from '~/components/DesignTokenTable.astro';
+import ColorIcons from '~/components/color/ColorIcons.astro';
+import MotionTokenTable from '~/components/motion/MotionTokenTable.astro';
+import ReduceMotionNote from '~/components/motion/ReduceMotionNote.astro';
 
-**Export**: `timing`, from `@skillsoft/gamut-styles`
+## Ways to write a token
 
-`timingValues` holds the same steps as numbers of milliseconds, such as `timingValues.fast` for `150`.
+A motion token is written differently depending on where you use it:
 
-<DesignTokenTable token="timing" />
+- `css()` and Emotion templates: `timing.fast` and `easing.enter`, imported from `@skillsoft/gamut-styles`
+- JavaScript that needs numbers, such as an animation library: `timingValues.fast` and `easingValues.enter`, from the same package
+- CSS files: `var(--motion-duration-fast)` and `var(--motion-easing-enter)`
+
+Motion tokens aren't theme keys or system props, so `theme.timing` and `<Box transition="fast">` don't work.
+
+Most of the time, you don't need the tokens themselves. [`transitionConcat`](/foundations/motion/usage/#apply-it-in-css) and [`framerTransition`](/foundations/motion/usage/#apply-it-with-framer-motion) take their names.
+
+To choose a token, see [Pick a pattern](/foundations/motion/usage/#pick-a-pattern). In the tables, click a name to copy it.
+
+<ReduceMotionNote />
+
+## Durations
+
+Each example moves at the token's real speed, with the `standard` easing.
+
+<MotionTokenTable scale="durations" />
+
+## Easings
+
+Each example takes a second, which is longer than any duration, so the easing is easier to see.
+
+<MotionTokenTable scale="easings" />
+
+## Delay and media queries
+
+`@skillsoft/gamut-styles` has three more exports for motion:
+
+- `hoverIntentDelay`: `300`, a number of milliseconds. It's how long to wait before something opens on hover. See [Delay something that opens on hover](/foundations/motion/usage/#delay-something-that-opens-on-hover).
+- `motionSafe`: `@media (prefers-reduced-motion: no-preference)`. It's for movement. See [Respect Reduce motion](/foundations/motion/usage/#respect-reduce-motion).
+- `motionReduce`: `@media (prefers-reduced-motion: reduce)`. It's for the few things that change with Reduce motion on instead of stopping, such as a slower loop.
+
+{/* Styles only. It's last because an element before the first heading adds a gap under the tabs. */}
+
+<ColorIcons />

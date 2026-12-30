@@ -1,0 +1,116 @@
+---
+/**
+ * The six patterns, each on the kind of thing it's for. Each has its own button.
+ */
+import SiteModeRoles from '../../SiteModeRoles.astro';
+
+import MotionButton from '../MotionButton.astro';
+import ChartScene from '../scenes/ChartScene.astro';
+import DialogScene from '../scenes/DialogScene.astro';
+import EdgePanelScene from '../scenes/EdgePanelScene.astro';
+import MenuScene from '../scenes/MenuScene.astro';
+import RegionScene from '../scenes/RegionScene.astro';
+import ToggleScene from '../scenes/ToggleScene.astro';
+
+import '../../color/overview/figure.css';
+import '../../exampleComponents.css';
+
+const patterns = [
+  {
+    name: 'In place',
+    text: 'It changes where it is.',
+    Scene: ToggleScene,
+    alt: 'A toggle that says Email reminders.',
+    open: 'Turn on',
+    close: 'Turn off',
+    target: 'the toggle',
+  },
+  {
+    name: 'Anchored to a trigger',
+    text: 'It fades in beside the button that opened it.',
+    Scene: MenuScene,
+    alt: 'An Actions button that opens a menu under it.',
+    open: 'Open',
+    close: 'Close',
+    target: 'the menu',
+  },
+  {
+    name: 'Over the page',
+    text: 'It fades in and rises a little.',
+    Scene: DialogScene,
+    alt: 'A dialog that opens in the middle of a page and dims it.',
+    open: 'Open',
+    close: 'Close',
+    target: 'the dialog',
+  },
+  {
+    name: 'In the page flow',
+    text: 'It opens and moves what’s under it down.',
+    Scene: RegionScene,
+    alt: 'Lesson details that open above the rest of a page.',
+    open: 'Expand',
+    close: 'Collapse',
+    target: 'the lesson details',
+  },
+  {
+    name: 'Edge panel',
+    text: 'It slides in from the side.',
+    Scene: EdgePanelScene,
+    alt: 'A Notes panel that opens along one side of a page and dims it.',
+    open: 'Open',
+    close: 'Close',
+    target: 'the panel',
+  },
+  {
+    name: 'One-time reveal',
+    text: 'Its data draws itself once.',
+    Scene: ChartScene,
+    alt: 'A bar chart of hours by topic.',
+    target: 'the chart',
+  },
+];
+---
+
+<SiteModeRoles />
+<figure class="color-figure not-content">
+  <ul
+    class="color-compare color-compare-sunken site-mode six-patterns"
+    role="list"
+    data-gamut-theme="gamut"
+  >
+    {
+      patterns.map(({ name, text, Scene, alt, open, close, target }) => (
+        <li data-motion-group>
+          <p>
+            <strong>{name}</strong>
+          </p>
+          <div role="img" aria-label={alt}>
+            <Scene />
+          </div>
+          <p>{text}</p>
+          <MotionButton open={open} close={close} name={target} />
+        </li>
+      ))
+    }
+  </ul>
+</figure>
+
+<style>
+  .six-patterns {
+    row-gap: 2rem;
+  }
+
+  .six-patterns li {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+  }
+
+  /* With Reduce motion on, the chart is there at once, so there's nothing to
+     replay. */
+  @media (prefers-reduced-motion: reduce) {
+    .six-patterns :global([data-motion-button='replay']) {
+      display: none;
+    }
+  }
+</style>

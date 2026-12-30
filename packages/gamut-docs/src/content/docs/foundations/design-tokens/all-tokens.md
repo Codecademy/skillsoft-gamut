@@ -11,6 +11,6 @@ Until the table is built, each token area lists its own tokens:
 - [Color](/foundations/color/tokens/)
 - [Elevation](/foundations/elevation/tokens/)
 - [Layout](/foundations/layout/tokens/)
-- [Motion](/foundations/motion/tokens/)
+- [Motion](/foundations/motion/tokens/): [durations](/foundations/motion/tokens/#durations) and [easings](/foundations/motion/tokens/#easings)
 - [Space](/foundations/space/tokens/)
 - [Typography](/foundations/typography/tokens/)

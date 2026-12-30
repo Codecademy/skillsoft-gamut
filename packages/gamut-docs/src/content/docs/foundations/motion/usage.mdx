@@ -1,48 +1,412 @@
 ---
 title: 'Motion: Usage'
-description: Expand and collapse a region, fade content in and out, and rotate an icon.
+description: Pick a motion pattern for a custom element, write it in code, and respect Reduce motion.
 tab: usage
 ---
 
-import StoryEmbed from '~/components/StoryEmbed.astro';
+import ChevronScene from '~/components/motion/scenes/ChevronScene.astro';
+import CodeCard from '~/components/motion/usage/CodeCard.astro';
+import DialogScene from '~/components/motion/scenes/DialogScene.astro';
+import DoDont from '~/components/DoDont.astro';
+import FiltersScene from '~/components/motion/scenes/FiltersScene.astro';
+import FocusScene from '~/components/motion/scenes/FocusScene.astro';
+import HowToChoose from '~/components/motion/usage/HowToChoose.astro';
+import MenuScene from '~/components/motion/scenes/MenuScene.astro';
+import MotionButton from '~/components/motion/MotionButton.astro';
+import MotionFigure from '~/components/motion/MotionFigure.astro';
+import PatternTable from '~/components/motion/usage/PatternTable.astro';
+import ReduceMotionNote from '~/components/motion/ReduceMotionNote.astro';
+import ToastScene from '~/components/motion/scenes/ToastScene.astro';
 
-Each task uses one of Gamut's animation components. See [Motion](/foundations/motion/) for the timing scale they share.
+Gamut components already follow these patterns. Use this page for what you build yourself. See [Motion](/foundations/motion/) for how the patterns work, and [Motion tokens](/foundations/motion/tokens/) for every value.
+
+<ReduceMotionNote />
+
+## Pick a pattern
+
+Find what you're building. **In** is the duration and the easing for when it arrives, and **Out** is for when it leaves:
+
+<PatternTable />
+
+A panel that slides in from the side, for example, is an edge panel. It opens with `slow` and `enter`, and closes with `medium` and `exit`.
+
+<DoDont
+  doText="The menu fades in beside its button."
+  dontText="The menu slides across the page, so it looks like it came from somewhere other than its button."
+>
+  <MotionButton
+    slot="control"
+    open="Open both menus"
+    close="Close both menus"
+  />
+  <MenuScene slot="do" />
+  <MenuScene slot="dont" slide />
+</DoDont>
+
+When something leaves, use its **Out** duration. Don't reuse the one from **In**:
+
+<DoDont
+  doText="The dialog closes quicker than it opens, so people can get back to the page."
+  dontText="The dialog takes a second to close, so people have to wait for it."
+>
+  <MotionButton
+    slot="control"
+    open="Open both dialogs"
+    close="Close both dialogs"
+  />
+  <DialogScene slot="do" />
+  <DialogScene slot="dont" slowExit />
+</DoDont>
+
+### When no pattern fits
+
+Ask three questions:
+
+<HowToChoose />
+
+## Apply it in CSS
+
+Put the leaving transition on the base style and the arriving one on the open style. A browser uses the transition of the style it's going to, so each direction gets its own.
+
+`transitionConcat` takes the properties that change, a duration, and an easing. This bar is over the page, so it arrives with `medium` and `enter`, and leaves with `fast` and `exit`:
+
+```tsx
+import styled from '@emotion/styled';
+import {
+  css,
+  motionSafe,
+  states,
+  transitionConcat,
+} from '@skillsoft/gamut-styles';
+
+const SelectionBar = styled.div(
+  css({
+    opacity: 0,
+    transition: transitionConcat(
+      ['opacity', 'transform', 'visibility'],
+      'fast',
+      'exit'
+    ),
+    visibility: 'hidden',
+    // The bar starts 8px lower, unless Reduce motion is on.
+    [motionSafe]: { transform: 'translateY(8px)' },
+  }),
+  states({
+    isOpen: {
+      opacity: 1,
+      transition: transitionConcat(
+        ['opacity', 'transform', 'visibility'],
+        'medium',
+        'enter'
+      ),
+      visibility: 'visible',
+      [motionSafe]: { transform: 'none' },
+    },
+  })
+);
+```
+
+The fade is outside `motionSafe`, so everyone gets it. The movement is inside, both where it's set and where the open style takes it off, because a media query overrides the styles outside it. See [Respect Reduce motion](#respect-reduce-motion).
+
+`visibility` keeps a closed bar out of the tab order and away from screen readers. In the list of properties, it waits for the fade to finish.
+
+If you leave out the easing, `transitionConcat` uses `standard`, which is right for anything that changes in place:
+
+```tsx
+transitionConcat(['background-color'], 'faster');
+```
+
+<DoDont
+  doText="Only the background color is named, so nothing else animates."
+  dontText="`all` animates every property that changes, including size and position, and any that someone adds later."
+>
+  <CodeCard
+    slot="do"
+    code={
+      "transition: transitionConcat(\n  ['background-color'],\n  'faster'\n)"
+    }
+  />
+  <CodeCard slot="dont" code={"transition: 'all 100ms'"} />
+</DoDont>
+
+Leave `outline` out of the list too, so the focus ring moves at once:
+
+<DoDont
+  doText="The focus ring jumps to the next checkbox, so it's always where the keyboard is."
+  dontText="The focus ring slides to the next checkbox, so someone who tabs quickly gets ahead of it."
+>
+  <MotionButton
+    slot="control"
+    open="Focus the first checkbox in both"
+    close="Focus the next checkbox in both"
+  />
+  <FocusScene slot="do" />
+  <FocusScene slot="dont" slide />
+</DoDont>
+
+## Apply it with framer-motion
+
+Use framer-motion when something has to animate as React removes it from the page. `AnimatePresence` keeps the element there until its `exit` animation finishes.
+
+`framerTransition` takes the same duration and easing names. Put one on `animate` for the way in and one on `exit` for the way out:
+
+```tsx
+import { framerTransition } from '@skillsoft/gamut-styles';
+import { AnimatePresence, motion } from 'framer-motion';
+
+const SelectionBar = ({ children, isOpen }) => (
+  <AnimatePresence initial={false}>
+    {isOpen && (
+      <motion.div
+        animate={{
+          opacity: 1,
+          transition: framerTransition('medium', 'enter'),
+          y: 0,
+        }}
+        exit={{
+          opacity: 0,
+          transition: framerTransition('fast', 'exit'),
+          y: 8,
+        }}
+        initial={{ opacity: 0, y: 8 }}
+      >
+        {children}
+      </motion.div>
+    )}
+  </AnimatePresence>
+);
+```
+
+`initial={false}` on `AnimatePresence` keeps a bar that's already open when the page loads from animating. Don't write durations yourself. framer-motion counts in seconds and CSS in milliseconds, and `framerTransition` converts between them.
 
 ## Expand and collapse a region
 
-Wrap `ExpandInCollapseOut` around the content inside an `AnimatePresence`, and render it conditionally from your own state. Mounting animates it open, and unmounting animates it closed. It takes no props besides `children`.
+For a heading that opens a region, use [Disclosure](/components/containers/disclosure/), which has the motion built in. For anything else that opens in the page, wrap what opens in `ExpandInCollapseOut`, inside an `AnimatePresence`:
 
-- The animation runs on mount and unmount, not on a prop change. Render it with `&&` or a ternary, like any other conditional JSX.
-- It wraps the content that expands, not the trigger. Pair it with a separate button or control that toggles the state.
-- To rotate a chevron that shows the expanded state, use [`Rotation`](#rotate-an-icon).
+<MotionFigure
+  alt="A search form with a Topic field, and Level and Length fields that open under it."
+  open="Expand the filters"
+  close="Collapse the filters"
+>
+  <FiltersScene />
+</MotionFigure>
 
-[Source](https://github.com/Codecademy/skillsoft-gamut/blob/main/packages/gamut/src/Animation/ExpandInCollapseOut.tsx)
+```tsx
+import { ExpandInCollapseOut, TextButton } from '@skillsoft/gamut';
+import { AnimatePresence } from 'framer-motion';
+import { useState } from 'react';
 
-<StoryEmbed
-  file="ExpandInCollapseOut.stories.tsx"
-  story="Default"
-  height="12rem"
-/>
+const MoreFilters = ({ children }) => {
+  const [isExpanded, setIsExpanded] = useState(false);
 
-## Fade content in and out
+  return (
+    <>
+      <TextButton
+        aria-expanded={isExpanded}
+        onClick={() => setIsExpanded(!isExpanded)}
+      >
+        More filters
+      </TextButton>
+      <AnimatePresence>
+        {isExpanded && <ExpandInCollapseOut>{children}</ExpandInCollapseOut>}
+      </AnimatePresence>
+    </>
+  );
+};
+```
 
-Wrap `FadeInSlideOut` around the content inside an `AnimatePresence`, and render it conditionally from your own state, as with `ExpandInCollapseOut`. It takes no props besides `children`.
+The region opens when `ExpandInCollapseOut` mounts and closes when it unmounts, so render it conditionally. Keep the button outside it. It takes no props besides `children`. To turn a chevron at the same time, see [Rotate an icon](#rotate-an-icon).
 
-- It only fades in on entry. On exit it fades, slides and collapses its height.
-- For a region that should change height without fading or sliding, use [`ExpandInCollapseOut`](#expand-and-collapse-a-region).
+## Fade in content that arrives over the page
 
-[Source](https://github.com/Codecademy/skillsoft-gamut/blob/main/packages/gamut/src/Animation/FadeInSlideOut.tsx)
+Wrap the content in `FadeInOut`, inside an `AnimatePresence`. It fades in and rises 8px when it mounts, then fades out when it unmounts:
 
-<StoryEmbed file="FadeInSlideOut.stories.tsx" story="Default" height="12rem" />
+<MotionFigure
+  alt="A toast that says Note saved, which shows in the corner of a page."
+  open="Show the toast"
+  close="Hide the toast"
+>
+  <ToastScene />
+</MotionFigure>
+
+```tsx
+import { FadeInOut } from '@skillsoft/gamut';
+import { AnimatePresence } from 'framer-motion';
+
+const SavedMessage = ({ children, isVisible }) => (
+  <AnimatePresence>
+    {isVisible && <FadeInOut>{children}</FadeInOut>}
+  </AnimatePresence>
+);
+```
+
+Don't use it for a menu or a popover, which only fade. For a toast, use [Toaster](/components/feedback/toaster/), which has `FadeInOut` built in and closes the gap when a toast leaves the stack. `FadeInOut` doesn't close a gap itself, and takes no props besides `children`.
 
 ## Rotate an icon
 
-Wrap `Rotation` around an icon or another small element, and toggle its `rotated` prop from your own state. Unlike the other two components, it animates on a prop change, not on mount and unmount.
+Wrap the icon in `Rotation`, and set `rotated` from the same state as whatever it describes:
 
-- A common use is rotating a chevron to show that a nearby region expands and collapses.
-- `degrees` sets how far it rotates, and defaults to `180`. Keep it under 360.
-- `height` and `width` default to `16`, the size of a mini icon. Set them when the content is larger.
+<MotionFigure
+  alt="A row that says Lesson details, with a chevron at the end."
+  open="Turn the chevron up"
+  close="Turn the chevron down"
+>
+  <ChevronScene />
+</MotionFigure>
 
-[Source](https://github.com/Codecademy/skillsoft-gamut/blob/main/packages/gamut/src/Animation/Rotation.tsx)
+```tsx
+import { Rotation, TextButton } from '@skillsoft/gamut';
+import { MiniChevronDownIcon } from '@skillsoft/gamut-icons';
 
-<StoryEmbed file="Rotation.stories.tsx" story="Default" height="10rem" />
+const DetailsButton = ({ isExpanded, onClick }) => (
+  <TextButton aria-expanded={isExpanded} onClick={onClick}>
+    Lesson details
+    <Rotation rotated={isExpanded}>
+      <MiniChevronDownIcon />
+    </Rotation>
+  </TextButton>
+);
+```
+
+`Rotation` turns the icon when `rotated` changes, so it doesn't need an `AnimatePresence`. It turns 180 degrees unless you set `degrees`, which should be under 360. It's 16px by 16px, the size of a mini icon. For a larger icon, set `height` and `width`.
+
+`Rotation`, `ExpandInCollapseOut`, and `FadeInOut` are Gamut's three [animation components](https://github.com/Codecademy/skillsoft-gamut/blob/main/packages/gamut/src/Animation).
+
+## Delay something that opens on hover
+
+Use [ToolTip](/components/feedback/tips/tooltip/) or [PreviewTip](/components/feedback/tips/previewtip/) first, because they already wait. For something of your own, wait for `hoverIntentDelay`, so it doesn't open as the pointer passes by.
+
+It's a number of milliseconds. Add `ms` in CSS:
+
+```tsx
+import styled from '@emotion/styled';
+import {
+  css,
+  hoverIntentDelay,
+  states,
+  transitionConcat,
+} from '@skillsoft/gamut-styles';
+
+const CoursePreview = styled.div(
+  css({
+    opacity: 0,
+    transition: transitionConcat(['opacity', 'visibility'], 'faster', 'exit'),
+    visibility: 'hidden',
+  }),
+  states({
+    isOpen: {
+      opacity: 1,
+      transition: transitionConcat(['opacity', 'visibility'], 'fast', 'enter'),
+      transitionDelay: `${hoverIntentDelay}ms`,
+      visibility: 'visible',
+    },
+  })
+);
+```
+
+Divide it by 1,000 for framer-motion, which counts in seconds. This goes on `animate`:
+
+```tsx
+import { framerTransition, hoverIntentDelay } from '@skillsoft/gamut-styles';
+
+const openTransition = {
+  ...framerTransition('fast', 'enter'),
+  delay: hoverIntentDelay / 1000,
+};
+```
+
+Use the same delay for hover and keyboard focus. Delay only opening, never closing, and don't delay anything that opens on a click.
+
+## Respect Reduce motion
+
+Gamut handles these when someone has Reduce motion on:
+
+- **Gamut components.** There's nothing to set.
+- **Transforms in framer-motion,** such as `x`, `y`, `scale`, and `rotate`. They stop inside `GamutProvider`, and `opacity` still fades.
+
+You handle these:
+
+- **Movement in CSS.** Put it inside `[motionSafe]`, and leave fades and color changes outside.
+- **An animated width or height in framer-motion.** Check `useReducedMotion()`.
+- **Loops.** Slow down one that shows loading, with `[motionReduce]`. Put one that's only decoration inside `[motionSafe]`, so it stops.
+
+### Movement in CSS
+
+`motionSafe` is a media query, and works as a key in `css()`, `variant()`, and `states()`. In a styled template, use it as `${motionSafe} { … }`. What's inside it runs only for people who haven't asked for less motion.
+
+<DoDont
+  doText="The movement is inside `motionSafe`, so there's nothing to undo."
+  dontText="Everyone gets the movement, and `motionReduce` has to undo each part of it. It's easy to miss one."
+>
+  <CodeCard
+    slot="do"
+    code={"[motionSafe]: {\n  transform: 'translateY(8px)',\n}"}
+  />
+  <CodeCard
+    slot="dont"
+    code={
+      "transform: 'translateY(8px)',\n[motionReduce]: {\n  transform: 'none',\n}"
+    }
+  />
+</DoDont>
+
+Take out only the movement, and keep the fade. Both toasts are shown as they'd look with Reduce motion on:
+
+<DoDont
+  doText="The toast still fades in, so it's easy to notice."
+  dontText="The toast appears and disappears at once, so it's easy to miss that something changed."
+>
+  <MotionButton
+    slot="control"
+    open="Show both toasts"
+    close="Hide both toasts"
+  />
+  <ToastScene slot="do" motion="fade" />
+  <ToastScene slot="dont" motion="none" />
+</DoDont>
+
+### Width and height in framer-motion
+
+`GamutProvider` doesn't stop these, so make them change at once:
+
+```tsx
+import { framerTransition } from '@skillsoft/gamut-styles';
+import { motion, useReducedMotion } from 'framer-motion';
+
+const Sidebar = ({ children, isWide }) => {
+  const shouldReduceMotion = useReducedMotion();
+
+  return (
+    <motion.div
+      animate={{ width: isWide ? 320 : 64 }}
+      transition={
+        shouldReduceMotion ? { duration: 0 } : framerTransition('medium')
+      }
+    >
+      {children}
+    </motion.div>
+  );
+};
+```
+
+### Loops
+
+Use [Spinner](/components/status/loaders/spinner/) to show loading, because it already slows down. For a loop of your own that shows loading, make it slower:
+
+```tsx
+import { keyframes } from '@emotion/react';
+import styled from '@emotion/styled';
+import { css, easing, motionReduce } from '@skillsoft/gamut-styles';
+
+const spin = keyframes({ to: { transform: 'rotate(360deg)' } });
+
+const LoadingIcon = styled.span(
+  css({
+    animation: `${spin} 1s ${easing.linear} infinite`,
+    display: 'inline-block',
+    [motionReduce]: { animationDuration: '3s' },
+  })
+);
+```
+
+A loop's period isn't a duration token, because the tokens are for changes that finish.

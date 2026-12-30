@@ -1,0 +1,75 @@
+---
+/**
+ * The durations or the easings on Motion > Tokens. Each row is an anchor named for
+ * its token (`#fast`), and has an example that plays when someone clicks. The name
+ * copies itself when clicked. The page includes `ColorIcons` once, for the copy
+ * icon.
+ *
+ * A duration's example is at its real speed. An easing's takes a second, longer
+ * than any duration, so its shape is easy to see.
+ */
+import { durationTokens, easingTokens } from '~/lib/motion';
+
+import CopyCode from '../color/CopyCode.astro';
+import InlineCode from '../color/InlineCode.astro';
+import SiteModeRoles from '../SiteModeRoles.astro';
+import MotionButton from './MotionButton.astro';
+
+import './motionTable.css';
+
+interface Props {
+  scale: 'durations' | 'easings';
+}
+
+const { scale } = Astro.props;
+
+const rows =
+  scale === 'durations'
+    ? durationTokens.map((row) => ({
+        ...row,
+        example: `--duration: ${row.value}; --easing: var(--motion-easing-standard)`,
+      }))
+    : easingTokens.map((row) => ({
+        ...row,
+        example: `--duration: 1s; --easing: ${row.value}`,
+      }));
+---
+
+<SiteModeRoles />
+<div class="motion-table site-mode" data-table={scale}>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Token</th>
+        <th scope="col">Value</th>
+        <th scope="col">Use it for</th>
+        <th scope="col">Example</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map(({ token, value, use, example }) => (
+          <tr id={token}>
+            <td>
+              <CopyCode value={token} />
+            </td>
+            <td class="motion-table-value" data-label="Value">
+              {value}
+            </td>
+            <td data-label="Use it for">
+              <InlineCode text={use} />
+            </td>
+            <td class="motion-table-example" data-label="Example" data-motion-group>
+              <div class="motion-specimen not-content" data-motion="open" style={example}>
+                <span class="motion-specimen-track" aria-hidden="true">
+                  <span />
+                </span>
+                <MotionButton name={token} iconOnly />
+              </div>
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,86 @@
+/* The pieces that Motion's examples share. As in Gamut, movement goes inside
+   `prefers-reduced-motion: no-preference`, and fades and color changes stay
+   outside it. The screens and floating surfaces are Elevation's. */
+
+[data-motion="reset"],
+[data-motion="reset"] * {
+  transition: none !important;
+}
+
+/* Gamut's StrokeButton, small. The site's text styles don't reach it. */
+.motion-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  width: max-content;
+  min-height: 2rem;
+  margin: 0;
+  padding: 0.125rem 0.75rem;
+  border: 2px solid var(--color-action-primary);
+  border-radius: var(--example-radius-md, 0.5rem);
+  background: none;
+  color: var(--color-action-primary);
+  font: inherit;
+  font-size: var(--sl-text-sm);
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--motion-duration-faster)
+    var(--motion-easing-standard);
+}
+
+.motion-button--icon {
+  justify-content: center;
+  width: 2rem;
+  padding: 0;
+}
+
+.motion-button[hidden] {
+  display: none;
+}
+
+.motion-button:hover {
+  background: var(--color-state-hover);
+}
+
+.motion-button:active {
+  background: var(--color-state-pressed);
+}
+
+.motion-button:focus-visible {
+  outline: 2px solid var(--color-action-primary);
+  outline-offset: 2px;
+}
+
+.motion-button[data-motion-button="replay"]::before {
+  content: "";
+  flex-shrink: 0;
+  width: 0.75rem;
+  height: 0.75rem;
+  background: currentColor;
+  mask: var(--play-icon) center / contain no-repeat;
+}
+
+/* Forced colors would paint the masked icon in the background color. */
+@media (forced-colors: active) {
+  .motion-button[data-motion-button="replay"]::before {
+    background: ButtonText;
+    forced-color-adjust: none;
+  }
+}
+
+/* A button for a whole comparison goes over it, on a row of its own. */
+.motion-control {
+  grid-column: 1 / -1;
+}
+
+/* A page with something over it or beside it. */
+.motion-page {
+  padding: 1.25rem 1rem;
+}
+
+.motion-scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--color-shadow-scrim);
+}

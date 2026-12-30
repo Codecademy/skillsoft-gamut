@@ -9,7 +9,7 @@ import StoryEmbed from '~/components/StoryEmbed.astro';
 
 ## Usage
 
-Use `Toaster` to render one shared, animated stack of [Toast](/components/feedback/toast/)s near the root of your app. Gamut ships no `useToast` hook or imperative toast API — `Toaster` is a fully controlled list renderer, so the array of active toasts lives in your own state.
+Use `Toaster` to render one shared, animated stack of [Toast](/components/feedback/toast/)s near the root of your app. Gamut ships no `useToast` hook or imperative toast API — `Toaster` is a fully controlled list renderer, so the array of active toasts lives in your own state. Each toast arrives [over the page](/foundations/motion/usage/#over-the-page), so it fades in and rises a little. When one leaves, `Toaster` closes the gap.
 
 **Best practices:**
 

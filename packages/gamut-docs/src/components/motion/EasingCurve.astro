@@ -1,0 +1,112 @@
+---
+/**
+ * An easing's curve, drawn from its values: time goes across, and how far along
+ * the change is goes up. With `dots`, it also shows where something moving along a
+ * line is at 9 even moments.
+ */
+import { type Easing, EASINGS, easingProgress } from '~/lib/motion';
+
+interface Props {
+  easing: Easing;
+  dots?: boolean;
+}
+
+const { easing, dots = false } = Astro.props;
+const [x1, y1, x2, y2] = EASINGS[easing];
+
+const SIZE = 100;
+const x = (value: number) => value * SIZE;
+const y = (value: number) => SIZE - value * SIZE;
+const path = `M0 ${SIZE} C${x(x1)} ${y(y1)} ${x(x2)} ${y(y2)} ${SIZE} 0`;
+
+const MOMENTS = 9;
+const positions = Array.from({ length: MOMENTS }, (_, i) =>
+  easingProgress(easing, i / (MOMENTS - 1))
+);
+---
+
+<span class="easing-curve" aria-hidden="true">
+  <svg viewBox="-3 -3 106 106">
+    <path class="easing-curve-axes" d={`M0 0 V${SIZE} H${SIZE}`}></path>
+    <path class="easing-curve-line" d={path}></path>
+  </svg>
+  {
+    dots && (
+      <span class="easing-curve-track">
+        {positions.map((position) => (
+          <span style={`left: ${(position * 100).toFixed(1)}%`} />
+        ))}
+      </span>
+    )
+  }
+</span>
+
+<style>
+  .easing-curve {
+    display: grid;
+    gap: 1rem;
+    forced-color-adjust: none;
+  }
+
+  .easing-curve svg {
+    display: block;
+    width: 100%;
+    fill: none;
+    overflow: visible;
+  }
+
+  .easing-curve-axes {
+    stroke: var(--color-border-default);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .easing-curve-line {
+    stroke: var(--color-action-primary);
+    stroke-width: 3;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .easing-curve-track {
+    position: relative;
+    height: 0.75rem;
+    margin-inline: 0.375rem;
+  }
+
+  .easing-curve-track::before {
+    content: '';
+    position: absolute;
+    top: calc(50% - 1px);
+    width: 100%;
+    height: 2px;
+    background: var(--color-border-subtle);
+  }
+
+  .easing-curve-track span {
+    position: absolute;
+    top: 0;
+    width: 0.75rem;
+    height: 0.75rem;
+    margin-left: -0.375rem;
+    border: 1px solid var(--color-surface-raised);
+    border-radius: 50%;
+    background: var(--color-action-primary);
+    box-sizing: border-box;
+  }
+
+  @media (forced-colors: active) {
+    .easing-curve svg path {
+      stroke: CanvasText;
+    }
+
+    .easing-curve-track::before,
+    .easing-curve-track span {
+      background: CanvasText;
+    }
+
+    .easing-curve-track span {
+      border-color: Canvas;
+    }
+  }
+</style>
