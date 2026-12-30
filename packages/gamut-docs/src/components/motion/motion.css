@@ -7,65 +7,141 @@
   transition: none !important;
 }
 
-/* Gamut's StrokeButton, small. The site's text styles don't reach it. */
-.motion-button {
+/* Gamut's buttons and icons at their real sizes, as plain elements or as real
+   buttons. The site's text styles don't reach them. */
+.gamut-button {
+  position: relative;
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
-  gap: 0.375rem;
+  justify-content: center;
+  gap: 0.5rem;
   width: max-content;
-  min-height: 2rem;
+  height: 2.5rem;
   margin: 0;
-  padding: 0.125rem 0.75rem;
-  border: 2px solid var(--color-action-primary);
+  padding: 0.125rem 0.875rem;
+  border: 2px solid transparent;
   border-radius: var(--example-radius-md, 0.5rem);
   background: none;
   color: var(--color-action-primary);
   font: inherit;
-  font-size: var(--sl-text-sm);
-  font-weight: 700;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5;
   white-space: nowrap;
-  cursor: pointer;
   transition: background-color var(--motion-duration-faster)
     var(--motion-easing-standard);
 }
 
-.motion-button--icon {
-  justify-content: center;
-  width: 2rem;
+.gamut-button[data-size="sm"] {
+  height: 2rem;
+  padding-inline: 0.375rem;
+  font-size: 0.875rem;
+}
+
+.gamut-button[data-icon-only] {
+  width: 2.5rem;
   padding: 0;
 }
 
-.motion-button[hidden] {
+.gamut-button[data-icon-only][data-size="sm"] {
+  width: 2rem;
+}
+
+.gamut-button[data-variant="stroke"] {
+  border-color: currentColor;
+}
+
+.gamut-button[data-variant="secondary"] {
+  color: var(--color-action-neutral);
+}
+
+.gamut-button[data-variant="fill"] {
+  background: var(--color-action-primary);
+  color: var(--color-text-inverse);
+}
+
+.gamut-button[data-variant="danger"] {
+  background: var(--color-action-danger);
+  color: var(--color-text-inverse);
+}
+
+.gamut-button[hidden] {
   display: none;
 }
 
-.motion-button:hover {
+button.gamut-button {
+  cursor: pointer;
+}
+
+button.gamut-button:hover {
   background: var(--color-state-hover);
 }
 
-.motion-button:active {
+button.gamut-button:active {
   background: var(--color-state-pressed);
 }
 
-.motion-button:focus-visible {
+button.gamut-button[data-variant="danger"]:hover {
+  background: var(--color-action-danger-hover);
+}
+
+button.gamut-button[data-variant="danger"]:active {
+  background: var(--color-action-danger-pressed);
+}
+
+/* It never animates. */
+button.gamut-button:focus-visible {
   outline: 2px solid var(--color-action-primary);
-  outline-offset: 2px;
+  outline-offset: 1px;
 }
 
-.motion-button[data-motion-button="replay"]::before {
-  content: "";
+/* An icon in the color of the text next to it. `--icon` is its image. */
+.gamut-icon {
   flex-shrink: 0;
-  width: 0.75rem;
-  height: 0.75rem;
+  width: var(--icon-size, 1rem);
+  height: var(--icon-size, 1rem);
   background: currentColor;
-  mask: var(--play-icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
 }
 
-/* Forced colors would paint the masked icon in the background color. */
+/* Forced colors would paint the icon in the background color. The screens and cards
+   keep their own colors, so their icons do too. */
 @media (forced-colors: active) {
-  .motion-button[data-motion-button="replay"]::before {
+  .gamut-icon:not(.elevation-screen *, .elevation-card *) {
     background: ButtonText;
     forced-color-adjust: none;
+  }
+}
+
+/* A region that opens in the page, in an element with `data-motion`. */
+.motion-region {
+  display: grid;
+  grid-template-rows: 0fr;
+  /* Out of the reading order while it's closed. */
+  visibility: hidden;
+}
+
+[data-motion="open"] > .motion-region {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.motion-region > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-region {
+    transition-property: grid-template-rows, visibility;
+    transition-duration: var(--motion-duration-fast);
+    transition-timing-function: var(--motion-easing-exit);
+  }
+
+  [data-motion="open"] > .motion-region {
+    transition-duration: var(--motion-duration-medium);
+    transition-timing-function: var(--motion-easing-enter);
   }
 }
 

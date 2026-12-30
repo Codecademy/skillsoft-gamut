@@ -1,6 +1,7 @@
 ---
 /**
- * A chevron that turns in the heading of a region, as `Rotation` turns it.
+ * A chevron that turns in the button that opens some details, as `Rotation` turns
+ * it. The button is Gamut's TextButton.
  */
 import { MiniChevronDownIcon } from '@skillsoft/gamut-icons';
 
@@ -10,39 +11,46 @@ import '../../elevation/elevation.css';
 import '../motion.css';
 ---
 
-<div
-  class="chevron-scene elevation-card"
-  data-motion="open"
-  style={`--chevron: ${iconMaskImage(MiniChevronDownIcon)}`}
->
-  Lesson details
+<div class="elevation-card chevron-scene" data-motion="open" data-scene>
+  <button
+    class="gamut-button"
+    type="button"
+    aria-expanded="true"
+    aria-controls="chevron-scene"
+    data-opens
+  >
+    Lesson details
+    <span
+      class="gamut-icon"
+      style={`--icon: ${iconMaskImage(MiniChevronDownIcon)}`}></span>
+  </button>
+  <div id="chevron-scene" class="motion-region">
+    <div>
+      <p>12 minutes<br />Beginner</p>
+    </div>
+  </div>
 </div>
 
 <style>
+  /* As tall as it is open, so the page under it doesn't move. */
   .chevron-scene {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    max-width: 20rem;
-    margin-inline: auto;
-    border-radius: var(--example-radius-md);
-    font-weight: 700;
+    align-content: start;
+    gap: 0;
+    box-sizing: border-box;
+    height: 7.75rem;
+    font-size: 1rem;
   }
 
-  .chevron-scene::after {
-    content: '';
-    width: 1rem;
-    height: 1rem;
-    background: currentColor;
-    mask: var(--chevron) center / contain no-repeat;
+  .chevron-scene p {
+    margin: 0.25rem 1rem 0;
   }
 
-  .chevron-scene[data-motion='open']::after {
+  .chevron-scene[data-motion='open'] .gamut-icon {
     transform: rotate(180deg);
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .chevron-scene::after {
+    .chevron-scene .gamut-icon {
       transition: transform var(--motion-duration-medium)
         var(--motion-easing-standard);
     }

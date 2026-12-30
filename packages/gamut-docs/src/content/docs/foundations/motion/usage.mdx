@@ -182,11 +182,7 @@ const SelectionBar = ({ children, isOpen }) => (
 
 For a heading that opens a region, use [Disclosure](/components/containers/disclosure/), which has the motion built in. For anything else that opens in the page, wrap what opens in `ExpandInCollapseOut`, inside an `AnimatePresence`:
 
-<MotionFigure
-  alt="A search form with a Topic field, and Level and Length fields that open under it."
-  open="Expand the filters"
-  close="Collapse the filters"
->
+<MotionFigure>
   <FiltersScene />
 </MotionFigure>
 
@@ -220,12 +216,8 @@ The region opens when `ExpandInCollapseOut` mounts and closes when it unmounts, 
 
 Wrap the content in `FadeInOut`, inside an `AnimatePresence`. It fades in and rises 8px when it mounts, then fades out when it unmounts:
 
-<MotionFigure
-  alt="A toast that says Note saved, which shows in the corner of a page."
-  open="Show the toast"
-  close="Hide the toast"
->
-  <ToastScene />
+<MotionFigure>
+  <ToastScene interactive />
 </MotionFigure>
 
 ```tsx
@@ -245,11 +237,7 @@ Don't use it for a menu or a popover, which only fade. For a toast, use [Toaster
 
 Wrap the icon in `Rotation`, and set `rotated` from the same state as whatever it describes:
 
-<MotionFigure
-  alt="A row that says Lesson details, with a chevron at the end."
-  open="Turn the chevron up"
-  close="Turn the chevron down"
->
+<MotionFigure>
   <ChevronScene />
 </MotionFigure>
 

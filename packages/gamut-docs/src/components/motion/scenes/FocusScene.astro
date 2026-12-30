@@ -37,13 +37,14 @@ const { slide = false } = Astro.props;
   .focus-scene {
     display: grid;
     place-items: center;
-    height: 8rem;
+    height: 9rem;
   }
 
   .focus-scene-fields {
     position: relative;
     display: grid;
-    gap: 1.25rem;
+    gap: 34px;
+    font-size: 1rem;
   }
 
   .focus-scene-fields > :not(.focus-scene-ring) {
@@ -91,7 +92,7 @@ const { slide = false } = Astro.props;
   }
 
   .focus-scene:not([data-motion='open']) .focus-scene-ring {
-    transform: translateY(calc(22px + 1.25rem));
+    transform: translateY(56px);
   }
 
   @media (prefers-reduced-motion: no-preference) {

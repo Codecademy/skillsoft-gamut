@@ -41,14 +41,17 @@ const isReplay = open === close;
 
 <MotionVariables />
 <button
-  class:list={['motion-button', { 'motion-button--icon': iconOnly }]}
+  class="gamut-button"
   type="button"
+  data-variant="stroke"
+  data-size="sm"
+  data-icon-only={iconOnly}
   data-motion-button={isReplay ? 'replay' : 'switch'}
   data-open-text={open}
   data-close-text={close}
-  style={isReplay && `--play-icon: ${iconMaskImage(PlayIcon)}`}
   hidden
 >
+  {isReplay && <span class="gamut-icon" style={`--icon: ${iconMaskImage(PlayIcon)}; --icon-size: 0.75rem`} />}
   <span class:list={{ 'sr-only': iconOnly }} data-motion-text>{close}</span>{name && <span class="sr-only">{` ${name}`}</span>}
 </button>
 

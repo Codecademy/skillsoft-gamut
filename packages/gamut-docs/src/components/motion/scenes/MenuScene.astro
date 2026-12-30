@@ -1,66 +1,148 @@
 ---
 /**
- * A menu that fades in beside the button that opens it. With `slide`, it's the
- * mistake: it comes across the page from somewhere else.
+ * A menu that fades in beside the button that opens it, as Gamut's StrokeButton
+ * and Menu. With `slide`, it's the mistake: it comes across the page from
+ * somewhere else. With `interactive`, its own button opens it, and choosing an
+ * item closes it.
  */
-import { MiniChevronDownIcon } from '@skillsoft/gamut-icons';
+import {
+  DuplicateIcon,
+  EditIcon,
+  MiniChevronDownIcon,
+  TrashIcon,
+} from '@skillsoft/gamut-icons';
 
 import { iconMaskImage } from '~/lib/gamutIcons';
 
-import ExampleMenu from '../../elevation/ExampleMenu.astro';
-
+import '../../elevation/elevation.css';
 import '../motion.css';
 
 interface Props {
   slide?: boolean;
+  interactive?: boolean;
 }
 
-const { slide = false } = Astro.props;
+const { slide = false, interactive = false } = Astro.props;
+const Button = interactive ? 'button' : 'span';
+
+const items = [
+  { text: 'Rename', icon: EditIcon },
+  { text: 'Duplicate', icon: DuplicateIcon },
+  { text: 'Delete', icon: TrashIcon },
+];
 ---
 
 <div
   class="elevation-screen menu-scene"
   data-motion="open"
   data-slide={slide}
+  data-scene={interactive ? 'dismissible' : undefined}
 >
-  <span
-    class="menu-scene-trigger"
-    style={`--chevron: ${iconMaskImage(MiniChevronDownIcon)}`}>Actions</span>
-  <ExampleMenu class="menu-scene-menu" />
+  <Button
+    class="gamut-button menu-scene-trigger"
+    data-variant="stroke"
+    {...interactive && {
+      type: 'button',
+      'aria-expanded': 'true',
+      'aria-controls': 'menu-scene',
+      'data-opens': true,
+    }}
+  >
+    Actions
+    <span
+      class="gamut-icon"
+      style={`--icon: ${iconMaskImage(MiniChevronDownIcon)}`}
+    ></span>
+  </Button>
+  <ul
+    id={interactive && 'menu-scene'}
+    class="elevation-floating menu-scene-menu"
+    role="list"
+  >
+    {
+      items.map(({ text, icon }) => (
+        <li>
+          <Button
+            class="menu-scene-item"
+            {...(interactive && { type: 'button', 'data-closes': true })}
+          >
+            <span
+              class="gamut-icon"
+              style={`--icon: ${iconMaskImage(icon)}; --icon-size: 1.5rem`}
+            />
+            {text}
+          </Button>
+        </li>
+      ))
+    }
+  </ul>
 </div>
 
 <style>
   .menu-scene {
-    height: 11rem;
+    height: 15rem;
   }
 
   .menu-scene-trigger {
     position: absolute;
-    top: 0.75rem;
+    top: 1rem;
     inset-inline-end: 1rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.25rem 0.75rem;
-    border: 1px solid var(--color-action-primary);
-    border-radius: var(--example-radius-md);
-    color: var(--color-action-primary);
-    font-weight: 700;
-  }
-
-  .menu-scene-trigger::after {
-    content: '';
-    width: 0.75rem;
-    height: 0.75rem;
-    background: currentColor;
-    mask: var(--chevron) center / contain no-repeat;
   }
 
   .menu-scene-menu {
     position: absolute;
-    top: 3.125rem;
+    top: 4rem;
     inset-inline-end: 1rem;
+    margin: 0;
+    padding: 0;
+    border-radius: var(--example-radius-lg);
+    list-style: none;
+    overflow: hidden;
     visibility: hidden;
+  }
+
+  .menu-scene-menu li {
+    margin: 0;
+  }
+
+  .menu-scene-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 3rem;
+    margin: 0;
+    padding: 0.75rem 1.5rem;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 1rem;
+    line-height: 1.5;
+    text-align: start;
+  }
+
+  button.menu-scene-item {
+    cursor: pointer;
+  }
+
+  button.menu-scene-item:hover {
+    background: var(--color-state-hover);
+  }
+
+  /* As on Gamut's MenuItem. It never animates. */
+  button.menu-scene-item:focus-visible {
+    outline: none;
+  }
+
+  button.menu-scene-item:focus-visible::after {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border: 2px solid var(--color-action-primary);
+    border-radius: var(--example-radius-md);
   }
 
   [data-motion='open'] .menu-scene-menu {

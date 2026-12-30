@@ -1,76 +1,79 @@
 ---
 /**
- * A form whose extra filters open in the page and move its button down, as
- * `ExpandInCollapseOut` opens them.
+ * A form whose extra filters open in the page and move its results down, as
+ * `ExpandInCollapseOut` opens them. The fields are Gamut's Input, and the button
+ * is a TextButton.
  */
 import '../../elevation/elevation.css';
 import '../motion.css';
 ---
 
-<div class="elevation-card filters-scene" data-motion="open">
-  <span>Topic<span></span></span>
-  <div class="filters-scene-region">
+<div class="elevation-card filters-scene" data-motion="open" data-scene>
+  <label>Topic<input type="text" autocomplete="off" /></label>
+  <button
+    class="gamut-button"
+    type="button"
+    aria-expanded="true"
+    aria-controls="filters-scene"
+    data-opens
+  >
+    More filters
+  </button>
+  <div id="filters-scene" class="motion-region">
     <div>
-      <span>Level<span></span></span>
-      <span>Length<span></span></span>
+      <label>Level<input type="text" autocomplete="off" /></label>
+      <label>Length<input type="text" autocomplete="off" /></label>
     </div>
   </div>
-  <strong>Search</strong>
+  <div class="elevation-lines" aria-hidden="true">
+    <span></span>
+    <span style="--line: 80%"></span>
+    <span style="--line: 90%"></span>
+  </div>
 </div>
 
 <style>
+  /* As tall as it is open, so the page under it doesn't move. */
   .filters-scene {
     align-content: start;
     gap: 0;
-    height: 17rem;
+    box-sizing: border-box;
+    height: 24.5rem;
+    font-size: 1rem;
   }
 
-  .filters-scene > span,
-  .filters-scene-region > div > span {
+  .filters-scene label {
     display: grid;
     gap: 0.25rem;
-    padding-bottom: 0.75rem;
+    margin: 0;
+    padding-bottom: 0.5rem;
   }
 
-  /* The fields, as Gamut's Input. */
-  .filters-scene > span > span,
-  .filters-scene-region > div > span > span {
-    height: 2rem;
+  .filters-scene input {
+    box-sizing: border-box;
+    width: 100%;
+    height: 50px;
+    margin: 0;
+    padding: 0.75rem 0.5rem;
     border: 1px solid var(--color-border-default);
     border-radius: var(--example-radius-md);
+    background: var(--color-surface-raised);
+    color: inherit;
+    font: inherit;
   }
 
-  .filters-scene strong {
-    justify-self: start;
-    padding: 0.25rem 0.75rem;
-    border-radius: var(--example-radius-md);
-    background: var(--color-action-primary);
-    color: var(--color-text-inverse);
+  .filters-scene input:hover {
+    border-color: var(--color-border-strong);
   }
 
-  .filters-scene-region {
-    display: grid;
-    grid-template-rows: 0fr;
+  /* It never animates. */
+  .filters-scene input:focus {
+    border-color: var(--color-action-primary);
+    outline: none;
+    box-shadow: inset 0 0 0 1px var(--color-action-primary);
   }
 
-  [data-motion='open'] .filters-scene-region {
-    grid-template-rows: 1fr;
-  }
-
-  .filters-scene-region > div {
-    min-height: 0;
-    overflow: hidden;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .filters-scene-region {
-      transition: grid-template-rows var(--motion-duration-fast)
-        var(--motion-easing-exit);
-    }
-
-    [data-motion='open'] .filters-scene-region {
-      transition: grid-template-rows var(--motion-duration-medium)
-        var(--motion-easing-enter);
-    }
+  .filters-scene .elevation-lines {
+    margin-top: 1rem;
   }
 </style>

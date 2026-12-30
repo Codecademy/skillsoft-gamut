@@ -1,25 +1,45 @@
 ---
 /**
- * A flyout: a panel that slides in from the edge while a scrim fades in behind
- * it. With `reduced`, it's how the panel opens with Reduce motion on: it's in
- * place at once, and only the scrim fades.
+ * Gamut's Flyout: a panel that slides in from the edge while a scrim fades in
+ * behind it. With `reduced`, it's how the panel opens with Reduce motion on: it's
+ * in place at once, and only the scrim fades. With `interactive`, a button on the
+ * page opens it, and its close button, its scrim, and Escape close it.
  */
+import { MiniDeleteIcon } from '@skillsoft/gamut-icons';
+
+import { iconMaskImage } from '~/lib/gamutIcons';
+
 import '../../elevation/elevation.css';
 import '../motion.css';
 
 interface Props {
   reduced?: boolean;
+  interactive?: boolean;
 }
 
-const { reduced = false } = Astro.props;
+const { reduced = false, interactive = false } = Astro.props;
+const Button = interactive ? 'button' : 'span';
 ---
 
 <div
   class="elevation-screen edge-panel-scene"
   data-motion="open"
   data-reduced={reduced}
+  data-scene={interactive ? 'dismissible' : undefined}
 >
-  <div class="elevation-lines motion-page">
+  <div class="elevation-lines motion-page" data-behind inert={interactive}>
+    {
+      interactive && (
+        <button
+          class="gamut-button"
+          type="button"
+          data-variant="stroke"
+          data-opens
+        >
+          Open notes
+        </button>
+      )
+    }
     <span></span>
     <span style="--line: 80%"></span>
     <span style="--line: 95%"></span>
@@ -27,29 +47,49 @@ const { reduced = false } = Astro.props;
     <span style="--line: 85%"></span>
     <span style="--line: 70%"></span>
   </div>
-  <div class="motion-scrim"></div>
-  <div class="edge-panel">
-    <strong>Notes</strong>
-    <div class="elevation-lines">
-      <span></span>
-      <span style="--line: 75%"></span>
-      <span style="--line: 90%"></span>
+  <div class="motion-scrim" data-closes={interactive || undefined}></div>
+  <div
+    class="edge-panel"
+    {...interactive && {
+      role: 'group',
+      'aria-label': 'Example panel',
+      tabindex: '-1',
+      'data-surface': true,
+    }}
+  >
+    <div class="edge-panel-header">
+      <strong>Notes</strong>
+      <Button
+        class="gamut-button"
+        data-variant="secondary"
+        data-icon-only
+        {...interactive && { type: 'button', 'data-closes': true }}
+      >
+        <span
+          class="gamut-icon"
+          style={`--icon: ${iconMaskImage(MiniDeleteIcon)}; --icon-size: 1.5rem`}
+        ></span>
+        {interactive && <span class="sr-only">Close notes</span>}
+      </Button>
     </div>
+    <p>Bar charts compare amounts. Line charts show change over time.</p>
   </div>
 </div>
 
 <style>
   .edge-panel-scene {
-    height: 11rem;
+    height: 15rem;
   }
 
   .motion-scrim {
     opacity: 0;
+    pointer-events: none;
     transition: opacity var(--motion-duration-fast) var(--motion-easing-exit);
   }
 
   [data-motion='open'] .motion-scrim {
     opacity: 1;
+    pointer-events: auto;
     transition: opacity var(--motion-duration-medium) var(--motion-easing-enter);
   }
 
@@ -57,18 +97,39 @@ const { reduced = false } = Astro.props;
     position: absolute;
     inset-block: 0;
     inset-inline-end: 0;
-    display: grid;
-    align-content: start;
-    gap: 0.75rem;
     box-sizing: border-box;
-    width: 55%;
-    padding: 1rem;
+    width: 75%;
+    max-width: 30rem;
+    padding: 0.25rem;
     border-inline-start: 1px solid var(--color-border-subtle);
     border-start-start-radius: var(--example-radius-xl);
     border-end-start-radius: var(--example-radius-xl);
     background: var(--color-surface-raised);
     box-shadow: var(--example-shadow-high);
+    font-size: 1rem;
     visibility: hidden;
+  }
+
+  .edge-panel:focus-visible {
+    outline: 2px solid var(--color-action-primary);
+    outline-offset: -3px;
+  }
+
+  .edge-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 1rem 0.5rem 0.5rem 1rem;
+  }
+
+  .edge-panel-header strong {
+    font-size: 1.375rem;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  .edge-panel p {
+    margin-inline: 1rem;
   }
 
   [data-motion='open'] .edge-panel {
@@ -80,13 +141,15 @@ const { reduced = false } = Astro.props;
     [data-reduced='false'] .edge-panel {
       transform: translateX(130%);
       transition-property: transform, visibility;
-      transition-duration: var(--motion-duration-medium);
+      transition-duration: var(--motion-duration-medium), 0s;
+      transition-delay: 0s, var(--motion-duration-medium);
       transition-timing-function: var(--motion-easing-exit);
     }
 
     [data-reduced='false'][data-motion='open'] .edge-panel {
       transform: none;
-      transition-duration: var(--motion-duration-slow);
+      transition-duration: var(--motion-duration-slow), 0s;
+      transition-delay: 0s;
       transition-timing-function: var(--motion-easing-enter);
     }
   }

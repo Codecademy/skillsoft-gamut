@@ -1,0 +1,57 @@
+---
+/**
+ * Makes the drawings with `data-scene` work through their own controls:
+ *
+ * - `data-opens` is the button that opens it. With `aria-expanded`, it closes it
+ *   too.
+ * - `data-closes` is anything that closes it.
+ * - `data-surface` is what takes focus when it opens. Without one, the button
+ *   keeps the focus.
+ * - `data-behind` is the page under it, which can't be used while it's open.
+ * - `data-scene="dismissible"` closes with Escape.
+ */
+---
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-scene]').forEach((scene) => {
+    const trigger = scene.querySelector<HTMLElement>('[data-opens]');
+    const behind = scene.querySelector<HTMLElement>('[data-behind]');
+    const surface = scene.querySelector<HTMLElement>('[data-surface]');
+    if (!trigger) return;
+
+    const isExpander = trigger.hasAttribute('aria-expanded');
+    const isOpen = () => scene.dataset.motion === 'open';
+
+    /* Focus goes into what opened, and back to its button when it closes, as it
+       does in Gamut. */
+    const set = (open: boolean) => {
+      scene.dataset.motion = open ? 'open' : 'closed';
+      behind?.toggleAttribute('inert', open);
+      if (isExpander) trigger.setAttribute('aria-expanded', String(open));
+      (open && surface ? surface : trigger).focus({ preventScroll: true });
+    };
+
+    trigger.addEventListener('click', () => {
+      if (isExpander) {
+        set(!isOpen());
+        return;
+      }
+      if (isOpen()) {
+        scene.dataset.motion = 'reset';
+        /* Reading a size applies the reset before the way in starts. */
+        void scene.offsetHeight;
+      }
+      set(true);
+    });
+    scene
+      .querySelectorAll('[data-closes]')
+      .forEach((control) =>
+        control.addEventListener('click', () => set(false))
+      );
+    if (scene.dataset.scene === 'dismissible') {
+      scene.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && isOpen()) set(false);
+      });
+    }
+  });
+</script>

@@ -1,15 +1,13 @@
 ---
 /**
  * The opening picture on Motion > Overview: a course's units, which open to show
- * their lessons. Each one is a real button that opens and closes its region. The
- * first starts open.
+ * their lessons, with a label for each part's duration and easing. Each one is a
+ * real button. The first starts open.
+ *
+ * The labels are hidden from screen readers, which get them as a list.
  */
-import { MiniChevronDownIcon } from '@skillsoft/gamut-icons';
-
-import { iconMaskImage } from '~/lib/gamutIcons';
-
 import SiteModeRoles from '../../SiteModeRoles.astro';
-import MotionVariables from '../MotionVariables.astro';
+import Disclosure from '../Disclosure.astro';
 
 import '../../color/overview/figure.css';
 import '../../exampleComponents.css';
@@ -22,157 +20,106 @@ const units = [
 ---
 
 <SiteModeRoles />
-<MotionVariables />
 <figure class="color-figure not-content">
-  <div
-    class="color-compare-sunken site-mode"
-    data-gamut-theme="gamut"
-    style={`--chevron: ${iconMaskImage(MiniChevronDownIcon)}`}
-  >
+  <div class="color-compare-sunken site-mode" data-gamut-theme="gamut">
     <ul class="course-outline" role="list" aria-label="Example: a course’s units">
       {
         units.map(({ name, lessons }, i) => (
           <li>
-            <button
-              type="button"
-              aria-expanded={i === 0 ? 'true' : 'false'}
-              aria-controls={`course-unit-${i}`}
-              data-course-unit
-            >
-              {name}
-            </button>
-            <div id={`course-unit-${i}`} class="course-outline-region">
-              <ul role="list">
-                {lessons.map((lesson) => (
-                  <li>{lesson}</li>
-                ))}
-              </ul>
-            </div>
+            <Disclosure heading={name} id={`course-unit-${i}`} expanded={i === 0}>
+              <span slot="label" class="course-label" data-part="chevron" aria-hidden="true">
+                medium · standard
+              </span>
+              <div class="course-unit">
+                <ul role="list">
+                  {lessons.map((lesson) => (
+                    <li>{lesson}</li>
+                  ))}
+                </ul>
+                <div class="course-unit-labels" aria-hidden="true">
+                  <span>In</span>
+                  <span class="course-label">medium · enter</span>
+                  <span>Out</span>
+                  <span class="course-label">fast · exit</span>
+                </div>
+              </div>
+            </Disclosure>
           </li>
         ))
       }
     </ul>
   </div>
+  <ul class="sr-only">
+    <li>Lessons, on the way in: medium and enter</li>
+    <li>Lessons, on the way out: fast and exit</li>
+    <li>Chevron: medium and standard</li>
+  </ul>
   <figcaption>
     Click a unit to open it. Its lessons come out from under its name and move the
-    next unit down, so you can see where they came from.
+    next unit down, so you can see where they came from. Each label names a
+    duration and an easing.
   </figcaption>
 </figure>
 
-<script>
-  document
-    .querySelectorAll<HTMLButtonElement>('[data-course-unit]')
-    .forEach((button) => {
-      button.addEventListener('click', () => {
-        const isOpen = button.getAttribute('aria-expanded') === 'true';
-        button.setAttribute('aria-expanded', String(!isOpen));
-      });
-    });
-</script>
-
 <style>
   .course-outline {
-    max-width: 26rem;
-    margin-inline: auto;
-    border: 1px solid var(--color-border-subtle);
-    border-radius: var(--example-radius-lg);
-    background: var(--color-surface-raised);
-    overflow: hidden;
-  }
-
-  .course-outline > li + li {
-    border-top: 1px solid var(--color-border-subtle);
-  }
-
-  .course-outline button {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    width: 100%;
-    margin: 0;
-    padding: 0.875rem 1rem;
-    border: 0;
-    border-radius: var(--example-radius-lg);
-    background: none;
-    color: inherit;
-    font: inherit;
-    font-weight: 700;
-    text-align: start;
-    cursor: pointer;
-  }
-
-  .course-outline button:hover {
-    background: var(--color-state-hover);
-  }
-
-  /* As on Gamut's Disclosure. It never animates. */
-  .course-outline button:focus-visible {
-    outline: 2px solid var(--color-action-primary);
-    outline-offset: -2px;
-  }
-
-  .course-outline button::after {
-    content: '';
-    flex-shrink: 0;
-    width: 0.75rem;
-    height: 0.75rem;
-    background: currentColor;
-    mask: var(--chevron) center / contain no-repeat;
-  }
-
-  .course-outline button[aria-expanded='true']::after {
-    transform: rotate(180deg);
-  }
-
-  .course-outline-region {
     display: grid;
-    grid-template-rows: 0fr;
-    /* Out of the reading order while it's closed. */
-    visibility: hidden;
+    gap: 0.5rem;
+    max-width: 30rem;
+    margin-inline: auto;
   }
 
-  [aria-expanded='true'] + .course-outline-region {
-    grid-template-rows: 1fr;
-    visibility: visible;
+  .course-unit {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
   }
 
-  .course-outline-region > ul {
-    min-height: 0;
-    overflow: hidden;
-  }
-
-  .course-outline-region li {
-    padding: 0 1rem 0.5rem;
+  .course-unit-labels {
+    display: grid;
+    grid-template-columns: max-content max-content;
+    align-items: center;
+    column-gap: 0.5rem;
     color: var(--color-text-subtle);
+    font-size: 0.875rem;
+    line-height: 1.5rem;
   }
 
-  .course-outline-region li:last-child {
-    padding-bottom: 1rem;
+  /* As on Color's opening picture. */
+  .course-label {
+    justify-self: start;
+    padding: 0.0625rem 0.5rem;
+    border: 1px solid var(--color-white);
+    border-radius: 1rem;
+    background: var(--color-palette-neutral-dark-1100);
+    color: var(--color-white);
+    font-family: var(--sl-font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.5;
+    white-space: nowrap;
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .course-outline button::after {
-      transition: transform var(--motion-duration-medium)
-        var(--motion-easing-standard);
-    }
-
-    .course-outline-region {
-      transition-property: grid-template-rows, visibility;
-      transition-duration: var(--motion-duration-fast);
-      transition-timing-function: var(--motion-easing-exit);
-    }
-
-    [aria-expanded='true'] + .course-outline-region {
-      transition-duration: var(--motion-duration-medium);
-      transition-timing-function: var(--motion-easing-enter);
-    }
+  /* It's there while the unit is open, with the other labels. */
+  .course-label[data-part='chevron'] {
+    margin-inline-end: -0.5rem;
+    opacity: 0;
+    transition: opacity var(--motion-duration-fast) var(--motion-easing-exit);
   }
 
-  @media (forced-colors: active) {
-    .course-outline button::after {
-      background: ButtonText;
-      forced-color-adjust: none;
+  :global([data-motion='open'] > button) > .course-label {
+    opacity: 1;
+    transition: opacity var(--motion-duration-medium) var(--motion-easing-enter);
+  }
+
+  /* No room beside the chevron, so it's on the edge over it. */
+  @container color-figure (max-width: 30rem) {
+    .course-label[data-part='chevron'] {
+      position: absolute;
+      top: 0;
+      inset-inline-end: 1.5rem;
+      transform: translateY(-50%);
     }
   }
 </style>

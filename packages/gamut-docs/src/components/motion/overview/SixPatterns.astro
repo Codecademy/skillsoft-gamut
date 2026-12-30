@@ -1,10 +1,13 @@
 ---
 /**
- * The six patterns, each on the kind of thing it's for. Each has its own button.
+ * The six patterns, each on the kind of thing it's for. Each one works, so people
+ * open and close it with its own controls. The chart has none, so it has a button
+ * that replays it.
  */
 import SiteModeRoles from '../../SiteModeRoles.astro';
 
 import MotionButton from '../MotionButton.astro';
+import SceneControls from '../SceneControls.astro';
 import ChartScene from '../scenes/ChartScene.astro';
 import DialogScene from '../scenes/DialogScene.astro';
 import EdgePanelScene from '../scenes/EdgePanelScene.astro';
@@ -14,61 +17,6 @@ import ToggleScene from '../scenes/ToggleScene.astro';
 
 import '../../color/overview/figure.css';
 import '../../exampleComponents.css';
-
-const patterns = [
-  {
-    name: 'In place',
-    text: 'It changes where it is.',
-    Scene: ToggleScene,
-    alt: 'A toggle that says Email reminders.',
-    open: 'Turn on',
-    close: 'Turn off',
-    target: 'the toggle',
-  },
-  {
-    name: 'Anchored to a trigger',
-    text: 'It fades in beside the button that opened it.',
-    Scene: MenuScene,
-    alt: 'An Actions button that opens a menu under it.',
-    open: 'Open',
-    close: 'Close',
-    target: 'the menu',
-  },
-  {
-    name: 'Over the page',
-    text: 'It fades in and rises a little.',
-    Scene: DialogScene,
-    alt: 'A dialog that opens in the middle of a page and dims it.',
-    open: 'Open',
-    close: 'Close',
-    target: 'the dialog',
-  },
-  {
-    name: 'In the page flow',
-    text: 'It opens and moves what’s under it down.',
-    Scene: RegionScene,
-    alt: 'Lesson details that open above the rest of a page.',
-    open: 'Expand',
-    close: 'Collapse',
-    target: 'the lesson details',
-  },
-  {
-    name: 'Edge panel',
-    text: 'It slides in from the side.',
-    Scene: EdgePanelScene,
-    alt: 'A Notes panel that opens along one side of a page and dims it.',
-    open: 'Open',
-    close: 'Close',
-    target: 'the panel',
-  },
-  {
-    name: 'One-time reveal',
-    text: 'Its data draws itself once.',
-    Scene: ChartScene,
-    alt: 'A bar chart of hours by topic.',
-    target: 'the chart',
-  },
-];
 ---
 
 <SiteModeRoles />
@@ -78,22 +26,50 @@ const patterns = [
     role="list"
     data-gamut-theme="gamut"
   >
-    {
-      patterns.map(({ name, text, Scene, alt, open, close, target }) => (
-        <li data-motion-group>
-          <p>
-            <strong>{name}</strong>
-          </p>
-          <div role="img" aria-label={alt}>
-            <Scene />
-          </div>
-          <p>{text}</p>
-          <MotionButton open={open} close={close} name={target} />
-        </li>
-      ))
-    }
+    <li>
+      <p><strong>In place</strong></p>
+      <ToggleScene />
+      <p>It changes where it is.</p>
+    </li>
+    <li>
+      <p><strong>Anchored to a trigger</strong></p>
+      <MenuScene interactive />
+      <p>It fades in beside the button that opened it.</p>
+    </li>
+    <li>
+      <p><strong>Over the page</strong></p>
+      <DialogScene interactive />
+      <p>It fades in and rises a little.</p>
+    </li>
+    <li>
+      <p><strong>In the page flow</strong></p>
+      <RegionScene />
+      <p>It opens and moves what’s under it down.</p>
+    </li>
+    <li>
+      <p><strong>Edge panel</strong></p>
+      <EdgePanelScene interactive />
+      <p>It slides in from the side.</p>
+    </li>
+    <li data-motion-group>
+      <p><strong>One-time reveal</strong></p>
+      <div
+        role="img"
+        aria-label="A bar chart: Data, 9 hours. Design, 12 hours. Cloud, 5 hours."
+      >
+        <ChartScene />
+      </div>
+      <p>Its data draws itself once.</p>
+      <MotionButton name="the chart" />
+    </li>
   </ul>
+  <figcaption>
+    Every example works. Use the controls inside it to see how it arrives and
+    leaves.
+  </figcaption>
 </figure>
+
+<SceneControls />
 
 <style>
   .six-patterns {
@@ -104,6 +80,10 @@ const patterns = [
     display: grid;
     align-content: start;
     gap: 0.5rem;
+  }
+
+  .six-patterns :global(li li) {
+    display: block;
   }
 
   /* With Reduce motion on, the chart is there at once, so there's nothing to
