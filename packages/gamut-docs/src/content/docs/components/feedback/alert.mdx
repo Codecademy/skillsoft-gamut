@@ -11,8 +11,6 @@ import StoryEmbed from '~/components/StoryEmbed.astro';
 
 Use an alert to display an important, succinct message with actions for users to address (or dismiss) the alert. It requires a user action to be dismissed.
 
-When an alert appears after the page loads, its `placement` decides how it moves. A floating one arrives [over the page](/foundations/motion/usage/#over-the-page), so it fades in and rises a little. An inline one opens [in the page flow](/foundations/motion/usage/#in-the-page-flow), and moves what's under it down. An alert that's already there when the page loads doesn't move.
-
 **Best practices:**
 
 - Choose the alert type that applies most to your case.
@@ -44,6 +42,32 @@ When a floating alert's text would overflow, Alert truncates it to one line and 
 Pass `onClose` to render a dismiss button and react to it. `Alert` doesn't track its own visibility — unmount it yourself once the user dismisses it:
 
 <StoryEmbed file="Alert.stories.tsx" story="Dismissible" height="10rem" />
+
+### Animating an alert
+
+`Alert` doesn't animate by itself. If one appears after the page loads, wrap it in an animation component, inside an `AnimatePresence`:
+
+- **Floating:** use `FadeInOut`. The alert arrives [over the page](/foundations/motion/usage/#over-the-page), so it fades in and rises a little.
+- **Inline:** use `ExpandInCollapseOut`. The alert opens [in the page flow](/foundations/motion/usage/#in-the-page-flow), and moves what's under it down.
+
+```tsx
+import { Alert, ExpandInCollapseOut } from '@skillsoft/gamut';
+import { AnimatePresence } from 'framer-motion';
+
+const SaveError = ({ isVisible, onClose }) => (
+  <AnimatePresence initial={false}>
+    {isVisible && (
+      <ExpandInCollapseOut>
+        <Alert placement="inline" type="error" onClose={onClose}>
+          Your changes weren't saved. Try again.
+        </Alert>
+      </ExpandInCollapseOut>
+    )}
+  </AnimatePresence>
+);
+```
+
+`initial={false}` keeps an alert that's there when the page loads from moving.
 
 ### Customizing the close button
 

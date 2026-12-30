@@ -9,7 +9,7 @@ import StoryEmbed from '~/components/StoryEmbed.astro';
 
 ## Usage
 
-Use `Overlay` only for actual full-screen overlay content, not dropdowns or other small interactive elements. It's a bare primitive: no background styling, no title, and no buttons. With `shroud`, its backdrop fades in and out, but the child you pass doesn't move. To animate the child, use the [over the page](/foundations/motion/usage/#over-the-page) pattern.
+Use `Overlay` only for actual full-screen overlay content, not dropdowns or other small interactive elements. It's a bare primitive: no background styling, no title, and no buttons. It fades in and out with its child. It doesn't move the child, so if you want that to rise too, use the [over the page](/foundations/motion/usage/#over-the-page) pattern.
 
 **Best practices:**
 

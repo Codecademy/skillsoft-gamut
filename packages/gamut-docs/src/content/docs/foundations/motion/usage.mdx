@@ -18,7 +18,7 @@ import PatternTable from '~/components/motion/usage/PatternTable.astro';
 import ReduceMotionNote from '~/components/motion/ReduceMotionNote.astro';
 import ToastScene from '~/components/motion/scenes/ToastScene.astro';
 
-Gamut components already follow these patterns. Use this page for what you build yourself. See [Motion](/foundations/motion/) for how the patterns work, and [Motion tokens](/foundations/motion/tokens/) for every value.
+Gamut components already follow these patterns, except [Alert](/components/feedback/alert/#animating-an-alert), which you wrap yourself. Use this page for what you build yourself. See [Motion](/foundations/motion/) for how the patterns work, and [Motion tokens](/foundations/motion/tokens/) for every value.
 
 <ReduceMotionNote />
 
@@ -76,17 +76,17 @@ import {
   css,
   motionSafe,
   states,
+  timing,
   transitionConcat,
 } from '@skillsoft/gamut-styles';
+
+const leaving = transitionConcat(['opacity', 'visibility'], 'fast', 'exit');
 
 const SelectionBar = styled.div(
   css({
     opacity: 0,
-    transition: transitionConcat(
-      ['opacity', 'transform', 'visibility'],
-      'fast',
-      'exit'
-    ),
+    // The bar only fades out. It moves back down once it can't be seen.
+    transition: `${leaving}, transform 0s ${timing.fast}`,
     visibility: 'hidden',
     // The bar starts 8px lower, unless Reduce motion is on.
     [motionSafe]: { transform: 'translateY(8px)' },
@@ -129,7 +129,7 @@ transitionConcat(['background-color'], 'faster');
   <CodeCard slot="dont" code={"transition: 'all 100ms'"} />
 </DoDont>
 
-Leave `outline` out of the list too, so the focus ring moves at once:
+Leave `outline` out of the list too, so the focus ring moves at once. If something shows focus with a border or a shadow instead, set `transition: 'none'` on its focus style:
 
 <DoDont
   doText="The focus ring jumps to the next checkbox, so it's always where the keyboard is."
@@ -166,7 +166,6 @@ const SelectionBar = ({ children, isOpen }) => (
         exit={{
           opacity: 0,
           transition: framerTransition('fast', 'exit'),
-          y: 8,
         }}
         initial={{ opacity: 0, y: 8 }}
       >

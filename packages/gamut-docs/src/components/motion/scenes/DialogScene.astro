@@ -1,7 +1,8 @@
 ---
 /**
- * A dialog that fades in and rises over the page while its scrim fades in. With
- * `slowExit`, it's the mistake: it takes a second to leave.
+ * A dialog that fades in and rises over the page while its scrim fades in, then
+ * fades out in place. With `slowExit`, it's the mistake: it takes a second to
+ * leave.
  */
 import '../../elevation/elevation.css';
 import '../motion.css';
@@ -93,6 +94,9 @@ const { slowExit = false } = Astro.props;
   @media (prefers-reduced-motion: no-preference) {
     :not([data-motion='open']) > .dialog-scene-dialog {
       transform: translateY(8px);
+      /* It drops back once it can't be seen. */
+      transition-duration: var(--exit), 0s;
+      transition-delay: 0s, var(--exit);
     }
   }
 </style>

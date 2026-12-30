@@ -41,8 +41,7 @@ export const MOTION_REDUCE = '@media (prefers-reduced-motion: reduce)';
 
 /* Backticks set code. */
 export const DURATION_USES: Record<Duration, string> = {
-  faster:
-    'Hover, press, and focus color. Leaving, for things that arrive at `fast`.',
+  faster: 'Hover and press color. Leaving, for things that arrive at `fast`.',
   fast: 'Small things that appear or change. Leaving, for things that arrive at `medium`.',
   medium:
     'Most things: expand, toggle, modal, alert, toast. Leaving, for things that arrive at `slow`.',
@@ -110,7 +109,7 @@ export const PATTERNS: PatternRow[] = [
   {
     id: 'in-place-color',
     name: 'In place: color',
-    use: 'Hover, press, and focus color',
+    use: 'Hover and press color',
     in: timing('faster', 'standard'),
     out: 'same',
   },
