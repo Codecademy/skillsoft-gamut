@@ -1,10 +1,9 @@
 ---
 /**
  * The opening picture on Motion > Overview: a course's units, which open to show
- * their lessons, with a list of what moves and its duration and easing. Each one
- * is a real button. The first starts open.
- *
- * The labels are hidden from screen readers, which get them as a list.
+ * their lessons. Each one is a real button, and the first starts open. The labels
+ * beside them name each part's duration and easing, and are highlighted when it
+ * moves.
  */
 import SiteModeRoles from '../../SiteModeRoles.astro';
 import Disclosure from '../Disclosure.astro';
@@ -13,94 +12,155 @@ import '../../color/overview/figure.css';
 import '../../exampleComponents.css';
 
 const units = [
-  { name: 'Unit 1: Reading data', lessons: ['Tables', 'Charts'] },
+  { name: 'Unit 1: Reading data', lessons: ['Tables', 'Charts', 'Maps'] },
   { name: 'Unit 2: Averages', lessons: ['Mean', 'Median', 'Mode'] },
-  { name: 'Unit 3: Chance', lessons: ['Odds', 'Samples'] },
 ];
 
-const parts = [
-  { name: 'Lessons open', duration: 'medium', easing: 'enter' },
-  { name: 'Lessons close', duration: 'fast', easing: 'exit' },
-  { name: 'Chevron turns', duration: 'medium', easing: 'standard' },
+const labels = [
+  { part: 'chevron', name: 'Chevron turns', tokens: 'medium · standard' },
+  { part: 'open', name: 'Lessons open', tokens: 'medium · enter' },
+  { part: 'close', name: 'Lessons close', tokens: 'fast · exit' },
 ];
 ---
 
 <SiteModeRoles />
 <figure class="color-figure not-content">
-  <div class="color-compare-sunken site-mode" data-gamut-theme="gamut">
+  <div
+    class="color-compare-sunken course-scene site-mode"
+    data-gamut-theme="gamut"
+    data-course-scene
+  >
     <ul class="course-outline" role="list" aria-label="Example: a course’s units">
       {
         units.map(({ name, lessons }, i) => (
           <li>
             <Disclosure heading={name} id={`course-unit-${i}`} expanded={i === 0}>
-              <div class="course-unit">
-                <ul role="list">
-                  {lessons.map((lesson) => (
-                    <li>{lesson}</li>
-                  ))}
-                </ul>
-                <div class="course-unit-labels" aria-hidden="true">
-                  {parts.map((part) => (
-                    <>
-                      <span>{part.name}</span>
-                      <span class="course-label">
-                        {part.duration} · {part.easing}
-                      </span>
-                    </>
-                  ))}
-                </div>
-              </div>
+              <ul role="list">
+                {lessons.map((lesson) => (
+                  <li>{lesson}</li>
+                ))}
+              </ul>
             </Disclosure>
           </li>
         ))
       }
     </ul>
+    <ul class="course-labels" role="list" aria-label="Duration and easing of each part">
+      {
+        labels.map(({ part, name, tokens }) => (
+          <li data-part={part}>
+            <span>{name}</span>
+            <span class="course-label">{tokens}</span>
+          </li>
+        ))
+      }
+    </ul>
   </div>
-  <ul class="sr-only">
-    {
-      parts.map(({ name, duration, easing }) => (
-        <li>
-          {name}: {duration} and {easing}
-        </li>
-      ))
-    }
-  </ul>
   <figcaption>
-    Click a unit to open it. Its lessons come out from under its name and move the
-    next unit down, so you can see where they came from. Each label names a
-    duration and an easing.
+    Click a unit to open or close it. Its lessons come out from under its name and
+    move the next unit down, so you can see where they came from. Each label names a
+    duration and an easing, and is highlighted when its part moves.
   </figcaption>
 </figure>
 
+<script>
+  /* Longer than the movement, so there's time to read the label. */
+  const HIGHLIGHT_MS = 2000;
+
+  document
+    .querySelectorAll<HTMLElement>('[data-course-scene]')
+    .forEach((scene) => {
+      let timer: number | undefined;
+
+      /* The unit's own handler has run by the time the click gets here. */
+      scene.addEventListener('click', ({ target }) => {
+        const button = (target as Element).closest('[data-disclosure]');
+        if (!button) return;
+
+        const isOpen = button.getAttribute('aria-expanded') === 'true';
+        scene.dataset.moved = isOpen ? 'open' : 'close';
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          delete scene.dataset.moved;
+        }, HIGHLIGHT_MS);
+      });
+    });
+</script>
+
 <style>
+  .course-scene {
+    --line-length: 2rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    align-items: start;
+    gap: 1.25rem var(--line-length);
+  }
+
   .course-outline {
     display: grid;
     gap: 0.5rem;
-    max-width: 30rem;
-    margin-inline: auto;
   }
 
-  .course-unit {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: start;
-    justify-content: space-between;
-    gap: 0.5rem 1rem;
-  }
-
-  .course-unit-labels {
+  .course-labels {
     display: grid;
-    grid-template-columns: max-content max-content;
-    align-items: center;
-    column-gap: 0.5rem;
-    color: var(--color-text-subtle);
-    font-size: 0.875rem;
-    line-height: 1.5rem;
+    gap: 0.5rem;
+  }
+
+  .course-labels li {
+    position: relative;
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: 0.125rem;
+  }
+
+  /* As tall as the unit's heading, so its line meets the chevron. */
+  .course-labels [data-part='chevron'] {
+    height: 4.625rem;
+    margin-block-end: -0.5rem;
+  }
+
+  /* The lines from the first unit to its labels. The lessons' line splits in two,
+     and it's there only while they are. */
+  .course-labels li::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: calc(-1 * var(--line-length));
+    width: calc(var(--line-length) - 0.5rem);
+    border-block-start: 1px solid var(--color-text-subtle);
+  }
+
+  .course-labels [data-part='open']::before,
+  .course-labels [data-part='close']::before {
+    width: 0.75rem;
+    inset-inline-start: -1.25rem;
+    opacity: var(--lines-opacity, 0);
+    transition: opacity var(--motion-duration-fast) var(--motion-easing-exit);
+  }
+
+  .course-labels [data-part='open']::before {
+    height: calc(100% + 0.5rem);
+    border-inline-start: 1px solid var(--color-text-subtle);
+  }
+
+  .course-labels [data-part='open']::after {
+    content: '';
+    position: absolute;
+    inset-block-start: calc(100% + 0.25rem);
+    inset-inline-start: calc(-1 * var(--line-length));
+    width: 0.75rem;
+    border-block-start: 1px solid var(--color-text-subtle);
+    opacity: var(--lines-opacity, 0);
+    transition: opacity var(--motion-duration-fast) var(--motion-easing-exit);
+  }
+
+  .course-scene:has(.course-outline > :first-child [data-motion='open']) {
+    --lines-opacity: 1;
   }
 
   /* As on Color's opening picture. */
   .course-label {
-    justify-self: start;
     padding: 0.0625rem 0.5rem;
     border: 1px solid var(--color-white);
     border-radius: 1rem;
@@ -110,16 +170,56 @@ const parts = [
     font-size: 0.6875rem;
     line-height: 1.5;
     white-space: nowrap;
+    transition: background-color var(--motion-duration-faster)
+      var(--motion-easing-standard);
   }
 
-  /* No room beside its name, so each label is under it. */
-  @container color-figure (max-width: 20rem) {
-    .course-unit-labels {
-      grid-template-columns: max-content;
+  /* With Reduce motion on nothing moves, so there's nothing to highlight. */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-moved] [data-part='chevron'] .course-label,
+    [data-moved='open'] [data-part='open'] .course-label,
+    [data-moved='close'] [data-part='close'] .course-label {
+      border-color: var(--color-action-primary);
+      background: var(--color-action-primary);
+      color: var(--color-text-inverse);
+    }
+  }
+
+  @media (forced-colors: active) and (prefers-reduced-motion: no-preference) {
+    [data-moved] [data-part='chevron'] .course-label,
+    [data-moved='open'] [data-part='open'] .course-label,
+    [data-moved='close'] [data-part='close'] .course-label {
+      background: Highlight;
+      color: HighlightText;
+      forced-color-adjust: none;
+    }
+  }
+
+  /* No room beside the units, so the labels are under them, without lines. */
+  @container color-figure (max-width: 34rem) {
+    .course-scene {
+      grid-template-columns: minmax(0, 1fr);
     }
 
-    .course-label:not(:last-child) {
-      margin-block-end: 0.5rem;
+    .course-labels li {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.125rem 0.5rem;
+    }
+
+    .course-labels li > :first-child {
+      width: 6rem;
+    }
+
+    .course-labels [data-part='chevron'] {
+      height: auto;
+      margin-block-end: 0;
+    }
+
+    .course-labels [data-part]::before,
+    .course-labels [data-part]::after {
+      content: none;
     }
   }
 </style>
