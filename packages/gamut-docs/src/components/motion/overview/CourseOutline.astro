@@ -1,8 +1,8 @@
 ---
 /**
  * The opening picture on Motion > Overview: a course's units, which open to show
- * their lessons, with a label for each part's duration and easing. Each one is a
- * real button. The first starts open.
+ * their lessons, with a list of what moves and its duration and easing. Each one
+ * is a real button. The first starts open.
  *
  * The labels are hidden from screen readers, which get them as a list.
  */
@@ -17,6 +17,12 @@ const units = [
   { name: 'Unit 2: Averages', lessons: ['Mean', 'Median', 'Mode'] },
   { name: 'Unit 3: Chance', lessons: ['Odds', 'Samples'] },
 ];
+
+const parts = [
+  { name: 'Lessons open', duration: 'medium', easing: 'enter' },
+  { name: 'Lessons close', duration: 'fast', easing: 'exit' },
+  { name: 'Chevron turns', duration: 'medium', easing: 'standard' },
+];
 ---
 
 <SiteModeRoles />
@@ -27,9 +33,6 @@ const units = [
         units.map(({ name, lessons }, i) => (
           <li>
             <Disclosure heading={name} id={`course-unit-${i}`} expanded={i === 0}>
-              <span slot="label" class="course-label" data-part="chevron" aria-hidden="true">
-                medium · standard
-              </span>
               <div class="course-unit">
                 <ul role="list">
                   {lessons.map((lesson) => (
@@ -37,10 +40,14 @@ const units = [
                   ))}
                 </ul>
                 <div class="course-unit-labels" aria-hidden="true">
-                  <span>In</span>
-                  <span class="course-label">medium · enter</span>
-                  <span>Out</span>
-                  <span class="course-label">fast · exit</span>
+                  {parts.map((part) => (
+                    <>
+                      <span>{part.name}</span>
+                      <span class="course-label">
+                        {part.duration} · {part.easing}
+                      </span>
+                    </>
+                  ))}
                 </div>
               </div>
             </Disclosure>
@@ -50,9 +57,13 @@ const units = [
     </ul>
   </div>
   <ul class="sr-only">
-    <li>Lessons, on the way in: medium and enter</li>
-    <li>Lessons, on the way out: fast and exit</li>
-    <li>Chevron: medium and standard</li>
+    {
+      parts.map(({ name, duration, easing }) => (
+        <li>
+          {name}: {duration} and {easing}
+        </li>
+      ))
+    }
   </ul>
   <figcaption>
     Click a unit to open it. Its lessons come out from under its name and move the
@@ -101,25 +112,14 @@ const units = [
     white-space: nowrap;
   }
 
-  /* It's there while the unit is open, with the other labels. */
-  .course-label[data-part='chevron'] {
-    margin-inline-end: -0.5rem;
-    opacity: 0;
-    transition: opacity var(--motion-duration-fast) var(--motion-easing-exit);
-  }
+  /* No room beside its name, so each label is under it. */
+  @container color-figure (max-width: 20rem) {
+    .course-unit-labels {
+      grid-template-columns: max-content;
+    }
 
-  :global([data-motion='open'] > button) > .course-label {
-    opacity: 1;
-    transition: opacity var(--motion-duration-medium) var(--motion-easing-enter);
-  }
-
-  /* No room beside the chevron, so it's on the edge over it. */
-  @container color-figure (max-width: 30rem) {
-    .course-label[data-part='chevron'] {
-      position: absolute;
-      top: 0;
-      inset-inline-end: 1.5rem;
-      transform: translateY(-50%);
+    .course-label:not(:last-child) {
+      margin-block-end: 0.5rem;
     }
   }
 </style>
