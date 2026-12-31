@@ -7,16 +7,15 @@ sidebar:
 
 import SystemPropTable from '~/components/SystemPropTable.astro';
 
-Shadow props add box and text shadows, using standard CSS shadow syntax.
+Shadow props add box and text shadows. `boxShadow` takes a depth: `low`, `low-hover`, `low-pressed`, `medium`, or `high`. `textShadow` uses standard CSS shadow syntax.
 
 ```tsx
 const ShadowExample = styled.div(system.shadow);
 
-<ShadowExample
-  boxShadow="0 0 4px rgba(0, 0, 0, .15)"
-  textShadow="0 0 4px rgba(0, 0, 0, .15)"
-/>;
+<ShadowExample boxShadow="medium" textShadow="0 0 4px rgba(0, 0, 0, .15)" />;
 ```
+
+To choose a depth, see [Pick a depth](/foundations/elevation/usage/#pick-a-depth). For each one's value, see [Elevation tokens](/foundations/elevation/tokens/#depths).
 
 ## Props
 

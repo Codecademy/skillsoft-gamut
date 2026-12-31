@@ -1,0 +1,28 @@
+---
+/**
+ * A card that's a link, which has `low`, over one people can only read. The shadow
+ * on the second is the rule's subject.
+ */
+import type { Depth } from '~/lib/elevation';
+
+import CourseCard from '../CourseCard.astro';
+import ProgressCard from '../ProgressCard.astro';
+
+interface Props {
+  summary?: Depth;
+}
+
+const { summary } = Astro.props;
+---
+
+<div class="link-and-summary">
+  <CourseCard shadow="low" />
+  <ProgressCard shadow={summary} />
+</div>
+
+<style>
+  .link-and-summary {
+    display: grid;
+    gap: 1rem;
+  }
+</style>

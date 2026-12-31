@@ -1,0 +1,93 @@
+---
+title: Elevation
+description: How layers decide what covers what, and how depth shows how far something is off the page.
+tab: overview
+---
+
+import DepthHeights from '~/components/elevation/overview/DepthHeights.astro';
+import DepthsByMode from '~/components/elevation/overview/DepthsByMode.astro';
+import FloatingEdge from '~/components/elevation/overview/FloatingEdge.astro';
+import LayerAndDepth from '~/components/elevation/overview/LayerAndDepth.astro';
+import LayerStack from '~/components/elevation/overview/LayerStack.astro';
+import NextSteps from '~/components/NextSteps.astro';
+import StaticOrClickable from '~/components/elevation/overview/StaticOrClickable.astro';
+import StickyLift from '~/components/elevation/overview/StickyLift.astro';
+
+Elevation is two choices. An element's layer decides what it covers. Its depth is a shadow that shows how far off the page it is.
+
+<LayerAndDepth />
+
+## Layer is order
+
+There are 9 named layers. They go from decoration behind the content up to messages that nothing should cover. An element covers everything on the layers below its own, whatever their shadows look like.
+
+<LayerStack>
+  Each plane is one layer of the same screen. The dialog has a scrim behind it,
+  which dims the layers below.
+</LayerStack>
+
+Layers only compare inside the same stacking context, which is a group of elements that the browser stacks as one. `AppWrapper`, the Gamut component that goes around a whole app, makes the app one group. Modals, menus, and toasts render outside it, at the end of the page's body, so they cover everything in the app, including its header.
+
+## Depth is height
+
+Each depth is for one kind of element. The higher the depth, the larger and softer its shadow:
+
+- `low` is for parts of the page that lift a little, such as a clickable card or a sticky bar with content under it.
+- `medium` is for things that float over the page, such as a menu.
+- `high` is for things that block the page, such as a dialog.
+
+<DepthHeights />
+
+## Many layers share a few depths
+
+A menu and a toast are on different layers, but they look equally far away. The browser needs an exact order to decide what covers what. People only need to see whether something is on the page, over it, or blocking it.
+
+<LayerStack depths>
+  The same layers, colored by depth. A table header and an app bar have `low`
+  only while content is under them. The side panel here blocks the page, so it
+  has `high`.
+</LayerStack>
+
+## Most things are flat
+
+Most of a page has no depth, including cards that are only to read. A card's shadow shows that people can click it, so a shadow on a static card invites clicks that do nothing. Group static content with a surface color or a border instead.
+
+<StaticOrClickable />
+
+## Sticky bars lift
+
+A sticky bar, such as an app header, is flat until content scrolls under it. Then it gets a shadow, which shows that the page continues behind it.
+
+<StickyLift />
+
+## Dark mode and high contrast
+
+Shadows are harder to see on dark surfaces, which is why most drawings on this page are in light mode. In dark mode, the shadows are stronger:
+
+<DepthsByMode />
+
+A stronger shadow still isn't enough when a menu opens over a surface of its own color. Everything at `medium` or `high` also has a thin border, in `border-subtle`, to show where it ends. Windows High Contrast removes shadows but keeps borders, so the border shows the edge there too.
+
+<FloatingEdge />
+
+## Next steps
+
+<NextSteps
+  items={[
+    {
+      title: 'Pick a depth and a layer',
+      href: '/foundations/elevation/usage/',
+      text: 'Which ones to use for a custom element, and how to write them.',
+    },
+    {
+      title: 'Look up a token',
+      href: '/foundations/elevation/tokens/',
+      text: 'Every layer and depth, with its value and what it’s for.',
+    },
+    {
+      title: 'Learn about color',
+      href: '/foundations/color/',
+      text: 'The surface and border roles that elevation works with.',
+    },
+  ]}
+/>

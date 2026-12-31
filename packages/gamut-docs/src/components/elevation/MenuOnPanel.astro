@@ -1,0 +1,53 @@
+---
+/**
+ * A menu open over a panel of the same color, for Elevation > Overview and Usage.
+ * It has a `medium` shadow, and a border unless it's turned off. The panel has no
+ * border, so the menu's is the only one to look for.
+ */
+import ExampleMenu from './ExampleMenu.astro';
+
+import './elevation.css';
+
+interface Props {
+  border?: boolean;
+}
+
+const { border = true } = Astro.props;
+---
+
+<div class="menu-on-panel">
+  <div class="elevation-lines">
+    <strong>Lessons</strong>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+  <ExampleMenu class="menu-on-panel-menu" data-border={border} />
+</div>
+
+<style>
+  .menu-on-panel {
+    position: relative;
+    box-sizing: border-box;
+    height: 12rem;
+    padding: 1rem;
+    border-radius: var(--example-radius-lg);
+    background: var(--color-surface-raised);
+    color: var(--color-text-default);
+    forced-color-adjust: none;
+  }
+
+  .menu-on-panel-menu {
+    position: absolute;
+    top: 2.75rem;
+    inset-inline-end: 1.5rem;
+  }
+
+  .menu-on-panel-menu[data-border='false'] {
+    border-color: transparent;
+    background-clip: padding-box;
+  }
+</style>

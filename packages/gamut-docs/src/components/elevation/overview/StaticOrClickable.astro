@@ -1,0 +1,33 @@
+---
+/**
+ * A card people can only read beside one they can click. Only the second has a
+ * shadow.
+ * It's always in light mode, where the shadows are easiest to see.
+ */
+import CourseCard from '../CourseCard.astro';
+import ProgressCard from '../ProgressCard.astro';
+
+import '../../color/overview/figure.css';
+import '../../exampleComponents.css';
+---
+
+<figure class="color-figure not-content">
+  <div
+    class="color-compare color-compare-sunken"
+    data-color-mode="light"
+    data-gamut-theme="gamut"
+  >
+    <div class="color-compare-item">
+      <p class="color-figure-label"><strong>To read</strong></p>
+      <div aria-hidden="true"><ProgressCard /></div>
+    </div>
+    <div class="color-compare-item">
+      <p class="color-figure-label"><strong>To click</strong></p>
+      <div aria-hidden="true"><CourseCard shadow="low" /></div>
+    </div>
+  </div>
+  <figcaption>
+    Someone’s progress is only to read, so its card has just a border. The course
+    is a link, so its card also has a shadow.
+  </figcaption>
+</figure>

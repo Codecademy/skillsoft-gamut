@@ -1,0 +1,62 @@
+---
+/**
+ * The menu in Elevation's drawings, as Gamut's Menu with a leading icon on each
+ * item. The drawing that uses it sets where it goes.
+ */
+import { DuplicateIcon, EditIcon, TrashIcon } from '@skillsoft/gamut-icons';
+import type { HTMLAttributes } from 'astro/types';
+
+import { iconMaskImage } from '~/lib/gamutIcons';
+
+import './elevation.css';
+
+interface Props extends HTMLAttributes<'div'> {
+  deleteDisabled?: boolean;
+}
+
+const { deleteDisabled = false, class: className, ...rest } = Astro.props;
+
+const items = [
+  { text: 'Rename', icon: EditIcon },
+  { text: 'Duplicate', icon: DuplicateIcon },
+  { text: 'Delete', icon: TrashIcon, disabled: deleteDisabled },
+];
+---
+
+<div class:list={['elevation-floating', 'example-menu', className]} {...rest}>
+  {
+    items.map(({ text, icon, disabled }) => (
+      <span data-disabled={disabled} style={`--icon: ${iconMaskImage(icon)}`}>
+        {text}
+      </span>
+    ))
+  }
+</div>
+
+<style>
+  .example-menu {
+    display: grid;
+    width: max-content;
+    border-radius: var(--example-radius-lg);
+  }
+
+  .example-menu span {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.5rem 1.25rem;
+  }
+
+  .example-menu span::before {
+    content: '';
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+    background: currentColor;
+    mask: var(--icon) center / contain no-repeat;
+  }
+
+  .example-menu [data-disabled='true'] {
+    color: var(--color-action-disabled);
+  }
+</style>

@@ -1,0 +1,124 @@
+---
+/**
+ * The opening picture on Elevation > Overview: two things at the same depth on
+ * different layers, and two on the same layer at different depths.
+ * It's always in light mode, where the shadows are easiest to see.
+ */
+import CourseCard from '../CourseCard.astro';
+import ExampleMenu from '../ExampleMenu.astro';
+import ProgressCard from '../ProgressCard.astro';
+
+import '../../color/overview/figure.css';
+import '../../exampleComponents.css';
+import '../elevation.css';
+---
+
+<figure class="color-figure not-content">
+  <div
+    class="color-compare color-compare-sunken"
+    data-color-mode="light"
+    data-gamut-theme="gamut"
+  >
+    <div class="color-compare-item">
+      <p class="color-figure-label"><strong>Same depth, different layers</strong></p>
+      <div
+        class="elevation-screen layer-depth-screen layer-depth-menu"
+        aria-hidden="true"
+      >
+        <ExampleMenu deleteDisabled />
+        <div class="elevation-floating layer-depth-tip">
+          Only the owner can delete this
+        </div>
+      </div>
+      <ul class="elevation-parts">
+        <li>
+          <strong>Tooltip:</strong> <code>topmost</code> layer, <code>medium</code>{' '}
+          depth
+        </li>
+        <li>
+          <strong>Menu:</strong> <code>popover</code> layer, <code>medium</code>{' '}
+          depth
+        </li>
+      </ul>
+      <p>
+        They look equally high. Where they overlap, the tooltip covers the menu,
+        because its layer is higher.
+      </p>
+    </div>
+    <div class="color-compare-item">
+      <p class="color-figure-label"><strong>Same layer, different depths</strong></p>
+      <div
+        class="elevation-screen layer-depth-screen layer-depth-cards"
+        aria-hidden="true"
+      >
+        <ProgressCard />
+        <CourseCard shadow="low" />
+      </div>
+      <ul class="elevation-parts">
+        <li>
+          <strong>Progress:</strong> <code>base</code> layer, no depth
+        </li>
+        <li>
+          <strong>Course:</strong> <code>base</code> layer, <code>low</code> depth
+        </li>
+      </ul>
+      <p>
+        Both are part of the page. Only the course is a link, so only it has a
+        shadow.
+      </p>
+    </div>
+  </div>
+</figure>
+
+<style>
+  .layer-depth-screen {
+    display: grid;
+    align-content: center;
+    box-sizing: border-box;
+    height: 13rem;
+    margin-bottom: 0.375rem;
+  }
+
+  .layer-depth-menu {
+    grid-template-columns: auto minmax(0, 7rem);
+    justify-content: center;
+    align-items: end;
+    gap: 0.1875rem;
+    padding-inline: 0.5rem;
+  }
+
+  /* As Gamut's ToolTip with `right-center`, beside the menu's last item, in text a
+     size smaller than the menu's. It's a little closer than Gamut puts it, so its
+     beak covers the menu's edge. */
+  .layer-depth-tip {
+    position: relative;
+    margin-bottom: 1.1875rem;
+    padding: 0.25rem;
+    font-size: 0.75rem;
+    text-align: center;
+    transform: translateY(50%);
+  }
+
+  .layer-depth-tip::before {
+    content: '';
+    position: absolute;
+    top: calc(50% - 0.5rem);
+    left: calc(-0.5rem - 1px);
+    box-sizing: border-box;
+    width: 1rem;
+    height: 1rem;
+    border: solid var(--color-border-subtle);
+    border-width: 0 0 1px 1px;
+    background: linear-gradient(
+      to top right,
+      var(--color-surface-raised) 55%,
+      transparent 55%
+    );
+    transform: rotate(45deg);
+  }
+
+  .layer-depth-cards {
+    gap: 1rem;
+    padding-inline: 1.5rem;
+  }
+</style>

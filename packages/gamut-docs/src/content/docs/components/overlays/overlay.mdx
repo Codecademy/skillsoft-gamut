@@ -15,7 +15,7 @@ Use `Overlay` only for actual full-screen overlay content, not dropdowns or othe
 
 - `Overlay` is a controlled component — pass `isOpen`, and close it yourself in `onRequestClose`, called for an outside click and/or the Escape key depending on `clickOutsideCloses`/`escapeCloses`.
 - It renders a single child element, not arbitrary `children`, traps focus inside that element while open (unless `inline` is set), and portals to the end of `<body>` unless `inline` is set.
-- `zIndex` defaults to `3` to sit above common UI like headers — override it only for custom stacking needs.
+- `zIndex` defaults to the `modal` [layer](/foundations/elevation/tokens/#layers), which covers headers and side panels. Change it only when the overlay needs a different layer, such as `flyout` for a side panel.
 
 **When NOT to use:**
 

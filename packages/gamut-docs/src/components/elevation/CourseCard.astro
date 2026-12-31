@@ -1,0 +1,59 @@
+---
+/**
+ * A card that links to a course, for Elevation > Overview and Usage. The arrow says
+ * it goes somewhere, so its shadow isn't the only sign that people can click it.
+ */
+import { MiniChevronRightIcon } from '@skillsoft/gamut-icons';
+
+import type { Depth } from '~/lib/elevation';
+import { iconMaskImage } from '~/lib/gamutIcons';
+
+import './elevation.css';
+
+interface Props {
+  shadow?: Depth;
+  /* The veil that goes over the card on hover. */
+  hovered?: boolean;
+}
+
+const { shadow, hovered = false } = Astro.props;
+---
+
+<div
+  class="elevation-card course-card"
+  data-hovered={hovered}
+  style={shadow && `box-shadow: var(--example-shadow-${shadow})`}
+>
+  <strong>Intro to statistics</strong>
+  <span class="elevation-subtle">6 lessons</span>
+  <span
+    class="course-card-arrow"
+    style={`--arrow: ${iconMaskImage(MiniChevronRightIcon)}`}></span>
+</div>
+
+<style>
+  .course-card {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 0.75rem;
+  }
+
+  .course-card > :not(.course-card-arrow) {
+    grid-column: 1;
+  }
+
+  .course-card-arrow {
+    grid-area: 1 / 2 / span 2;
+    align-self: center;
+    width: 0.75rem;
+    height: 0.75rem;
+    background: var(--color-text-default);
+    mask: var(--arrow) center / contain no-repeat;
+  }
+
+  .course-card[data-hovered='true'] {
+    background-image: linear-gradient(
+      var(--color-state-hover),
+      var(--color-state-hover)
+    );
+  }
+</style>

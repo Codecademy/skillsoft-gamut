@@ -1,0 +1,37 @@
+---
+/**
+ * A clickable card at rest and on hover, with the shadow it has in each.
+ */
+import type { Depth } from '~/lib/elevation';
+
+import CourseCard from '../CourseCard.astro';
+
+interface Props {
+  rest?: Depth;
+  hover: Depth;
+}
+
+const { rest, hover } = Astro.props;
+---
+
+<div class="card-states">
+  <span>At rest</span>
+  <CourseCard shadow={rest} />
+  <span>On hover</span>
+  <CourseCard shadow={hover} hovered />
+</div>
+
+<style>
+  .card-states {
+    display: grid;
+    gap: 0.375rem;
+  }
+
+  .card-states > span {
+    font-size: var(--sl-text-xs);
+  }
+
+  .card-states > span:not(:first-child) {
+    margin-top: 0.875rem;
+  }
+</style>

@@ -1,0 +1,130 @@
+/* The tables on Elevation > Tokens. As in DesignTokenTable, they span the content
+   width instead of Starlight's shrink-to-fit scrolling block. */
+.elevation-table {
+  container: elevation-table / inline-size;
+}
+
+.elevation-table table {
+  display: table;
+  width: 100%;
+}
+
+.elevation-table :is(th, td) {
+  padding: 0.75rem 0.5rem;
+  vertical-align: middle;
+}
+
+.elevation-table :is(th, td):first-child {
+  padding-inline-start: 0;
+}
+
+.elevation-table :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+.elevation-table .copy-code {
+  margin-top: 0 !important;
+}
+
+/* As on Color > Tokens: a row a link landed on is marked, and stays clear of the
+   sticky header. */
+.elevation-table tr[id] {
+  scroll-margin-top: calc(var(--sl-nav-height) + 1rem);
+}
+
+.elevation-table tr:target {
+  background: var(--color-palette-primary-600-a8);
+}
+
+.elevation-table-value {
+  display: block;
+  margin-top: 0 !important;
+  white-space: nowrap;
+}
+
+[data-table="depths"] :is(th, td):nth-child(n + 4) {
+  width: 7rem;
+}
+
+/* A surface on the page, in the mode the column is for. */
+.elevation-specimen {
+  display: grid;
+  place-items: center;
+  height: 6rem;
+  margin-top: 0 !important;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.5rem;
+  background: var(--color-surface-default);
+  overflow: hidden;
+  forced-color-adjust: none;
+}
+
+.elevation-specimen > span {
+  width: 60%;
+  height: 50%;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 0.5rem;
+  background: var(--color-surface-raised);
+}
+
+.elevation-specimen[data-token="high"] {
+  background: linear-gradient(
+      var(--color-shadow-scrim),
+      var(--color-shadow-scrim)
+    )
+    var(--color-surface-default);
+}
+
+/* Narrow: each row stacks its text. A depth's two examples sit side by side under
+   it. */
+@container elevation-table (max-width: 38rem) {
+  .elevation-table :is(table, tbody) {
+    display: block;
+  }
+
+  .elevation-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .elevation-table tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--sl-color-gray-5);
+  }
+
+  .elevation-table :is(tr, td) {
+    margin: 0 !important;
+  }
+
+  .elevation-table td {
+    grid-column: 1 / -1;
+    width: auto !important;
+    padding: 0 !important;
+    border: 0;
+  }
+
+  .elevation-table td.elevation-table-example {
+    grid-column: auto;
+  }
+
+  .elevation-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.125rem;
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-xs);
+  }
+
+  /* A layer's name and value share a line. */
+  [data-table="layers"] td:nth-child(1),
+  [data-table="layers"] td:nth-child(2) {
+    grid-row: 1;
+    grid-column: auto;
+  }
+}

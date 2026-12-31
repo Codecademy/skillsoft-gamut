@@ -14,7 +14,7 @@ Every theme exposes the same token categories, each accessible on the Emotion th
 - [Space](/foundations/space/tokens/) — `spacing`.
 - [Layout](/foundations/layout/tokens/) — `breakpoints`.
 - [Border radius](/foundations/border-radius/tokens/) — `borderRadii`.
-- [Elevation](/foundations/elevation/tokens/) — `elevation`: shadow and lift for surfaces like Card.
+- [Elevation](/foundations/elevation/tokens/) — `depth`: shadows, and `zIndexes`: the layers that decide what covers what. See [Pick a depth](/foundations/elevation/usage/#pick-a-depth) for how to choose.
 
 ## Accessing tokens directly
 

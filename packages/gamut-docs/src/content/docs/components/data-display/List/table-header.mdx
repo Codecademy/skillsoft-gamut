@@ -15,6 +15,7 @@ Use `TableHeader` for the header row of a [List](/components/data-display/list/)
 
 - Place `ListCol` cells directly inside `TableHeader`, not wrapped in a `ListRow`, and mark each one `columnHeader` — see [ListCol](/components/data-display/list/list-col/#composing-a-table-header).
 - Add `aria-sort` to a header cell when its column is sortable.
+- Put anything that has to cover the header on the `floating` layer or higher. The header sits just above `foreground`, so rows and a sticky first column pass under it. See [Pick a layer](/foundations/elevation/usage/#pick-a-layer).
 
 **When NOT to use:**
 

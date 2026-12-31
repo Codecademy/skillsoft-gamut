@@ -69,7 +69,7 @@ TypeScript reports a raw value in the prop, but not in an Emotion style like thi
 
 ## Square flush corners
 
-A corner is flush when it sits in a corner of the screen or against the layout around it. Leave flush corners square. To round only the others, use a prop for one side, such as `borderRadiusLeft` or `borderRadiusTop`. This panel overlays the page from the right edge of the screen:
+A corner is flush when it sits in a corner of the screen or against the layout around it. Leave flush corners square. To round only the others, use a prop for one side, such as `borderRadiusLeft` or `borderRadiusTop`. This panel overlays the page from the right edge of the screen, so it's also a [floating surface](/foundations/elevation/usage/#build-a-floating-surface), with a border, a shadow, and a layer:
 
 ```tsx
 import { Box } from '@skillsoft/gamut';
@@ -77,13 +77,17 @@ import { Box } from '@skillsoft/gamut';
 const SidePanel = ({ children }) => (
   <Box
     bg="surface-raised"
+    borderColorLeft="border-subtle"
+    borderLeft={1}
     borderRadiusLeft="xl"
     bottom={0}
+    boxShadow="medium"
     p={24}
     position="fixed"
     right={0}
     top={0}
     width="20rem"
+    zIndex="flyout"
   >
     {children}
   </Box>

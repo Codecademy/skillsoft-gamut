@@ -9,16 +9,16 @@
  * tokens themselves.
  *
  * Example shapes use the page's text color so they stay visible in both of
- * the site's color schemes. Color, border radius, and typography tokens have
- * their own tables, in `components/color/`, `components/border-radius/`, and
- * `components/typography/`.
+ * the site's color schemes. Color, border radius, typography, and elevation
+ * tokens have their own tables, in `components/color/`,
+ * `components/border-radius/`, `components/typography/`, and
+ * `components/elevation/`.
  */
 import { theme, timing } from '@skillsoft/gamut-styles';
 
 type Token =
   | 'spacing'
   | 'breakpoints'
-  | 'elevation'
   | 'timing';
 
 type Cell =
@@ -74,29 +74,6 @@ const tables: Record<Token, () => Table> = {
       cells: [code(`timing.${id}`), code(value)],
     })),
   }),
-  // Elevation shadows reference `--color-shadow-primary`, which flips with
-  // color mode. Pointing it at the page's text color reproduces that flip.
-  elevation: () => ({
-    columns: ['Token', 'Path', 'Value', 'Example'],
-    rows: (['rest', 'hover', 'hoverMirrored'] as const).map((id) => {
-      const shadow = theme.elevation[`${id}-shadow`];
-      const transform = theme.elevation[`${id}-transform`];
-      return {
-        id,
-        cells: [
-          code(
-            path('elevation', `${id}-shadow`),
-            path('elevation', `${id}-transform`)
-          ),
-          code(shadow, transform),
-          {
-            kind: 'shape',
-            style: `--color-shadow-primary: currentColor; width: 5rem; height: 3rem; background: var(--sl-color-bg); border: 1px solid currentColor; box-shadow: ${shadow}; transform: ${transform}`,
-          },
-        ],
-      };
-    }),
-  }),
 };
 
 const { columns, rows } = tables[token]();
@@ -149,8 +126,7 @@ const { columns, rows } = tables[token]();
   /* Starlight's layered table styles render tables as `display: block` with
      their own scrolling, which shrinks them to their content. These tables
      span the content width instead and wrap their values to fit, so they
-     don't scroll — a scroll container would also turn the elevation
-     examples' transform offsets into scrollbars. */
+     don't scroll. */
   .design-token-table {
     container-type: inline-size;
   }
@@ -178,7 +154,7 @@ const { columns, rows } = tables[token]();
   }
 
   /* Starlight lets inline code break at any character, which splits values
-     like `var(--color-shadow-primary)` mid-token into ragged fragments. Each
+     like `theme.breakpoints.xs` mid-token into ragged fragments. Each
      value is a rectangular chip whose segments stay whole, so it only wraps
      between words or before a `[` in a path. Chips are blocks sized to their
      content rather than inline-blocks, so each one adds its full height to

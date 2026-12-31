@@ -7,13 +7,15 @@ sidebar:
 
 import SystemPropTable from '~/components/SystemPropTable.astro';
 
-Positioning props control how an element is placed within its parent and its stacking order — `position`, the individual edge props (or the `inset` shorthand for all four at once), and `zIndex`.
+Positioning props control how an element is placed within its parent and its stacking order — `position`, the individual edge props (or the `inset` shorthand for all four at once), `zIndex`, and `isolation`.
 
 ```tsx
 const PositioningExample = styled.div(system.positioning);
 
-<PositioningExample position="absolute" zIndex={2} top="0" left="0" />;
+<PositioningExample position="absolute" zIndex="modal" top="0" left="0" />;
 ```
+
+`zIndex` takes a layer name, such as `"modal"`, and turns it into that layer's number. To choose a layer, see [Pick a layer](/foundations/elevation/usage/#pick-a-layer). `isolation="isolate"` keeps the layers inside an element from affecting the rest of the page. See [Keep a component's layers to itself](/foundations/elevation/usage/#keep-a-components-layers-to-itself).
 
 These props support both physical and logical CSS properties, resolved by `useLogicalProperties` on `GamutProvider` — see [Logical properties](/foundations/system-props/logical-properties/).
 
