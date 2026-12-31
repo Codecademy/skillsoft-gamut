@@ -1,0 +1,30 @@
+---
+/**
+ * A few lines of code in a do and don't pair, for a rule about how to write
+ * something and not about how it looks.
+ */
+interface Props {
+  code: string;
+}
+---
+
+<pre class="code-card"><code>{Astro.props.code}</code></pre>
+
+<style>
+  .code-card {
+    margin: 0;
+    padding: 1rem;
+    border-radius: var(--example-radius-lg);
+    background: var(--color-surface-raised);
+    color: var(--color-text-default);
+  }
+
+  /* More specific than the pair's own code, which is for a token in a sentence. */
+  pre.code-card code {
+    padding: 0;
+    background: none;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+</style>

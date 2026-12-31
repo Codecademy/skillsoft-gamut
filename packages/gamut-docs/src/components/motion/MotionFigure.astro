@@ -1,0 +1,33 @@
+---
+/**
+ * One example on Motion > Usage, which works through its own controls:
+ *
+ *   <MotionFigure>
+ *     <ToastScene interactive />
+ *   </MotionFigure>
+ */
+import SiteModeRoles from '../SiteModeRoles.astro';
+import MotionVariables from './MotionVariables.astro';
+import SceneControls from './SceneControls.astro';
+
+import '../color/overview/figure.css';
+import '../exampleComponents.css';
+---
+
+<SiteModeRoles />
+<MotionVariables />
+<figure class="color-figure not-content">
+  <div class="color-compare-sunken site-mode" data-gamut-theme="gamut">
+    <div class="motion-figure">
+      <slot />
+    </div>
+  </div>
+</figure>
+<SceneControls />
+
+<style>
+  .motion-figure {
+    max-width: 26rem;
+    margin-inline: auto;
+  }
+</style>

@@ -1,0 +1,96 @@
+---
+/**
+ * The six patterns, each on the kind of thing it's for. Each one works, so people
+ * open and close it with its own controls. The chart has none, so it has a button
+ * that replays it.
+ */
+import SiteModeRoles from '../../SiteModeRoles.astro';
+
+import MotionButton from '../MotionButton.astro';
+import SceneControls from '../SceneControls.astro';
+import ChartScene from '../scenes/ChartScene.astro';
+import DialogScene from '../scenes/DialogScene.astro';
+import EdgePanelScene from '../scenes/EdgePanelScene.astro';
+import MenuScene from '../scenes/MenuScene.astro';
+import RegionScene from '../scenes/RegionScene.astro';
+import ToggleScene from '../scenes/ToggleScene.astro';
+
+import '../../color/overview/figure.css';
+import '../../exampleComponents.css';
+---
+
+<SiteModeRoles />
+<figure class="color-figure not-content">
+  <ul
+    class="color-compare color-compare-sunken site-mode six-patterns"
+    role="list"
+    data-gamut-theme="gamut"
+  >
+    <li>
+      <p><strong>In place</strong></p>
+      <ToggleScene />
+      <p>It changes where it is.</p>
+    </li>
+    <li>
+      <p><strong>Anchored to a trigger</strong></p>
+      <MenuScene interactive />
+      <p>It fades in beside the button that opened it.</p>
+    </li>
+    <li>
+      <p><strong>Over the page</strong></p>
+      <DialogScene interactive />
+      <p>It fades in and rises a little.</p>
+    </li>
+    <li>
+      <p><strong>In the page flow</strong></p>
+      <RegionScene />
+      <p>It opens and moves what’s under it down.</p>
+    </li>
+    <li>
+      <p><strong>Edge panel</strong></p>
+      <EdgePanelScene interactive />
+      <p>It slides in from the side.</p>
+    </li>
+    <li data-motion-group>
+      <p><strong>One-time reveal</strong></p>
+      <div
+        role="img"
+        aria-label="A bar chart: Data, 9 hours. Design, 12 hours. Cloud, 5 hours."
+      >
+        <ChartScene />
+      </div>
+      <p>Its data draws itself once.</p>
+      <MotionButton name="the chart" />
+    </li>
+  </ul>
+  <figcaption>
+    Every example works. Use the controls inside it to see how it arrives and
+    leaves.
+  </figcaption>
+</figure>
+
+<SceneControls />
+
+<style>
+  .six-patterns {
+    row-gap: 2rem;
+  }
+
+  .six-patterns li {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+  }
+
+  .six-patterns :global(li li) {
+    display: block;
+  }
+
+  /* With Reduce motion on, the chart is there at once, so there's nothing to
+     replay. */
+  @media (prefers-reduced-motion: reduce) {
+    .six-patterns :global([data-motion-button='replay']) {
+      display: none;
+    }
+  }
+</style>

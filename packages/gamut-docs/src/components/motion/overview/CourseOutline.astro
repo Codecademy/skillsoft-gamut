@@ -1,0 +1,223 @@
+---
+/**
+ * The opening picture on Motion > Overview: a course's units, which open to show
+ * what's in them. Each one is a real button, and the first starts open. The labels
+ * beside them name each part's duration and easing, and are highlighted when it
+ * moves.
+ */
+import SiteModeRoles from '../../SiteModeRoles.astro';
+import Disclosure from '../Disclosure.astro';
+
+import '../../color/overview/figure.css';
+import '../../exampleComponents.css';
+
+const units = [
+  {
+    name: 'Unit 1: Reading data',
+    details: 'Read tables, charts, and maps, and spot a misleading one.',
+  },
+  {
+    name: 'Unit 2: Averages',
+    details: 'Find the mean, median, and mode, and choose the one that fits.',
+  },
+];
+
+const labels = [
+  { part: 'chevron', name: 'Chevron turns', tokens: 'medium · standard' },
+  { part: 'open', name: 'Details open', tokens: 'medium · enter' },
+  { part: 'close', name: 'Details close', tokens: 'fast · exit' },
+];
+---
+
+<SiteModeRoles />
+<figure class="color-figure not-content">
+  <div
+    class="color-compare-sunken course-scene site-mode"
+    data-gamut-theme="gamut"
+    data-course-scene
+  >
+    <ul class="course-outline" role="list" aria-label="Example: a course’s units">
+      {
+        units.map(({ name, details }, i) => (
+          <li>
+            <Disclosure
+              heading={name}
+              id={`course-unit-${i}`}
+              expanded={i === 0}
+              spacing="compact"
+            >
+              <p>{details}</p>
+            </Disclosure>
+          </li>
+        ))
+      }
+    </ul>
+    <ul class="course-labels" role="list" aria-label="Duration and easing of each part">
+      {
+        labels.map(({ part, name, tokens }) => (
+          <li data-part={part}>
+            <span>{name}</span>
+            <span class="course-label">{tokens}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <figcaption>
+    Click a unit to open or close it. Each label names a duration and an easing, and
+    is highlighted when its part moves.
+  </figcaption>
+</figure>
+
+<script>
+  /* Longer than the movement, so there's time to read the label. */
+  const HIGHLIGHT_MS = 2000;
+
+  document
+    .querySelectorAll<HTMLElement>('[data-course-scene]')
+    .forEach((scene) => {
+      let timer: number | undefined;
+
+      /* The unit's own handler has run by the time the click gets here. */
+      scene.addEventListener('click', ({ target }) => {
+        const button = (target as Element).closest('[data-disclosure]');
+        if (!button) return;
+
+        const isOpen = button.getAttribute('aria-expanded') === 'true';
+        scene.dataset.moved = isOpen ? 'open' : 'close';
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          delete scene.dataset.moved;
+        }, HIGHLIGHT_MS);
+      });
+    });
+</script>
+
+<style>
+  .course-scene {
+    --line-length: 2rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    align-items: start;
+    gap: 1.25rem var(--line-length);
+  }
+
+  .course-outline {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .course-labels {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .course-labels li {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.125rem 0.5rem;
+    min-height: 1.5rem;
+  }
+
+  .course-labels li > :first-child {
+    width: 6rem;
+  }
+
+  /* As tall as the unit's heading, so its line meets the chevron. */
+  .course-labels [data-part='chevron'] {
+    height: 2.625rem;
+  }
+
+  /* The lines from the first unit to its labels. The details' line splits in two,
+     and it's there only while they are. */
+  .course-labels li::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: calc(-1 * var(--line-length));
+    width: calc(var(--line-length) - 0.5rem);
+    border-block-start: 1px solid var(--color-text-subtle);
+  }
+
+  .course-labels [data-part='open']::before,
+  .course-labels [data-part='close']::before {
+    width: 0.75rem;
+    inset-inline-start: -1.25rem;
+    opacity: var(--lines-opacity, 0);
+    transition: opacity var(--motion-duration-fast) var(--motion-easing-exit);
+  }
+
+  .course-labels [data-part='open']::before {
+    height: calc(100% + 0.25rem);
+    border-inline-start: 1px solid var(--color-text-subtle);
+  }
+
+  .course-labels [data-part='open']::after {
+    content: '';
+    position: absolute;
+    inset-block-start: calc(100% + 0.125rem);
+    inset-inline-start: calc(-1 * var(--line-length));
+    width: 0.75rem;
+    border-block-start: 1px solid var(--color-text-subtle);
+    opacity: var(--lines-opacity, 0);
+    transition: opacity var(--motion-duration-fast) var(--motion-easing-exit);
+  }
+
+  .course-scene:has(.course-outline > :first-child [data-motion='open']) {
+    --lines-opacity: 1;
+  }
+
+  /* As on Color's opening picture. */
+  .course-label {
+    padding: 0.0625rem 0.5rem;
+    border: 1px solid var(--color-white);
+    border-radius: 1rem;
+    background: var(--color-palette-neutral-dark-1100);
+    color: var(--color-white);
+    font-family: var(--sl-font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.5;
+    white-space: nowrap;
+    transition: background-color var(--motion-duration-faster)
+      var(--motion-easing-standard);
+  }
+
+  /* With Reduce motion on nothing moves, so there's nothing to highlight. */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-moved] [data-part='chevron'] .course-label,
+    [data-moved='open'] [data-part='open'] .course-label,
+    [data-moved='close'] [data-part='close'] .course-label {
+      border-color: var(--color-action-primary);
+      background: var(--color-action-primary);
+      color: var(--color-text-inverse);
+    }
+  }
+
+  @media (forced-colors: active) and (prefers-reduced-motion: no-preference) {
+    [data-moved] [data-part='chevron'] .course-label,
+    [data-moved='open'] [data-part='open'] .course-label,
+    [data-moved='close'] [data-part='close'] .course-label {
+      background: Highlight;
+      color: HighlightText;
+      forced-color-adjust: none;
+    }
+  }
+
+  /* No room beside the units, so the labels are under them, without lines. */
+  @container color-figure (max-width: 34rem) {
+    .course-scene {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .course-labels [data-part='chevron'] {
+      height: auto;
+    }
+
+    .course-labels [data-part]::before,
+    .course-labels [data-part]::after {
+      content: none;
+    }
+  }
+</style>

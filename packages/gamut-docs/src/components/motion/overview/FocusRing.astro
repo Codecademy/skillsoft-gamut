@@ -1,0 +1,42 @@
+---
+/**
+ * The focus ring as it jumps from one checkbox to the next.
+ */
+import SiteModeRoles from '../../SiteModeRoles.astro';
+
+import MotionButton from '../MotionButton.astro';
+import FocusScene from '../scenes/FocusScene.astro';
+
+import '../../color/overview/figure.css';
+import '../../exampleComponents.css';
+---
+
+<SiteModeRoles />
+<figure class="color-figure not-content">
+  <div
+    class="color-compare-sunken site-mode focus-ring"
+    data-gamut-theme="gamut"
+    data-motion-group
+  >
+    <MotionButton open="Focus the first checkbox" close="Focus the second checkbox" />
+    <div role="img" aria-label="Two checkboxes. One has a focus ring.">
+      <FocusScene />
+    </div>
+  </div>
+  <figcaption>
+    The ring is on one checkbox or the other, never between them.
+  </figcaption>
+</figure>
+
+<style>
+  .focus-ring {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .focus-ring > [role='img'] {
+    width: 100%;
+    max-width: 26rem;
+    margin-inline: auto;
+  }
+</style>

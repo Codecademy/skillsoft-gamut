@@ -15,6 +15,7 @@ Every theme exposes the same token categories, each accessible on the Emotion th
 - [Layout](/foundations/layout/tokens/) — `breakpoints`.
 - [Border radius](/foundations/border-radius/tokens/) — `borderRadii`.
 - [Elevation](/foundations/elevation/tokens/) — `depth`: shadows, and `zIndexes`: the layers that decide what covers what. See [Pick a depth](/foundations/elevation/usage/#pick-a-depth) for how to choose.
+- [Motion](/foundations/motion/tokens/) — `timing`: durations, and `easing`: how a change speeds up and slows down. They're exports of `@skillsoft/gamut-styles`, not theme keys. See [Pick a pattern](/foundations/motion/usage/#pick-a-pattern) for how to choose.
 
 ## Accessing tokens directly
 

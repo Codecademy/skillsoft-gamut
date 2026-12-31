@@ -1,0 +1,168 @@
+---
+/**
+ * Gamut's Disclosure, drawn at its real size: a heading that opens a region in
+ * the page and moves what's under it down.
+ *
+ *   <Disclosure heading="Details" id="lesson" expanded>
+ *     12 minutes
+ *   </Disclosure>
+ *
+ * It's a real button that opens the region. Without an `id` it's only a drawing,
+ * for a figure that has its own button. `spacing` is the component's own prop.
+ */
+import { ArrowChevronDownIcon, MiniChevronDownIcon } from '@skillsoft/gamut-icons';
+
+import { iconMaskImage } from '~/lib/gamutIcons';
+
+import MotionVariables from './MotionVariables.astro';
+
+import '../exampleComponents.css';
+import './motion.css';
+
+interface Props {
+  heading: string;
+  id?: string;
+  expanded?: boolean;
+  spacing?: 'normal' | 'compact';
+}
+
+const { heading, id, expanded = false, spacing = 'normal' } = Astro.props;
+const icon =
+  spacing === 'normal'
+    ? { image: iconMaskImage(ArrowChevronDownIcon), size: '1.5rem' }
+    : { image: iconMaskImage(MiniChevronDownIcon), size: '1rem' };
+const Button = id ? 'button' : 'div';
+---
+
+<MotionVariables />
+<div
+  class="disclosure"
+  data-motion={expanded ? 'open' : 'closed'}
+  data-spacing={spacing}
+>
+  <Button
+    class="disclosure-button"
+    {...id && {
+      type: 'button',
+      'aria-expanded': String(expanded),
+      'aria-controls': id,
+      'data-disclosure': true,
+    }}
+  >
+    <span class="disclosure-heading">{heading}</span>
+    <span
+      class="gamut-icon"
+      style={`--icon: ${icon.image}; --icon-size: ${icon.size}`}
+    ></span>
+  </Button>
+  {
+    Astro.slots.has('default') && (
+      <div id={id} class="motion-region">
+        <div>
+          <div class="disclosure-body">
+            <slot />
+          </div>
+        </div>
+      </div>
+    )
+  }
+</div>
+
+<script>
+  document
+    .querySelectorAll<HTMLButtonElement>('[data-disclosure]')
+    .forEach((button) => {
+      const disclosure = button.closest<HTMLElement>('.disclosure');
+      if (!disclosure) return;
+
+      button.addEventListener('click', () => {
+        const isOpen = disclosure.dataset.motion === 'open';
+        disclosure.dataset.motion = isOpen ? 'closed' : 'open';
+        button.setAttribute('aria-expanded', String(!isOpen));
+      });
+    });
+</script>
+
+<style>
+  .disclosure {
+    margin: 0;
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--example-radius-lg);
+    background: var(--color-surface-raised);
+    color: var(--color-text-default);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .disclosure-button {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0;
+    padding: 1rem;
+    border: 0;
+    border-radius: calc(var(--example-radius-lg) - 1px);
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+  }
+
+  button.disclosure-button {
+    cursor: pointer;
+  }
+
+  button.disclosure-button:hover {
+    background: var(--color-state-hover);
+  }
+
+  /* It never animates. */
+  button.disclosure-button:focus-visible {
+    outline: 2px solid var(--color-action-primary);
+    outline-offset: -2px;
+  }
+
+  /* `title-sm`. */
+  .disclosure-heading {
+    flex: 1;
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  .disclosure-button .gamut-icon {
+    margin: 0.5rem;
+  }
+
+  [data-motion='open'] > .disclosure-button .gamut-icon {
+    transform: rotate(180deg);
+  }
+
+  .disclosure-body {
+    margin: 0.25rem 1rem 1rem;
+  }
+
+  [data-spacing='compact'] .disclosure-button {
+    padding: 0.25rem 0.5rem;
+  }
+
+  /* `p-base`. */
+  [data-spacing='compact'] .disclosure-heading {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  [data-spacing='compact'] .disclosure-body {
+    margin: 0.25rem 0.5rem;
+    line-height: 1.3;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .disclosure-button .gamut-icon {
+      transition: transform var(--motion-duration-medium)
+        var(--motion-easing-standard);
+    }
+  }
+</style>

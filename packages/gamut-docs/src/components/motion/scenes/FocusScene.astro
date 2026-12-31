@@ -1,0 +1,104 @@
+---
+/**
+ * Two checkboxes, with the focus ring on the first or, when it's `closed`, on the
+ * second. The ring jumps from one to the other. With `slide`, it's the mistake: the
+ * ring travels between them.
+ */
+import { CheckIcon } from '@skillsoft/gamut-icons';
+
+import { iconMaskImage } from '~/lib/gamutIcons';
+
+import '../../elevation/elevation.css';
+import '../motion.css';
+
+interface Props {
+  slide?: boolean;
+}
+
+const { slide = false } = Astro.props;
+---
+
+<div
+  class="elevation-screen focus-scene"
+  data-motion="open"
+  data-slide={slide}
+>
+  <div
+    class="focus-scene-fields"
+    style={`--check: ${iconMaskImage(CheckIcon)}`}
+  >
+    <span class="focus-scene-ring"></span>
+    <span data-checked>New lessons</span>
+    <span>Due dates</span>
+  </div>
+</div>
+
+<style>
+  .focus-scene {
+    display: grid;
+    place-items: center;
+    height: 9rem;
+  }
+
+  .focus-scene-fields {
+    position: relative;
+    display: grid;
+    gap: 34px;
+    font-size: 1rem;
+  }
+
+  .focus-scene-fields > :not(.focus-scene-ring) {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    height: 22px;
+  }
+
+  .focus-scene-fields > :not(.focus-scene-ring)::before {
+    content: '';
+    box-sizing: border-box;
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--color-border-default);
+    border-radius: 4px;
+    background: var(--color-surface-raised);
+  }
+
+  .focus-scene-fields > [data-checked]::before {
+    border-color: var(--color-action-primary);
+    background: var(--color-action-primary);
+  }
+
+  .focus-scene-fields > [data-checked]::after {
+    content: '';
+    position: absolute;
+    left: 4px;
+    width: 14px;
+    height: 14px;
+    background: var(--color-text-inverse);
+    mask: var(--check) center / contain no-repeat;
+  }
+
+  /* As on Gamut's Checkbox: 2px wide, 2px away. */
+  .focus-scene-ring {
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    box-sizing: border-box;
+    width: 30px;
+    height: 30px;
+    border: 2px solid var(--color-action-primary);
+    border-radius: var(--example-radius-md);
+  }
+
+  .focus-scene:not([data-motion='open']) .focus-scene-ring {
+    transform: translateY(56px);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-slide='true'] .focus-scene-ring {
+      transition: transform var(--motion-duration-slower)
+        var(--motion-easing-standard);
+    }
+  }
+</style>

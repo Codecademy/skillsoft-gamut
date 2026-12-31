@@ -14,7 +14,7 @@ Use `RadialProgress` to display progress as a percentage of a whole, as a ring i
 **Best practices:**
 
 - Pass `children` to show a label — a percentage or an X/Y ratio — centered inside the ring.
-- Pass `value` as a `[start, end]` tuple together with `duration` (in ms) to animate smoothly between two values on render, instead of jumping straight to the end value.
+- Pass `value` as a `[start, end]` tuple to animate between two values on render, instead of jumping straight to the end value.
 - Unlike [ProgressBar](/components/status/progress-bar/), `RadialProgress`'s progress label isn't in a live region. If its value updates after the initial render, pair it with your own live-region announcement so screen reader users learn about the change.
 
 **When NOT to use:**
@@ -30,7 +30,7 @@ Pass `children` to render a percentage or ratio centered inside the ring, as the
 
 ### Animating between two values
 
-Pass `value` as `[start, end]` with `duration` (in ms) to animate the ring from `start`% to `end`% on render:
+Pass `value` as `[start, end]` to animate the ring from `start`% to `end`% on render. This is a [one-time reveal](/foundations/motion/usage/#one-time-reveal), so `duration` defaults to [`slower`](/foundations/motion/tokens/#slower). To change it, pass a number of milliseconds:
 
 <StoryEmbed
   file="RadialProgress.stories.tsx"

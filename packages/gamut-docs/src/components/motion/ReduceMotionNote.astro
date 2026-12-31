@@ -1,0 +1,28 @@
+---
+/**
+ * Says why the examples don't move, to people who have Reduce motion on. Nobody
+ * else gets it.
+ */
+---
+
+<p class="reduce-motion-note">
+  Reduce motion is on for your device, so the examples on this page fade or
+  change at once instead of moving.
+</p>
+
+<style>
+  .reduce-motion-note {
+    display: none;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.5rem;
+    color: var(--sl-color-gray-2);
+    font-size: var(--sl-text-sm);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reduce-motion-note {
+      display: block;
+    }
+  }
+</style>

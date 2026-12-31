@@ -1,0 +1,115 @@
+---
+/**
+ * A menu that fades in beside the button that opens it, as Gamut's StrokeButton
+ * and Menu. With `slide`, it's the mistake: it comes across the page from
+ * somewhere else. With `interactive`, its own button opens it, and choosing an
+ * item closes it.
+ */
+import {
+  DuplicateIcon,
+  EditIcon,
+  MiniChevronDownIcon,
+  TrashIcon,
+} from '@skillsoft/gamut-icons';
+
+import { iconMaskImage } from '~/lib/gamutIcons';
+
+import '../../elevation/elevation.css';
+import '../motion.css';
+
+interface Props {
+  slide?: boolean;
+  interactive?: boolean;
+}
+
+const { slide = false, interactive = false } = Astro.props;
+const Button = interactive ? 'button' : 'span';
+
+const items = [
+  { text: 'Rename', icon: EditIcon },
+  { text: 'Duplicate', icon: DuplicateIcon },
+  { text: 'Delete', icon: TrashIcon },
+];
+---
+
+<div
+  class="elevation-screen menu-scene"
+  data-motion="open"
+  data-slide={slide}
+  data-scene={interactive ? 'dismissible' : undefined}
+>
+  <Button
+    class="gamut-button menu-scene-trigger"
+    data-variant="stroke"
+    {...interactive && {
+      type: 'button',
+      'aria-expanded': 'true',
+      'aria-controls': 'menu-scene',
+      'data-opens': true,
+    }}
+  >
+    Actions
+    <span
+      class="gamut-icon"
+      style={`--icon: ${iconMaskImage(MiniChevronDownIcon)}`}
+    ></span>
+  </Button>
+  <ul
+    id={interactive ? 'menu-scene' : undefined}
+    class="elevation-floating gamut-menu menu-scene-menu"
+    role="list"
+  >
+    {
+      items.map(({ text, icon }) => (
+        <li>
+          <Button
+            class="gamut-menu-item"
+            {...(interactive && { type: 'button', 'data-closes': true })}
+          >
+            <span
+              class="gamut-icon"
+              style={`--icon: ${iconMaskImage(icon)}; --icon-size: 1.5rem`}
+            />
+            {text}
+          </Button>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .menu-scene {
+    height: 15rem;
+  }
+
+  .menu-scene-trigger {
+    position: absolute;
+    top: 1rem;
+    inset-inline-end: 1rem;
+  }
+
+  .menu-scene-menu {
+    position: absolute;
+    top: 4rem;
+    inset-inline-end: 1rem;
+  }
+
+  [data-slide='true'] .menu-scene-menu {
+    opacity: 1;
+    transition: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-slide='true'] .menu-scene-menu {
+      transform: translateX(-24rem);
+      transition: transform var(--motion-duration-slower)
+          var(--motion-easing-standard),
+        visibility var(--motion-duration-slower);
+    }
+
+    [data-slide='true'][data-motion='open'] .menu-scene-menu {
+      transform: none;
+    }
+  }
+</style>

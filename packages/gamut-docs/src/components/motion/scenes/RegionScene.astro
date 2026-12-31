@@ -1,0 +1,32 @@
+---
+/**
+ * A region that opens in the page and moves what's under it down. The chevron
+ * turns as it does.
+ */
+import Disclosure from '../Disclosure.astro';
+
+import '../../elevation/elevation.css';
+---
+
+<div class="elevation-screen region-scene">
+  <Disclosure heading="Details" id="region-scene" expanded>
+    12 minutes<br />
+    Beginner
+  </Disclosure>
+  <div class="elevation-lines">
+    <span></span>
+    <span style="--line: 80%"></span>
+    <span style="--line: 90%"></span>
+  </div>
+</div>
+
+<style>
+  .region-scene {
+    display: grid;
+    align-content: start;
+    gap: 1.25rem;
+    box-sizing: border-box;
+    height: 15rem;
+    padding: 1rem;
+  }
+</style>

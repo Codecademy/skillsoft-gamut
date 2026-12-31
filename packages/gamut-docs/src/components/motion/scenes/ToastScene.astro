@@ -1,0 +1,133 @@
+---
+/**
+ * A toast that fades in and rises over the page, then fades out in place, as
+ * `FadeInOut` does. It's Gamut's Toast. `motion` leaves out the rise, as with
+ * Reduce motion on, or leaves out both, which is a mistake. With `interactive`, a
+ * button on the page shows it, and its close button hides it.
+ */
+import { MiniDeleteIcon } from '@skillsoft/gamut-icons';
+
+import { iconMaskImage } from '~/lib/gamutIcons';
+
+import '../../elevation/elevation.css';
+import '../motion.css';
+
+interface Props {
+  motion?: 'rise' | 'fade' | 'none';
+  interactive?: boolean;
+}
+
+const { motion = 'rise', interactive = false } = Astro.props;
+const Button = interactive ? 'button' : 'span';
+---
+
+<div
+  class="elevation-screen toast-scene"
+  data-motion="open"
+  data-moves={motion}
+  data-scene={interactive || undefined}
+>
+  <div class="elevation-lines motion-page">
+    {
+      interactive && (
+        <button
+          class="gamut-button"
+          type="button"
+          data-variant="stroke"
+          data-opens
+        >
+          Save note
+        </button>
+      )
+    }
+    <span></span>
+    <span style="--line: 80%"></span>
+    <span style="--line: 95%"></span>
+    <span style="--line: 60%"></span>
+    <span style="--line: 85%"></span>
+  </div>
+  {/* Announces the toast, as Gamut's Toaster does. */}
+  <div aria-live={interactive ? 'polite' : undefined}>
+    <div class="elevation-floating toast-scene-toast">
+      <div>
+        <strong>Note saved</strong>
+        It’s in your notes for this lesson.
+      </div>
+      <Button
+        class="gamut-button"
+        data-variant="secondary"
+        data-size="sm"
+        data-icon-only
+        {...interactive && { type: 'button', 'data-closes': true }}
+      >
+        <span
+          class="gamut-icon"
+          style={`--icon: ${iconMaskImage(MiniDeleteIcon)}`}></span>
+        {interactive && <span class="sr-only">Dismiss toast</span>}
+      </Button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .toast-scene {
+    height: 12rem;
+  }
+
+  .toast-scene-toast {
+    position: absolute;
+    bottom: 1rem;
+    inset-inline-end: 1rem;
+    display: flex;
+    justify-content: space-between;
+    box-sizing: border-box;
+    width: calc(100% - 2rem);
+    max-width: 360px;
+    min-height: 104px;
+    padding: 0.75rem 0.75rem 0.75rem 1rem;
+    border-radius: var(--example-radius-lg);
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .toast-scene-toast > div {
+    padding-block: 0.25rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .toast-scene-toast strong {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  [data-motion='open'] .toast-scene-toast {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  :is([data-moves='rise'], [data-moves='fade']) .toast-scene-toast {
+    /* It drops back and stops taking focus once it can't be seen. */
+    transition-property: opacity, visibility, transform;
+    transition-duration: var(--motion-duration-fast), 0s, 0s;
+    transition-delay: 0s, var(--motion-duration-fast),
+      var(--motion-duration-fast);
+    transition-timing-function: var(--motion-easing-exit);
+  }
+
+  :is([data-moves='rise'], [data-moves='fade'])[data-motion='open']
+    .toast-scene-toast {
+    transition-duration: var(--motion-duration-medium), 0s,
+      var(--motion-duration-medium);
+    transition-delay: 0s;
+    transition-timing-function: var(--motion-easing-enter);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-moves='rise']:not([data-motion='open']) .toast-scene-toast {
+      transform: translateY(8px);
+    }
+  }
+</style>

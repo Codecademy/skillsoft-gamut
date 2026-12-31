@@ -1,0 +1,123 @@
+---
+/**
+ * The five durations as bars, from shortest to longest, each with the kind of
+ * change it's for. Replaying fills them all at once, at their real speeds.
+ */
+import SiteModeRoles from '../../SiteModeRoles.astro';
+import { type Duration, DURATIONS } from '~/lib/motion';
+
+import MotionButton from '../MotionButton.astro';
+
+import '../../color/overview/figure.css';
+import '../../exampleComponents.css';
+
+const CHANGES: Record<Duration, string> = {
+  faster: 'A button changes color',
+  fast: 'A menu opens',
+  medium: 'A dialog opens',
+  slow: 'A side panel slides in',
+  slower: 'A chart draws itself',
+};
+
+const longest = Math.max(...Object.values(DURATIONS));
+const durations = Object.entries(DURATIONS).map(([token, value]) => ({
+  token,
+  change: CHANGES[token as Duration],
+  width: `${(value / longest) * 100}%`,
+}));
+---
+
+<SiteModeRoles />
+<figure class="color-figure not-content">
+  <div
+    class="color-compare-sunken site-mode"
+    data-gamut-theme="gamut"
+    data-motion-group
+  >
+    <MotionButton name="the durations" />
+    <ul class="duration-scale" role="list" data-motion="open">
+      {
+        durations.map(({ token, change, width }) => (
+          <li style={`--width: ${width}; --duration: var(--motion-duration-${token})`}>
+            <span>{change}</span>
+            <code>{token}</code>
+            <span class="duration-scale-bar" aria-hidden="true" />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <figcaption>
+    A longer bar is a longer duration. Click <strong>Replay</strong> to compare them
+    at their real speeds.
+  </figcaption>
+</figure>
+
+<style>
+  .duration-scale {
+    display: grid;
+    grid-template-columns: max-content max-content minmax(0, 1fr);
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .duration-scale li {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: center;
+  }
+
+  .duration-scale code {
+    justify-self: start;
+  }
+
+  .duration-scale-bar {
+    width: var(--width);
+    height: 0.75rem;
+    border-radius: var(--example-radius-sm);
+    background: var(--color-action-primary);
+    forced-color-adjust: none;
+  }
+
+  /* With Reduce motion on, a bar fades in for as long as it would have grown. */
+  .duration-scale:not([data-motion='open']) .duration-scale-bar {
+    opacity: 0;
+  }
+
+  .duration-scale-bar {
+    transition: opacity var(--duration) var(--motion-easing-linear);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .duration-scale:not([data-motion='open']) .duration-scale-bar {
+      width: 0;
+      opacity: 1;
+    }
+
+    .duration-scale-bar {
+      transition: width var(--duration) var(--motion-easing-linear);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .duration-scale-bar {
+      background: CanvasText;
+    }
+  }
+
+  @container color-figure (max-width: 34rem) {
+    .duration-scale {
+      grid-template-columns: minmax(0, 1fr) max-content;
+      row-gap: 1.25rem;
+    }
+
+    .duration-scale li {
+      row-gap: 0.375rem;
+    }
+
+    .duration-scale-bar {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

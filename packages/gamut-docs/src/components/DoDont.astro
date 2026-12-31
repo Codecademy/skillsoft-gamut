@@ -13,6 +13,11 @@
  * make sense of without seeing it, so each caption has to say what its example
  * shows. Draw controls as plain elements, not as ones that take focus.
  *
+ * When the rule is about motion, put the button that plays both examples in the
+ * `control` slot. It goes over the pair, and screen readers get it:
+ *
+ *   <MotionButton slot="control" open="Open both" close="Close both" />
+ *
  * The pair follows the site's color mode, unless `mode` fixes it because the
  * mode is the point, or because the difference is hard to see in the other one.
  * It's on `surface-sunken`, so give each example a surface of its own, such as a
@@ -43,6 +48,8 @@ interface Props {
 
 const { doText, dontText, mode } = Astro.props;
 
+const hasControl = Astro.slots.has('control');
+
 /* Splitting on a capture group puts the code at the odd indexes. Apostrophes
    are curled, as they are in the page's text. */
 const parts = (caption: string) =>
@@ -63,10 +70,18 @@ const versions = (caption: Caption) =>
   class:list={['do-dont', 'not-content', { 'site-mode': !mode }]}
   data-color-mode={mode}
   data-gamut-theme="gamut"
+  data-motion-group={hasControl || undefined}
   style={`--do-icon: ${iconMaskImage(
     CheckFilledIcon
   )}; --dont-icon: ${iconMaskImage(DeleteFilledIcon)}`}
 >
+  {
+    hasControl && (
+      <div class="do-dont-control">
+        <slot name="control" />
+      </div>
+    )
+  }
   <figure data-verdict="do">
     <div class="do-dont-example" aria-hidden="true">
       <slot name="do" />
@@ -113,6 +128,11 @@ const versions = (caption: Caption) =>
     color: var(--color-text-default);
     font-size: var(--sl-text-sm);
     line-height: 1.5;
+  }
+
+  .do-dont-control {
+    grid-column: 1 / -1;
+    margin-bottom: -0.5rem;
   }
 
   /* Both examples are as tall as the taller one, so the captions line up. */

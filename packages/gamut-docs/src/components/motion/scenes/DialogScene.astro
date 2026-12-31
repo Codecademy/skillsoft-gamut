@@ -1,0 +1,176 @@
+---
+/**
+ * Gamut's Dialog, which fades in and rises over the page while its scrim fades
+ * in, then fades out in place. With `slowExit`, it's the mistake: it takes a
+ * second to leave. With `interactive`, a button on the page opens it, and its own
+ * buttons, its scrim, and Escape close it.
+ */
+import { MiniDeleteIcon } from '@skillsoft/gamut-icons';
+
+import { iconMaskImage } from '~/lib/gamutIcons';
+
+import '../../elevation/elevation.css';
+import '../motion.css';
+
+interface Props {
+  slowExit?: boolean;
+  interactive?: boolean;
+}
+
+const { slowExit = false, interactive = false } = Astro.props;
+const Button = interactive ? 'button' : 'span';
+const closes = interactive && { type: 'button', 'data-closes': true };
+---
+
+<div
+  class="elevation-screen dialog-scene"
+  data-motion="open"
+  data-scene={interactive ? 'dismissible' : undefined}
+  style={slowExit && '--exit: 1s'}
+>
+  <div class="elevation-lines motion-page" data-behind inert={interactive}>
+    {
+      interactive && (
+        <button
+          class="gamut-button"
+          type="button"
+          data-variant="stroke"
+          data-opens
+        >
+          Delete lesson
+        </button>
+      )
+    }
+    <span></span>
+    <span style="--line: 80%"></span>
+    <span style="--line: 95%"></span>
+    <span style="--line: 60%"></span>
+    <span style="--line: 85%"></span>
+    <span style="--line: 70%"></span>
+  </div>
+  <div class="motion-scrim" data-closes={interactive || undefined}></div>
+  <div
+    class="dialog-scene-dialog"
+    {...interactive && {
+      role: 'group',
+      'aria-label': 'Example dialog',
+      tabindex: '-1',
+      'data-surface': true,
+    }}
+  >
+    <strong>Delete lesson?</strong>
+    <Button
+      class="gamut-button"
+      data-variant="secondary"
+      data-size="sm"
+      data-icon-only
+      {...closes}
+    >
+      <span
+        class="gamut-icon"
+        style={`--icon: ${iconMaskImage(MiniDeleteIcon)}`}></span>
+      {interactive && <span class="sr-only">Close dialog</span>}
+    </Button>
+    <p>You can’t undo this.</p>
+    <Button class="gamut-button" data-variant="secondary" {...closes}>
+      Cancel
+    </Button>
+    <Button class="gamut-button" data-variant="danger" {...closes}>
+      Delete
+    </Button>
+  </div>
+</div>
+
+<style>
+  .dialog-scene {
+    --exit: var(--motion-duration-fast);
+    container-type: inline-size;
+    display: grid;
+    height: 15rem;
+  }
+
+  .dialog-scene > * {
+    grid-area: 1 / 1;
+  }
+
+  .dialog-scene-dialog {
+    position: relative;
+    place-self: center;
+    display: grid;
+    grid-template-columns: 1fr min-content 2rem;
+    grid-template-rows: max-content 1fr max-content;
+    column-gap: 1rem;
+    box-sizing: border-box;
+    width: calc(100% - 2rem);
+    max-width: 400px;
+    min-height: 170px;
+    padding: 1.5rem;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--example-radius-xl);
+    background: var(--color-surface-raised);
+    box-shadow: var(--example-shadow-high);
+    font-size: 1rem;
+    visibility: hidden;
+  }
+
+  .dialog-scene-dialog:focus-visible {
+    outline: 2px solid var(--color-action-primary);
+    outline-offset: 4px;
+  }
+
+  .dialog-scene-dialog > strong {
+    grid-column: 1 / 3;
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .dialog-scene-dialog > p {
+    grid-column: 1 / -1;
+  }
+
+  .dialog-scene-dialog > p + .gamut-button {
+    justify-self: end;
+  }
+
+  .dialog-scene-dialog > .gamut-button:last-child {
+    grid-column: 2 / -1;
+  }
+
+  /* The narrowest phones. */
+  @container (max-width: 16rem) {
+    .dialog-scene-dialog {
+      width: calc(100% - 1rem);
+      padding: 1rem;
+    }
+  }
+
+  .motion-scrim,
+  .dialog-scene-dialog {
+    opacity: 0;
+    /* It drops back and stops taking focus once it can't be seen. */
+    transition-property: opacity, visibility, transform;
+    transition-duration: var(--exit), 0s, 0s;
+    transition-delay: 0s, var(--exit), var(--exit);
+    transition-timing-function: var(--motion-easing-exit);
+  }
+
+  [data-motion='open'] :is(.motion-scrim, .dialog-scene-dialog) {
+    opacity: 1;
+    visibility: visible;
+    transition-duration: var(--motion-duration-medium), 0s,
+      var(--motion-duration-medium);
+    transition-delay: 0s;
+    transition-timing-function: var(--motion-easing-enter);
+  }
+
+  :not([data-motion='open']) > .motion-scrim {
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :not([data-motion='open']) > .dialog-scene-dialog {
+      transform: translateY(8px);
+    }
+  }
+</style>

@@ -1,0 +1,46 @@
+---
+/**
+ * The patterns table on Motion > Usage. Each row is an anchor (`#edge-panel`), so a
+ * component's page can link to the pattern it uses.
+ */
+import { PATTERNS } from '~/lib/motion';
+
+import '../motionTable.css';
+
+const OUT_TEXT = { same: 'Same', none: 'None' };
+---
+
+<div class="motion-table" data-table="patterns">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Pattern</th>
+        <th scope="col">Use it for</th>
+        <th scope="col">In</th>
+        <th scope="col">Out</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        PATTERNS.map(({ id, name, use, in: arrive, out: leave }) => (
+          <tr id={id}>
+            <td>{name}</td>
+            <td data-label="Use it for">{use}</td>
+            <td class="motion-table-timing" data-label="In">
+              <code>{arrive.duration}</code> · <code>{arrive.easing}</code>
+            </td>
+            <td class="motion-table-timing" data-label="Out">
+              {typeof leave === 'string' ? (
+                OUT_TEXT[leave]
+              ) : (
+                <>
+                  <code>{leave.duration}</code> · <code>{leave.easing}</code>
+                </>
+              )}
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

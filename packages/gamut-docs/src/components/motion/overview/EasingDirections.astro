@@ -1,0 +1,57 @@
+---
+/**
+ * The easing for each direction, as a curve and as a line of dots. `linear` isn't
+ * here, because it's only for loops.
+ */
+import SiteModeRoles from '../../SiteModeRoles.astro';
+
+import EasingCurve from '../EasingCurve.astro';
+
+import '../../color/overview/figure.css';
+import '../../exampleComponents.css';
+
+const directions = [
+  { label: 'Arriving', easing: 'enter' },
+  { label: 'Leaving', easing: 'exit' },
+  { label: 'Changing in place', easing: 'standard' },
+] as const;
+---
+
+<SiteModeRoles />
+<figure class="color-figure not-content">
+  <div
+    class="color-compare color-compare-sunken site-mode easing-directions"
+    data-gamut-theme="gamut"
+  >
+    {
+      directions.map(({ label, easing }) => (
+        <div class="color-compare-item">
+          <p class="color-figure-label">
+            <strong>{label}</strong>
+          </p>
+          <EasingCurve easing={easing} dots />
+          <p>
+            <code>{easing}</code>
+          </p>
+        </div>
+      ))
+    }
+  </div>
+  <figcaption>
+    Time goes across each curve and progress goes up it, so the change is fast where
+    the curve is steep. The dots show something moving along a line. They’re evenly
+    spaced in time, so they’re close together where it’s slow.
+  </figcaption>
+</figure>
+
+<style>
+  .easing-directions {
+    grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
+    gap: 2rem;
+  }
+
+  .easing-directions .color-compare-item > :global(.easing-curve) {
+    max-width: 12rem;
+    margin-block: 0.5rem 0.375rem;
+  }
+</style>

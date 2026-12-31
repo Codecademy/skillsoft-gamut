@@ -1,0 +1,108 @@
+---
+/**
+ * A chevron that turns in the button that opens a menu, as `Rotation` turns it.
+ * The button sorts a list of courses. It's Gamut's TextButton, with its Menu.
+ */
+import { MiniChevronDownIcon } from '@skillsoft/gamut-icons';
+
+import { iconMaskImage } from '~/lib/gamutIcons';
+
+import '../../elevation/elevation.css';
+import '../motion.css';
+
+const orders = ['Newest', 'Shortest'];
+const lines = ['70%', '85%', '60%'];
+---
+
+<div
+  class="elevation-screen chevron-scene"
+  data-motion="closed"
+  data-scene="dismissible"
+>
+  <div class="chevron-scene-header">
+    <strong>Your courses</strong>
+    <button
+      class="gamut-button"
+      type="button"
+      aria-expanded="false"
+      aria-controls="chevron-scene"
+      data-opens
+    >
+      Sort
+      <span
+        class="gamut-icon"
+        style={`--icon: ${iconMaskImage(MiniChevronDownIcon)}`}></span>
+    </button>
+  </div>
+  <ul
+    id="chevron-scene"
+    class="elevation-floating gamut-menu chevron-scene-menu"
+    role="list"
+  >
+    {
+      orders.map((order) => (
+        <li>
+          <button class="gamut-menu-item" type="button" data-closes>
+            {order}
+          </button>
+        </li>
+      ))
+    }
+  </ul>
+  <div class="chevron-scene-courses" aria-hidden="true">
+    {
+      lines.map((line) => (
+        <div class="elevation-lines">
+          <span style={`--line: ${line}`} />
+          <span style="--line: 35%" />
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .chevron-scene {
+    box-sizing: border-box;
+    height: 15rem;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+  }
+
+  .chevron-scene-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .chevron-scene-header .gamut-button {
+    margin-inline-end: -0.5rem;
+  }
+
+  .chevron-scene-menu {
+    position: absolute;
+    top: 3.5rem;
+    inset-inline-end: 1rem;
+  }
+
+  .chevron-scene-courses > * {
+    padding-block: 1rem;
+    border-block-start: 1px solid var(--color-border-subtle);
+  }
+
+  .chevron-scene-courses > :first-child {
+    margin-block-start: 0.5rem;
+  }
+
+  .chevron-scene[data-motion='open'] .gamut-icon {
+    transform: rotate(180deg);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .chevron-scene .gamut-icon {
+      transition: transform var(--motion-duration-medium)
+        var(--motion-easing-standard);
+    }
+  }
+</style>

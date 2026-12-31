@@ -9,17 +9,14 @@
  * tokens themselves.
  *
  * Example shapes use the page's text color so they stay visible in both of
- * the site's color schemes. Color, border radius, typography, and elevation
- * tokens have their own tables, in `components/color/`,
- * `components/border-radius/`, `components/typography/`, and
- * `components/elevation/`.
+ * the site's color schemes. Color, border radius, typography, elevation, and
+ * motion tokens have their own tables, in `components/color/`,
+ * `components/border-radius/`, `components/typography/`,
+ * `components/elevation/`, and `components/motion/`.
  */
-import { theme, timing } from '@skillsoft/gamut-styles';
+import { theme } from '@skillsoft/gamut-styles';
 
-type Token =
-  | 'spacing'
-  | 'breakpoints'
-  | 'timing';
+type Token = 'spacing' | 'breakpoints';
 
 type Cell =
   | { kind: 'code'; values: string[] }
@@ -64,14 +61,6 @@ const tables: Record<Token, () => Table> = {
     rows: Object.entries(theme.breakpoints).map(([id, value]) => ({
       id,
       cells: [code(path('breakpoints', id)), code(value)],
-    })),
-  }),
-  // Timing isn't on the theme: it's a separate export from gamut-styles.
-  timing: () => ({
-    columns: ['Token', 'Path', 'Value'],
-    rows: Object.entries(timing).map(([id, value]) => ({
-      id,
-      cells: [code(`timing.${id}`), code(value)],
     })),
   }),
 };

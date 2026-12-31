@@ -1,0 +1,77 @@
+---
+title: Motion
+description: What motion is for, and what decides how long it takes and how it speeds up and slows down.
+tab: overview
+---
+
+import CourseOutline from '~/components/motion/overview/CourseOutline.astro';
+import DurationScale from '~/components/motion/overview/DurationScale.astro';
+import EasingDirections from '~/components/motion/overview/EasingDirections.astro';
+import FocusRing from '~/components/motion/overview/FocusRing.astro';
+import NextSteps from '~/components/NextSteps.astro';
+import ReduceMotion from '~/components/motion/overview/ReduceMotion.astro';
+import ReduceMotionNote from '~/components/motion/ReduceMotionNote.astro';
+import SixPatterns from '~/components/motion/overview/SixPatterns.astro';
+
+Motion shows what changed and where it came from. If it does neither, leave it out.
+
+<ReduceMotionNote />
+
+<CourseOutline />
+
+## Duration follows size and distance
+
+A small change is quick, because there's little to follow. A large surface that crosses the screen takes longer, so people can see where it's going.
+
+Leaving is one step quicker than arriving. People wait for what's arriving, but they're done with what's leaving.
+
+<DurationScale />
+
+## Easing follows direction
+
+Easing is how something speeds up and slows down as it changes. Things that arrive slow down into place. Things that leave speed up. Things that change in place do both. Gamut doesn't use springs or bounce, so nothing goes past where it's headed and comes back.
+
+<EasingDirections />
+
+## Six patterns cover most cases
+
+A pattern pairs a duration with an easing, for the way in and the way out. Elements that do the same job share a pattern, so a dialog and a toast arrive the same way.
+
+What's around an element decides how it arrives. A menu only fades in, because its button already shows where it came from. A dialog isn't attached to anything on the page, so it also rises a little. A region that expands doesn't rise, because it already moves what's under it.
+
+<SixPatterns />
+
+## Some things stay still
+
+Motion gets in the way of some changes, so they happen at once:
+
+- **Focus.** The ring around a button, or the border on a field, has to keep up with the keyboard.
+- **The highlight in a select menu.** The arrow keys and the pointer move the same highlight, so a fade would lag behind the keys.
+- **Anything already there when the page loads.** The exception is data that draws itself once, such as a chart.
+
+<FocusRing />
+
+## Reduced motion
+
+Movement on a screen can make some people dizzy or sick, so they turn on Reduce motion in their system settings. With it on, nothing slides, grows, or turns. Things are in their final place at once. Fades and color changes stay, so people can still see that something changed. A loop that shows loading, such as a spinner, slows down. A loop that's only decoration stops.
+
+This follows [Animation from Interactions](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html), success criterion 2.3.3 of the Web Content Accessibility Guidelines (WCAG). It's level AAA, so it's good practice and not an AA requirement.
+
+<ReduceMotion />
+
+## Next steps
+
+<NextSteps
+  items={[
+    {
+      title: 'Pick a pattern',
+      href: '/foundations/motion/usage/',
+      text: 'Which pattern to use for a custom element, and how to write it.',
+    },
+    {
+      title: 'Look up a token',
+      href: '/foundations/motion/tokens/',
+      text: 'Every duration and easing, with its value and what it’s for.',
+    },
+  ]}
+/>

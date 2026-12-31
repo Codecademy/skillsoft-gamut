@@ -1,0 +1,77 @@
+---
+/**
+ * Gamut's Toggle, which changes in place: its color changes and its thumb moves
+ * across. It's a real one.
+ */
+import MotionVariables from '../MotionVariables.astro';
+
+import '../../elevation/elevation.css';
+import '../motion.css';
+---
+
+<MotionVariables />
+<div class="elevation-screen toggle-scene">
+  <label>
+    <input class="sr-only" type="checkbox" autocomplete="off" checked />
+    <span class="toggle-scene-track"></span>
+    Email reminders
+  </label>
+</div>
+
+<style>
+  .toggle-scene {
+    display: grid;
+    place-items: center;
+    height: 15rem;
+  }
+
+  .toggle-scene label {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+
+  .toggle-scene-track {
+    flex-shrink: 0;
+    box-sizing: border-box;
+    width: 60px;
+    height: 30px;
+    padding: 3px;
+    border-radius: var(--example-radius-full);
+    background: var(--color-border-default);
+    transition: background-color var(--motion-duration-medium)
+      var(--motion-easing-standard);
+  }
+
+  .toggle-scene-track::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--color-surface-raised);
+  }
+
+  :checked + .toggle-scene-track {
+    background: var(--color-action-primary);
+  }
+
+  :checked + .toggle-scene-track::before {
+    transform: translateX(30px);
+  }
+
+  :focus-visible + .toggle-scene-track {
+    outline: 3px solid var(--color-action-primary);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .toggle-scene-track::before {
+      transition: transform var(--motion-duration-medium)
+        var(--motion-easing-standard);
+    }
+  }
+</style>

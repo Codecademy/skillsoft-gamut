@@ -1,0 +1,84 @@
+---
+/**
+ * Gamut's BarChart as it is in a narrow container, with each label and value over
+ * its bar. The bars grow once, when it first shows.
+ */
+import '../../elevation/elevation.css';
+import '../motion.css';
+
+const bars = [
+  { name: 'Data', hours: 9 },
+  { name: 'Design', hours: 12 },
+  { name: 'Cloud', hours: 5 },
+];
+const longest = Math.max(...bars.map(({ hours }) => hours));
+---
+
+<div class="elevation-screen chart-scene" data-motion="open">
+  {
+    bars.map(({ name, hours }) => (
+      <div class="chart-scene-row">
+        <strong>{name}</strong>
+        <span>{hours} hours</span>
+        <span class="chart-scene-track">
+          <span style={`--width: ${(hours / longest) * 100}%`} />
+        </span>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .chart-scene {
+    display: grid;
+    align-content: center;
+    height: 15rem;
+  }
+
+  .chart-scene-row {
+    display: grid;
+    grid-template-columns: 1fr max-content;
+    align-items: center;
+    row-gap: 0.5rem;
+    padding: 1rem;
+  }
+
+  .chart-scene-row:nth-child(even) {
+    background: var(--color-state-selected);
+  }
+
+  .chart-scene-row strong {
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .chart-scene-row > span {
+    color: var(--color-text-subtle);
+    font-size: 0.875rem;
+    line-height: 1.2;
+  }
+
+  .chart-scene-track {
+    grid-column: 1 / -1;
+  }
+
+  .chart-scene-track span {
+    display: block;
+    width: 0;
+    height: 0.5rem;
+    border-radius: var(--example-radius-sm);
+    background: var(--color-text-default);
+  }
+
+  [data-motion='open'] .chart-scene-track span {
+    width: var(--width);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .chart-scene-track span {
+      transition: width var(--motion-duration-slower)
+        var(--motion-easing-standard);
+    }
+  }
+</style>

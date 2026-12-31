@@ -1,0 +1,155 @@
+---
+/**
+ * The two questions that pick an easing and a duration, with the answer to each,
+ * and an example that answers both.
+ */
+import SiteModeRoles from '../../SiteModeRoles.astro';
+import InlineCode from '../../color/InlineCode.astro';
+import EasingCurve from '../EasingCurve.astro';
+
+import '../../color/overview/figure.css';
+import '../../exampleComponents.css';
+
+const directions = [
+  { text: 'Arriving', easing: 'enter' },
+  { text: 'Leaving', easing: 'exit' },
+  { text: 'Changing in place', easing: 'standard' },
+] as const;
+
+const changes = [
+  { text: 'Only its color', duration: 'faster' },
+  { text: 'A small part, or something small that appears', duration: 'fast' },
+  {
+    text: 'Something that expands, toggles, or opens with a small movement',
+    duration: 'medium',
+  },
+  { text: 'Something large that travels far', duration: 'slow' },
+  { text: 'Data that’s drawn once', duration: 'slower' },
+];
+---
+
+<SiteModeRoles />
+<figure class="color-figure not-content">
+  <div
+    class="color-compare-sunken site-mode how-to-choose"
+    data-gamut-theme="gamut"
+  >
+    <ol role="list">
+      <li>
+        <p><strong>Is it arriving, leaving, or changing in place?</strong></p>
+        <ul class="how-to-choose-directions" role="list">
+          {
+            directions.map(({ text, easing }) => (
+              <li>
+                <EasingCurve easing={easing} />
+                <span>
+                  {text}
+                  <code>{easing}</code>
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </li>
+      <li>
+        <p><strong>What changes, and how far does it go?</strong></p>
+        <ul class="how-to-choose-changes" role="list">
+          {
+            changes.map(({ text, duration }) => (
+              <li>
+                <span>{text}</span>
+                <code>{duration}</code>
+              </li>
+            ))
+          }
+        </ul>
+        <p>
+          <InlineCode
+            text="When it leaves, go one duration shorter. Something that arrives at `slow` leaves at `medium`, and something that arrives at `medium` leaves at `fast`."
+          />
+        </p>
+      </li>
+    </ol>
+    <p class="how-to-choose-example">
+      <InlineCode
+        text="For example, a bar appears over the page when people select rows, and rises a little as it does. It arrives with `medium` and `enter`, and leaves with `fast` and `exit`."
+      />
+    </p>
+  </div>
+</figure>
+
+<style>
+  .how-to-choose > ol {
+    display: grid;
+    gap: 1.75rem;
+    margin: 0;
+    padding: 0;
+    counter-reset: question;
+    list-style: none;
+  }
+
+  .how-to-choose > ol > li {
+    position: relative;
+    display: grid;
+    gap: 0.75rem;
+    padding-inline-start: 2.25rem;
+    counter-increment: question;
+  }
+
+  .how-to-choose > ol > li::before {
+    content: counter(question);
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: var(--color-action-primary);
+    color: var(--color-text-inverse);
+    font-weight: 700;
+    line-height: 1.5rem;
+    text-align: center;
+    forced-color-adjust: none;
+  }
+
+  .how-to-choose-example {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border-subtle);
+  }
+
+  .how-to-choose-directions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+    gap: 1rem;
+  }
+
+  .how-to-choose-directions li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .how-to-choose-directions li > span:last-child {
+    display: grid;
+    justify-items: start;
+    gap: 0.25rem;
+  }
+
+  .how-to-choose-directions :global(.easing-curve) {
+    flex-shrink: 0;
+    width: 3rem;
+  }
+
+  .how-to-choose-changes li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.5rem;
+  }
+
+  .how-to-choose-changes li + li {
+    border-top: 1px solid var(--color-border-subtle);
+  }
+</style>
