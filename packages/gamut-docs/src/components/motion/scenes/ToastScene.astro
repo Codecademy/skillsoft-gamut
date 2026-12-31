@@ -46,23 +46,26 @@ const Button = interactive ? 'button' : 'span';
     <span style="--line: 60%"></span>
     <span style="--line: 85%"></span>
   </div>
-  <div class="elevation-floating toast-scene-toast">
-    <div>
-      <strong>Note saved</strong>
-      It’s in your notes for this lesson.
+  {/* Announces the toast, as Gamut's Toaster does. */}
+  <div aria-live={interactive ? 'polite' : undefined}>
+    <div class="elevation-floating toast-scene-toast">
+      <div>
+        <strong>Note saved</strong>
+        It’s in your notes for this lesson.
+      </div>
+      <Button
+        class="gamut-button"
+        data-variant="secondary"
+        data-size="sm"
+        data-icon-only
+        {...interactive && { type: 'button', 'data-closes': true }}
+      >
+        <span
+          class="gamut-icon"
+          style={`--icon: ${iconMaskImage(MiniDeleteIcon)}`}></span>
+        {interactive && <span class="sr-only">Dismiss toast</span>}
+      </Button>
     </div>
-    <Button
-      class="gamut-button"
-      data-variant="secondary"
-      data-size="sm"
-      data-icon-only
-      {...interactive && { type: 'button', 'data-closes': true }}
-    >
-      <span
-        class="gamut-icon"
-        style={`--icon: ${iconMaskImage(MiniDeleteIcon)}`}></span>
-      {interactive && <span class="sr-only">Dismiss toast</span>}
-    </Button>
   </div>
 </div>
 

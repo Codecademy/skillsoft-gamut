@@ -38,7 +38,7 @@ import '../motion.css';
     align-content: start;
     gap: 0;
     box-sizing: border-box;
-    height: 24.5rem;
+    height: 25.5rem;
     font-size: 1rem;
   }
 
@@ -47,6 +47,11 @@ import '../motion.css';
     gap: 0.25rem;
     margin: 0;
     padding-bottom: 0.5rem;
+  }
+
+  /* Inside the region, so the space opens and closes with it. */
+  .filters-scene .motion-region label:first-child {
+    padding-top: 1rem;
   }
 
   .filters-scene input {

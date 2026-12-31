@@ -12,13 +12,13 @@ import ReduceMotionNote from '~/components/motion/ReduceMotionNote.astro';
 
 A motion token is written differently depending on where you use it:
 
-- `css()` and Emotion templates: `timing.fast` and `easing.enter`, imported from `@skillsoft/gamut-styles`
-- JavaScript that needs numbers, such as an animation library: `timingValues.fast` and `easingValues.enter`, from the same package
+- CSS transitions, in `css()` or an Emotion template: [`transitionConcat(['opacity'], 'fast', 'enter')`](/foundations/motion/usage/#apply-it-in-css)
+- framer-motion: [`framerTransition('fast', 'enter')`](/foundations/motion/usage/#apply-it-with-framer-motion)
+- Other Emotion styles, such as an `animation`: `timing.fast` and `easing.enter`
+- JavaScript that needs numbers: `timingValues.fast`, which is in milliseconds, and `easingValues.enter`
 - CSS files: `var(--motion-duration-fast)` and `var(--motion-easing-enter)`
 
-Motion tokens aren't theme keys or system props, so `theme.timing` and `<Box transition="fast">` don't work.
-
-Most of the time, you don't need the tokens themselves. [`transitionConcat`](/foundations/motion/usage/#apply-it-in-css) and [`framerTransition`](/foundations/motion/usage/#apply-it-with-framer-motion) take their names.
+Import everything except the CSS variables from `@skillsoft/gamut-styles`. Motion tokens aren't theme keys or system props, so `theme.timing` and `<Box transition="fast">` don't work.
 
 To choose a token, see [Pick a pattern](/foundations/motion/usage/#pick-a-pattern). In the tables, click a name to copy it.
 

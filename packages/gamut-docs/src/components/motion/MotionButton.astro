@@ -31,7 +31,8 @@ interface Props {
   close?: string;
   /* What it plays, for a screen reader, when its own text doesn't say. */
   name?: string;
-  /* Shows only the play icon, for a table. Give it a `name` too. */
+  /* Shows only the play icon, as Gamut's IconButton, for a table. Give it a
+     `name` too. */
   iconOnly?: boolean;
 }
 
@@ -43,15 +44,15 @@ const isReplay = open === close;
 <button
   class="gamut-button"
   type="button"
-  data-variant="stroke"
-  data-size="sm"
+  data-variant={iconOnly ? undefined : 'stroke'}
+  data-size={iconOnly ? undefined : 'sm'}
   data-icon-only={iconOnly}
   data-motion-button={isReplay ? 'replay' : 'switch'}
   data-open-text={open}
   data-close-text={close}
   hidden
 >
-  {isReplay && <span class="gamut-icon" style={`--icon: ${iconMaskImage(PlayIcon)}; --icon-size: 0.75rem`} />}
+  {iconOnly && <span class="gamut-icon" style={`--icon: ${iconMaskImage(PlayIcon)}; --icon-size: 1.5rem`} />}
   <span class:list={{ 'sr-only': iconOnly }} data-motion-text>{close}</span>{name && <span class="sr-only">{` ${name}`}</span>}
 </button>
 

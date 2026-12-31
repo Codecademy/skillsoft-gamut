@@ -18,7 +18,9 @@ import PatternTable from '~/components/motion/usage/PatternTable.astro';
 import ReduceMotionNote from '~/components/motion/ReduceMotionNote.astro';
 import ToastScene from '~/components/motion/scenes/ToastScene.astro';
 
-Gamut components already follow these patterns, except [Alert](/components/feedback/alert/#animating-an-alert), which you wrap yourself. Use this page for what you build yourself. See [Motion](/foundations/motion/) for how the patterns work, and [Motion tokens](/foundations/motion/tokens/) for every value.
+Gamut components already have motion built in, so this page is for the parts you build yourself. [Alert](/components/feedback/alert/#animating-an-alert) is the one exception: wrap it to animate it.
+
+See [Motion](/foundations/motion/) for how the patterns work, and [Motion tokens](/foundations/motion/tokens/) for every value.
 
 <ReduceMotionNote />
 
@@ -60,7 +62,7 @@ When something leaves, use its **Out** duration. Don't reuse the one from **In**
 
 ### When no pattern fits
 
-Ask three questions:
+Ask two questions:
 
 <HowToChoose />
 
@@ -235,7 +237,7 @@ Don't use it for a menu or a popover, which only fade. For a toast, use [Toaster
 
 ## Rotate an icon
 
-Wrap the icon in `Rotation`, and set `rotated` from the same state as whatever it describes:
+Wrap the icon in `Rotation`, and set `rotated` from the same state as whatever it opens. This chevron turns as its menu opens:
 
 <MotionFigure>
   <ChevronScene />
@@ -245,10 +247,10 @@ Wrap the icon in `Rotation`, and set `rotated` from the same state as whatever i
 import { Rotation, TextButton } from '@skillsoft/gamut';
 import { MiniChevronDownIcon } from '@skillsoft/gamut-icons';
 
-const DetailsButton = ({ isExpanded, onClick }) => (
-  <TextButton aria-expanded={isExpanded} onClick={onClick}>
-    Lesson details
-    <Rotation rotated={isExpanded}>
+const SortButton = ({ isOpen, onClick }) => (
+  <TextButton aria-expanded={isOpen} onClick={onClick}>
+    Sort
+    <Rotation rotated={isOpen}>
       <MiniChevronDownIcon />
     </Rotation>
   </TextButton>
