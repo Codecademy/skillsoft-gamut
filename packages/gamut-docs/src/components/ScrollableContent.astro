@@ -1,0 +1,69 @@
+---
+/**
+ * Makes the page's scrolling code samples and tables work for keyboard and
+ * screen reader users. Both only scroll while they're too wide for the page, so
+ * the attributes come and go as the window changes size.
+ */
+---
+
+<script>
+  /*
+   * Expressive Code makes a sample a focusable region while it scrolls, but
+   * doesn't name it, so every one on a page sounds the same. Without the role,
+   * a name isn't allowed.
+   */
+  document
+    .querySelectorAll('.expressive-code pre')
+    .forEach((sample, index) => {
+      const updateName = () => {
+        if (sample.getAttribute('role') === 'region') {
+          sample.setAttribute('aria-label', `Code sample ${index + 1}`);
+        } else {
+          sample.removeAttribute('aria-label');
+        }
+      };
+
+      new MutationObserver(updateName).observe(sample, {
+        attributeFilter: ['role'],
+      });
+      updateName();
+    });
+
+  /*
+   * Not every browser lets the keyboard focus a scrolling table, so one with
+   * nothing focusable inside gets a tab stop. It doesn't get a role, because
+   * that would replace the table's own and hide its rows and cells.
+   */
+  const FOCUSABLE =
+    'a[href], button, input, select, textarea, summary, [tabindex]';
+
+  document
+    .querySelectorAll<HTMLTableElement>('.sl-markdown-content table')
+    .forEach((table) => {
+      const updateTabStop = () => {
+        const scrolls =
+          table.scrollWidth > table.clientWidth &&
+          getComputedStyle(table).overflowX !== 'visible';
+
+        if (scrolls && !table.querySelector(FOCUSABLE)) {
+          table.tabIndex = 0;
+        } else {
+          table.removeAttribute('tabindex');
+        }
+      };
+
+      /* The rows can change width without the table, such as when fonts load. */
+      const observer = new ResizeObserver(updateTabStop);
+      [table, ...table.children].forEach((element) =>
+        observer.observe(element)
+      );
+    });
+</script>
+
+<style is:global>
+  .sl-markdown-content table[tabindex]:focus-visible {
+    /* action-primary */
+    outline: 2px solid var(--sl-color-accent);
+    outline-offset: 2px;
+  }
+</style>

@@ -7,9 +7,12 @@
  * Every tab shows the topic's name as its heading and the Overview's status.
  * Search indexes the page's own title instead ("Color: Usage"), so a result
  * names the tab it lands on.
+ *
+ * It's on every page of content, so it also loads `ScrollableContent`.
  */
 import Default from '@astrojs/starlight/components/PageTitle.astro';
 
+import ScrollableContent from '../ScrollableContent.astro';
 import PageStatus from '../PageStatus.astro';
 import { TopicTabs } from '../TopicTabs';
 
@@ -36,6 +39,8 @@ const { status, source } = topicTabs ?? starlightRoute.entry.data;
     </>
   )
 }
+
+<ScrollableContent />
 
 <style>
   h1 {
